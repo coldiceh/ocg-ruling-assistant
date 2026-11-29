@@ -464,18 +464,28 @@ export function createRedisEvidencePreprocessBudget({ command, ledgerKey, author
   });
 }
 
-export async function withAtomicLedger(ledgerPath, mutate) {
+// The lock is held for one read and one write of a small file. Giving up after
+// 25 tries 10 ms apart assumed that takes under a quarter of a second, and on
+// 2026-11-29 a stalled runner (the same tests ran 5-40 times slower than usual)
+// kept it longer, so the waiting worker failed with a locked ledger and the
+// daily sync stopped at its self-check. Wait by the clock instead: long enough
+// for a stall, still bounded so a lock left by a killed process is reported.
+const LEDGER_LOCK_WAIT_MS = 15000;
+const LEDGER_LOCK_POLL_MS = 10;
+
+export async function withAtomicLedger(ledgerPath, mutate, { lockWaitMs = LEDGER_LOCK_WAIT_MS } = {}) {
   if (!ledgerPath) throw new Error("evidence_preprocess_ledger_required");
   const lockPath = `${ledgerPath}.lock`;
   await mkdir(dirname(ledgerPath), { recursive: true });
+  const giveUpAt = Date.now() + (Number.isFinite(lockWaitMs) && lockWaitMs >= 0 ? lockWaitMs : LEDGER_LOCK_WAIT_MS);
   let handle = null;
-  for (let attempt = 0; attempt < 25 && !handle; attempt += 1) {
+  while (!handle) {
     try {
       handle = await open(lockPath, "wx");
     } catch (error) {
       if (error?.code !== "EEXIST") throw error;
-      if (attempt === 24) throw new Error("evidence_preprocess_ledger_locked");
-      await delay(10);
+      if (Date.now() >= giveUpAt) throw new Error("evidence_preprocess_ledger_locked");
+      await delay(LEDGER_LOCK_POLL_MS);
     }
   }
   try {

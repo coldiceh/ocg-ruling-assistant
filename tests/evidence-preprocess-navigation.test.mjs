@@ -25,6 +25,7 @@ import {
   settleLocalPreprocessBudget,
   sha256,
   stableJson,
+  withAtomicLedger,
 } from "../scripts/lib/evidence-preprocess-cache.mjs";
 
 const profileUrl = new URL("../config/evidence-generation/gemini-3.8-flash-low.json", import.meta.url);
@@ -410,6 +411,15 @@ test("navigation execution uses exactly two active requests, preserves order, re
   let active = 0;
   let maximumActive = 0;
   let generationCalls = 0;
+  // The first request stays open until a second one has started, so whether two
+  // requests overlap is decided by the worker count and not by how fast the
+  // machine is. Timed sleeps alone let a stalled runner finish the first request
+  // before the second began (sync run 46215574239 saw 1, not 2). If only one
+  // request can ever be active the wait ends after ten seconds and the count
+  // below reports 1.
+  let endOverlapWait;
+  const overlapWait = new Promise((resolveWait) => { endOverlapWait = resolveWait; });
+  let overlapTimer = null;
 
   const generateContent = async (body) => {
     const unitKey = JSON.parse(body.contents[0].parts[0].text).unitText.split(' ')[0];
@@ -418,6 +428,13 @@ test("navigation execution uses exactly two active requests, preserves order, re
     generationCalls += 1;
     active += 1;
     maximumActive = Math.max(maximumActive, active);
+    if (active >= 2) {
+      clearTimeout(overlapTimer);
+      endOverlapWait();
+    } else {
+      overlapTimer ||= setTimeout(endOverlapWait, 10000);
+    }
+    await overlapWait;
     const delays = { first: 40, second: 5, retry: 20, fourth: 1 };
     await new Promise((resolveDelay) => setTimeout(resolveDelay, delays[unitKey]));
     active -= 1;
@@ -730,6 +747,39 @@ test("one local ledger lock prevents concurrent workers from both spending the s
   assert.equal(outcomes.filter((row) => row.status === "fulfilled").length, 1);
   const ledger = JSON.parse(await readFile(ledgerPath, "utf8"));
   assert.equal(ledger.reservedUsd, 0.08);
+});
+
+test("a ledger lock held through a stall is waited for; a lock that never clears is still reported", async (t) => {
+  const directory = await temporaryDirectory(t);
+  const ledgerPath = join(directory, "ledger.json");
+  await writeLedger(ledgerPath, { limitUsd: 1, spentUsd: 0.5 });
+
+  // The holder keeps the lock for 400 ms, longer than the quarter second the
+  // old 25-tries loop tolerated before it failed with a locked ledger.
+  let holderHasLock;
+  const locked = new Promise((resolveLocked) => { holderHasLock = resolveLocked; });
+  const stalledHolder = withAtomicLedger(ledgerPath, async (ledger) => {
+    holderHasLock();
+    await new Promise((resolveStall) => setTimeout(resolveStall, 400));
+    return ledger;
+  });
+  await locked;
+  const reservation = await reserveLocalPreprocessBudget({
+    ledgerPath, ticket: "after-stall", amountUsd: 0.01, maxUsd: 1,
+  });
+  await stalledHolder;
+  assert.deepEqual(reservation, { state: "reserved", reservedUsd: 0.01 });
+  assert.equal(JSON.parse(await readFile(ledgerPath, "utf8")).reservedUsd, 0.01);
+
+  // A lock nobody releases (a killed process) still ends in the same error,
+  // after the wait it was given, and leaves the ledger untouched.
+  const before = await readFile(ledgerPath, "utf8");
+  await writeFile(`${ledgerPath}.lock`, "");
+  await assert.rejects(
+    withAtomicLedger(ledgerPath, (ledger) => ({ ...ledger, spentUsd: 0.9 }), { lockWaitMs: 60 }),
+    /^Error: evidence_preprocess_ledger_locked$/u,
+  );
+  assert.equal(await readFile(ledgerPath, "utf8"), before);
 });
 
 test("the authorized legacy ledger keeps its history while preprocess stage fields are appended", async (t) => {
