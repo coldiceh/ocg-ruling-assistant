@@ -4,8 +4,24 @@
 //   a question with one sub-question reads "结论：<sentence>", several read one "- 子问题 n「…」：<sentence>"
 //   line each, 2026-11-08) → 依据的引擎观察值 (the observations those sentences used, listed verbatim) → 局面 →
 //   假设 → why a part was not reproduced → official-Q&A line → disclaimer.
-// Without a conclusion sentence (switch off, the call failed, nothing was observed, an older record)
-// every observation is listed instead. 未复现 shows the reasons only; 不适用 one plain reason.
+// Without a conclusion sentence (switch off, the call failed, an older record) the direct results are listed
+// instead: check points, selections, the plan's result cards and life points. 未复现 shows the reasons only;
+// 不适用 one plain reason.
+//
+// Since 2026-11-29 (the 11-26 audit of 393 shown sections: 78 read 已复现 without an answer):
+//   - The header says what the reader gets, not only that the engine ran: when no sub-question got a result
+//     (every sentence is "引擎记录里看不出…", or there is no sentence and nothing direct to list) it reads
+//     未得出结果; when only some did it reads 部分复现. This follows the conclusion's own verdict field and the
+//     kinds of the observations, never a sentence's wording.
+//   - The state of every card on both fields is material for the conclusion call and is no longer printed in
+//     the section. Under a sub-question without a result the section lists what the engine did record for
+//     that sub-question (its check points, selections, life points).
+//   - Texts written for the planner or by the engine's validator (plan-check problems, schema paths) are not
+//     shown; the section says in players' words which part was refused.
+//   - A check point that names no command reads by what the engine offered for the card: 可以选择「发动X」 only
+//     when an activation was among the options, otherwise the command that was (set, summon, attack, …).
+//   - Two notes beside a result: a card whose zone the steps did not name (the engine took the first one),
+//     and a card the question names that the replay never used.
 //
 // Everything in this file is mechanical. It restates structured fields of the reproduction record:
 // probe results, the cards a marked selection offered (select_probes, selectProbes.mjs), the full state of
@@ -23,12 +39,24 @@ export const CONCISE_HEADER = "【ygopro 引擎复现（实验性）】";
 export const CONCISE_RESULTS_LEAD = "ygopro（MyCard 版核心）的运行结果：";
 export const CONCISE_CONCLUSION_LEAD = "结论：";
 export const CONCISE_EVIDENCE_LEAD = "依据的引擎观察值：";
+// What the engine did record for the sub-questions the conclusion found no result for.
+export const CONCISE_RECORDED_LEAD = "这个局面里引擎记录到的：";
+// No conclusion sentence and nothing direct to list.
+export const CONCISE_NO_CONCLUSION = "引擎按步骤把局面跑完了，但这次没能整理出题目要的结果。";
+// The engine ran, and no sub-question got a result.
+export const NO_ANSWER_STATUS = "未得出结果";
 export const CONCISE_DISCLAIMER = "ygopro 只显示它运行的结果，卡片脚本可能有 bug，不代表官方裁定。";
 // A state field the engine did not report.
 export const NOT_OBTAINED = "未取得";
 
 const FALLBACK_SHOWN = 8;     // observations listed when there is no conclusion sentence
+const RECORDED_SHOWN = 4;     // observations listed under sub-questions without a result
 const REASONS_SHOWN = 4;
+// Observation kinds (collectObservations). "probe" / "select": a check point's own result; "state": a result
+// card the plan named; "lp": life points that changed; "field": a card of the whole-field listing; "left": a
+// card that left the field; "none": the engine returned nothing to look at. The section lists the first
+// four kinds: what the plan itself pointed at. The rest is material for the conclusion call only.
+const LISTED_KINDS = new Set(["probe", "select", "state", "lp"]);
 const FIELD_CARDS_MAX = 12;   // cards listed for a result question without result cards
 const LEFT_CARDS_MAX = 6;
 
@@ -66,10 +94,10 @@ export const REASON_PLAIN = Object.freeze({
   identity: "题目里的卡名没有解析出来",
   no_script: "题目里的卡在 ygopro 里还没有效果脚本",
   unrepresentable: "引擎搭不出题目描述的局面",
-  action_mismatch: "计划里有一步在引擎里做不到，没能走到题目要看的时点",
+  action_mismatch: "有一步操作在引擎里做不到，没能走到题目要看的时点",
   engine_error: "引擎运行出错",
   budget_exceeded: "超出引擎运行限制",
-  invalid_input: "计划没有通过检查（这条记录没有保存具体原因）",
+  invalid_input: "规划模型给出的局面和操作步骤没有通过检查",
   pure_rule: "这是纯规则问题，不针对具体卡的具体局面",
   archetype_level: "这题问的是一整个字段的卡，引擎只能运行具体的卡",
   tournament_policy: "这题问的是比赛规程或裁判处理，引擎不涉及",
@@ -177,6 +205,10 @@ export function engineReproDigest(record = {}) {
     observations: collectObservations(subQuestions),
     notReproduced: notReproducedReasons(record, subQuestions, errorCode),
     conclusion: conclusionDigest(record.conclusion),
+    // cards the question names that no branch put anywhere (board, steps, check points)
+    unusedNamedCards: unusedNamedCards(record),
+    // cards whose zone the plan did not write and the engine's replay chose (ocg-sim-core, by "auto")
+    autoPlaced: [...new Set(subQuestions.flatMap((sq) => sq.branches.flatMap((branch) => branch.autoPlaced || [])))],
     // named cards that ran on a MyCard pre-release ("超先行") script
     prereleaseCards: [...new Set((record.cards || []).filter((card) => card?.script === "prerelease")
       .map((card) => card?.engineName).filter((name) => typeof name === "string" && name.trim()).map((name) => name.trim()))],
@@ -185,8 +217,27 @@ export function engineReproDigest(record = {}) {
 
 /** Whether a section with this digest can carry the official-Q&A line (已复现 / 部分复现 only). */
 export function officialQaLineApplies(digest) {
-  const status = SHOWN_STATUS[digest?.status];
+  const status = engineReproShownStatus(digest);
   return status === STATUS.OK || status === STATUS.PARTIAL;
+}
+
+/**
+ * The status the section's first line shows. 未复现 / 不适用 are the engine-level status. For a replay that
+ * ran it follows what the reader gets: 未得出结果 when no sub-question has a result, 部分复现 when only some
+ * have one. With a conclusion that is its verdict per sub-question ("observed" is a result); without one,
+ * whether anything direct is listed.
+ */
+export function engineReproShownStatus(digest) {
+  const status = SHOWN_STATUS[digest?.status] || STATUS.FAIL;
+  if (status !== STATUS.OK && status !== STATUS.PARTIAL) return status;
+  const perQuestion = conclusionBlock(digest.conclusion, digest.subQuestions) ? digest.conclusion.perQuestion : null;
+  if (Array.isArray(perQuestion)) {
+    const answered = perQuestion.filter((item) => item.verdict === "observed").length;
+    if (!answered) return NO_ANSWER_STATUS;
+    return answered < perQuestion.length ? STATUS.PARTIAL : status;
+  }
+  if (digest.conclusion?.text) return status;     // an older record's single sentence
+  return listedObservations(digest.observations).length ? status : NO_ANSWER_STATUS;
 }
 
 /**
@@ -205,24 +256,37 @@ export function engineReproConciseText(digest, { officialQaMatches = [] } = {}) 
     return [head, reasons.length ? reasonsBlock("原因：", reasons) : `原因：${reasonText(digest.reasonCodes)}。`].join("\n\n");
   }
 
-  const lines = [head];
+  const lines = [`${CONCISE_HEADER}${engineReproShownStatus(digest)}`];
   const conclusionText = conclusionBlock(digest.conclusion, digest.subQuestions);
   const conclusion = conclusionText ? digest.conclusion : null;
   const observations = Array.isArray(digest.observations) ? digest.observations : [];
+  let listed = false;       // whether any engine observation is shown (the board and assumptions go with them)
   if (conclusion) {
     lines.push(conclusionText);
     const evidence = cleanTexts(conclusion.evidence);
     if (evidence.length) lines.push([CONCISE_EVIDENCE_LEAD, ...evidence.map((text) => `- ${text}`)].join("\n"));
-    // every sentence said what is missing and cited nothing: the engine's observations are still listed
-    else if (observations.length) lines.push([CONCISE_RESULTS_LEAD, ...fallbackItems(observations)].join("\n"));
-  } else if (observations.length) {
-    lines.push([CONCISE_RESULTS_LEAD, ...fallbackItems(observations)].join("\n"));
+    // sub-questions the conclusion found no result for: what the engine did record for them
+    const recorded = recordedItems(conclusion, observations, evidence);
+    if (recorded.length) lines.push([CONCISE_RECORDED_LEAD, ...recorded].join("\n"));
+    listed = evidence.length > 0 || recorded.length > 0;
+  } else {
+    const shown = fallbackItems(observations);
+    lines.push(shown.length ? [CONCISE_RESULTS_LEAD, ...shown].join("\n") : CONCISE_NO_CONCLUSION);
+    listed = shown.length > 0;
   }
-  const boards = digestBoards(digest);
-  if (boards.length === 1) lines.push(`局面：${boards[0].text}。`);
-  else for (const board of boards) lines.push(`局面（${board.label}）：${board.text}。`);
-  const assumptions = digestAssumptions(digest);
-  if (assumptions.length) lines.push(`假设：${assumptions.slice(0, 3).join("；")}${assumptions.length > 3 ? "等" : ""}。`);
+  if (listed) {
+    const boards = digestBoards(digest);
+    if (boards.length === 1) lines.push(`局面：${boards[0].text}。`);
+    else for (const board of boards) lines.push(`局面（${board.label}）：${board.text}。`);
+    const assumptions = digestAssumptions(digest);
+    if (assumptions.length) lines.push(`假设：${assumptions.slice(0, 3).join("；")}${assumptions.length > 3 ? "等" : ""}。`);
+    const placed = cleanTexts(digest.autoPlaced);
+    if (placed.length) {
+      lines.push(`${listText(placed.map((name) => `「${name}」`))}放在哪个格子，步骤里没有指定，引擎里放在第一个可用的格子。`);
+    }
+  }
+  const unused = cleanTexts(digest.unusedNamedCards);
+  if (unused.length) lines.push(`注意：题目提到的${listText(unused.map((name) => `「${name}」`))}没有出现在引擎运行的局面里。`);
   // a branch whose check points were all unreached is already among the observations
   const unreproduced = reasons.filter((item) => !item.observedBranch);
   if (unreproduced.length) lines.push(reasonsBlock("没能复现的部分：", unreproduced));
@@ -257,15 +321,43 @@ export function digestAssumptions(digest) {
   return [...new Set(assumptions.map(trimEndPunctuation).filter(Boolean))];
 }
 
-// The fallback list: the first observation of a branch carries the plan's own words for what that branch
+// The observations a section without a conclusion lists: check points, selections, the plan's result cards
+// and life points. The whole-field listing, the cards that left the field and "nothing returned" are material
+// for the conclusion call only. (An observation without a kind comes from an older digest and is listed.)
+function listedObservations(observations) {
+  return (Array.isArray(observations) ? observations : []).filter((item) => !item?.kind || LISTED_KINDS.has(item.kind));
+}
+
+// List items: the first shown observation of a branch carries the plan's own words for what that branch
 // looks at ("observe——…"), as the short section always did.
-function fallbackItems(observations) {
-  const shown = observations.slice(0, FALLBACK_SHOWN).map((item) => {
-    if (!(item.first && item.observe)) return `- ${item.text}`;
+function listItems(items, cap) {
+  const seen = new Set();
+  const shown = items.slice(0, cap).map((item) => {
+    const first = !seen.has(item.branch);
+    seen.add(item.branch);
+    if (!(first && item.observe)) return `- ${item.text}`;
     return `- ${item.label ? `${item.label}：` : ""}${trimEndPunctuation(item.observe)}——${item.body}`;
   });
-  if (observations.length > FALLBACK_SHOWN) shown.push(`- 另有 ${observations.length - FALLBACK_SHOWN} 条没有列出`);
+  if (items.length > cap) shown.push(`- 另有 ${items.length - cap} 条没有列出`);
   return shown;
+}
+
+// The fallback list (no conclusion sentence): the listed kinds of every branch.
+function fallbackItems(observations) {
+  return listItems(listedObservations(observations), FALLBACK_SHOWN);
+}
+
+// Under the sub-questions the conclusion gave no result for ("not_observable"): what the engine recorded for
+// those sub-questions at the places the plan pointed at (listed kinds) and no sentence cited.
+function recordedItems(conclusion, observations, evidence) {
+  const open = new Set((Array.isArray(conclusion?.perQuestion) ? conclusion.perQuestion : [])
+    .filter((item) => item.verdict === "not_observable").map((item) => item.index));
+  if (!open.size) return [];
+  // already shown as evidence, under this or another sub-question (the same fact is not printed twice)
+  const cited = new Set(evidence);
+  const citedBodies = new Set(observations.filter((item) => cited.has(item.text)).map((item) => item.body || item.text));
+  return listItems(listedObservations(observations).filter((item) => open.has(item.question)
+    && item.kind && !item.empty && !cited.has(item.text) && !citedBodies.has(item.body || item.text)), RECORDED_SHOWN);
 }
 
 function reasonsBlock(lead, items) {
@@ -349,9 +441,79 @@ function branchDigest(branch, names, namedCodes, label) {
     // the cards the plan said answer the question (plan result_cards), by name
     resultCards: (Array.isArray(branch?.resultCards) ? branch.resultCards : [])
       .map(({ card, controller }) => ({ card, controller, name: names.get(Number(card)) || "卡" })),
+    // The plan check's and the engine validator's own texts are written for the planner and the logs
+    // (card numbers, field names, JSON paths). The section shows `planProblemsPlain` (reproduce.mjs writes
+    // it with the problems) and where in the board the engine refused the plan.
     planProblems: cleanTexts(branch?.planProblems).map((text) => clipText(text, PROBLEM_MAX_CHARS)),
+    planProblemsPlain: cleanTexts(branch?.planProblemsPlain).map((text) => clipText(text, PROBLEM_MAX_CHARS)),
     engineErrors: engine?.status === "invalid_input" ? problemTexts(engine.errors) : [],
+    engineRefusal: engineRefusalText(engine),
+    // cards whose zone the replay chose because the plan had no step for it (ocg-sim-core by "auto")
+    autoPlaced: autoPlacedNames(engine, names),
   };
+}
+
+// The cards a replay placed in the first available zone: decisions answered by "auto" (the engine names the
+// card being placed; an engine before 2026-11-29 never answers a zone by itself).
+function autoPlacedNames(engine, names) {
+  const placed = [];
+  for (const entry of Array.isArray(engine?.decisions) ? engine.decisions : []) {
+    if (entry?.by !== "auto") continue;
+    const card = entry.decision?.card;
+    const name = names.get(Number(card?.card)) || (typeof card?.name === "string" && card.name.trim() ? card.name.trim() : "卡");
+    if (!placed.includes(name)) placed.push(name);
+  }
+  return placed;
+}
+
+// The question's cards that no branch uses anywhere: not on a planned board, in a step, a check point, a
+// result card or a selection candidate, and not named by the engine's own log or end state either (a token
+// or a card the replay itself brought out is not on the planned board). Identity only (card codes); what
+// the omission means is not judged.
+function unusedNamedCards(record) {
+  const branches = (Array.isArray(record?.subQuestions) ? record.subQuestions : [])
+    .flatMap((sq) => (sq?.unrepresentable ? [] : Array.isArray(sq?.branches) ? sq.branches : []));
+  if (!branches.length) return [];
+  const used = new Set(branches.flatMap(branchCardCodes));
+  return [...new Set((Array.isArray(record.cards) ? record.cards : [])
+    .filter((card) => Number.isSafeInteger(Number(card?.code)) && Number(card.code) > 0 && !used.has(Number(card.code)))
+    .map((card) => (typeof card.engineName === "string" ? card.engineName.trim() : "")).filter(Boolean))];
+}
+
+function branchCardCodes(branch) {
+  const codes = [];
+  const add = (value) => { const code = Number(value); if (Number.isSafeInteger(code) && code > 0) codes.push(code); };
+  for (const player of Array.isArray(branch?.scenario?.players) ? branch.scenario.players : []) {
+    if (!player || typeof player !== "object") continue;
+    for (const key of ["hand", "deck", "extra", "extra_faceup", "grave"]) for (const code of player[key] || []) add(code);
+    for (const card of player.removed || []) add(card?.code);
+    for (const monster of player.mzone || []) { add(monster?.code); for (const material of monster?.overlay || []) add(material); }
+    for (const card of player.szone || []) add(card?.code);
+    add(player.fzone?.code);
+    for (const card of player.pzone || []) add(card?.code);
+  }
+  for (const step of Array.isArray(branch?.actions?.setup) ? branch.actions.setup : []) {
+    add(step?.choose?.card);
+    for (const card of step?.choose?.cards || []) add(card?.card);
+    if (step?.decision === "announce_card") add(step?.choose?.value);
+  }
+  for (const probe of Array.isArray(branch?.actions?.probes) ? branch.actions.probes : []) add(probe?.target?.card);
+  for (const card of Array.isArray(branch?.resultCards) ? branch.resultCards : []) add(card?.card);
+  for (const probe of Array.isArray(branch?.selectProbes) ? branch.selectProbes : []) {
+    for (const card of probe?.candidates || []) add(card?.card);
+  }
+  const engine = branch?.engine;
+  for (const probe of Array.isArray(engine?.probes) ? engine.probes : []) add(probe?.target?.card);
+  for (const event of Array.isArray(engine?.log) ? engine.log : []) add(event?.card);
+  const players = engine?.state?.players;
+  for (const side of players && typeof players === "object" ? Object.values(players) : []) {
+    for (const zone of ["mzone", "szone", "fzone", "pzone"]) {
+      const value = side?.[zone];
+      // the engine's state entries carry the card number as `card`
+      for (const entry of Array.isArray(value) ? value : value && typeof value === "object" ? [value] : []) add(entry?.card);
+    }
+  }
+  return codes;
 }
 
 function branchLabel(branch) {
@@ -369,12 +531,12 @@ function collectObservations(subQuestions) {
       // a branch whose check points were not all reached still reports what each of them saw
       if (!(branch.ok || branch.probeNotReached || branch.probeObserved)) return;
       // an "empty" item says the engine reported nothing to look at; it is listed but is not a result
-      const list = [...branch.probes.map((probe) => ({ body: probeSentence(probe) })),
-        ...(branch.selectProbes || []).map((probe) => ({ body: selectSentence(probe), empty: probe.status !== "observed" })),
+      const list = [...branch.probes.map((probe) => ({ body: probeSentence(probe), kind: "probe" })),
+        ...(branch.selectProbes || []).map((probe) => ({ body: selectSentence(probe), kind: "select", empty: probe.status !== "observed" })),
         ...(branch.end ? endObservationItems(branch.end) : [])];
-      if (!list.length) list.push({ body: "引擎做完了计划里的操作，没有返回之后的局面", empty: true });
+      if (!list.length) list.push({ body: "引擎做完了计划里的操作，没有返回之后的局面", kind: "none", empty: true });
       list.forEach((item, index) => items.push({ ...item, label: branch.label, branch: `${sqIndex}/${branchIndex}`,
-        first: index === 0, observe: branch.observe || null }));
+        question: sqIndex, first: index === 0, observe: branch.observe || null }));
     });
   });
   return items.map((item, index) => ({ id: `o${index + 1}`, text: item.label ? `${item.label}：${item.body}` : item.body, ...item }));
@@ -384,16 +546,19 @@ function collectObservations(subQuestions) {
 // field. Every card item says when: the moment the engine stopped (the next choice the plan had no step for).
 function endObservationItems(end) {
   const when = end.stop?.time ? `到${end.stop.time}时，` : "操作做完后，";
-  if (Array.isArray(end.focus)) return end.focus.map((state) => ({ body: `${when}${cardStateText(state)}` }));
-  const items = (end.field || []).map((state) => ({ body: `${when}${cardStateText(state)}` }));
-  if (end.fieldOmitted) items.push({ body: `${when}场上另有 ${end.fieldOmitted} 张卡没有列出` });
-  if (!items.length) {
-    items.push(end.fieldReported ? { body: `${when}双方场上都没有卡` } : { body: `${when}引擎没有返回场上的卡`, empty: true });
-  }
   const lp = (end.lp || []).map(({ side, from, to }) => `${SIDE[side]} ${from}→${to}`);
-  if (lp.length) items.push({ body: `${when}基本分 ${lp.join("，")}` });
+  const lpItems = lp.length ? [{ body: `${when}基本分 ${lp.join("，")}`, kind: "lp" }] : [];
+  // the plan's result cards, then life points that changed (a question about damage has no result card)
+  if (Array.isArray(end.focus)) return [...end.focus.map((state) => ({ body: `${when}${cardStateText(state)}`, kind: "state" })), ...lpItems];
+  const items = (end.field || []).map((state) => ({ body: `${when}${cardStateText(state)}`, kind: "field" }));
+  if (end.fieldOmitted) items.push({ body: `${when}场上另有 ${end.fieldOmitted} 张卡没有列出`, kind: "field" });
+  if (!items.length) {
+    items.push(end.fieldReported ? { body: `${when}双方场上都没有卡`, kind: "field" }
+      : { body: `${when}引擎没有返回场上的卡`, kind: "none", empty: true });
+  }
+  items.push(...lpItems);
   for (const card of (end.left || []).slice(0, LEFT_CARDS_MAX)) {
-    items.push({ body: `离开过场上的卡：「${card.name}」（${[card.reasons.join("、"), card.to].filter(Boolean).join("，")}）` });
+    items.push({ body: `离开过场上的卡：「${card.name}」（${[card.reasons.join("、"), card.to].filter(Boolean).join("，")}）`, kind: "left" });
   }
   return items;
 }
@@ -414,21 +579,22 @@ function endStateDigest(engine, scenario, names, resultCards = null) {
   const stop = last ? { kind: last.kind, player: last.player, phase: last.phase, turnPlayer: last.turn_player,
     at: last.timing?.at || null, chain: windowChainText(last) || null } : null;
   if (stop) stop.time = momentText(stop);
+  // life points that differ from the planned board (8000 when the plan wrote none)
+  const lp = [0, 1].map((side) => {
+    const from = Number(scenario?.players?.[side]?.lp ?? 8000);
+    const to = Number(stateOf(side).lp);
+    return Number.isFinite(from) && Number.isFinite(to) && from !== to ? { side, from, to } : null;
+  }).filter(Boolean);
   if (Array.isArray(resultCards) && resultCards.length) {
     const focus = resultCards.map(({ card, controller }) => {
       const found = findCard(stateOf, field, card, controller);
       if (!found) return { side: controller, name: names.get(card) || "卡", code: card, location: null };
       return normalizeCardState(found.entry, { ...context, side: found.side, location: found.location, host: found.host });
     });
-    return { stop, focus };
+    return { stop, focus, lp };
   }
   const shown = field.slice(0, FIELD_CARDS_MAX).map((item) => normalizeCardState(item.entry,
     { ...context, side: item.player, location: item.location }));
-  const lp = [0, 1].map((side) => {
-    const from = Number(scenario?.players?.[side]?.lp);
-    const to = Number(stateOf(side).lp);
-    return Number.isFinite(from) && Number.isFinite(to) && from !== to ? { side, from, to } : null;
-  }).filter(Boolean);
   const left = log.filter((event) => event?.type === "move"
     && ON_FIELD.has(event.from?.location) && !ON_FIELD.has(event.to?.location)
     && Array.isArray(event.reason) && event.reason.some((reason) => reason !== "rule"))
@@ -781,9 +947,44 @@ function notReproducedReasons(record, subQuestions, errorCode) {
 }
 
 function branchFailureText(branch) {
-  if (branch.planProblems?.length) return `计划没通过检查：${branch.planProblems.slice(0, 2).join("；")}${branch.planProblems.length > 2 ? "等" : ""}`;
-  if (branch.engineErrors?.length) return `引擎没有接受这个计划：${branch.engineErrors.slice(0, 2).join("；")}${branch.engineErrors.length > 2 ? "等" : ""}`;
+  if (branch.planProblems?.length) return planProblemsText(branch.planProblemsPlain);
+  if (branch.engineRefusal) return branch.engineRefusal;
   return failureText(branch.failure) || REASON_PLAIN[branch.reason] || REASON_PLAIN.engine_error;
+}
+
+// A plan the checker refused. The checker's words stay in the record and the full replay.
+function planProblemsText(plain) {
+  const reasons = [...new Set(cleanTexts(plain))];
+  if (!reasons.length) return "复现器为这一问写的局面和操作步骤没有通过格式检查，所以没有运行";
+  return `复现器为这一问写的局面和操作步骤没有通过检查：${reasons.slice(0, 2).join("；")}${reasons.length > 2 ? "等" : ""}`;
+}
+
+// The engine refused the planned board or steps before running them (its validator: schema, unknown card,
+// a board that cannot be built). Its messages are JSON paths and English; the section says which part.
+const PATH_ZONE_ZH = Object.freeze({ hand: "手卡", deck: "卡组", grave: "墓地", removed: "除外的卡", extra_faceup: "额外卡组",
+  extra: "额外卡组", mzone: "怪兽区", szone: "魔法与陷阱区", fzone: "场地区", pzone: "灵摆区" });
+function engineRefusalText(engine) {
+  if (!engine || engine.status === "replayed" || engine.failure) return null;
+  const refused = engine.status === "invalid_input" || ["identity", "unrepresentable"].includes(engine.reason_code);
+  if (!refused) return null;
+  const where = [...new Set(problemTexts(engine.errors).map(pathPlace).filter(Boolean))];
+  const part = where.length ? `（${where.slice(0, 2).join("、")}${where.length > 2 ? "等" : ""}）` : "";
+  if (engine.reason_code === "identity") return `复现器写的局面里有 ygopro 卡库里没有的卡${part}，引擎没有运行`;
+  if (engine.reason_code === "unrepresentable") return `复现器写的初始局面 ygopro 摆不出来${part}，引擎没有运行`;
+  return `复现器写的局面或操作步骤不符合引擎的格式${part}，引擎没有运行`;
+}
+
+// "players[0].pzone[0]: …" -> "我方灵摆区"; "setup[3]…" -> "第 4 步操作"; "probes[0]…" -> "检查点". null when the
+// message names no part.
+function pathPlace(text) {
+  const zone = /players\[([01])\]\.(hand|deck|grave|removed|extra_faceup|extra|mzone|szone|fzone|pzone)\b/u.exec(text);
+  if (zone) return `${SIDE[Number(zone[1])]}${PATH_ZONE_ZH[zone[2]]}`;
+  const player = /players\[([01])\]/u.exec(text);
+  if (player) return `${SIDE[Number(player[1])]}的局面`;
+  const step = /setup\[(\d+)\]/u.exec(text);
+  if (step) return `第 ${Number(step[1]) + 1} 步操作`;
+  if (/probes\[\d+\]/u.test(text)) return "检查点";
+  return null;
 }
 
 // Each planner round's own outcome when no plan came out of it (reproduce.mjs planFailures).
@@ -791,15 +992,13 @@ function planFailureText(record) {
   const rounds = (Array.isArray(record.planFailures) ? record.planFailures : []).map((failure) => {
     const when = failure?.call === "repair" ? "修复时" : "第一次";
     if (failure?.kind === "truncated") return `${when}输出太长被截断`;
-    if (failure?.kind === "not_json") return `${when}输出的不是完整的计划`;
-    const problems = cleanTexts(failure?.problems).map((text) => clipText(text, PROBLEM_MAX_CHARS));
-    return `${when}的计划没通过检查${problems.length ? `（${problems.slice(0, 2).join("；")}${problems.length > 2 ? "等" : ""}）` : ""}`;
+    if (failure?.kind === "not_json") return `${when}输出的格式不对`;
+    // the checker's own words (field names, card numbers) stay in the record; `plain` is written with them
+    const plain = [...new Set(cleanTexts(failure?.plain))].map((text) => clipText(text, PROBLEM_MAX_CHARS));
+    return `${when}写的没通过格式检查${plain.length ? `（${plain.slice(0, 2).join("；")}${plain.length > 2 ? "等" : ""}）` : ""}`;
   });
-  if (!rounds.length) {
-    const problems = cleanTexts(record.repairProblems).map((text) => clipText(text, PROBLEM_MAX_CHARS));
-    if (problems.length) rounds.push(problems.slice(0, 2).join("；"));
-  }
-  return rounds.length ? `规划模型没有给出能交给引擎的计划：${rounds.join("；")}` : REASON_PLAIN.invalid_input;
+  if (!rounds.length && cleanTexts(record.repairProblems).length) rounds.push("修复时写的没通过格式检查");
+  return rounds.length ? `规划模型没有写出能交给引擎的局面和操作步骤：${rounds.join("；")}` : REASON_PLAIN.invalid_input;
 }
 
 function noScriptText(preStatus) {
@@ -943,17 +1142,17 @@ function reachedText(at) {
   return `${who}${DECISION_ZH[at.kind] || "的选择"}`;
 }
 
-// "按计划操作到第 10 步（对方发动「强制脱出装置」）时卡住了：之后对方有过发动或连锁的机会，但里面都没有这张卡".
-// null without the step.
+// "复现到「对方发动「强制脱出装置」」这一步时走不下去了：之后对方有过发动或连锁的机会，但里面都没有这张卡".
+// Players' words: no step numbers, no "计划". null without the step.
 function failureText(failure) {
   if (failure?.reason === "required_decision_pending") {
     const at = failure.at;
     const what = at?.card && ["select_position", "select_place"].includes(at.kind)
       ? `为「${at.card}」${DECISION_ZH[at.kind]}` : DECISION_ZH[at?.kind] || "做选择";
-    return `计划中的操作已经用完，但${SIDE[at?.player] || "玩家"}仍需${what}，相关处理尚未完成`;
+    return `写好的操作步骤都做完了，但引擎还在等${SIDE[at?.player] || "玩家"}${what}，步骤里没有写这一项，处理停在了半路`;
   }
   if (!failure?.step) return null;
-  const head = `按计划操作到第 ${failure.stepNumber} 步（${failure.step}）时卡住了`;
+  const head = `复现到「${failure.step}」这一步时走不下去了`;
   const at = failure.at;
   const choices = at?.options?.length ? `（可选：${listText(at.options)}）` : "";
   let detail;
@@ -972,7 +1171,7 @@ function failureText(failure) {
   else if (at) {
     const what = at.card && (at.kind === "select_position" || at.kind === "select_place")
       ? `为「${at.card}」${DECISION_ZH[at.kind]}` : DECISION_ZH[at.kind] || "做别的选择";
-    detail = `引擎此时要求${SIDE[at.player] || ""}${what}${choices}，与计划中的这一步不匹配`;
+    detail = `引擎这时先要${SIDE[at.player] || ""}${what}${choices}，步骤里没有写这一项`;
   } else detail = REASON_PLAIN.action_mismatch;
   return `${head}：${detail}`;
 }
@@ -998,7 +1197,58 @@ function probeDigest(probe, names, turnPlayers) {
     interval: probe?.interval?.end === "chain_end" ? { end: "chain_end", completed: probe.interval.completed === true } : null,
     when: whenLabels(hits.length ? hits : items, time),
     prompts: [...new Set(hits.map(({ window }) => promptText(window)).filter(Boolean))],
+    effects: offeredEffects(probe?.target, hits),
+    offered: offeredCommands(probe?.target, hits),
   };
+}
+
+// The options of the windows that listed the target which are about the target card itself (same card, and
+// the controller / zone / sequence the check point gave).
+function targetOptions(target, hits) {
+  const code = Number(target?.card);
+  if (!Number.isSafeInteger(code)) return [];
+  const options = [];
+  for (const { window } of hits) {
+    for (const option of Array.isArray(window?.options) ? window.options : []) {
+      if (Number(option?.card) !== code) continue;
+      if (["controller", "from", "seq"].some((key) => target[key] !== undefined && target[key] !== null
+        && option[key] !== undefined && option[key] !== target[key])) continue;
+      options.push({ window, option });
+    }
+  }
+  return options;
+}
+
+// What the engine offered for the target card where it listed it, as the engine's own commands of an action
+// choice (Main Phase: summon / spsummon / repos / mset / sset / activate; Battle Phase: attack / activate).
+// A check point that names no command lists the card whatever was offered for it, so a card that could only
+// be Normal Summoned, set, turned or declared as an attacker reads "present" as well; the sentence then says
+// what was offered instead of calling it an activation (2026-11-29). Empty for chain and yes/no windows and
+// for a check point that names a command.
+function offeredCommands(target, hits) {
+  if (typeof target?.cmd === "string" && target.cmd) return [];
+  const commands = [];
+  for (const { window, option } of targetOptions(target, hits)) {
+    if (window?.kind !== "idle" && window?.kind !== "battle") continue;
+    if (typeof option.cmd === "string" && option.cmd && !commands.includes(option.cmd)) commands.push(option.cmd);
+  }
+  return commands;
+}
+
+// Which effect of the target card the engine offered: the engine's own label of each matching activation
+// option in the windows that listed the target (cards.cdb strings, e.g. 星尘龙 "破坏场上卡的效果发动无效并破坏" /
+// "回合结束时特殊召唤"). A probe that names only the card matches any of its effects, so "可以发动X" alone
+// does not say which one was offered (2026-11-26 audit: 圣母悼歌③, 千枪龙②). Options without a label
+// (the script set no description) add nothing; the yes/no activation offer carries no effect identity.
+function offeredEffects(target, hits) {
+  const labels = [];
+  for (const { option } of targetOptions(target, hits)) {
+    if (option.cmd !== "activate" && option.cmd !== "chain") continue;
+    if (target.desc !== undefined && target.desc !== null && option.desc && option.desc !== target.desc) continue;
+    const label = typeof option.desc_text === "string" ? option.desc_text.replace(/\s+/gu, " ").trim() : "";
+    if (label && !labels.includes(label)) labels.push(label);
+  }
+  return labels;
 }
 
 // What a yes/no prompt (effect_yn / yesno window) asked, from the engine's description string (the
@@ -1058,20 +1308,36 @@ function timeLabel(phase, turnPlayer, actor, at = null) {
   return `${turnPlayer === actor ? "" : SIDE[turnPlayer] || ""}${phaseText}`;
 }
 
+// "通常召唤X" / "盖放X" / "改变X的表示形式" / "以X攻击": a command of an action choice about one card, in
+// players' words. null for a command without a wording here.
+function commandAction(cmd, name) {
+  if (cmd === "attack") return `以${name}攻击`;
+  if (cmd === "repos") return `改变${name}的表示形式`;
+  return CMD_ZH[cmd] ? `${CMD_ZH[cmd]}${name}` : null;
+}
+
 function probeSentence(probe) {
   const who = SIDE[probe.player] || "";
   const name = probe.card || "目标卡";
   const at = probe.when?.length ? `在${listText(probe.when)}` : "";
   const activation = !probe.cmd || probe.cmd === "activate" || probe.cmd === "chain";
-  const action = activation ? `发动${name}` : probe.cmd === "attack" ? `以${name}攻击` : `${CMD_ZH[probe.cmd] || ""}${name}`;
+  const action = activation ? `发动${name}` : commandAction(probe.cmd, name) || name;
   const cardOnly = probe.cardLevelOnly ? "（只能确认到卡，不能确认是哪个效果）" : "";
+  // the engine's own label of the offered effect(s), for an activation it listed as a choice
+  const which = activation && !probe.cardLevelOnly && probe.effects?.length
+    ? `（引擎给出的是这张卡的效果：${probe.effects.slice(0, 3).map((text) => `“${text}”`).join("、")}${probe.effects.length > 3 ? "等" : ""}）` : "";
   const yesNo = probe.decisionKind === "effect_yn" || probe.decisionKind === "yesno";
   const pending = probe.interval && !probe.interval.completed ? "（询问已出现，但这段连锁尚未处理完）" : "";
+  // The check point named no command and what the engine offered for the card was not an activation: the
+  // sentence names what was offered (see offeredCommands).
+  const others = !probe.cmd && Array.isArray(probe.offered) && probe.offered.length && !probe.offered.includes("activate")
+    ? [...new Set(probe.offered.map((cmd) => commandAction(cmd, name)).filter(Boolean))] : [];
   switch (probe.result) {
     case "present":
       if (yesNo && probe.prompts?.length) return `${who}${at}被询问${listText(probe.prompts.map((text) => `「${text}」`))}${pending}`;
       if (probe.decisionKind === "yesno") return `${who}${at}出现了与「${name}」有关的是/否询问${pending}`;
-      return `${who}${at}可以选择「${action}」${cardOnly}${pending}`;
+      if (others.length) return `${who}${at}可以选择${listText(others.map((text) => `「${text}」`))}，没有出现「发动${name}」的选项${pending}`;
+      return `${who}${at}可以选择「${action}」${which}${cardOnly}${pending}`;
     case "present_auto": return `「${name}」作为必发效果由引擎自动发动${cardOnly}`;
     case "absent":
       if (yesNo && probe.interval?.completed) return `从观察开始到本次连锁处理完，${who}没有出现所检查的「${name}」询问`;
@@ -1212,6 +1478,9 @@ function cardNameIndex(record) {
   }
   for (const card of FILLER_CARDS) add(card.code, card.name);
   for (const card of record.plan?.extra_cards || []) add(card?.code, card?.name);
+  // the tool cards and related cards the plan used (reproduce.mjs cardNames): a check point for a card the
+  // engine never offered has no engine record to take the name from
+  for (const [code, name] of Object.entries(record.cardNames && typeof record.cardNames === "object" ? record.cardNames : {})) add(code, name);
   return names;
 }
 

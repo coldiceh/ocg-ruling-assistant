@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { aggregateQuestion, renderQuestion } from "../backend/engineRepro/aggregate.mjs";
-import { ADMISSION_LIMIT_LINES, CONCISE_DISCLAIMER, CONCISE_RESULTS_LEAD, cardStateText, engineReproConciseText, engineReproDigest,
-  normalizeCardState, officialQaExactLine, REASON_PLAIN } from "../backend/engineRepro/concise.mjs";
+import { ADMISSION_LIMIT_LINES, CONCISE_DISCLAIMER, CONCISE_NO_CONCLUSION, CONCISE_RESULTS_LEAD, cardStateText, engineReproConciseText,
+  engineReproDigest, engineReproShownStatus, normalizeCardState, officialQaExactLine, REASON_PLAIN } from "../backend/engineRepro/concise.mjs";
 import { runEngineReproduction } from "../backend/engineRepro/reproduce.mjs";
 import { appendEngineReproSection, engineReproSectionText } from "../backend/engineRepro/session.mjs";
 import { finalizePreparedRagRulingQuestion } from "../backend/ragRulingPipeline.mjs";
@@ -130,8 +130,8 @@ test("对照分支: one line per assumption; differing boards are labelled the s
     { officialQaMatches: [{ id: "qa-1", title: "测试手坑能否在对方回合发动？" }] }).split("\n\n");
   assert.deepEqual(lines, [
     "【ygopro 引擎复现（实验性）】已复现",
-    results("假设「对方手卡有测试手坑」：对方在我方主要阶段1可以选择「发动测试手坑」",
-      "无额外假设：操作做完后，引擎没有返回场上的卡"),
+    // the second branch has no check point and no result card: nothing of it is listed (2026-11-29)
+    results("假设「对方手卡有测试手坑」：对方在我方主要阶段1可以选择「发动测试手坑」"),
     "局面（假设「对方手卡有测试手坑」）：我方手卡 测试融合魔法，额外卡组 测试融合怪兽；对方场上 测试怪兽A（表侧攻击）、测试怪兽B（里侧守备），手卡 测试手坑（另有填充卡）。",
     "局面（无额外假设）：我方手卡 测试融合魔法，额外卡组 测试融合怪兽；对方场上 测试怪兽A（表侧攻击）、测试怪兽B（里侧守备）（另有填充卡）。",
     "判断模型认为官方 Q&A【测试手坑能否在对方回合发动？】与本题条件一致，以该官方 Q&A 为准；ygopro 的结果只作参考。",
@@ -173,7 +173,7 @@ test("未复现: only the first line and the reason; a reason code alone reads i
   const expected = {
     identity: "题目里的卡名没有解析出来",
     unrepresentable: "引擎搭不出题目描述的局面",
-    action_mismatch: "计划里有一步在引擎里做不到，没能走到题目要看的时点",
+    action_mismatch: "有一步操作在引擎里做不到，没能走到题目要看的时点",
     engine_error: "引擎运行出错",
     budget_exceeded: "超出引擎运行限制",
     invalid_input: REASON_PLAIN.invalid_input,
@@ -215,31 +215,31 @@ test("未复现: where the replay stopped, in words, from the engine's failure r
   const neverOffered = failedRun({ reason: "not_found", step: 2, step_spec: handTrapChain, decision: idleAt },
     [executed(1, "idle", 0, 0), executed(2, "select_card", 0, 1), passed(3, "chain", 1), passed(4, "chain", 0)]);
   const shown = text(neverOffered);
-  assert.equal(shown, `${head}按计划操作到第 3 步（对方发动「测试手坑」）时卡住了：之后对方有过发动或连锁的机会，但里面都没有这张卡，接着就到了我方的主要阶段1。`);
+  assert.equal(shown, `${head}复现到「对方发动「测试手坑」」这一步时走不下去了：之后对方有过发动或连锁的机会，但里面都没有这张卡，接着就到了我方的主要阶段1。`);
   assertConcise(shown);
   // offered, but the step's filter did not match it
   const offered = failedRun({ reason: "not_found", step: 2, step_spec: { ...handTrapChain, choose: { card: HAND_TRAP, from: "grave" } },
     decision: idleAt }, [executed(1, "idle", 0, 0), executed(2, "select_card", 0, 1),
     passed(3, "chain", 1, [{ id: 0, cmd: "chain", card: HAND_TRAP, name: "测试手坑", controller: 1, from: "hand" }])]);
-  assert.equal(text(offered), `${head}按计划操作到第 3 步（对方发动「测试手坑」）时卡住了：这张卡在之后的发动机会里出现过，但这一步写的时机、区域或效果没有对上，接着就到了我方的主要阶段1。`);
+  assert.equal(text(offered), `${head}复现到「对方发动「测试手坑」」这一步时走不下去了：这张卡在之后的发动机会里出现过，但这一步写的时机、区域或效果没有对上，接着就到了我方的主要阶段1。`);
   // no window of that player at all after the last executed step
   const noWindow = failedRun({ reason: "not_found", step: 1, step_spec: handTrapChain, decision: idleAt }, [executed(1, "idle", 0, 0)]);
-  assert.equal(text(noWindow), `${head}按计划操作到第 2 步（对方发动「测试手坑」）时卡住了：之后对方再也没有发动或连锁的机会，接着就到了我方的主要阶段1。`);
+  assert.equal(text(noWindow), `${head}复现到「对方发动「测试手坑」」这一步时走不下去了：之后对方再也没有发动或连锁的机会，接着就到了我方的主要阶段1。`);
   // A mismatched decision does not prove a missing step: the plan may contain an extra or misordered choice.
   const position = failedRun({ reason: "not_found", step: 1, step_spec: { player: 0, decision: "idle", choose: { cmd: "summon", card: MONSTER_A } },
     decision: { kind: "select_position", player: 0, phase: "main1", card: { card: MONSTER_B, name: "测试怪兽B" },
       options: [{ id: 0, cmd: "position", position: "faceup_attack" }, { id: 1, cmd: "position", position: "faceup_defense" }] } },
   [executed(1, "idle", 0, 0)]);
-  assert.equal(text(position), `${head}按计划操作到第 2 步（我方通常召唤「测试怪兽A」）时卡住了：引擎此时要求我方为「测试怪兽B」选择表示形式（可选：表侧攻击、表侧守备），与计划中的这一步不匹配。`);
+  assert.equal(text(position), `${head}复现到「我方通常召唤「测试怪兽A」」这一步时走不下去了：引擎这时先要我方为「测试怪兽B」选择表示形式（可选：表侧攻击、表侧守备），步骤里没有写这一项。`);
   // the right decision, an option it does not offer; and a step that matches more than one option
   const picked = { player: 0, decision: "select_card", choose: { cards: [{ card: MONSTER_A, controller: 1 }] } };
   const notOffered = failedRun({ reason: "not_found", step: 3, step_spec: picked, decision: { kind: "select_card", player: 0, phase: "main1",
     options: [{ id: 0, cmd: "card", card: MONSTER_B, name: "测试怪兽B" }, { id: 1, cmd: "card", card: FUSION, name: "测试融合怪兽" }] } },
   [executed(1, "idle", 0, 0)]);
-  assert.equal(text(notOffered), `${head}按计划操作到第 4 步（我方选择「测试怪兽A」）时卡住了：引擎给出的选项里没有这一项（可选：测试怪兽B、测试融合怪兽）。`);
+  assert.equal(text(notOffered), `${head}复现到「我方选择「测试怪兽A」」这一步时走不下去了：引擎给出的选项里没有这一项（可选：测试怪兽B、测试融合怪兽）。`);
   const twice = failedRun({ reason: "not_unique", step: 3, step_spec: picked, decision: { kind: "select_card", player: 0, phase: "main1",
     options: [] } }, [executed(1, "idle", 0, 0)]);
-  assert.equal(text(twice), `${head}按计划操作到第 4 步（我方选择「测试怪兽A」）时卡住了：引擎里有不止一个选项都符合这一步，没法确定是哪一个。`);
+  assert.equal(text(twice), `${head}复现到「我方选择「测试怪兽A」」这一步时走不下去了：引擎里有不止一个选项都符合这一步，没法确定是哪一个。`);
   for (const engine of [neverOffered, offered, noWindow, position, notOffered, twice]) assertConcise(text(engine));
 
   // 部分复现: the failed branch's reason is listed under 没能复现的部分
@@ -250,7 +250,7 @@ test("未复现: where the replay stopped, in words, from the engine's failure r
       { id: "b2", assumption: "写成步骤", scenario: board(), engine: neverOffered }] }] });
   assert.equal(partial.summary.status, "部分复现");
   const lines = engineReproConciseText(engineReproDigest(partial)).split("\n\n");
-  assert.ok(lines.includes("没能复现的部分：假设「写成步骤」：按计划操作到第 3 步（对方发动「测试手坑」）时卡住了：之后对方有过发动或连锁的机会，但里面都没有这张卡，接着就到了我方的主要阶段1。"),
+  assert.ok(lines.includes("没能复现的部分：假设「写成步骤」：复现到「对方发动「测试手坑」」这一步时走不下去了：之后对方有过发动或连锁的机会，但里面都没有这张卡，接着就到了我方的主要阶段1。"),
     lines.join("\n"));
   assert.equal(lines[1], results("假设「写成探测」：对方在我方主要阶段1没有出现「测试手坑」的发动机会"));
 });
@@ -296,13 +296,15 @@ test("the engine refused a response: the step comes from the branch's own setup"
           last_decision: { decision: decision(3, "select_card", 0), by: "setup", step: 1, choice: [0, 1], log_pos: 0 },
           last_response: null } } }] }] });
   assert.equal(engineReproConciseText(engineReproDigest(record)).split("\n\n")[1],
-    "原因：按计划操作到第 2 步（我方选择「测试怪兽A」、「测试怪兽B」）时卡住了：引擎不接受这个选择（例如选的卡不符合条件或张数不对）。");
+    "原因：复现到「我方选择「测试怪兽A」、「测试怪兽B」」这一步时走不下去了：引擎不接受这个选择（例如选的卡不符合条件或张数不对）。");
 });
 
-test("no check point: every card on both fields with its full state, life points and the cards that left", () => {
-  // A question about what the processing does has no probe; the line is the end of the replay: face-up
-  // monsters with ATK (DEF in defense position), face-down ones by name, life points that changed and the
-  // cards that left the field (a card that only finished resolving, reason "rule", is not listed).
+test("no check point: the whole field is material for the conclusion call; the section lists only life points", () => {
+  // A plan with no probe and no result card observes every card on both fields: face-up monsters with ATK
+  // (DEF in defense position), face-down ones by name, life points that changed and the cards that left the
+  // field (a card that only finished resolving, reason "rule", is not listed). The conclusion call gets all
+  // of it; the section itself prints none of the card states (2026-11-29: the 11-26 audit counted them as
+  // the part players could not read), only life points that changed.
   const end = replayed([], []);
   end.state = { players: {
     0: { lp: 8000, mzone: [{ card: MONSTER_A, name: "测试怪兽A", seq: 0, position: "faceup_attack", attack: 1600, defense: 1000 }, null] },
@@ -315,21 +317,28 @@ test("no check point: every card on both fields with its full state, life points
   ];
   const record = finished({ cards, plan: { applicability: "applicable", assumptions: [], extra_cards: [] },
     subQuestions: [{ id: "q1", unrepresentable: null, branches: [{ id: "b1", assumption: null, scenario: board(), engine: end }] }] });
-  const text = engineReproConciseText(engineReproDigest(record));
+  const digest = engineReproDigest(record);
   // no card in a spell/trap zone: no monster can carry an equip card; this older engine reports neither
   // `disabled` nor the extended fields, which are named as not obtained
   const missing = "种类、属性、种族、等级/阶级/连接数、原本攻击力、原本守备力、效果是否被无效、指示物、超量素材、持续对象、持有者未取得";
-  assert.equal(text.split("\n\n")[1], results(
-    `操作做完后，我方场上的「测试怪兽A」：表侧攻击表示，攻击力 1600，守备力 1000，没有装备卡；${missing}`,
-    `操作做完后，对方场上的「测试怪兽B」：表侧守备表示，攻击力 0，守备力 2000，没有装备卡；${missing}`,
-    `操作做完后，对方场上的「测试融合怪兽」：里侧守备表示，攻击力 3000，守备力 2500，没有装备卡；${missing}`,
-    "操作做完后，基本分 对方 8000→7200",
-    "离开过场上的卡：「测试手坑」（破坏、战斗，送去墓地）"));
+  assert.deepEqual(digest.observations.map((item) => [item.kind, item.body]), [
+    ["field", `操作做完后，我方场上的「测试怪兽A」：表侧攻击表示，攻击力 1600，守备力 1000，没有装备卡；${missing}`],
+    ["field", `操作做完后，对方场上的「测试怪兽B」：表侧守备表示，攻击力 0，守备力 2000，没有装备卡；${missing}`],
+    ["field", `操作做完后，对方场上的「测试融合怪兽」：里侧守备表示，攻击力 3000，守备力 2500，没有装备卡；${missing}`],
+    ["lp", "操作做完后，基本分 对方 8000→7200"],
+    ["left", "离开过场上的卡：「测试手坑」（破坏、战斗，送去墓地）"]]);
+  const text = engineReproConciseText(digest);
+  assert.equal(text.split("\n\n")[0], "【ygopro 引擎复现（实验性）】已复现");
+  assert.equal(text.split("\n\n")[1], results("操作做完后，基本分 对方 8000→7200"));
+  assert.doesNotMatch(text, /攻击力 1600|未取得|离开过场上的卡/u);
   assertConcise(text);
-  // the engine reported no zone at all: said so, not "both fields are empty"
+  // the engine reported no zone at all: nothing to list, and the first line does not claim a result
   const empty = finished({ cards, plan: { applicability: "applicable", assumptions: [], extra_cards: [] },
     subQuestions: [{ id: "q1", unrepresentable: null, branches: [{ id: "b1", assumption: null, scenario: board(), engine: replayed([], []) }] }] });
-  assert.equal(engineReproConciseText(engineReproDigest(empty)).split("\n\n")[1], results("操作做完后，引擎没有返回场上的卡"));
+  assert.equal(empty.summary.status, "已复现", "the engine-level status is unchanged");
+  assert.deepEqual(engineReproConciseText(engineReproDigest(empty)).split("\n\n"),
+    ["【ygopro 引擎复现（实验性）】未得出结果", CONCISE_NO_CONCLUSION, CONCISE_DISCLAIMER]);
+  assert.equal(engineReproShownStatus(engineReproDigest(empty)), "未得出结果");
   assert.equal(engineReproDigest(empty).observations[0].empty, true, "nothing to report: no conclusion call is made for it");
 });
 
@@ -365,13 +374,16 @@ test("a result question: the plan's result cards at the moment the engine stoppe
   // a focus monster that is not negated says so
   const enabled = engineReproConciseText(engineReproDigest(record([{ card: MONSTER_A, controller: 1 }]))).split("\n\n")[1];
   assert.equal(enabled, results(`到我方战斗阶段时，对方场上的「测试怪兽A」：表侧攻击表示，攻击力 100，守备力 2100，效果没有被无效；${MONSTER_MISSING}`));
-  // without result cards: every card on both fields, spells and traps too
-  const all = engineReproConciseText(engineReproDigest(record(null))).split("\n\n")[1];
-  assert.equal(all, results(
-    `到我方战斗阶段时，我方场上的「魔物狩人」：表侧攻击表示，攻击力 1500，守备力 1200，效果没有被无效；${MONSTER_MISSING}`,
-    "到我方战斗阶段时，我方场上的「测试融合魔法」：表侧表示，效果没有被无效；种类、指示物、装备对象、持续对象、持有者未取得",
-    `到我方战斗阶段时，对方场上的「测试怪兽B」：表侧守备表示，攻击力 3000，守备力 2000，效果被无效；${MONSTER_MISSING}`,
-    `到我方战斗阶段时，对方场上的「测试怪兽A」：表侧攻击表示，攻击力 100，守备力 2100，效果没有被无效；${MONSTER_MISSING}`));
+  // without result cards: every card on both fields, spells and traps too, goes to the conclusion call; the
+  // section prints none of them and does not claim a result
+  const whole = engineReproDigest(record(null));
+  assert.deepEqual(whole.observations.map((item) => [item.kind, item.body]), [
+    ["field", `到我方战斗阶段时，我方场上的「魔物狩人」：表侧攻击表示，攻击力 1500，守备力 1200，效果没有被无效；${MONSTER_MISSING}`],
+    ["field", "到我方战斗阶段时，我方场上的「测试融合魔法」：表侧表示，效果没有被无效；种类、指示物、装备对象、持续对象、持有者未取得"],
+    ["field", `到我方战斗阶段时，对方场上的「测试怪兽B」：表侧守备表示，攻击力 3000，守备力 2000，效果被无效；${MONSTER_MISSING}`],
+    ["field", `到我方战斗阶段时，对方场上的「测试怪兽A」：表侧攻击表示，攻击力 100，守备力 2100，效果没有被无效；${MONSTER_MISSING}`]]);
+  const all = engineReproConciseText(whole);
+  assert.deepEqual(all.split("\n\n"), ["【ygopro 引擎复现（实验性）】未得出结果", CONCISE_NO_CONCLUSION, CONCISE_DISCLAIMER]);
   for (const text of [focused.join("\n\n"), enabled, all]) assertConcise(text);
 });
 
@@ -387,9 +399,15 @@ test("不适用: one plain sentence per planner reason; no steps, no assumptions
   assert.equal(engineReproConciseText(engineReproDigest(noCard)), "【ygopro 引擎复现（实验性）】不适用\n\n原因：题目没有点名具体的卡。");
 });
 
+const reproducedRecord = () => {
+  const idle = decision(3, "idle", 0, [{ id: 0, cmd: "activate", card: SPELL, name: "测试融合魔法", controller: 0, from: "hand" }]);
+  return finished({ cards, plan: { applicability: "applicable", assumptions: [] },
+    subQuestions: [{ id: "q1", branches: [{ id: "b1", scenario: board(), engine: replayed([{ index: 0, after: 0, player: 0,
+      decision_kind: "idle", target: { card: SPELL }, result: "present", windows: [window(idle, true)], ambiguous: false }], [idle]) }] }] });
+};
+
 test("the section names ygopro: header, lead line and disclaimer", () => {
-  const record = finished({ cards, plan: { applicability: "applicable", assumptions: [] },
-    subQuestions: [{ id: "q1", branches: [{ id: "b1", scenario: board(), engine: replayed([], []) }] }] });
+  const record = reproducedRecord();
   const lines = engineReproConciseText(engineReproDigest(record)).split("\n\n");
   assert.equal(lines[0], "【ygopro 引擎复现（实验性）】已复现");
   assert.match(lines[1], /^ygopro（MyCard 版核心）的运行结果：\n- /u);
@@ -402,8 +420,7 @@ test("the section names ygopro: header, lead line and disclaimer", () => {
 });
 
 test("official Q&A line: only for the judge's EXACT matches; wording, two titles at most, brackets, long titles", () => {
-  const record = finished({ cards, plan: { applicability: "applicable", assumptions: [] },
-    subQuestions: [{ id: "q1", branches: [{ id: "b1", scenario: board(), engine: replayed([], []) }] }] });
+  const record = reproducedRecord();
   const digest = engineReproDigest(record);
   const lines = (matches) => engineReproConciseText(digest, { officialQaMatches: matches }).split("\n\n");
   assert.equal(officialQaExactLine([{ title: "题A" }]),
@@ -565,8 +582,7 @@ test("the reproduction's own daily budget or per-minute limit: one line that nam
 });
 
 test("append: the answer text gets the short section only; the full replay stays in engineRepro.rendered", () => {
-  const record = finished({ cards, plan: { applicability: "applicable", assumptions: [] },
-    subQuestions: [{ id: "q1", branches: [{ id: "b1", scenario: board(), engine: replayed([], []) }] }] });
+  const record = reproducedRecord();
   const section = { status: "done", questionStatus: record.summary.status, rendered: record.rendered, digest: engineReproDigest(record) };
   const footer = "\n\n实际最终模型：m；请求推理强度：low";
   const answer = { shortAnswer: `主回答${footer}`, generation: { embeddedInAnswerText: true, answerTextFooter: footer },
@@ -739,26 +755,59 @@ test("no plan came out of the planner: each round's own outcome is the reason", 
   const cut = await reproduceWith({ plan: truncated, repair: truncated });
   assert.equal(cut.summary.status, "未复现");
   assert.deepEqual(cut.planFailures, [{ call: "plan", kind: "truncated" }, { call: "repair", kind: "truncated" }]);
-  assert.equal(sectionOf(cut), "【ygopro 引擎复现（实验性）】未复现\n\n原因：规划模型没有给出能交给引擎的计划：第一次输出太长被截断；修复时输出太长被截断。");
+  assert.equal(sectionOf(cut), "【ygopro 引擎复现（实验性）】未复现\n\n原因：规划模型没有写出能交给引擎的局面和操作步骤：第一次输出太长被截断；修复时输出太长被截断。");
   const invalid = { status: "completed", outputText: JSON.stringify({ applicability: "maybe", sub_questions: [] }) };
   const checked = await reproduceWith({ plan: invalid, repair: { status: "completed", outputText: "不是 JSON" } });
   assert.deepEqual([checked.summary.status, checked.summary.reasonCodes], ["未复现", ["invalid_input"]]);
-  assert.equal(sectionOf(checked), "【ygopro 引擎复现（实验性）】未复现\n\n原因：规划模型没有给出能交给引擎的计划：第一次的计划没通过检查（applicability 取值无效）；修复时输出的不是完整的计划。");
+  // the checker's own words ("applicability 取值无效") stay in the record, not in the section
+  assert.deepEqual(checked.planFailures[0], { call: "plan", kind: "check", problems: ["applicability 取值无效"], plain: [] });
+  assert.equal(sectionOf(checked), "【ygopro 引擎复现（实验性）】未复现\n\n原因：规划模型没有写出能交给引擎的局面和操作步骤：第一次写的没通过格式检查；修复时输出的格式不对。");
   for (const record of [cut, checked]) {
     assertConcise(sectionOf(record));
     assert.doesNotMatch(sectionOf(record), new RegExp(REASON_PLAIN.invalid_input.replace(/[()（）]/gu, "."), "u"));
   }
 });
 
-test("a branch the plan check or the engine refused: the problems themselves are the reason", async () => {
-  const notAllowed = { status: "completed", outputText: JSON.stringify(ashPlan([{ id: "q1", quoted_span: "q", unrepresentable: null,
-    branches: [ashBranch("b1", { scenario: { first_player: 0, players: [{ hand: [99999999] }, {}] } })] }])) };
-  const refused = await reproduceWith({ plan: notAllowed, repair: notAllowed });
-  assert.equal(sectionOf(refused), "【ygopro 引擎复现（实验性）】未复现\n\n原因：计划没通过检查：卡号 99999999 不在允许的卡号列表中（题目中的卡、填充卡、相关卡、通用工具卡、extra_cards）。");
+test("a branch the plan check or the engine refused: the reason in players' words, the checker's own text only in the record", async () => {
+  // 2026-11-29: the section used to print the checker's and the validator's own lines to players
+  // ("卡号 35480699 不在允许的卡号列表中（…extra_cards）", "$.players[0].pzone[0]: does not match any allowed form").
+  const head = "【ygopro 引擎复现（实验性）】未复现\n\n原因：";
+  const planWith = (codes) => ({ status: "completed", outputText: JSON.stringify(ashPlan([{ id: "q1", quoted_span: "q", unrepresentable: null,
+    branches: [ashBranch("b1", { scenario: { first_player: 0, players: [{ hand: codes }, {}] } })] }])) });
+  // a card the engine knows (named), and one it does not
+  const engine = async (op, body) => (op === "cards" ? { cards: (body.codes || []).map((code) => (code === 99999999
+    ? { code, exists: false } : { code, exists: true, name: code === 23434538 ? "增殖的G" : "灰流丽", types: ["怪兽"], text: "t" })) }
+    : engineFor()(op, body));
+  const notAllowed = planWith([23434538, 99999999]);
+  const refused = await reproduceWith({ plan: notAllowed, repair: notAllowed }, { engine });
+  const branch = refused.subQuestions[0].branches[0];
+  assert.deepEqual(branch.planProblems, [
+    "卡号 23434538 不在允许的卡号列表中（题目中的卡、填充卡、相关卡、通用工具卡、extra_cards）",
+    "卡号 99999999 不在允许的卡号列表中（题目中的卡、填充卡、相关卡、通用工具卡、extra_cards）"]);
+  assert.deepEqual(branch.planProblemsPlain, ["用到了没有登记的卡：「增殖的G」、另外 1 张 ygopro 卡库里没有的卡"]);
+  assert.equal(sectionOf(refused), `${head}复现器为这一问写的局面和操作步骤没有通过检查：用到了没有登记的卡：「增殖的G」、另外 1 张 ygopro 卡库里没有的卡。`);
+  assert.doesNotMatch(sectionOf(refused), /卡号|extra_cards|允许的卡号列表/u);
+  // an older record has only the checker's words: a general sentence, never those words
+  const older = structuredClone(refused);
+  delete older.subQuestions[0].branches[0].planProblemsPlain;
+  assert.equal(sectionOf(older), `${head}复现器为这一问写的局面和操作步骤没有通过格式检查，所以没有运行。`);
+
+  // the engine's validator: which part of the board it refused, in words; its message stays in the record
   const plan = { status: "completed", outputText: JSON.stringify(ashPlan([{ id: "q1", quoted_span: "q", unrepresentable: null, branches: [ashBranch("b1")] }])) };
-  const engineSaid = await reproduceWith({ plan, repair: plan }, { engine: engineFor({ reproduce: () => ({ status: "invalid_input",
-    reason_code: "invalid_input", errors: ["players[0].mzone[0].seq: 9 is not one of 0-6"] }) }) });
-  assert.equal(sectionOf(engineSaid), "【ygopro 引擎复现（实验性）】未复现\n\n原因：引擎没有接受这个计划：players[0].mzone[0].seq: 9 is not one of 0-6。");
+  const engineSaid = (result) => reproduceWith({ plan, repair: plan }, { engine: engineFor({ reproduce: () => result }) });
+  const schema = await engineSaid({ status: "invalid_input", reason_code: "invalid_input", errors: ["$.players[0].pzone[0]: does not match any allowed form"] });
+  assert.equal(sectionOf(schema), `${head}复现器写的局面或操作步骤不符合引擎的格式（我方灵摆区），引擎没有运行。`);
+  assert.match(schema.rendered, /does not match any allowed form/u, "the full record keeps the validator's message");
+  const step = await engineSaid({ status: "invalid_input", reason_code: "invalid_input", errors: ["$.setup[3].choose: additional property 'x'"] });
+  assert.equal(sectionOf(step), `${head}复现器写的局面或操作步骤不符合引擎的格式（第 4 步操作），引擎没有运行。`);
+  const unknownCard = await engineSaid({ status: "not_reproduced", reason_code: "identity", errors: ["players[1].grave[0]: card 99 not in the card database"] });
+  assert.equal(sectionOf(unknownCard), `${head}复现器写的局面里有 ygopro 卡库里没有的卡（对方墓地），引擎没有运行。`);
+  const cannotBuild = await engineSaid({ status: "not_reproduced", reason_code: "unrepresentable", errors: ["players[0].mzone[0]: link monsters can only be in face-up attack position"] });
+  assert.equal(sectionOf(cannotBuild), `${head}复现器写的初始局面 ygopro 摆不出来（我方怪兽区），引擎没有运行。`);
+  for (const record of [refused, older, schema, step, unknownCard, cannotBuild]) {
+    assertConcise(sectionOf(record));
+    assert.doesNotMatch(sectionOf(record), /players\[|\$\.|does not match|not in the card database/u);
+  }
 });
 
 test("identity and run-time failures: which card, which service", async () => {
@@ -778,4 +827,204 @@ test("identity and run-time failures: which card, which service", async () => {
     + "- 子问题 1「先发动的那张」：搭不出题目说的局面——题目没说先发动的是哪张卡\n"
     + "- 子问题 2「之后还能召唤吗」：搭不出题目说的局面——本回合已经通常召唤过这一前提要先打出来，复现器做不到");
   assertConcise(sectionOf(both));
+});
+
+// ---- 2026-11-29: what the section adds beside a result so the reader can tell what the engine actually ran ----
+
+test("which effect: an activation the engine listed carries the engine's own label of the offered effect", () => {
+  // A check point that names only the card matches any of its effects; "可以发动「X」" alone did not say which
+  // one the engine had offered (11-26 audit). The label is the engine's own string for that option.
+  const option = (index, text) => ({ id: index, cmd: "activate", card: SPELL, name: "测试融合魔法", controller: 0, from: "hand",
+    desc: SPELL * 16 + index, ...(text ? { desc_text: text } : {}) });
+  const line = (options, target = { card: SPELL }, extra = {}) => {
+    const idle = decision(3, "idle", 0, options);
+    const record = finished({ cards, plan: { applicability: "applicable", assumptions: [], extra_cards: [] },
+      subQuestions: [{ id: "q1", unrepresentable: null, branches: [{ id: "b1", assumption: null, scenario: board(),
+        engine: replayed([{ index: 0, after: 0, player: 0, decision_kind: "idle", target, result: "present",
+          windows: [window(idle, true)], ambiguous: false, ...extra }], [idle]) }] }] });
+    const text = engineReproConciseText(engineReproDigest(record));
+    assertConcise(text);
+    return text.split("\n\n")[1].split("\n")[1];
+  };
+  const base = "- 我方在主要阶段1可以选择「发动测试融合魔法」";
+  assert.equal(line([option(0, "融合召唤")]), `${base}（引擎给出的是这张卡的效果：“融合召唤”）`);
+  // the check point names only the card and the engine offered two of its effects: both are named
+  assert.equal(line([option(0, "融合召唤"), option(1, "从墓地加入手卡")]),
+    `${base}（引擎给出的是这张卡的效果：“融合召唤”、“从墓地加入手卡”）`);
+  // the check point names one effect: only that one
+  assert.equal(line([option(0, "融合召唤"), option(1, "从墓地加入手卡")], { card: SPELL, desc: SPELL * 16 + 1 }),
+    `${base}（引擎给出的是这张卡的效果：“从墓地加入手卡”）`);
+  // the script gave the option no description: nothing is added
+  assert.equal(line([option(0, "")]), base);
+  // the engine could only confirm the card: that is said, and no effect is named
+  assert.equal(line([option(0, "融合召唤")], { card: SPELL }, { card_level_only: true }), `${base}（只能确认到卡，不能确认是哪个效果）`);
+  // another card's option in the same window is not this card's effect
+  assert.equal(line([option(0, ""), { id: 9, cmd: "activate", card: MONSTER_A, name: "测试怪兽A", controller: 0, from: "mzone",
+    desc: MONSTER_A * 16, desc_text: "别的卡的效果" }]), base);
+});
+
+test("a zone the steps did not name: the section says the engine put the card in the first available one", () => {
+  // ocg-sim-core answers an unplanned zone choice itself (by "auto") and names the card being placed.
+  const idle = decision(4, "idle", 0, [{ id: 0, cmd: "activate", card: SPELL, name: "测试融合魔法", controller: 0, from: "hand" }]);
+  const place = { ...decision(2, "select_place", 0, [{ id: 0, location: "mzone", seq: 0 }, { id: 1, location: "mzone", seq: 1 }]),
+    card: { card: MONSTER_A, name: "测试怪兽A" } };
+  const engine = replayed([{ index: 0, after: 1, player: 0, decision_kind: "idle", target: { card: SPELL }, result: "present",
+    windows: [window(idle, true)], ambiguous: false }], [idle]);
+  engine.decisions.unshift({ decision: place, by: "auto", choice: [0], note: "计划没有写放在哪个区域，取引擎给出的第一个可用区域", log_pos: 0 });
+  const record = finished({ cards, plan: { applicability: "applicable", assumptions: ["双方无其他适用效果"], extra_cards: [] },
+    subQuestions: [{ id: "q1", unrepresentable: null, branches: [{ id: "b1", assumption: null, scenario: board(), engine }] }] });
+  assert.equal(record.summary.status, "已复现");
+  const digest = engineReproDigest(record);
+  assert.deepEqual(digest.autoPlaced, ["测试怪兽A"]);
+  const blocks = engineReproConciseText(digest).split("\n\n");
+  assert.deepEqual(blocks.slice(3), ["假设：双方无其他适用效果。",
+    "「测试怪兽A」放在哪个格子，步骤里没有指定，引擎里放在第一个可用的格子。", CONCISE_DISCLAIMER]);
+  assertConcise(blocks.join("\n\n"));
+  // an engine that does not name the card (or an unknown one): still said, without a made-up name
+  place.card = null;
+  assert.deepEqual(engineReproDigest(finished(record)).autoPlaced, ["卡"]);
+  // every zone the steps wrote: no such line
+  engine.decisions.shift();
+  assert.deepEqual(engineReproDigest(finished(record)).autoPlaced, []);
+  assert.doesNotMatch(engineReproConciseText(engineReproDigest(record)), /第一个可用的格子/u);
+});
+
+test("a card the question names that the replay never used: the section says so, by card identity only", () => {
+  const idle = decision(3, "idle", 0, [{ id: 0, cmd: "activate", card: SPELL, name: "测试融合魔法", controller: 0, from: "hand" }]);
+  const probe = { index: 0, after: 0, player: 0, decision_kind: "idle", target: { card: SPELL }, result: "present",
+    windows: [window(idle, true)], ambiguous: false };
+  // the planned board: 我方 手卡 SPELL, 额外 FUSION; 对方 手卡 HAND_TRAP, 场上 MONSTER_A / MONSTER_B
+  const make = ({ named = cards, scenario = board(), engine = replayed([probe], [idle]), extra = {} } = {}) => finished({ cards: named,
+    plan: { applicability: "applicable", assumptions: [], extra_cards: [] },
+    subQuestions: [{ id: "q1", unrepresentable: null, branches: [{ id: "b1", assumption: null, scenario,
+      actions: { schema: "ocg-repro-actions/v1", setup: [], probes: [{ after: 0, player: 0, decision_kind: "idle", target: { card: SPELL } }] },
+      engine, ...extra }] }] });
+  const NOTE = /注意：题目提到的(.+)没有出现在引擎运行的局面里。/u;
+  const all = make();
+  assert.deepEqual(engineReproDigest(all).unusedNamedCards, []);
+  assert.doesNotMatch(sectionOf(all), NOTE);
+
+  // the question also names a card that is nowhere in the plan
+  const OTHER = 9000009;
+  const named = [...cards, { code: OTHER, cid: "9", engineName: "测试陷阱", mentionedAs: ["测试陷阱"] }];
+  const missing = make({ named });
+  assert.deepEqual(engineReproDigest(missing).unusedNamedCards, ["测试陷阱"]);
+  const blocks = sectionOf(missing).split("\n\n");
+  assert.equal(blocks.at(-2), "注意：题目提到的「测试陷阱」没有出现在引擎运行的局面里。");
+  assert.equal(blocks[0], "【ygopro 引擎复现（实验性）】已复现", "the note changes no status");
+  assertConcise(blocks.join("\n\n"));
+
+  // used anywhere counts: on the board, in a step, as a check point, a result card or a selection candidate ...
+  const withBoard = board();
+  withBoard.players[0].grave = [OTHER];
+  assert.doesNotMatch(sectionOf(make({ named, scenario: withBoard })), NOTE);
+  assert.doesNotMatch(sectionOf(make({ named, extra: { resultCards: [{ card: OTHER, controller: 0 }] } })), NOTE);
+  assert.doesNotMatch(sectionOf(make({ named, extra: { selectProbes: [{ after: 0, player: 0, candidates: [{ card: OTHER, side: "in" }] }] } })), NOTE);
+  // ... and so does a card the engine itself reports (a token, a card the replay brought out)
+  const logged = replayed([probe], [idle]);
+  logged.log.push({ type: "move", card: OTHER, name: "测试陷阱", from: { player: 0, location: "deck" }, to: { player: 0, location: "szone", seq: 0 }, reason: ["effect"] });
+  assert.doesNotMatch(sectionOf(make({ named, engine: logged })), NOTE);
+  const onField = replayed([probe], [idle]);
+  onField.state = { players: { 0: { lp: 8000, szone: [{ card: OTHER, name: "测试陷阱", seq: 0, position: "facedown" }] }, 1: { lp: 8000 } } };
+  assert.doesNotMatch(sectionOf(make({ named, engine: onField })), NOTE);
+
+  // a part the planner could not build has no board to compare with; a question where nothing ran has no note
+  const none = finished({ cards: named, plan: { applicability: "applicable", assumptions: [] },
+    subQuestions: [{ id: "q1", quoted_span: "x", unrepresentable: "题目没说是哪张卡", branches: [] }] });
+  assert.deepEqual(engineReproDigest(none).unusedNamedCards, []);
+});
+
+test("a damage question with result cards: life points that changed are listed beside the cards", () => {
+  // Before 2026-11-29 a plan that named result cards lost the life-point change (it was only reported with the
+  // whole-field listing), and a plan that wrote no life points reported no change at all (8000 is the default).
+  const end = replayed([], []);
+  end.decisions = [{ decision: { ...decision(9, "battle", 0), phase: "battle" }, by: "end", choice: null, log_pos: 0 }];
+  end.state = { players: {
+    0: { lp: 8000, mzone: [{ card: MONSTER_A, name: "测试怪兽A", seq: 0, position: "faceup_attack", attack: 2500, defense: 1000 }] },
+    1: { lp: 6100, mzone: [] } } };
+  const scenario = board();
+  for (const player of scenario.players) delete player.lp;
+  const record = finished({ cards, plan: { applicability: "applicable", assumptions: [], extra_cards: [] },
+    subQuestions: [{ id: "q1", unrepresentable: null, branches: [{ id: "b1", assumption: null, scenario, engine: end,
+      observe: "战斗伤害是多少", resultCards: [{ card: MONSTER_A, controller: 0 }] }] }] });
+  const digest = engineReproDigest(record);
+  assert.deepEqual(digest.observations.map((item) => item.kind), ["state", "lp"]);
+  assert.equal(digest.observations[1].body, "到我方战斗阶段时，基本分 对方 8000→6100");
+  const items = engineReproConciseText(digest).split("\n\n")[1].split("\n");
+  assert.equal(items.length, 3);
+  assert.match(items[1], /^- 战斗伤害是多少——到我方战斗阶段时，我方场上的「测试怪兽A」：表侧攻击表示，攻击力 2500/u);
+  assert.equal(items[2], "- 到我方战斗阶段时，基本分 对方 8000→6100");
+  // no change: no life-point item
+  end.state.players[1].lp = 8000;
+  assert.deepEqual(engineReproDigest(finished(record)).observations.map((item) => item.kind), ["state"]);
+});
+
+test("a check point for a tool card the engine never offered: the section still has the card's name", async () => {
+  // The plan may use the planner's tool cards and the related cards it was shown. Their names used to come only
+  // from engine records that happened to list them; a check point the engine answered "absent" printed 「卡」.
+  const TOOL = 83764718;       // one of the planner's tool cards
+  const engine = async (op, body) => {
+    if (op === "cards") return { cards: (body.codes || []).map((code) => ({ code, exists: true, name: code === TOOL ? "测试工具卡" : "灰流丽",
+      types: ["怪兽"], text: "t" })) };
+    if (op === "related") return { related: [] };
+    if (op === "reproduce") {
+      const chain = decision(1, "chain", 1, []);
+      return { result: { ...replayed([{ index: 0, after: 0, player: 1, decision_kind: "chain", target: { card: TOOL }, result: "absent",
+        windows: [window(chain, false)], ambiguous: false }], [chain]), log: [], scenario: body.scenario } };
+    }
+    throw new Error(op);
+  };
+  const plan = { status: "completed", outputText: JSON.stringify(ashPlan([{ id: "q1", quoted_span: "q", unrepresentable: null,
+    branches: [ashBranch("b1", { scenario: { first_player: 0, players: [{ hand: [14558127] }, { hand: [TOOL] }] },
+      actions: { setup: [], probes: [{ after: 0, player: 1, decision_kind: "chain", target: { card: TOOL } }] } })] }])) };
+  const record = await reproduceWith({ plan, repair: plan }, { engine });
+  assert.equal(record.summary.status, "已复现");
+  assert.deepEqual(record.cardNames, { [TOOL]: "测试工具卡" }, "only the offered cards the plan uses; the question's own cards are in record.cards");
+  assert.match(sectionOf(record), /- x——对方在我方主要阶段1没有出现「测试工具卡」的发动机会/u);
+  // (the board line names the question's cards only; the rest stays "其他辅助卡", as before)
+  assert.match(sectionOf(record), /局面：我方手卡 灰流丽（另有其他辅助卡）。/u);
+});
+
+test("a check point that names no command: the sentence says what the engine offered, not 发动 by default", () => {
+  // The engine lists the target whatever it offered for the card. On the pinned engine, 死者苏生 in hand with no
+  // monster in either Graveyard is offered only as "set"; the section read 可以选择「发动死者苏生」 (found 2026-11-29).
+  const option = (cmd, extra = {}) => ({ id: 0, cmd, card: SPELL, name: "测试融合魔法", controller: 0, from: "hand", ...extra });
+  const line = (options, { kind = "idle", target = { card: SPELL }, result = "present" } = {}) => {
+    const d = decision(3, kind, 0, options);
+    const record = finished({ cards, plan: { applicability: "applicable", assumptions: [], extra_cards: [] },
+      subQuestions: [{ id: "q1", unrepresentable: null, branches: [{ id: "b1", assumption: null, scenario: board(),
+        engine: replayed([{ index: 0, after: 0, player: 0, decision_kind: kind, target, result,
+          windows: [window(d, result === "present")], ambiguous: false }], [d]) }] }] });
+    const text = engineReproConciseText(engineReproDigest(record));
+    assertConcise(text);
+    return text.split("\n\n")[1].split("\n")[1];
+  };
+  // only "set" was offered
+  assert.equal(line([option("sset")]), "- 我方在主要阶段1可以选择「盖放测试融合魔法」，没有出现「发动测试融合魔法」的选项");
+  // several non-activation commands; setting a monster and setting a spell read the same and are said once
+  assert.equal(line([option("summon"), option("mset"), option("sset"), option("repos")]),
+    "- 我方在主要阶段1可以选择「通常召唤测试融合魔法」、「盖放测试融合魔法」、「改变测试融合魔法的表示形式」，没有出现「发动测试融合魔法」的选项");
+  // an activation among them: the old sentence, with the engine's label when there is one
+  assert.equal(line([option("sset"), option("activate", { desc: SPELL * 16, desc_text: "融合召唤" })]),
+    "- 我方在主要阶段1可以选择「发动测试融合魔法」（引擎给出的是这张卡的效果：“融合召唤”）");
+  // Battle Phase: an attack is not an activation either
+  assert.equal(line([option("attack", { from: "mzone" })], { kind: "battle" }),
+    "- 我方在主要阶段1可以选择「以测试融合魔法攻击」，没有出现「发动测试融合魔法」的选项");
+  // the check point named the command: the engine matched that command, nothing is re-derived
+  assert.equal(line([option("sset")], { target: { card: SPELL, cmd: "sset" } }), "- 我方在主要阶段1可以选择「盖放测试融合魔法」");
+  // an effect was named but the engine could only match the card, and what it matched was "set"
+  const loose = (() => {
+    const d = decision(3, "idle", 0, [option("sset")]);
+    const record = finished({ cards, plan: { applicability: "applicable", assumptions: [], extra_cards: [] },
+      subQuestions: [{ id: "q1", unrepresentable: null, branches: [{ id: "b1", assumption: null, scenario: board(),
+        engine: replayed([{ index: 0, after: 0, player: 0, decision_kind: "idle", target: { card: SPELL, desc: SPELL * 16 + 1 },
+          result: "present", card_level_only: true, windows: [window(d, true)], ambiguous: false }], [d]) }] }] });
+    return engineReproConciseText(engineReproDigest(record)).split("\n\n")[1].split("\n")[1];
+  })();
+  assert.equal(loose, "- 我方在主要阶段1可以选择「盖放测试融合魔法」，没有出现「发动测试融合魔法」的选项");
+  // a chain window lists activations only: unchanged
+  assert.equal(line([option("chain")], { kind: "chain" }), "- 我方在主要阶段1可以选择「发动测试融合魔法」");
+  // another card's options in the same window say nothing about this card
+  assert.equal(line([option("activate"), { id: 5, cmd: "summon", card: MONSTER_A, name: "测试怪兽A", controller: 0, from: "hand" }]),
+    "- 我方在主要阶段1可以选择「发动测试融合魔法」");
 });

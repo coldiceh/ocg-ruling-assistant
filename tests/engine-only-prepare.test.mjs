@@ -46,7 +46,9 @@ function handler({ engineReproWait = { auditId: "audit-1", requestStartedAt: 100
 }
 
 const doneSection = { status: "done", questionStatus: "已复现", rendered: "【引擎复现】完整回放",
-  digest: { status: "已复现", reasonCodes: [], assumptions: [], subQuestions: [] } };
+  digest: { status: "已复现", reasonCodes: [], assumptions: [], subQuestions: [],
+    observations: [{ id: "o1", kind: "probe", question: 0, branch: 0, text: "我方在主要阶段1可以选择「发动测试卡」",
+      body: "我方在主要阶段1可以选择「发动测试卡」" }] } };
 
 test("engineOnly is accepted only as true on a prepare request", () => {
   assert.equal(parsePublicAnswerPayload({ ...body, engineOnly: true }).engineOnly, true);

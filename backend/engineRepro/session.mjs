@@ -17,7 +17,7 @@ import { createEngineReproLimits, redisCommand } from "./limits.mjs";
 import { createOfficialModelCall } from "./modelCalls.mjs";
 import { DEFAULT_PLANNER, identityFromCardResolution, runEngineReproduction } from "./reproduce.mjs";
 import { STATUS, renderQuestion } from "./aggregate.mjs";
-import { CONCISE_HEADER, engineReproConciseText, engineReproDigest, officialQaLineApplies } from "./concise.mjs";
+import { CONCISE_HEADER, engineReproConciseText, engineReproDigest, engineReproShownStatus, officialQaLineApplies } from "./concise.mjs";
 import { conclusionConfigFromEnv, conclusionSummary } from "./conclusion.mjs";
 import { officialQaJudgeSummary } from "./officialQaJudge.mjs";
 
@@ -90,9 +90,13 @@ export function appendEngineReproSection(answer, section, { officialQaJudge = nu
 
 // timings and modelUsage are the engine section's own (planner, repair, engine, conclusion sentence),
 // reported apart from the main answer's.
+// questionStatus is the engine-level status (did the replay run to the end); shownStatus is what the section's
+// first line says (2026-11-29: 未得出结果 when the replay ran but no sub-question got a result).
 function sectionFromRecord(record) {
-  return { status: "done", questionStatus: record.summary?.status, reasonCodes: record.summary?.reasonCodes || [],
-    flags: record.summary?.flags || [], rendered: record.rendered, digest: engineReproDigest(record), timings: record.timings,
+  const digest = engineReproDigest(record);
+  return { status: "done", questionStatus: record.summary?.status, shownStatus: engineReproShownStatus(digest),
+    reasonCodes: record.summary?.reasonCodes || [],
+    flags: record.summary?.flags || [], rendered: record.rendered, digest, timings: record.timings,
     plannerContext: record.plannerContext || [], modelUsage: record.modelUsage || [],
     conclusion: conclusionSummary(record.conclusion) };
 }
@@ -140,7 +144,8 @@ export function createEngineReproSession({
       }
       await command(env, fetchImpl, ["SET", `${prefix}:result:${auditId}`, storedRecord(record), "EX", RESULT_TTL_SECONDS]);
     }
-    await saveAudit?.(auditId, { engineRepro: { status: record.summary?.status, reasonCodes: record.summary?.reasonCodes,
+    await saveAudit?.(auditId, { engineRepro: { status: record.summary?.status,
+      shownStatus: engineReproShownStatus(engineReproDigest(record)), reasonCodes: record.summary?.reasonCodes,
       flags: record.summary?.flags, timings: record.timings, answerDelay: record.answerDelay || null,
       plannerCalls: (record.planRaw || []).length, rendered: String(record.rendered || "").slice(0, 12000) } });
   };

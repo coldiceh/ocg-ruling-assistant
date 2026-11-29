@@ -25,7 +25,9 @@ test("steps exhausted at a required choice do not become a completed replay, inc
     assert.equal(reproductionFailure(b).reason, "required_decision_pending", kind);
     const record = recordFor(b);
     assert.equal(record.summary.status, "未复现");
-    assert.match(engineReproConciseText(engineReproDigest(record)), /相关处理尚未完成/u);
+    // in players' words since 2026-11-29 (was "计划中的操作已经用完，但…仍需…，相关处理尚未完成")
+    assert.match(engineReproConciseText(engineReproDigest(record)),
+      /原因：写好的操作步骤都做完了，但引擎还在等我方.+，步骤里没有写这一项，处理停在了半路。$/u);
     assert.equal(engineReproDigest(record).observations.length, 0);
   }
   assert.equal(branchOutcome(branch()).ok, true);
@@ -74,7 +76,7 @@ test("new engine pending-choice diagnostics remain actionable without a nonexist
   b.engine.status = "not_reproduced";
   b.engine.reason_code = "action_mismatch";
   b.engine.failure = { reason: "required_decision_pending", step: 1, step_spec: null, decision: terminal("select_place") };
-  assert.match(engineReproConciseText(engineReproDigest(recordFor(b))), /仍需选择区域/u);
+  assert.match(engineReproConciseText(engineReproDigest(recordFor(b))), /引擎还在等我方选择区域/u);
 });
 
 test("a later required choice preserves an already completed negative observation without reporting unfinished card state", () => {
@@ -88,7 +90,8 @@ test("a later required choice preserves an already completed negative observatio
   assert.equal(digest.subQuestions[0].branches[0].end, null);
   const text = engineReproConciseText(digest);
   assert.match(text, /本次连锁处理完.*没有出现所检查/u);
-  assert.match(text, /没能复现的部分：.*仍需选择区域/u);
+  assert.match(text, /没能复现的部分：.*引擎还在等我方选择区域/u);
+  assert.doesNotMatch(text, /没有出现在引擎运行的局面里/u, "the check point's own card counts as used");
 });
 
 test("a seen prompt with a pending answer retains both the observation and the unfinished-chain qualification", () => {
@@ -100,5 +103,5 @@ test("a seen prompt with a pending answer retains both the observation and the u
   assert.equal(record.summary.status, "部分复现");
   const text = engineReproConciseText(engineReproDigest(record));
   assert.match(text, /询问已出现，但这段连锁尚未处理完/u);
-  assert.match(text, /相关处理尚未完成/u);
+  assert.match(text, /处理停在了半路/u);
 });

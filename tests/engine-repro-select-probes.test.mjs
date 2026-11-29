@@ -322,7 +322,7 @@ test("a selection seen before a required choice was left pending: 部分复现 w
   assert.equal(record.summary.status, "部分复现");
   const text = engineReproConciseText(engineReproDigest(record));
   assert.match(text, /可选：卡组的「测试调整二星」/u);
-  assert.match(text, /没能复现的部分：计划中的操作已经用完，但我方仍需选择表示形式，相关处理尚未完成。/u);
+  assert.match(text, /没能复现的部分：写好的操作步骤都做完了，但引擎还在等我方选择表示形式，步骤里没有写这一项，处理停在了半路。/u);
   // without the selection check point the same replay reads 未复现, as before
   const { record: plain } = await run([planWith(null), { extra_cards: [], sub_questions: [] }], pending);
   assert.equal(plain.summary.status, "未复现");

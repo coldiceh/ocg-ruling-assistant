@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { CONCISE_DISCLAIMER, CONCISE_RESULTS_LEAD, engineReproConciseText, engineReproDigest } from "../backend/engineRepro/concise.mjs";
+import { CONCISE_DISCLAIMER, CONCISE_RECORDED_LEAD, CONCISE_RESULTS_LEAD, engineReproConciseText, engineReproDigest,
+  engineReproShownStatus } from "../backend/engineRepro/concise.mjs";
 import { CONCLUSION_INSTRUCTIONS, CONCLUSION_MODEL, buildConclusionInput, conclusionConfigFromEnv, conclusionQuestions,
   parseConclusionOutput, writeConclusion } from "../backend/engineRepro/conclusion.mjs";
 import { OFFICIAL_RESPONSES_URL, createOfficialModelCall, usageCostUsd } from "../backend/engineRepro/modelCalls.mjs";
@@ -564,6 +565,14 @@ test("golden (棱镜, as on the live site): no selection was recorded, so the Le
   ]);
   assert.equal(engineReproDigest(record).observations.length, 3, "the second sub-question's own field observation exists, unused");
   assert.doesNotMatch(text, /引擎没有给出/u);
+  // 2026-11-29: one of the two sub-questions has no result, so the first line no longer reads 已复现 (the
+  // engine-level status stays 已复现: every step ran). The second sub-question's own observation is the same
+  // card state the first one's evidence already shows, so it is not printed a second time.
+  assert.equal(record.summary.status, "已复现");
+  assert.equal(text.split("\n\n")[0], "【ygopro 引擎复现（实验性）】部分复现");
+  assert.equal(engineReproShownStatus(engineReproDigest(record)), "部分复现");
+  assert.doesNotMatch(text, new RegExp(CONCISE_RECORDED_LEAD, "u"));
+  assert.match(text.split("\n\n")[3], /^局面：/u);
 });
 
 test("a single sub-question the engine record cannot answer: the sentence says what is missing; the observations are still listed", async () => {
@@ -571,9 +580,13 @@ test("a single sub-question the engine record cannot answer: the sentence says w
   const { record, text } = await reproduce({ question: ATTRIBUTE_QUESTION, planOutput: attributePlan, engineResult: attributeEngineResult,
     identity: identityOf(1, 2), conclusion: perQuestion([missing, [], "not_observable"]) });
   assert.deepEqual([record.conclusion.status, record.conclusion.perQuestion[0].verdict, record.conclusion.used], ["done", "not_observable", []]);
+  // 2026-11-29: no sub-question has a result, so the first line says so instead of 已复现; what the engine
+  // recorded for the card the plan pointed at is still listed, under a lead that does not call it the result
+  assert.equal(record.summary.status, "已复现");
   assert.deepEqual(text.split("\n\n").slice(0, 3), [
-    "【ygopro 引擎复现（实验性）】已复现",
+    "【ygopro 引擎复现（实验性）】未得出结果",
     `结论：${missing}`,
-    [CONCISE_RESULTS_LEAD, `- 测试怪兽B 现在的属性——${ATTRIBUTE_OBSERVATION}`].join("\n"),
+    [CONCISE_RECORDED_LEAD, `- 测试怪兽B 现在的属性——${ATTRIBUTE_OBSERVATION}`].join("\n"),
   ]);
+  assert.doesNotMatch(text, new RegExp(CONCISE_RESULTS_LEAD, "u"));
 });

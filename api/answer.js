@@ -133,6 +133,7 @@ async function engineOnlySection(wait, { env, waitEngineRepro }) {
     waitDeadlineAt: engineReproWaitDeadline(wait.requestStartedAt, env) }).catch(() => null);
   if (!section) return { status: "not_started" };
   return { status: section.status, questionStatus: section.questionStatus || null,
+    ...(section.shownStatus ? { shownStatus: section.shownStatus } : {}),
     concise: engineReproSectionText(section), rendered: typeof section.rendered === "string" ? section.rendered : null };
 }
 

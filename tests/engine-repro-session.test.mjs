@@ -3,7 +3,8 @@ import test from "node:test";
 import { appendEngineReproSection, attachEngineReproWhenReady, awaitEngineReproAtMainCompletion, createEngineReproSession,
   engineReproSectionText } from "../backend/engineRepro/session.mjs";
 import { createEngineReproLimits } from "../backend/engineRepro/limits.mjs";
-import { engineReproDigest } from "../backend/engineRepro/concise.mjs";
+import { safeQueryAuditEngineRepro } from "../backend/queryAuditStore.mjs";
+import { CONCISE_DISCLAIMER, CONCISE_NO_CONCLUSION, engineReproDigest } from "../backend/engineRepro/concise.mjs";
 
 function fakeRedis() {
   const data = new Map();
@@ -18,35 +19,56 @@ function fakeRedis() {
   return { data, command };
 }
 
-const plan = {
+// The default replay has one check point the engine answered ("can 灰流丽 be activated in Main Phase 1"), so
+// the section has a result to show. `emptyPlan` is a replay with nothing to look at (no check point, no card
+// on the field): since 2026-11-29 its first line reads 未得出结果, not 已复现.
+const ASH = 14558127;
+const ashProbe = { after: 0, player: 0, decision_kind: "idle", target: { card: ASH } };
+const planWith = (probes) => ({
   applicability: "applicable", reason_code: null, archetype_name: null, quoted_span: "q", what_not_why: false,
   assumptions: [], extra_cards: [],
   sub_questions: [{ id: "q1", quoted_span: "q", unrepresentable: null, branches: [{ id: "b1", assumption: null,
-    scenario: { schema: "ocg-repro-scenario/v1", seed: 1, first_player: 0, players: [{ lp: 8000, hand: [14558127] }, { lp: 8000 }] },
-    actions: { schema: "ocg-repro-actions/v1", setup: [], probes: [] }, observe: "x" }] }],
-};
+    scenario: { schema: "ocg-repro-scenario/v1", seed: 1, first_player: 0, players: [{ lp: 8000, hand: [ASH] }, { lp: 8000 }] },
+    actions: { schema: "ocg-repro-actions/v1", setup: [], probes }, observe: "x" }] }],
+});
+const plan = planWith([ashProbe]);
+const emptyPlan = planWith([]);
+const idle = { index: 0, kind: "idle", player: 0, phase: "main1", turn: 1, turn_player: 0, passable: false,
+  options: [{ id: 0, cmd: "activate", card: ASH, name: "灰流丽", controller: 0, from: "hand" }] };
+const RENDERED = "【引擎复现】\n状态：已按步骤回放完成";
+const replayOf = (body) => ((body?.actions?.probes || []).length
+  ? { status: "replayed", reason_code: null, failure: null, rendered_zh: RENDERED,
+    probes: [{ index: 0, ...ashProbe, result: "present", ambiguous: false,
+      windows: [{ decision: 0, kind: "idle", phase: "main1", hint: null, options: idle.options, contains_target: true }] }],
+    decisions: [{ decision: idle, by: "end", choice: null, log_pos: 0 }] }
+  : { status: "replayed", probes: [], rendered_zh: RENDERED });
+const CONCLUSION_SENTENCE = "引擎里的结果是：我方在主要阶段1可以发动「灰流丽」";
+const conclusionOutput = JSON.stringify({ perQuestion: [{ id: "q1", verdict: "observed", sentence: CONCLUSION_SENTENCE, used: ["o1"] }] });
 
-const engine = async (op) => {
-  if (op === "cards") return { cards: [{ code: 14558127, exists: true, name: "灰流丽", types: ["怪兽"] }] };
+const engine = async (op, body) => {
+  if (op === "cards") return { cards: [{ code: ASH, exists: true, name: "灰流丽", types: ["怪兽"] }] };
   if (op === "related") return { related: [] };
   if (op === "setnames") return { setnames: {} };
-  if (op === "reproduce") return { result: { status: "replayed", probes: [], rendered_zh: "【引擎复现】\n状态：已按步骤回放完成" } };
+  if (op === "reproduce") return { result: replayOf(body) };
   throw new Error(op);
 };
 
 const cardResolution = { resolvedCards: [{ id: "12950", input: "灰流丽", resolutionSource: "model_canonical_exact" }] };
 const cards = [{ id: "12950", name: "灰流丽", effectText: "text" }];
 
-function makeSession({ delayMs, clockRef, redis, auditId = "audit-1", limits, env = { ENGINE_REPRO_ENABLED: "true" } }) {
+function makeSession({ delayMs, clockRef, redis, auditId = "audit-1", limits, env = { ENGINE_REPRO_ENABLED: "true" },
+  planOutput = plan }) {
   const pending = [];
   const session = createEngineReproSession({
     env, requestStartedAt: 0, auditIdPromise: Promise.resolve(auditId),
     now: () => clockRef.t, waitUntil: (p) => pending.push(p), engine, cidMap: { 12950: 14558127 },
     limits: limits || { admit: async () => {}, reserve: async () => ({}), settle: async () => {} },
-    modelCall: async () => {
+    modelCall: async ({ stage }) => {
+      // the conclusion call is instant here: the delay under test is the planner's
+      if (stage === "conclusion") return { status: "completed", outputText: conclusionOutput, usage: {}, costUsd: 0, ms: 0 };
       await new Promise((r) => setTimeout(r, delayMs));
       clockRef.t += delayMs;
-      return { status: "completed", outputText: JSON.stringify(plan), usage: {}, costUsd: 0, ms: delayMs };
+      return { status: "completed", outputText: JSON.stringify(planOutput), usage: {}, costUsd: 0, ms: delayMs };
     },
     command: redis.command, saveAudit: async (id, patch) => { redis.data.set(`audit:${id}`, JSON.stringify(patch)); },
   });
@@ -73,6 +95,8 @@ test("finished before the answer: attached right away, nothing waited, no answer
   assert.match(answer.shortAnswer, /^主回答\n\n【ygopro 引擎复现/u);
   const audit = JSON.parse(redis.data.get("audit:audit-1"));
   assert.equal(audit.engineRepro.status, "已复现");
+  assert.equal(audit.engineRepro.shownStatus, "已复现");
+  assert.equal(answer.engineRepro.shownStatus, "已复现");
   assert.equal(audit.engineRepro.answerDelay, null);
 });
 
@@ -87,11 +111,9 @@ test("not finished when the answer completes: the response waits for it; the del
       sleep: async (ms) => { await new Promise((r) => setTimeout(r, 5)); } });
   assert.equal(answer.engineRepro.status, "done");
   // the answer text carries only the short section; the full replay stays in engineRepro.rendered
-  assert.match(answer.shortAnswer, /^主回答\n\n【ygopro 引擎复现（实验性）】已复现\n\nygopro（MyCard 版核心）的运行结果：\n- /u);
-  // the engine returned nothing to look at: no conclusion call was made for it
-  assert.equal(answer.engineRepro.conclusion.status, "skipped");
-  assert.equal(answer.engineRepro.timings.conclusionMs, 0);
-  assert.match(answer.shortAnswer, /局面：我方手卡 灰流丽。/u);
+  assert.equal(answer.shortAnswer, ["主回答", "【ygopro 引擎复现（实验性）】已复现", `结论：${CONCLUSION_SENTENCE}。`,
+    "依据的引擎观察值：\n- 我方在主要阶段1可以选择「发动灰流丽」", "局面：我方手卡 灰流丽。", CONCISE_DISCLAIMER].join("\n\n"));
+  assert.equal(answer.engineRepro.conclusion.status, "done");
   assert.doesNotMatch(answer.shortAnswer, /状态：|未经评测|【引擎复现】/u);
   assert.match(answer.engineRepro.rendered, /^【ygopro 引擎复现（实验性，未经评测）】\n状态：已复现/u);
   assert.match(answer.engineRepro.rendered, /【引擎复现】\n {2}状态：已按步骤回放完成/u);
@@ -100,6 +122,33 @@ test("not finished when the answer completes: the response waits for it; the del
   const audit = JSON.parse(redis.data.get("audit:audit-1"));
   assert.equal(audit.engineRepro.answerDelay.delayMs, 30);
   assert.equal(audit.engineRepro.answerDelay.mainCompletedAtMs, 1000);
+});
+
+test("a replay with nothing to look at: no conclusion call, and the first line does not claim a result", async () => {
+  // Before 2026-11-29 this printed 已复现 with "操作做完后，引擎没有返回场上的卡" as the result.
+  const redis = fakeRedis();
+  const clockRef = { t: 1000 };
+  const { session, pending } = makeSession({ delayMs: 1, clockRef, redis, planOutput: emptyPlan });
+  session.onCardTextsReady({ question: "q", cardResolution, cards });
+  await Promise.all(pending);
+  const answer = await attachEngineReproWhenReady({ shortAnswer: "主回答" },
+    { env: {}, auditId: "audit-1", requestStartedAt: 0, waitDeadlineAt: 280000, now: () => clockRef.t, command: redis.command,
+      officialQaJudge: Promise.resolve(exactJudge) });
+  assert.equal(answer.shortAnswer, ["主回答", "【ygopro 引擎复现（实验性）】未得出结果", CONCISE_NO_CONCLUSION, CONCISE_DISCLAIMER].join("\n\n"));
+  // the engine-level status is unchanged (every step ran); the first line is what the reader gets
+  assert.equal(answer.engineRepro.questionStatus, "已复现");
+  assert.equal(answer.engineRepro.conclusion.status, "skipped");
+  assert.equal(answer.engineRepro.timings.conclusionMs, 0);
+  assert.ok(!answer.shortAnswer.includes("官方 Q&A"), "no result to set beside the official Q&A: no line");
+  // the history entry records both: the engine-level status and what the first line showed
+  assert.equal(answer.engineRepro.shownStatus, "未得出结果");
+  const audit = JSON.parse(redis.data.get("audit:audit-1"));
+  assert.deepEqual([audit.engineRepro.status, audit.engineRepro.shownStatus], ["已复现", "未得出结果"]);
+  const kept = safeQueryAuditEngineRepro(audit.engineRepro).engineRepro;
+  assert.deepEqual([kept.status, kept.shownStatus], ["已复现", "未得出结果"]);
+  // an entry written before 2026-11-29 has no such field, and none is made up for it
+  assert.equal(Object.hasOwn(safeQueryAuditEngineRepro({ status: "已复现" }).engineRepro, "shownStatus"), false);
+  assert.equal(Object.hasOwn(safeQueryAuditEngineRepro({ status: "已复现", shownStatus: "x y<script>" }).engineRepro, "shownStatus"), false);
 });
 
 test("two requests (prepare, then finalize): finalize waits on the stored result by history-record id", async () => {

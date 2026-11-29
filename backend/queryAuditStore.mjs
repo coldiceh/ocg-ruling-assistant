@@ -72,6 +72,9 @@ export function safeQueryAuditEngineRepro(source) {
     .slice(0, 12));
   const out = {
     status: token(source.status),
+    // the status the section's first line showed (未得出结果 when the replay ran without a result); absent on
+    // entries written before 2026-11-29
+    ...(token(source.shownStatus) ? { shownStatus: token(source.shownStatus) } : {}),
     reasonCodes: (Array.isArray(source.reasonCodes) ? source.reasonCodes : []).map(token).filter(Boolean).slice(0, 8),
     flags: (Array.isArray(source.flags) ? source.flags : []).map(token).filter(Boolean).slice(0, 8),
     timings: numbers(source.timings),

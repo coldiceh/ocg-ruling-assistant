@@ -107,8 +107,13 @@ export function normalizeResultCards(value) {
   return cards.length ? cards : null;
 }
 
+// Besides the problems in the checker's own words (sent back to the planner for the repair and kept in the
+// record), `plain` / `branchPlain` say the same thing in players' words for the short section (concise.mjs):
+// only what a reader can use (which card was not available), never field names or card numbers of a known card.
 async function checkPlan(plan, allowedCodes, engine) {
   const problems = [];
+  const plain = [];
+  const branchPlain = new Map();
   if (!["applicable", "not_applicable"].includes(plan.applicability)) problems.push("applicability 取值无效");
   if (plan.applicability === "not_applicable" && !REASON_CODES.includes(plan.reason_code)) {
     problems.push("not_applicable 需要有效的 reason_code");
@@ -125,11 +130,17 @@ async function checkPlan(plan, allowedCodes, engine) {
   const extraInfo = extraCodes.length ? (await engine("cards", { codes: extraCodes })).cards : [];
   for (const [i, c] of extra.entries()) {
     const info = extraInfo.find((x) => x.code === Number(c?.code));
-    if (!info?.exists) problems.push(`extra_cards[${i}] 卡号 ${c?.code} 不在卡库`);
-    else if (info.name !== c?.name) problems.push(`extra_cards[${i}] 卡号 ${c?.code} 在卡库中名为「${info.name}」，与所写「${c?.name}」不一致`);
-    else allowed.add(info.code);
+    const written = typeof c?.name === "string" && c.name.trim() ? `「${c.name.trim()}」` : "一张卡";
+    if (!info?.exists) {
+      problems.push(`extra_cards[${i}] 卡号 ${c?.code} 不在卡库`);
+      plain.push(`另外用到的${written}在 ygopro 的卡库里找不到`);
+    } else if (info.name !== c?.name) {
+      problems.push(`extra_cards[${i}] 卡号 ${c?.code} 在卡库中名为「${info.name}」，与所写「${c?.name}」不一致`);
+      plain.push(`另外用到的${written}和 ygopro 卡库里那个卡号的卡「${info.name}」对不上`);
+    } else allowed.add(info.code);
   }
   const branchProblems = new Map();
+  const unknown = new Map();     // branch key -> card codes outside the allowed list
   for (const sq of plan.sub_questions || []) {
     if (!sq || typeof sq.id !== "string") { problems.push("sub_question 缺少 id"); continue; }
     if (sq.unrepresentable === "null") problems.push(`${sq.id}: unrepresentable 写成了字符串 "null"，应为 JSON null`);
@@ -142,7 +153,11 @@ async function checkPlan(plan, allowedCodes, engine) {
       if (!b.scenario || typeof b.scenario !== "object") bp.push("缺少 scenario");
       if (!b.actions || typeof b.actions !== "object") bp.push("缺少 actions");
       for (const code of collectCodes(b.scenario, b.actions)) {
-        if (!allowed.has(code)) bp.push(`卡号 ${code} 不在允许的卡号列表中（题目中的卡、填充卡、相关卡、通用工具卡、extra_cards）`);
+        if (allowed.has(code)) continue;
+        bp.push(`卡号 ${code} 不在允许的卡号列表中（题目中的卡、填充卡、相关卡、通用工具卡、extra_cards）`);
+        const key = `${sq.id}/${b.id}`;
+        if (!unknown.has(key)) unknown.set(key, new Set());
+        unknown.get(key).add(code);
       }
       if (b.result_cards !== undefined && b.result_cards !== null) {
         if (!Array.isArray(b.result_cards) || b.result_cards.length > MAX_RESULT_CARDS) {
@@ -160,7 +175,24 @@ async function checkPlan(plan, allowedCodes, engine) {
       if (bp.length) branchProblems.set(`${sq.id}/${b.id}`, [...new Set(bp)]);
     }
   }
-  return { problems, branchProblems };
+  // which cards those were, by the engine's own names (one lookup; without it the count is still told)
+  const unknownCodes = [...new Set([...unknown.values()].flatMap((codes) => [...codes]))]
+    .filter((code) => Number.isSafeInteger(code) && code > 0);
+  let unknownNames = new Map();
+  if (unknownCodes.length) {
+    try {
+      const response = await engine("cards", { codes: unknownCodes });
+      unknownNames = new Map((Array.isArray(response?.cards) ? response.cards : [])
+        .filter((card) => card?.exists && typeof card.name === "string" && card.name).map((card) => [card.code, card.name]));
+    } catch { /* the names are a courtesy; the check result stands without them */ }
+  }
+  for (const [key, codes] of unknown) {
+    const named = [...codes].map((code) => unknownNames.get(code)).filter(Boolean).map((name) => `「${name}」`);
+    const rest = codes.size - named.length;
+    const list = [...named.slice(0, 3), ...(rest > 0 ? [`${named.length ? "另外 " : ""}${rest} 张 ygopro 卡库里没有的卡`] : [])].join("、");
+    branchPlain.set(key, [`用到了没有登记的卡：${list}${named.length > 3 ? "等" : ""}`]);
+  }
+  return { problems, branchProblems, plain: [...new Set(plain)], branchPlain };
 }
 
 function compactDecision(d) {
@@ -363,7 +395,23 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
     }
     record.conclusion = result;
   };
+  // Names of the cards the planner was offered besides the question's own (tool cards, related cards). The
+  // record keeps the ones its plan uses, so a check point for a card the engine never listed still has a name.
+  let offeredNames = new Map();
+  const nameUsedCards = () => {
+    const used = new Set();
+    for (const sq of record.subQuestions || []) {
+      for (const b of sq.branches || []) {
+        for (const code of collectCodes(b.scenario, b.actions)) used.add(code);
+        for (const card of b.resultCards || []) used.add(card.card);
+        for (const probe of b.selectProbes || []) for (const item of probe.candidates || []) used.add(item.card);
+      }
+    }
+    const names = [...used].filter((code) => offeredNames.has(code)).map((code) => [code, offeredNames.get(code)]);
+    if (names.length) record.cardNames = Object.fromEntries(names);
+  };
   const finish = async () => {
+    nameUsedCards();
     record.summary = aggregateQuestion(record);
     if (conclusion) await addConclusion();
     record.rendered = renderQuestion(record, record.summary);
@@ -454,6 +502,9 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
     ...(twins[i] !== null ? { twinOf: mapped[i] } : {}) }));
   const relatedCards = relatedResponse.related;
   record.relatedRefs = relatedCards.map((e) => ({ ref: e.ref, kind: e.kind, total: e.total ?? e.cards.length, shown: e.cards.length }));
+  offeredNames = new Map([...toolCards, ...relatedCards.flatMap((e) => e.cards)]
+    .filter((card) => Number.isSafeInteger(card?.code) && typeof card.name === "string" && card.name)
+    .map((card) => [card.code, card.name]));
   const allowed = [...codes, ...FILLER_CARDS.map((c) => c.code), ...TOOL_CARD_CODES,
     ...relatedCards.flatMap((e) => e.cards.map((c) => c.code))];
   const contextOptions = { question, cards, relatedCards, toolCards, includeOfficialQa, maxInput: planner.maxInput };
@@ -509,7 +560,8 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
         return { id: b.id, assumption: b.assumption || null,
           observe: b.observe || null, resultCards: normalizeResultCards(b.result_cards), ...expandPlanDefaults(b.scenario, b.actions),
           ...(selectProbes ? { selectProbes } : {}),
-          planProblems: check.branchProblems.get(`${sq.id}/${b.id}`) || null };
+          planProblems: check.branchProblems.get(`${sq.id}/${b.id}`) || null,
+          ...(check.branchPlain.get(`${sq.id}/${b.id}`) ? { planProblemsPlain: check.branchPlain.get(`${sq.id}/${b.id}`) } : {}) };
       }) }));
     return check;
   };
@@ -536,8 +588,9 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
     record.planFailures.push(unparsed("plan", r1));
   }
   if (plan) {
-    planLevelProblems = (await adoptPlan(plan)).problems;
-    if (planLevelProblems.length) record.planFailures.push({ call: "plan", kind: "check", problems: planLevelProblems });
+    const firstCheck = await adoptPlan(plan);
+    planLevelProblems = firstCheck.problems;
+    if (planLevelProblems.length) record.planFailures.push({ call: "plan", kind: "check", problems: planLevelProblems, plain: firstCheck.plain });
     if (!planLevelProblems.length && plan.applicability === "applicable") await runBranches();
   }
   if (plan?.applicability === "not_applicable" && !planLevelProblems.length) {
@@ -569,7 +622,7 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
     const check = await adoptPlan(fix);
     if (check.problems.length) {
       record.planFailure = "invalid_input"; record.repairProblems = check.problems; record.plan = null;
-      record.planFailures.push({ call: "repair", kind: "check", problems: check.problems });
+      record.planFailures.push({ call: "repair", kind: "check", problems: check.problems, plain: check.plain });
     }
     else if (fix.applicability === "applicable") await runBranches();
     else await verifyArchetype(fix);
@@ -598,11 +651,13 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
       if (!b || branchOutcome(b).ok) continue;
       const selectProbes = normalizeSelectProbes(fb.select_probes);
       if (b.selectProbes && !selectProbes) delete b.selectProbes;
+      delete b.planProblemsPlain;
       Object.assign(b, { ...expandPlanDefaults(fb.scenario, fb.actions), observe: fb.observe || b.observe,
         resultCards: fb.result_cards !== undefined ? normalizeResultCards(fb.result_cards) : b.resultCards,
         ...(selectProbes ? { selectProbes } : {}),
         assumption: fb.assumption ?? b.assumption, repaired: true, firstEngine: b.engine ? summarizeEngine(b.engine) : null,
-        firstPlanProblems: b.planProblems, planProblems: extraCheck.branchProblems.get(`${sq.id}/${b.id}`) || null });
+        firstPlanProblems: b.planProblems, planProblems: extraCheck.branchProblems.get(`${sq.id}/${b.id}`) || null,
+        ...(extraCheck.branchPlain.get(`${sq.id}/${b.id}`) ? { planProblemsPlain: extraCheck.branchPlain.get(`${sq.id}/${b.id}`) } : {}) });
       fixed.add(`${sq.id}/${b.id}`);
     }
   }
