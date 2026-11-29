@@ -105,61 +105,93 @@ test("public answer latency reports no samples without inventing an average", as
   });
 });
 
-test("public answer latency starts a fresh rolling window for each deployment", async () => {
-  const commands = [];
+test("public answer latency keeps one rolling window across deployments of an environment", async () => {
+  const keys = [];
   const env = {
     ...redisEnv,
+    VERCEL_ENV: "production",
     VERCEL_DEPLOYMENT_ID: "dpl_release_A1",
     VERCEL_GIT_COMMIT_SHA: "a".repeat(40),
-    PUBLIC_ANSWER_LATENCY_RELEASE_ID: "fixed-release",
+    VERCEL_URL: "ocg-ruling-assistant-a1.vercel.app",
   };
   const fetchImpl = async (_url, options) => {
     const command = JSON.parse(options.body);
-    commands.push(command);
-    return jsonResponse([]);
+    keys.push(command[0] === "EVAL" ? command[3] : command[1]);
+    return jsonResponse([`${nowMs}:42000`]);
   };
 
-  await readPublicAnswerLatency({
-    profileId: "relay-gpt-5.6-sol-low",
-    env,
-    fetchImpl,
-    now,
+  // A daily data sync is a new deployment and a new commit; the window stays.
+  await recordPublicAnswerLatency({
+    profileId: "relay-gpt-5.6-sol-low", durationMs: 42_000, env, fetchImpl, now,
   });
-  await readPublicAnswerLatency({
+  const afterSync = await readPublicAnswerLatency({
     profileId: "relay-gpt-5.6-sol-low",
-    env: { ...env, VERCEL_DEPLOYMENT_ID: "dpl_release_B2" },
-    fetchImpl,
-    now,
-  });
-
-  assert.equal(commands[0][1], "rag-public-answer-latency:v1:dpl_release_A1:relay-gpt-5.6-sol-low");
-  assert.equal(commands[1][1], "rag-public-answer-latency:v1:dpl_release_B2:relay-gpt-5.6-sol-low");
-});
-
-test("public answer latency falls back to the Git commit when deployment id is unavailable", async () => {
-  let command;
-  await readPublicAnswerLatency({
-    profileId: "relay-gpt-5.6-sol-low",
-    env: { ...redisEnv, VERCEL_GIT_COMMIT_SHA: "B".repeat(40) },
-    fetchImpl: async (_url, options) => {
-      command = JSON.parse(options.body);
-      return jsonResponse([]);
+    env: {
+      ...env,
+      VERCEL_DEPLOYMENT_ID: "dpl_release_B2",
+      VERCEL_GIT_COMMIT_SHA: "b".repeat(40),
+      VERCEL_URL: "ocg-ruling-assistant-b2.vercel.app",
     },
+    fetchImpl,
     now,
   });
 
-  assert.equal(
-    command[1],
-    `rag-public-answer-latency:v1:${"B".repeat(40)}:relay-gpt-5.6-sol-low`,
-  );
+  assert.deepEqual(keys, [
+    "rag-public-answer-latency:v1:production:relay-gpt-5.6-sol-low",
+    "rag-public-answer-latency:v1:production:relay-gpt-5.6-sol-low",
+  ]);
+  assert.equal(afterSync.status, "available");
+  assert.equal(afterSync.sampleCount, 1);
 });
 
-test("public answer latency keeps the legacy key when no release identity is available", async () => {
+test("public answer latency keeps preview samples out of the production window", async () => {
+  const keys = [];
+  const fetchImpl = async (_url, options) => {
+    keys.push(JSON.parse(options.body)[1]);
+    return jsonResponse([]);
+  };
+  for (const VERCEL_ENV of ["production", "preview"]) {
+    await readPublicAnswerLatency({
+      profileId: "relay-gpt-5.6-sol-low",
+      env: { ...redisEnv, VERCEL_ENV, VERCEL_DEPLOYMENT_ID: "dpl_same" },
+      fetchImpl,
+      now,
+    });
+  }
+
+  assert.deepEqual(keys, [
+    "rag-public-answer-latency:v1:production:relay-gpt-5.6-sol-low",
+    "rag-public-answer-latency:v1:preview:relay-gpt-5.6-sol-low",
+  ]);
+});
+
+test("public answer latency starts a fresh window only for an explicit release id", async () => {
+  const keys = [];
+  const fetchImpl = async (_url, options) => {
+    keys.push(JSON.parse(options.body)[1]);
+    return jsonResponse([]);
+  };
+  const read = (env) => readPublicAnswerLatency({
+    profileId: "relay-gpt-5.6-sol-low", env: { ...redisEnv, ...env }, fetchImpl, now,
+  });
+  await read({ VERCEL_ENV: "production", PUBLIC_ANSWER_LATENCY_RELEASE_ID: "fixed-release" });
+  await read({ PUBLIC_ANSWER_LATENCY_RELEASE_ID: "fixed-release" });
+  await read({ VERCEL_ENV: "production", PUBLIC_ANSWER_LATENCY_RELEASE_ID: "not a valid id" });
+
+  assert.deepEqual(keys, [
+    "rag-public-answer-latency:v1:production:fixed-release:relay-gpt-5.6-sol-low",
+    "rag-public-answer-latency:v1:fixed-release:relay-gpt-5.6-sol-low",
+    "rag-public-answer-latency:v1:production:relay-gpt-5.6-sol-low",
+  ]);
+});
+
+test("public answer latency keeps the legacy key when no environment is named", async () => {
   let recordKey;
   await recordPublicAnswerLatency({
     profileId: "relay-gpt-5.6-sol-low",
     durationMs: 42_000,
-    env: redisEnv,
+    // A deployment id or commit alone no longer splits the window.
+    env: { ...redisEnv, VERCEL_DEPLOYMENT_ID: "dpl_release_A1", VERCEL_GIT_COMMIT_SHA: "B".repeat(40) },
     fetchImpl: async (_url, options) => {
       const command = JSON.parse(options.body);
       recordKey = command[3];

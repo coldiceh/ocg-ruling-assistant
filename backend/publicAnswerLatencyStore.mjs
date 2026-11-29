@@ -147,30 +147,27 @@ function latencyContext({ profileId, env }) {
   );
   const keyPrefix = String(env.PUBLIC_ANSWER_LATENCY_REDIS_KEY_PREFIX || DEFAULT_KEY_PREFIX).trim()
     || DEFAULT_KEY_PREFIX;
-  const releaseId = latencyReleaseId(env);
   return {
     ok: true,
     profileId: normalizedProfileId,
     storage: "redis",
-    key: [keyPrefix, releaseId, normalizedProfileId].filter(Boolean).join(":"),
+    key: [keyPrefix, ...latencyWindowScope(env), normalizedProfileId].join(":"),
     windowSize,
     retentionMs: retentionDays * 86400000,
     retentionSeconds: retentionDays * 86400,
   };
 }
 
-function latencyReleaseId(env = {}) {
-  const candidates = [
-    env.VERCEL_DEPLOYMENT_ID,
-    env.PUBLIC_ANSWER_LATENCY_RELEASE_ID,
-    env.VERCEL_GIT_COMMIT_SHA,
-    env.VERCEL_URL,
-  ];
-  for (const value of candidates) {
-    const id = String(value || "").trim();
-    if (/^[a-z0-9][a-z0-9._-]{0,127}$/iu.test(id)) return id;
-  }
-  return "";
+// One rolling window per environment, kept across deployments. The key used to
+// carry the Vercel deployment id; every daily data sync is a new deployment, so
+// the "last 20 successful answers" started again from nothing each day.
+// Production and preview stay apart because they can share one Redis.
+// PUBLIC_ANSWER_LATENCY_RELEASE_ID is an optional manual epoch: setting or
+// changing it starts a fresh window on purpose.
+function latencyWindowScope(env = {}) {
+  return [env.VERCEL_ENV, env.PUBLIC_ANSWER_LATENCY_RELEASE_ID]
+    .map((value) => String(value || "").trim())
+    .filter((id) => /^[a-z0-9][a-z0-9._-]{0,127}$/iu.test(id));
 }
 
 function summarizeSamples({ profileId, values, nowMs, windowSize, retentionMs }) {
