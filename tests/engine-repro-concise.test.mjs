@@ -130,8 +130,9 @@ test("对照分支: one line per assumption; differing boards are labelled the s
     { officialQaMatches: [{ id: "qa-1", title: "测试手坑能否在对方回合发动？" }] }).split("\n\n");
   assert.deepEqual(lines, [
     "【ygopro 引擎复现（实验性）】已复现",
-    // the second branch has no check point and no result card: nothing of it is listed (2026-11-29)
+    // the second branch has no check point and no result card: nothing of it is listed, and that is said
     results("假设「对方手卡有测试手坑」：对方在我方主要阶段1可以选择「发动测试手坑」"),
+    "没有得出结果的部分：无额外假设——引擎跑完了步骤，但没有记录到要看的结果。",
     "局面（假设「对方手卡有测试手坑」）：我方手卡 测试融合魔法，额外卡组 测试融合怪兽；对方场上 测试怪兽A（表侧攻击）、测试怪兽B（里侧守备），手卡 测试手坑（另有填充卡）。",
     "局面（无额外假设）：我方手卡 测试融合魔法，额外卡组 测试融合怪兽；对方场上 测试怪兽A（表侧攻击）、测试怪兽B（里侧守备）（另有填充卡）。",
     "判断模型认为官方 Q&A【测试手坑能否在对方回合发动？】与本题条件一致，以该官方 Q&A 为准；ygopro 的结果只作参考。",
@@ -1027,4 +1028,156 @@ test("a check point that names no command: the sentence says what the engine off
   // another card's options in the same window say nothing about this card
   assert.equal(line([option("activate"), { id: 5, cmd: "summon", card: MONSTER_A, name: "测试怪兽A", controller: 0, from: "hand" }]),
     "- 我方在主要阶段1可以选择「发动测试融合魔法」");
+});
+
+// ---- 2026-11-29, after the review of the first version of these changes ----
+
+test("no conclusion sentence, several sub-questions: the first line follows each of them", () => {
+  // Review case: the conclusion call returned nothing; the first sub-question recorded a life-point change, the
+  // second ("还能发动吗") had nothing to look at. The section listed the first one and still read 已复现.
+  const ran = (lp, extra = {}) => ({ id: "b1", assumption: null, scenario: { players: [{ lp: 8000 }, { lp: 8000 }] },
+    actions: { setup: [], probes: [] },
+    engine: { status: "replayed", reason_code: null, failure: null, probes: [], decisions: [], log: [],
+      state: { players: { 0: { lp }, 1: { lp: 8000 } } } }, ...extra });
+  const make = (...branches) => finished({ cards: [], plan: { applicability: "applicable", assumptions: [] },
+    subQuestions: branches.map((branch, index) => ({ id: `q${index + 1}`, quoted_span: ["基本分变成多少？", "还能发动吗？", "之后呢？"][index],
+      unrepresentable: null, branches: [branch] })) });
+  const head = (record) => sectionOf(record).split("\n\n")[0];
+
+  const reviewed = make(ran(7000), ran(8000));
+  assert.equal(reviewed.summary.status, "已复现", "every step ran: the engine-level status");
+  assert.deepEqual(sectionOf(reviewed).split("\n\n"), [
+    "【ygopro 引擎复现（实验性）】部分复现",
+    results("子问题 1「基本分变成多少？」：操作做完后，基本分 我方 8000→7000"),
+    "没有得出结果的部分：子问题 2「还能发动吗？」——引擎跑完了步骤，但没有记录到要看的结果。",
+    CONCISE_DISCLAIMER]);
+  assert.equal(engineReproShownStatus(engineReproDigest(reviewed)), "部分复现");
+  assertConcise(sectionOf(reviewed));
+
+  // every sub-question has something direct: 已复现, no such line
+  const both = make(ran(7000), ran(6000));
+  assert.equal(head(both), "【ygopro 引擎复现（实验性）】已复现");
+  assert.doesNotMatch(sectionOf(both), /没有得出结果的部分/u);
+  // none has: 未得出结果 (as before)
+  assert.equal(head(make(ran(8000), ran(8000))), "【ygopro 引擎复现（实验性）】未得出结果");
+  // two of three unanswered: both are named
+  assert.match(sectionOf(make(ran(7000), ran(8000), ran(8000))),
+    /没有得出结果的部分：子问题 2「还能发动吗？」、子问题 3「之后呢？」——引擎跑完了步骤/u);
+  // one sub-question: nothing to compare with
+  assert.equal(head(make(ran(7000))), "【ygopro 引擎复现（实验性）】已复现");
+
+  // a selection check point that saw nothing is listed with its own words, and is not a result
+  const unseen = ran(8000, { selectProbes: [{ after: 0, player: 0, candidates: [] }],
+    selectProbeResults: [{ after: 0, player: 0, status: "not_reached", decision: null, selectable: [], candidates: [] }] });
+  const withUnseen = make(ran(7000), unseen);
+  assert.equal(withUnseen.summary.status, "已复现");
+  assert.equal(head(withUnseen), "【ygopro 引擎复现（实验性）】部分复现");
+  assert.equal(sectionOf(withUnseen).split("\n\n")[1].split("\n").length, 3, "both sub-questions have a line of their own");
+  assert.doesNotMatch(sectionOf(withUnseen), /没有得出结果的部分/u, "the listed line already says why");
+
+  // with a conclusion the verdicts decide, as before
+  const concluded = make(ran(7000), ran(8000));
+  concluded.conclusion = { status: "done", used: [{ id: "o1", text: "子问题 1「基本分变成多少？」：操作做完后，基本分 我方 8000→7000" }],
+    perQuestion: [{ index: 0, verdict: "observed", sentence: "引擎里的结果是我方基本分变成 7000" },
+      { index: 1, verdict: "not_observable", sentence: "引擎记录里看不出：缺少之后能否发动的观察" }] };
+  assert.equal(head(concluded), "【ygopro 引擎复现（实验性）】部分复现");
+  assert.doesNotMatch(sectionOf(concluded), /没有得出结果的部分/u, "each sub-question has its own sentence");
+});
+
+test("the engine's effect_mismatch: the step named an effect and something else was activated", () => {
+  // ocg-sim-core (2026-11-29): a chain step with desc, answered at the yes/no activation offer, is checked against
+  // the activation the core then reports; a mismatch voids the run with failure.reason "effect_mismatch".
+  const offer = { index: 2, kind: "effect_yn", player: 0, phase: "main1", turn: 1, turn_player: 0, passable: true,
+    activation_offer: true, desc: 221, card: { card: SPELL, name: "测试融合魔法", controller: 0, from: "szone", seq: 0 }, options: [] };
+  const spec = { player: 0, decision: "chain", choose: { card: SPELL, desc: SPELL * 16 + 15 } };
+  const text = (activated) => sectionOf(finished({ cards, plan: { applicability: "applicable", assumptions: [], extra_cards: [] },
+    subQuestions: [{ id: "q1", unrepresentable: null, branches: [{ id: "b1", assumption: null, scenario: board(),
+      actions: { schema: "ocg-repro-actions/v1", setup: [{ player: 0, decision: "idle", choose: { cmd: "activate", card: SPELL } }, spec], probes: [] },
+      engine: { status: "not_reproduced", reason_code: "action_mismatch", probes: [], log: [], rendered_zh: DEBUG_REPLAY,
+        decisions: [{ decision: decision(1, "idle", 0), by: "setup", step: 0, choice: [0], log_pos: 0 },
+          { decision: offer, by: "setup", step: 1, choice: [0], log_pos: 0 }],
+        failure: { reason: "effect_mismatch", step: 1, step_spec: spec, decision: offer,
+          detail: { expected_desc: SPELL * 16 + 15, activated } } } }] }] }));
+  const head = "【ygopro 引擎复现（实验性）】未复现\n\n原因：复现到「我方发动「测试融合魔法」」这一步时走不下去了：";
+  assert.equal(text({ card: SPELL, desc: SPELL * 16 }), `${head}引擎在这里发动的是这张卡的另一个效果，不是这一步点名的那个。`);
+  assert.equal(text({ card: SPELL, desc: 0 }), `${head}引擎发动了这张卡的效果，但没有给出是哪一个效果，没法确认是不是这一步点名的那个。`);
+  assert.equal(text({ card: MONSTER_A, desc: MONSTER_A * 16 }), `${head}引擎在这里发动的是「测试怪兽A」，不是这一步点名的效果。`);
+  assert.equal(text(null), `${head}这一步点名了要发动的效果，但引擎里没有出现这次发动，没法确认。`);
+  for (const activated of [{ card: SPELL, desc: SPELL * 16 }, null]) {
+    assertConcise(text(activated));
+    assert.doesNotMatch(text(activated), /\d{6,}/u, "no effect numbers in the section");
+  }
+});
+
+test("a step that only declines one card of a window adds a record without an answer; the section is unchanged", () => {
+  // ocg-sim-core (2026-11-29): by "setup", choice "decline", and a second record of the same decision that answers it
+  const idle = decision(5, "idle", 0, [{ id: 0, cmd: "activate", card: SPELL, name: "测试融合魔法", controller: 0, from: "hand" }]);
+  const chain = decision(3, "chain", 0, [{ id: 0, cmd: "chain", card: MONSTER_A, name: "测试怪兽A", controller: 0, from: "mzone", seq: 0 },
+    { id: 1, cmd: "chain", card: MONSTER_B, name: "测试怪兽B", controller: 0, from: "mzone", seq: 1 }]);
+  const probe = { index: 0, after: 2, player: 0, decision_kind: "idle", target: { card: SPELL }, result: "present",
+    windows: [window(idle, true)], ambiguous: false };
+  const build = (withDecline) => {
+    const engine = replayed([probe], [idle]);
+    engine.decisions = [
+      ...(withDecline ? [{ decision: chain, by: "setup", step: 0, choice: "decline", declined: chain.options[1], log_pos: 0 }] : []),
+      { decision: chain, by: "setup", step: withDecline ? 1 : 0, choice: [0], log_pos: 0 },
+      { decision: idle, by: "end", choice: null, log_pos: 0 }];
+    return finished({ cards, plan: { applicability: "applicable", assumptions: [], extra_cards: [] },
+      subQuestions: [{ id: "q1", unrepresentable: null, branches: [{ id: "b1", assumption: null, scenario: board(), engine }] }] });
+  };
+  assert.equal(build(true).summary.status, "已复现");
+  assert.equal(sectionOf(build(true)), sectionOf(build(false)));
+  assert.match(sectionOf(build(true)), /我方在主要阶段1可以选择「发动测试融合魔法」/u);
+});
+
+test("a check point that named one effect and did not find it: the sentence is about that effect, not the card", () => {
+  // "没有出现「X」的发动机会" is wrong at card level when another effect of X was on offer in that very window.
+  const option = (index, text, extra = {}) => ({ id: index, cmd: "activate", card: SPELL, name: "测试融合魔法", controller: 0, from: "hand",
+    desc: SPELL * 16 + index, ...(text ? { desc_text: text } : {}), ...extra });
+  const line = (options, target, kind = "idle") => {
+    const d = decision(3, kind, 0, options);
+    const record = finished({ cards, plan: { applicability: "applicable", assumptions: [], extra_cards: [] },
+      subQuestions: [{ id: "q1", unrepresentable: null, branches: [{ id: "b1", assumption: null, scenario: board(),
+        engine: replayed([{ index: 0, after: 0, player: 0, decision_kind: kind, target, result: "absent",
+          windows: [window(d, false)], ambiguous: false }], [d]) }] }] });
+    const text = engineReproConciseText(engineReproDigest(record));
+    assertConcise(text);
+    return text.split("\n\n")[1].split("\n")[1];
+  };
+  const wanted = { card: SPELL, desc: SPELL * 16 + 1 };
+  // nothing of the card was on offer
+  assert.equal(line([], wanted), "- 我方在主要阶段1没有出现所检查的「测试融合魔法」那个效果的发动机会");
+  // another effect of the card was: named by the engine's own label
+  assert.equal(line([option(0, "融合召唤")], wanted),
+    "- 我方在主要阶段1没有出现所检查的「测试融合魔法」那个效果的发动机会（当时这张卡能发动的是别的效果：“融合召唤”）");
+  // ... or said without a label when the script gave none
+  assert.equal(line([option(0, "")], wanted), "- 我方在主要阶段1没有出现所检查的「测试融合魔法」那个效果的发动机会（当时这张卡有别的效果可以发动）");
+  // setting the card is not an effect of it; another card's effect says nothing about this card
+  assert.equal(line([{ id: 0, cmd: "sset", card: SPELL, name: "测试融合魔法", controller: 0, from: "hand" },
+    { id: 1, cmd: "activate", card: MONSTER_A, name: "测试怪兽A", controller: 0, from: "mzone", desc: MONSTER_A * 16, desc_text: "别的卡" }], wanted),
+  "- 我方在主要阶段1没有出现所检查的「测试融合魔法」那个效果的发动机会");
+  // a chain window reads the same way
+  assert.equal(line([option(0, "融合召唤", { cmd: "chain" })], wanted, "chain"),
+    "- 我方在主要阶段1没有出现所检查的「测试融合魔法」那个效果的发动机会（当时这张卡能发动的是别的效果：“融合召唤”）");
+  // a check point that named only the card: unchanged
+  assert.equal(line([], { card: SPELL }), "- 我方在主要阶段1没有出现「测试融合魔法」的发动机会");
+});
+
+test("only check points that decided nothing: listed as what was recorded, under a first line that claims no result", () => {
+  const chain = decision(5, "chain", 0, []);
+  const unreached = { status: "not_reproduced", reason_code: "action_mismatch", failure: { reason: "probe_not_reached", probes: [0] },
+    probes: [{ index: 0, after: 1, player: 1, decision_kind: "chain", target: { card: HAND_TRAP }, result: "not_reached", windows: [], ambiguous: false }],
+    decisions: [{ decision: chain, by: "pass", choice: "pass", log_pos: 0 }], log: [], state: { players: { 0: { lp: 8000 }, 1: { lp: 8000 } } },
+    rendered_zh: DEBUG_REPLAY };
+  const record = finished({ cards, plan: { applicability: "applicable", assumptions: [], extra_cards: [] },
+    subQuestions: [{ id: "q1", unrepresentable: null, branches: [
+      { id: "b1", assumption: "对方手卡有测试手坑", scenario: board(), engine: unreached },
+      { id: "b2", assumption: null, scenario: board(), engine: replayed([], []) }] }] });
+  assert.equal(record.summary.status, "部分复现");
+  const blocks = sectionOf(record).split("\n\n");
+  assert.equal(blocks[0], "【ygopro 引擎复现（实验性）】未得出结果");
+  assert.equal(blocks[1], "这个局面里引擎记录到的：\n- 假设「对方手卡有测试手坑」：要看的这段过程里对方一次也没有得到发动或连锁的机会，所以看不出「测试手坑」能否发动");
+  assert.equal(blocks[2], "没有得出结果的部分：无额外假设——引擎跑完了步骤，但没有记录到要看的结果。");
+  assert.doesNotMatch(sectionOf(record), new RegExp(CONCISE_RESULTS_LEAD, "u"));
+  assertConcise(sectionOf(record));
 });

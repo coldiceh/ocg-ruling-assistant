@@ -21,7 +21,7 @@ const FLAG_ZH = Object.freeze({
 });
 
 // Probe results the engine decided (the target was or was not offered); "not_reached" decides nothing.
-const DEFINITE_PROBE_RESULTS = new Set(["present", "present_auto", "absent"]);
+export const DEFINITE_PROBE_RESULTS = new Set(["present", "present_auto", "absent"]);
 
 // Old engines could call a replay complete while a required selection was still pending, or use a
 // CHAINING event as proof of a yes/no prompt. Do not promote those responses to completed observations.

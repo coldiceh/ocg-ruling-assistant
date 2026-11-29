@@ -32,7 +32,7 @@
 // answer and never judges whether either is right. The wording uses players' terms (phases and timings),
 // not replay / log vocabulary.
 // The engine is named (ygopro, MyCard core) so readers know which program produced the result.
-import { STATUS, branchOutcome, probeResult, reproductionFailure } from "./aggregate.mjs";
+import { DEFINITE_PROBE_RESULTS, STATUS, branchOutcome, probeResult, reproductionFailure } from "./aggregate.mjs";
 import { ATTRIBUTE_BITS, FILLER_CARDS, RACE_BITS } from "./plannerPrompt.mjs";
 
 export const CONCISE_HEADER = "【ygopro 引擎复现（实验性）】";
@@ -41,6 +41,8 @@ export const CONCISE_CONCLUSION_LEAD = "结论：";
 export const CONCISE_EVIDENCE_LEAD = "依据的引擎观察值：";
 // What the engine did record for the sub-questions the conclusion found no result for.
 export const CONCISE_RECORDED_LEAD = "这个局面里引擎记录到的：";
+// No conclusion sentence: the parts (sub-questions, assumptions) the replay ran for without anything to list.
+export const CONCISE_UNANSWERED_LEAD = "没有得出结果的部分：";
 // No conclusion sentence and nothing direct to list.
 export const CONCISE_NO_CONCLUSION = "引擎按步骤把局面跑完了，但这次没能整理出题目要的结果。";
 // The engine ran, and no sub-question got a result.
@@ -237,7 +239,24 @@ export function engineReproShownStatus(digest) {
     return answered < perQuestion.length ? STATUS.PARTIAL : status;
   }
   if (digest.conclusion?.text) return status;     // an older record's single sentence
-  return listedObservations(digest.observations).length ? status : NO_ANSWER_STATUS;
+  // No conclusion sentence: a sub-question has a result when something direct is listed for it.
+  const results = resultObservations(digest.observations);
+  if (!results.length) return NO_ANSWER_STATUS;
+  return unansweredQuestions(digest, results).length ? STATUS.PARTIAL : status;
+}
+
+// The listed observations that are a result: not an "empty" selection, not a check point that decided nothing.
+function resultObservations(observations) {
+  return listedObservations(observations).filter((item) => !item.empty && !item.undecided);
+}
+
+// Without a conclusion sentence: the sub-questions for which nothing direct is listed, by position. (An
+// observation without a sub-question index comes from an older digest; then no sub-question is singled out.)
+function unansweredQuestions(digest, results = resultObservations(digest?.observations)) {
+  const count = Array.isArray(digest?.subQuestions) ? digest.subQuestions.length : 0;
+  if (count < 2 || results.some((item) => !Number.isSafeInteger(item.question))) return [];
+  const answered = new Set(results.map((item) => item.question));
+  return [...Array(count).keys()].filter((index) => !answered.has(index));
 }
 
 /**
@@ -271,8 +290,21 @@ export function engineReproConciseText(digest, { officialQaMatches = [] } = {}) 
     listed = evidence.length > 0 || recorded.length > 0;
   } else {
     const shown = fallbackItems(observations);
-    lines.push(shown.length ? [CONCISE_RESULTS_LEAD, ...shown].join("\n") : CONCISE_NO_CONCLUSION);
+    // "运行结果" only when something listed is a result; check points that decided nothing are what was recorded
+    const lead = resultObservations(observations).length ? CONCISE_RESULTS_LEAD : CONCISE_RECORDED_LEAD;
+    lines.push(shown.length ? [lead, ...shown].join("\n") : CONCISE_NO_CONCLUSION);
     listed = shown.length > 0;
+    // The parts the replay ran for with nothing to list at all: a sub-question, or one assumption of it. (A
+    // check point that decided nothing is listed with its own reason; a part that could not be replayed is
+    // under "没能复现的部分" with its reason.)
+    if (listed) {
+      const shownFor = new Set(listedObservations(observations).map((item) => item.branch));
+      const open = [...new Map(observations.filter((item) => item.label && !shownFor.has(item.branch))
+        .map((item) => [item.branch, item.label])).values()];
+      if (open.length) {
+        lines.push(`${CONCISE_UNANSWERED_LEAD}${open.slice(0, 4).join("、")}${open.length > 4 ? "等" : ""}——引擎跑完了步骤，但没有记录到要看的结果。`);
+      }
+    }
   }
   if (listed) {
     const boards = digestBoards(digest);
@@ -531,7 +563,9 @@ function collectObservations(subQuestions) {
       // a branch whose check points were not all reached still reports what each of them saw
       if (!(branch.ok || branch.probeNotReached || branch.probeObserved)) return;
       // an "empty" item says the engine reported nothing to look at; it is listed but is not a result
-      const list = [...branch.probes.map((probe) => ({ body: probeSentence(probe), kind: "probe" })),
+      // a check point that was never reached (or cut short) is listed with its reason, but decided nothing
+      const list = [...branch.probes.map((probe) => ({ body: probeSentence(probe), kind: "probe",
+        ...(DEFINITE_PROBE_RESULTS.has(probe.result) ? {} : { undecided: true }) })),
         ...(branch.selectProbes || []).map((probe) => ({ body: selectSentence(probe), kind: "select", empty: probe.status !== "observed" })),
         ...(branch.end ? endObservationItems(branch.end) : [])];
       if (!list.length) list.push({ body: "引擎做完了计划里的操作，没有返回之后的局面", kind: "none", empty: true });
@@ -1062,8 +1096,14 @@ function failureDigest(engine, names, setup = []) {
   const listsCard = (d) => Number(d?.card?.card) === stepCard
     || (Array.isArray(d?.options) ? d.options : []).some((option) => Number(option?.card) === stepCard);
   const options = Array.isArray(decision?.options) ? decision.options : [];
+  // effect_mismatch (ocg-sim-core, 2026-11-29): the step named an effect, the engine's activation offer names
+  // only the card, and the activation that followed was not that effect (or never came)
+  const activated = failure.detail && typeof failure.detail === "object" ? failure.detail.activated : undefined;
   return {
     reason: typeof failure.reason === "string" ? failure.reason : null,
+    ...(failure.reason === "effect_mismatch" ? { activated: activated && typeof activated === "object"
+      ? { sameCard: Number(activated.card) === Number(spec.choose?.card), described: Boolean(activated.desc),
+        name: names.get(Number(activated.card)) || null } : null } : {}),
     stepNumber: failure.step + 1,
     step: stepText(spec, names),
     waitsForWindow,
@@ -1159,7 +1199,13 @@ function failureText(failure) {
   if (failure.reason === "not_unique") detail = "引擎里有不止一个选项都符合这一步，没法确定是哪一个";
   else if (failure.reason === "setup_not_consumed") detail = "对局在这一步之前就结束了";
   else if (failure.reason === "engine_rejected_response") detail = "引擎不接受这个选择（例如选的卡不符合条件或张数不对）";
-  else if (failure.waitsForWindow) {
+  else if (failure.reason === "effect_mismatch") {
+    const got = failure.activated;
+    if (!got) detail = "这一步点名了要发动的效果，但引擎里没有出现这次发动，没法确认";
+    else if (!got.sameCard) detail = `引擎在这里发动的是${got.name ? `「${got.name}」` : "另一张卡"}，不是这一步点名的效果`;
+    else if (!got.described) detail = "引擎发动了这张卡的效果，但没有给出是哪一个效果，没法确认是不是这一步点名的那个";
+    else detail = "引擎在这里发动的是这张卡的另一个效果，不是这一步点名的那个";
+  } else if (failure.waitsForWindow) {
     const side = SIDE[failure.stepPlayer] || "";
     const asked = failure.stepKind === "effect_yn";
     if (failure.passedListedCard) detail = "这张卡在之后的发动机会里出现过，但这一步写的时机、区域或效果没有对上";
@@ -1199,7 +1245,27 @@ function probeDigest(probe, names, turnPlayers) {
     prompts: [...new Set(hits.map(({ window }) => promptText(window)).filter(Boolean))],
     effects: offeredEffects(probe?.target, hits),
     offered: offeredCommands(probe?.target, hits),
+    // the check point named one effect of the card (target.desc), and the activations of that card the engine
+    // offered in the windows it looked at that are not it
+    effectNamed: Number.isSafeInteger(probe?.target?.desc) && probe.target.desc > 0,
+    otherEffects: otherActivations(probe?.target, items),
   };
+}
+
+// Activations of the target card in these windows other than the effect the check point named: null when
+// there is none, otherwise the engine's own labels of them (possibly none has a label). "No chance to activate
+// X" would be wrong at card level when another effect of X was on offer.
+function otherActivations(target, items) {
+  if (!(Number.isSafeInteger(target?.desc) && target.desc > 0)) return null;
+  const labels = [];
+  let any = false;
+  for (const { option } of targetOptions(target, items)) {
+    if ((option.cmd !== "activate" && option.cmd !== "chain") || !option.desc || option.desc === target.desc) continue;
+    any = true;
+    const label = typeof option.desc_text === "string" ? option.desc_text.replace(/\s+/gu, " ").trim() : "";
+    if (label && !labels.includes(label)) labels.push(label);
+  }
+  return any ? labels : null;
 }
 
 // The options of the windows that listed the target which are about the target card itself (same card, and
@@ -1342,6 +1408,14 @@ function probeSentence(probe) {
     case "absent":
       if (yesNo && probe.interval?.completed) return `从观察开始到本次连锁处理完，${who}没有出现所检查的「${name}」询问`;
       if (yesNo) return `${who}${at}没有出现与「${name}」有关的询问`;
+      if (activation && probe.effectNamed) {
+        // one effect was asked about: say so, and what else of the card was on offer
+        const others = probe.otherEffects;
+        const tail = !others ? "" : others.length
+          ? `（当时这张卡能发动的是别的效果：${others.slice(0, 3).map((text) => `“${text}”`).join("、")}${others.length > 3 ? "等" : ""}）`
+          : "（当时这张卡有别的效果可以发动）";
+        return `${who}${at}没有出现所检查的「${name}」那个效果的发动机会${tail}`;
+      }
       return activation ? `${who}${at}没有出现「${name}」的发动机会` : `${who}${at}没有出现「${action}」的选项`;
     case "not_reached": {
       // No decision of that kind for that player in the interval (the core asks nothing when nothing can be
