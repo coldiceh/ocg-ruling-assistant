@@ -17,6 +17,9 @@ export const REASON_ZH = Object.freeze({
 const FLAG_ZH = Object.freeze({
   with_assumptions: "含补充假设", branched: "分支", random_dependent: "依赖随机结果", what_not_why: "问“为什么”",
   archetype_unverified: "字段名未核实",
+  // 2026-11-30: the question named no card and the planner chose the cards; a name the main answer could not
+  // place was given to the planner
+  self_chosen_cards: "卡由复现器自选", unplaced_names: "含没认出的卡名",
   context_trimmed: "上下文已裁剪",
 });
 
@@ -82,6 +85,8 @@ export function aggregateQuestion(record) {
   // planFailure: the planner's rounds gave no valid plan (an unparsable repair leaves the invalid first plan in place)
   if (!plan || record.planFailure) return { status: STATUS.FAIL, reasonCodes: [record.planFailure || "invalid_input"], flags: contextFlags };
   const flags = new Set(contextFlags);
+  if (record.cardless === true) flags.add("self_chosen_cards");
+  if (record.unresolvedNames?.length) flags.add("unplaced_names");
   if (plan.what_not_why === true) flags.add("what_not_why");
   if (plan.applicability === "not_applicable") {
     if (plan.reason_code === "archetype_level" && record.archetypeVerified === false) flags.add("archetype_unverified");
@@ -123,7 +128,7 @@ export function renderQuestion(record, summary) {
     if (!context.trimmed) continue;
     const removed = context.removed.map((item) => item.kind === "related_cards"
       ? `按「」取出的相关卡：${item.refs.map((ref) => `「${ref.ref}」[${ref.cards.map((c) => `${c.name}(${c.code})`).join("、")}]`).join("；")}`
-      : `固定工具卡：${item.cards.map((c) => `${c.name}(${c.code})`).join("、")}`).join("；");
+      : `${item.kind === "tool_cards" ? "固定工具卡" : "机制示例卡"}：${item.cards.map((c) => `${c.name}(${c.code})`).join("、")}`).join("；");
     lines.push(`上下文已裁剪（${context.stage === "repair" ? "修复" : "规划"}）：去掉${removed}。`,
       `输入估算：${context.initialTokensEstimate} → ${context.inputTokensEstimate}，目标 ${context.maxInputTokens}；题目及点名卡文保留。`);
     if (context.overLimitAfterTrim) lines.push("保留内容仍超过输入估算目标，继续规划。");

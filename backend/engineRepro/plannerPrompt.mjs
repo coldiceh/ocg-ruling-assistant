@@ -24,7 +24,27 @@ export const FILLER_CARDS = Object.freeze([
 export const TOOL_CARD_CODES = Object.freeze([83764718, 81439173, 5318639, 8267140, 53129443, 12580477, 94192409,
   14087893, 41420027, 4206964, 72892473]);
 
-const REASON_CODES = ["pure_rule", "archetype_level", "tournament_policy", "ruleset_version"];
+// Example cards for questions that name no card (rules, mechanisms, a whole class of cards): simple, well-known
+// cards that each show one thing, so the planner can build a concrete board itself. Fixed list for every such
+// question; engine text is attached at run time. Every card is in the stable pool with a script
+// (tests/engine-repro-mechanism.test.mjs checks the list against the engine build it runs on).
+export const MECHANISM_CARD_CODES = Object.freeze([
+  // trigger effects: mandatory, optional "时", optional "场合"; flip; battle
+  78010363, 26202165, 40044918, 52624755, 26185991, 32176662, 27877771, 97017120, 54652250, 7572887,
+  // summoning from the hand without an activation; protection
+  70095154, 28859794, 41589166,
+  // hand effects and quick effects
+  14558127, 97268402, 23434538, 59438930, 37742478,
+  // counter traps, normal traps, continuous traps
+  84749824, 40605147, 77538567, 49010598, 29401950, 53582587, 44095762, 10045474, 97077563, 82732705, 30241314,
+  // quick-play and normal spells
+  25789292, 55713623, 70046172, 98045062, 73915051, 55144522, 32807846, 4031928, 24094653,
+  // extra deck monsters without (or almost without) effects, a tuner without effects
+  10817524, 97204936, 71594310, 77637979, 487395]);
+
+// What the planner may answer with not_applicable. Plans stored before 2026-11-30 also carry
+// "archetype_level" and the old, wider "pure_rule"; aggregate.mjs and concise.mjs still render those.
+export const REASON_CODES = Object.freeze(["pure_rule", "tournament_policy", "ruleset_version"]);
 
 // Declaration values (ocg-sim-core ocgrepro/service.py ATTRIBUTE / RACE; the core's bit flags).
 export const ATTRIBUTE_BITS = Object.freeze([["地", 0x1], ["水", 0x2], ["炎", 0x4], ["风", 0x8], ["光", 0x10], ["暗", 0x20], ["神", 0x40]]);
@@ -40,38 +60,50 @@ export const PLANNER_INSTRUCTIONS = [
   "## 输出",
   "只输出一个单行紧凑 JSON 对象（不缩进、不换行），不要 markdown、不要解释。输出越短越好：省略可省略的字段，说明性文字只写必要的。结构如下（null 指 JSON 的 null，不要写成字符串 \"null\"）：",
   JSON.stringify({
-    applicability: "applicable", reason_code: null, archetype_name: null, quoted_span: "…", what_not_why: false,
-    assumptions: [], extra_cards: [],
+    applicability: "applicable", reason_code: null, quoted_span: "…", what_not_why: false,
+    assumptions: [],
     sub_questions: [{ id: "q1", quoted_span: "…", unrepresentable: null,
-      branches: [{ id: "b1", assumption: null, scenario: {}, actions: {}, observe: "…", result_cards: [], select_probes: [] }] }],
+      branches: [{ id: "b1", assumption: null, scenario: {}, actions: {}, observe: "…", result_cards: [], result_lp: false, select_probes: [] }] }],
   }),
   "字段说明：",
   "- applicability：\"applicable\" 或 \"not_applicable\"。",
-  "- reason_code：not_applicable 时填 " + REASON_CODES.join(" / ") + "；applicable 时为 null。archetype_name：仅 archetype_level 时填字段名，否则 null。",
+  "- reason_code：not_applicable 时填 " + REASON_CODES.join(" / ") + "；applicable 时为 null。",
   "- quoted_span：逐字摘录题面中支撑你判断的最短原话（不超过 40 字，不要整段照抄卡文）。what_not_why：题目问“为什么”时 true。",
-  "- assumptions：题面没说、你为搭局面补充的、会影响结果的设定（对所有分支都成立的），字符串数组，每条不超过 40 字；卡组里垫底的填充卡这类不影响结果的布置不用写，但充当素材、对象、对照候选等角色的卡要写（见“对照候选与无关角色”）。",
-  "- extra_cards：用到“题目中的卡”和“填充卡”以外的卡时，列出 {\"code\":卡号,\"name\":引擎卡库正式名}；没有则为空数组。",
-  "- sub_questions[].quoted_span：该子问题在题面中的最短原话（不超过 40 字）。unrepresentable：能搭出局面时为 null；搭不出时用一句给玩家看的话写明缺的是哪个前置条件、复现器为什么补不上（不超过 60 字，会原样显示给用户，例如“题目没说是哪张卡让你抽牌，复现器不会自己补卡”），此时 branches 为空数组。",
+  "- assumptions：题面没说、你为搭局面补充的、会影响结果的设定（对所有分支都成立的），字符串数组，每条不超过 40 字；卡组里垫底的填充卡这类不影响结果的布置不用写，但充当素材、对象、对照候选等角色的卡要写（见“对照候选与无关角色”）；题目没有点名卡时你选的每张卡充当什么也要写（见“题目没有点名卡时”）。",
+  "- sub_questions[].quoted_span：该子问题在题面中的最短原话（不超过 40 字）。unrepresentable：能搭出局面时为 null；搭不出时用一句给玩家看的话写明缺的是哪个前置条件、复现器为什么补不上（不超过 60 字，会原样显示给用户，例如“题目里的‘兔子’没认出是哪张卡”），此时 branches 为空数组。题目没说用哪张卡不是搭不出的理由：由你选卡补上，写进 assumptions。",
   "- branches[].assumption：该分支独有的假设（不超过 40 字），没有则为 null。observe：这个分支要看引擎结果里的什么（不超过 30 字，会显示给用户，用玩家的说法）。",
   "- branches[].result_cards：题目问处理结果（会怎样、攻击力或属性等变成什么、效果是否还被无效、卡去了哪里）时，列出答案要看的卡，最多 3 张：[{\"card\":卡号,\"controller\":0或1}]。短说明报告这些卡在操作做完那一刻的完整状态：在哪、表示形式、属性、种族、等级、攻守、效果是否被无效、指示物、素材、装备关系。问能不能发动 / 能不能选时用 probes，result_cards 写空数组或省略。",
+  "- branches[].result_lp：题目问的是基本分（受到多少伤害、回复多少、会不会受到伤害）时写 true，短说明报告操作做完时双方的基本分（没有变化也会写明）；其他题目省略。",
+  "- 每个分支至少要有一个观察点：actions.probes、select_probes、result_cards、result_lp 四者至少写一项，而且要对着题目问的那件事（问能不能就探测那个动作，问结果就列出答案要看的卡）。一个观察点都没有的分支算计划有误。",
   "- branches[].select_probes：题目问“能不能选到 X / 检测不检测某条件 / 选择范围是否受限”时用（见“对照候选与无关角色”），最多 3 个：[{\"after\":k,\"player\":0或1,\"candidates\":[{\"card\":卡号,\"from\":区域,\"controller\":可选0或1,\"side\":\"meets或fails\"}]}]。after 与 probes 同样计数：回答这次选卡的是 setup 第 after+1 步，它必须是 select_card / select_unselect / select_sum / select_tribute；player 是选卡的一方。系统从引擎对这次选卡的记录里读出全部可选的卡，再看每张候选在不在其中；不要写进 actions.probes（引擎的探测不认选卡）。candidates 是你放进局面的对照候选（1–8 张）：from 是它所在的区域，controller 默认是选卡的一方，side 是它按题目里的条件属于哪一侧（meets 满足、fails 不满足；这是对候选的说明，不是预测结果）。其他题目省略这个字段。",
   "",
   "## 适用性（由你判断）",
-  "引擎只对具体实例有意义：确定的卡、确定的局面和操作，问“会发生什么 / 能不能”。下列题型判 not_applicable（sub_questions 为空数组）：",
-  "- pure_rule：只问一条规则或术语，不针对具体卡的具体局面。",
-  "- archetype_level：问一整个字段的卡（例如“斩机怪兽”），而不是具体某张卡；archetype_name 填字段名。不要挑一张卡代表整个字段。",
+  "默认都要复现（applicable）：引擎需要具体的卡、具体的局面和操作，题目没给全的由你补上。题目点名了卡，就用那些卡搭题目说的局面。题目没有点名具体的卡——问的是一条规则或一个机制（连锁怎么排、谁先发动、错过时点、伤害步骤里能做什么、发动无效和效果无效的区别、取不取对象等），或者问一整类、一整个字段的卡——同样要复现：由你选卡，搭一个能把这件事演示出来的具体局面（见“题目没有点名卡时”）。",
+  "只有下列题型判 not_applicable（sub_questions 为空数组）：",
+  "- pure_rule：题目里没有任何能在对局里做出来的动作，也没有能观察的结果——只问名词、术语的含义或规则条文本身怎么写（例如“什么是速攻魔法”），或者问的事与对局里的处理无关（发售信息、卡组构筑建议）。只要问的是某种情况下“会怎样 / 能不能 / 谁先 / 怎么处理”，就不属于这一类。",
   "- tournament_policy：比赛规程、裁判处理、判罚。",
   "- ruleset_version：题面明确提到 TCG、历史时点、旧卡文或禁限表时才用。用英文或日文提问不等于问 TCG。",
   "涉及具体卡、但前置状态搭不出来（本回合已通常召唤、本回合刚盖放、已用过每回合一次、连锁进行中、“之前曾经……”）不是 not_applicable：判 applicable。伤害步骤里的各个时点可以用攻击后的窗口加 at 走到（见下文），不算搭不出来。",
   "宣言卡名、数字、属性、种族都有对应的步骤（announce_*，见下文），需要宣言不是搭不出局面的理由。",
-  "题目结论依赖的前置条件（例如“刚盖放”“本回合已召唤”“某效果已发动并处理完”“处于某个连锁或时点”）要用 setup 动作打出来；与结论无关的来历（怪兽怎么上的场、卡是哪个回合盖的）可以直接预置，并写进 assumptions。缺少辅助卡时先从“相关卡”“通用工具卡”里找，再考虑 extra_cards。确实无法打出时才在该子问题 unrepresentable 用一句话写明缺的是哪个前置条件、branches 为空。不得用会改变结论的近似局面冒充。",
+  "题目结论依赖的前置条件（例如“刚盖放”“本回合已召唤”“某效果已发动并处理完”“处于某个连锁或时点”）要用 setup 动作打出来；与结论无关的来历（怪兽怎么上的场、卡是哪个回合盖的）可以直接预置，并写进 assumptions。缺少辅助卡时先从“相关卡”“通用工具卡”“机制示例卡”里找，再按“卡号”一节用卡名引用其他卡。确实无法打出时才在该子问题 unrepresentable 用一句话写明缺的是哪个前置条件、branches 为空。不得用会改变结论的近似局面冒充。",
   "一题多问：拆成多个 sub_questions，各自搭局面。某个假设会改变结论时，最多 2 个分支（同一子问题下），各分支写清 assumption；不要选优或合并。",
   "",
+  "## 题目没有点名卡时（规则题、机制题、问一类卡的题）",
+  "由你选卡搭局面。先用“机制示例卡”“通用工具卡”（都附了引擎卡文，照卡文写步骤）和填充卡；这些不够时，按“卡号”一节用卡名引用其他卡。",
+  "- 题目描述的每个要素（例如“必发的诱发效果”“‘时’的任意诱发效果”“对方的反击陷阱”“不取对象的破坏”）各用一张符合的卡充当。选效果简单、只体现这一个要素的卡，不要选带其他效果、会干扰结果的卡。",
+  "- 题目问一整类或一整个字段的卡时，从这一类里选一张有代表性的卡来演示。",
+  "- 选了哪张卡、充当题目里的什么，在 assumptions 里逐张写明（每条不超过 40 字，例如“用「代打蝗虫」充当‘时’的任意诱发效果”）。这些会显示给用户，让用户知道结果是用哪些卡演示出来的。",
+  "- 同一条规则在不同情况下结果不同、而题目没限定是哪种情况时，用最多 2 个分支各演示一种，各分支写清 assumption。",
+  "- 观察点照常要写：问“能不能 / 会不会”用 probes，问选择范围用 select_probes，问处理后的结果用 result_cards 或 result_lp。",
+  "",
   "## 卡号",
-  "只能使用：①“题目中的卡”；②“填充卡”；③“相关卡”（从题目卡的卡文里按「」名称机械取出的卡与字段成员）；④“通用工具卡”；⑤你在 extra_cards 里写明卡号和引擎卡库正式名的其他卡（会被逐字核对，写错算失败）。题面没有点名、只需要“一只怪兽”时用填充卡，并写进 assumptions。",
+  "只能使用：①“题目中的卡”；②“填充卡”；③“相关卡”（从题目卡的卡文里按「」名称机械取出的卡与字段成员）；④“通用工具卡”和“机制示例卡”；⑤其他卡，用卡名引用：在要写卡号的位置直接写卡名字符串（例如 \"hand\":[\"神之宣告\"]、\"card\":\"神之宣告\"），程序按卡名到卡库里查出卡号再执行。卡名写你确信的正式名（中文、日文、英文的正式卡名都可以；不要写俗称、简称）。查不到或对应不止一张卡算计划有误，会退回修改。用卡名引用的卡没有附卡文，步骤只能凭你对它效果的了解来写，也不要给它写 desc，所以有附了卡文的卡能用时优先用它们。",
+  "题面没有点名、只需要“一只怪兽”时用填充卡，并写进 assumptions。",
+  "“没能确认身份的名称”（有时提供）是题面里出现、但程序没能对上卡库的叫法（俗称、简称、错字）。你能确定它指哪张卡时，用卡名引用那张卡的正式名，并在 assumptions 写明“把题面的「X」当作「Y」”；不能确定时不要猜：需要这张卡的子问题写 unrepresentable（写明没认出是哪张卡），其余子问题照常复现。",
   "",
   "## 对照候选与无关角色",
-  "题目问“能不能选到 X”“检测不检测某条件（等级、属性、种族、攻守、种类等）”“选择范围是否受限”时：在要选的区域（卡组、墓地、额外卡组等）同时放入条件两侧的候选——至少一张满足条件、一张不满足（例如等级在上限以内和超出上限的调整各一张）。setup 照常写完那次选卡（选一张会出现在可选列表里的，例如满足条件的那张），并在这一分支写 select_probes 记录那次选卡。候选卡由你自选（填充卡、相关卡、通用工具卡或 extra_cards），并在 assumptions 里逐张写明：哪张卡、放在哪里、为什么代表满足 / 不满足的一侧（每条不超过 40 字）。",
+  "题目问“能不能选到 X”“检测不检测某条件（等级、属性、种族、攻守、种类等）”“选择范围是否受限”时：在要选的区域（卡组、墓地、额外卡组等）同时放入条件两侧的候选——至少一张满足条件、一张不满足（例如等级在上限以内和超出上限的调整各一张）。setup 照常写完那次选卡（选一张会出现在可选列表里的，例如满足条件的那张），并在这一分支写 select_probes 记录那次选卡。候选卡由你自选（填充卡、相关卡、通用工具卡、机制示例卡或用卡名引用的卡），并在 assumptions 里逐张写明：哪张卡、放在哪里、为什么代表满足 / 不满足的一侧（每条不超过 40 字）。",
+  "题目问“能不能连锁 / 能不能在某个时点响应”时：探测的结果句会写明那次发动机会出现在连锁处理前还是连锁处理完之后。同一方再放一张确定能在那个时点发动的卡并一起探测，作为对照（它出现而被问的卡没出现，就说明被问的卡在那个时点不能发动）；对照卡写进 assumptions。",
   "题目里点名的卡只充当题目给它的角色（题目说是对方发动的卡，就只给对方）。题目没指定的素材、解放或舍弃用的卡、被选的对象、凑数的怪兽等无关角色，用填充卡、通用工具卡或与题目无关的卡，不要拿题目里出现的卡顶替；为此选了哪张卡、充当什么，写进 assumptions。",
   "",
   "## scenario（局面）",
@@ -111,7 +143,7 @@ export const PLANNER_INSTRUCTIONS = [
   "- 攻击：idle to_bp → battle attack → select_card(攻击对象；直接攻击时没有这一步)。",
   "- 特殊召唤到场上（效果处理时）：通常会有 select_place；卡文没有指定表示形式时（例如陷阱卡发动后变成效果怪兽特殊召唤），select_place 之后还有 select_position。",
   "- 两个以上必发效果同时触发时要选处理顺序（chain 窗口里依次选）。",
-  "- 任意发动的诱发效果（“……的场合才能发动”）只有它一个触发、且当时没有连锁时，引擎用 effect_yn 询问是否发动：步骤写 {\"decision\":\"effect_yn\",\"choose\":{\"answer\":true}}，紧接着写它发动时要选的对象。写成 chain 步骤对不上这个询问，询问会被自动放弃（不发动）。",
+  "- 任意发动的诱发效果（“……的场合才能发动”）只有它一个触发、且当时没有连锁时，引擎用 effect_yn 询问是否发动：步骤写 {\"decision\":\"effect_yn\",\"choose\":{\"answer\":true}}，紧接着写它发动时要选的对象。这种询问不要写成没有卡号的 chain 步骤：那样对不上这个询问，询问会被自动放弃（不发动）。",
   "- 发动时宣言卡名的魔法（如抹杀之指名者）：idle activate → select_place(自己 szone 空位) → announce_card → 双方连锁窗口 → 处理时的选择（如 select_card 选卡组里宣言的那张）。",
   "- 战斗时点（at）：战斗步骤和伤害步骤里的窗口依次是 attack_declaration（攻击宣言时：攻击宣言之后、进入伤害步骤之前的窗口，攻击宣言时才能发动的卡就在这里）、damage_step_start（伤害步骤开始时）、before_damage_calc（伤害计算前）、damage_calc（伤害计算时）、after_damage_calc（伤害计算后）、damage_step_end（伤害步骤结束时）。同一张卡在几个时点都能发动时（如欧尼斯特在伤害步骤开始时和伤害计算前都能发动），步骤写 \"at\" 指定时点，其他时点的发动机会自动放弃；不写 at 就在第一个出现它的窗口匹配。探测也可以写 at，只看该时点的窗口。",
   "probes（探测，题目问“能不能发动/选择”时用）：{\"after\":k,\"player\":0或1,\"decision_kind\":\"idle|battle|chain|effect_yn|yesno\",\"target\":{\"card\":卡号,\"cmd\":\"可选\",\"desc\":可选},\"at\":\"可选：战斗时点\"}。默认观察第 k 步之后到第 k+1 步之前，k=setup长度时到停止。问一个效果（包括诱发效果）能不能发动时，decision_kind 用 chain，它也记录核心的发动询问。问某个是/否询问本身才用 effect_yn / yesno，按 effect_descs 指定 desc，不猜编号。",
@@ -120,14 +152,20 @@ export const PLANNER_INSTRUCTIONS = [
 
 export const PROMPT_VERSION = createHash("sha256").update(PLANNER_INSTRUCTIONS).digest("hex").slice(0, 12);
 
-export function buildPlannerInput({ question, cards, relatedCards = [], toolCards = [], includeOfficialQa = false, officialQa = [] }) {
+// `mechanismCards`: the example cards (MECHANISM_CARD_CODES with engine text), given when the question names no
+// card. `unresolvedNames`: what the question calls a card the main answer's resolution could not place.
+export function buildPlannerInput({ question, cards, relatedCards = [], toolCards = [], mechanismCards = [],
+  unresolvedNames = [], includeOfficialQa = false, officialQa = [] }) {
   const parts = ["## 题目（原文）", question, "", "## 题目中的卡（身份已确认）"];
   for (const card of cards) {
     parts.push(JSON.stringify(compactCard(card)));
   }
+  if (!cards.length) parts.push("（题目没有点名具体的卡：按“题目没有点名卡时”一节由你选卡）");
+  if (unresolvedNames.length) parts.push("", "## 没能确认身份的名称", JSON.stringify(unresolvedNames));
   parts.push("", "## 填充卡", JSON.stringify(FILLER_CARDS));
   if (relatedCards.length) parts.push("", "## 相关卡", ...relatedCards.map((item) => JSON.stringify(item)));
   if (toolCards.length) parts.push("", "## 通用工具卡", ...toolCards.map((item) => JSON.stringify(item)));
+  if (mechanismCards.length) parts.push("", "## 机制示例卡", ...mechanismCards.map((item) => JSON.stringify(item)));
   if (includeOfficialQa && officialQa.length) {
     parts.push("", "## 相关官方 Q&A（消融开关打开时才提供）", ...officialQa.map((item) => JSON.stringify(item)));
   }
@@ -146,13 +184,15 @@ function compactCard(card) {
   return out;
 }
 
-export function buildRepairInput({ plannerInput, previousPlan, failures, planLevel = false }) {
+// `namedCards`: the cards the previous plan referred to by name and the card library found, with engine text
+// (the first plan was written without it).
+export function buildRepairInput({ plannerInput, previousPlan, failures, planLevel = false, namedCards = [] }) {
   // The engine's own replay of each failed branch (compactFailure.replay) goes in its own section.
   const replays = failures.filter((failure) => typeof failure?.replay === "string" && failure.replay);
   const tail = planLevel
     ? ["上一次的输出不是有效计划：按 problems 改正，输出完整计划（同样格式，单行紧凑 JSON）。"]
     : [
-      "只修复上面失败的分支。只输出 {\"extra_cards\":[...],\"sub_questions\":[{\"id\":原id,\"branches\":[{\"id\":原id,\"scenario\":{...},\"actions\":{...}}]}]}（单行紧凑 JSON），不要重复其他字段，也不要输出没有失败的分支；分支的 assumption / observe 确需改变时才写。分支有 select_probes 而改动后它指向的选卡步骤序号变了，就把改好的 select_probes 一起写出（不写则沿用原来的）。extra_cards 只列这次新增的卡，没有则为空数组。",
+      "只修复上面失败的分支。只输出 {\"sub_questions\":[{\"id\":原id,\"branches\":[{\"id\":原id,\"scenario\":{...},\"actions\":{...}}]}]}（单行紧凑 JSON），不要重复其他字段，也不要输出没有失败的分支；分支的 assumption / observe / result_cards / result_lp 确需改变时才写。分支有 select_probes 而改动后它指向的选卡步骤序号变了，就把改好的 select_probes 一起写出（不写则沿用原来的）。需要换卡或加卡时照“卡号”一节写：附了卡文的卡写卡号，其他卡写卡名。",
       "某个子问题确实无法搭出时，该子问题写 {\"id\":原id,\"unrepresentable\":\"给玩家看的一句原因：缺的前置条件、复现器为什么补不上\",\"branches\":[]}。",
     ];
   return [
@@ -161,6 +201,8 @@ export function buildRepairInput({ plannerInput, previousPlan, failures, planLev
     "## 上一次的计划（JSON）",
     typeof previousPlan === "string" ? previousPlan : JSON.stringify(previousPlan),
     "",
+    ...(namedCards.length ? ["## 上一次用卡名引用的卡（卡库里查到的卡，附引擎卡文；这次可以直接写它们的卡号）",
+      ...namedCards.map((item) => JSON.stringify(item)), ""] : []),
     "## 引擎执行失败的分支（只允许修复这一次）",
     ...failures.map(({ replay, ...failure }) => JSON.stringify(failure)),
     ...(replays.length ? ["",

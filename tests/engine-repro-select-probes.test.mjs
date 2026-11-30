@@ -101,7 +101,7 @@ test("planner prompt: contrast candidates on both sides, a selection check point
     "问能选到哪些卡（选择范围、是否检测某条件）时例外：那次选卡照常写成步骤，可选的卡由 select_probes 记录"]) {
     assert.ok(PLANNER_INSTRUCTIONS.includes(rule), rule);
   }
-  assert.match(PLANNER_INSTRUCTIONS, /"result_cards":\[\],"select_probes":\[\]/u, "the output example carries the field");
+  assert.match(PLANNER_INSTRUCTIONS, /"result_cards":\[\],"result_lp":false,"select_probes":\[\]/u, "the output example carries the field");
   // the planner may still answer the other "can it choose" questions with engine probes
   assert.match(PLANNER_INSTRUCTIONS, /题目问的动作（能不能发动 \/ 攻击 \/ 选择，还能做几次）用探测观察，不要写成步骤/u);
   // a repaired branch whose step numbers moved restates its select_probes

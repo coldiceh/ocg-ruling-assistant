@@ -13,7 +13,8 @@ const compactPlan = (branches) => ({
   assumptions: [], extra_cards: [],
   sub_questions: [{ id: "q1", quoted_span: "q", unrepresentable: null, branches }],
 });
-const branch = (id) => ({ id, assumption: null, observe: "x",
+// result_lp: the branch points at something (a branch that points at nothing is sent to the repair round)
+const branch = (id) => ({ id, assumption: null, observe: "x", result_lp: true,
   scenario: { first_player: 0, players: [{ hand: [14558127] }, { lp: 4000, deck: [89631139, 89631139, 89631139, 89631139, 89631139] }] },
   actions: { setup: [] } });
 

@@ -17,7 +17,8 @@ import { classifyPublicQueryScope } from "../backend/publicQueryScopeClassifier.
 import { startCardNameExtraction } from "../backend/ragRulingPipeline.mjs";
 import { createModelRunner, engineReproApiKey } from "../backend/engineRepro/modelCalls.mjs";
 import { createHttpEngineClient, createLocalEngineClient } from "../backend/engineRepro/engineClient.mjs";
-import { DEFAULT_PLANNER, identityFromCardResolution, runEngineReproduction } from "../backend/engineRepro/reproduce.mjs";
+import { DEFAULT_PLANNER, cardCatalog, identityFromCardResolution, runEngineReproduction } from "../backend/engineRepro/reproduce.mjs";
+import { normalizeCardKey } from "../backend/ragCardExtractor.mjs";
 import { STATUS } from "../backend/engineRepro/aggregate.mjs";
 import { CONCLUSION_MODEL } from "../backend/engineRepro/conclusion.mjs";
 
@@ -121,6 +122,7 @@ async function processQuestion(q) {
   const cardsById = new Map(allCards.filter((c) => wanted.has(String(c.id))).map((c) => [String(c.id), c]));
   // 3. the reproduction itself: the shared module
   const record = await runEngineReproduction({ question: q.text, identity, cardsById, cidMap, engine, clock, planner,
+    catalog: cardCatalog(allCards, normalizeCardKey),
     includeOfficialQa: args["include-official-qa"], record: { ...base, scope },
     conclusion: args["skip-conclusion"] ? null : { ...CONCLUSION_MODEL, enabled: true },
     modelCall: (opts) => cachedCall(q.qid, opts) });

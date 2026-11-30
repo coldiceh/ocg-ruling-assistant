@@ -844,7 +844,7 @@ test("a card the plan was not given: what is said about it is what the lookup es
   assert.doesNotMatch(sectionOf(timedOut), /卡库里没有|卡库里找不到/u);
   // the checker's own words, for the planner and the record, are the same as before
   assert.deepEqual(timedOut.subQuestions[0].branches[0].planProblems,
-    ["卡号 23434538 不在允许的卡号列表中（题目中的卡、填充卡、相关卡、通用工具卡、extra_cards）"]);
+    ["卡号 23434538 不在允许的卡号列表中（题目中的卡、填充卡、相关卡、通用工具卡、机制示例卡；其他卡写卡名）"]);
 
   // one named, one the database does not have, one the answer left out
   const mixed = await run(async (codes) => ({ cards: codes.filter((code) => code !== 88888888)
@@ -882,8 +882,8 @@ test("a branch the plan check or the engine refused: the reason in players' word
   const refused = await reproduceWith({ plan: notAllowed, repair: notAllowed }, { engine });
   const branch = refused.subQuestions[0].branches[0];
   assert.deepEqual(branch.planProblems, [
-    "卡号 23434538 不在允许的卡号列表中（题目中的卡、填充卡、相关卡、通用工具卡、extra_cards）",
-    "卡号 99999999 不在允许的卡号列表中（题目中的卡、填充卡、相关卡、通用工具卡、extra_cards）"]);
+    "卡号 23434538 不在允许的卡号列表中（题目中的卡、填充卡、相关卡、通用工具卡、机制示例卡；其他卡写卡名）",
+    "卡号 99999999 不在允许的卡号列表中（题目中的卡、填充卡、相关卡、通用工具卡、机制示例卡；其他卡写卡名）"]);
   assert.deepEqual(branch.planProblemsPlain, ["用到了没有登记的卡：「增殖的G」、另外 1 张 ygopro 卡库里没有的卡"]);
   assert.equal(sectionOf(refused), `${head}复现器为这一问写的局面和操作步骤没有通过检查：用到了没有登记的卡：「增殖的G」、另外 1 张 ygopro 卡库里没有的卡。`);
   assert.doesNotMatch(sectionOf(refused), /卡号|extra_cards|允许的卡号列表/u);
@@ -911,7 +911,9 @@ test("a branch the plan check or the engine refused: the reason in players' word
 });
 
 test("identity and run-time failures: which card, which service", async () => {
-  const unknown = await reproduceWith({}, { identity: { resolved: [], unresolved: [{ input: "某张卡", reason: "not_found" }], groupMentions: [] } });
+  // A record stored before 2026-11-30: one name the main answer could not place ended the reproduction before
+  // the planner (since then the name goes to the planner, tests/engine-repro-mechanism.test.mjs).
+  const unknown = finished({ preStatus: { status: "未复现", reason: "identity", detail: "无法确认身份：「某张卡」", unresolved: ["某张卡"], unmapped: [] } });
   assert.equal(sectionOf(unknown), "【ygopro 引擎复现（实验性）】未复现\n\n原因：没法确认题目里的卡：「某张卡」没能确定是哪张卡。");
   const failed = (error, reason = "engine_error") => sectionOf({ cards, error, summary: { status: "未复现", reasonCodes: [reason], flags: [] },
     subQuestions: [{ id: "q1", branches: [ashBranch("b1")] }], plan: { applicability: "applicable", assumptions: [] } });

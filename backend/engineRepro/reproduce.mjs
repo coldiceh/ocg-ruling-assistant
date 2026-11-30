@@ -1,9 +1,13 @@
 // One engine reproduction for one question: identity -> planner (1 call) -> engine -> at most one
 // repair call -> question-level status -> (optional) conclusion sentence (conclusion.mjs, 1 call).
 // Shared by the production answer path and the batch script.
-// Card identity always comes from the main answer's own card resolution (no second resolver).
+// The identity of the cards the question names comes from the main answer's own card resolution. Since
+// 2026-11-30 the planner is also called when the question names no card (it chooses example cards itself)
+// and when a name was not placed (it may name the card it is sure of); a card it refers to by name is looked
+// up by that exact name (cardCatalog / the engine's card database), never guessed here.
 // Only mechanical checks happen here: field shapes, allowed card codes, exact names, budgets.
-import { DEFAULT_DECK, DEFAULT_SEED, FILLER_CARDS, PLANNER_INSTRUCTIONS, PROMPT_VERSION, TOOL_CARD_CODES } from "./plannerPrompt.mjs";
+import { DEFAULT_DECK, DEFAULT_SEED, FILLER_CARDS, MECHANISM_CARD_CODES, PLANNER_INSTRUCTIONS, PROMPT_VERSION,
+  REASON_CODES, TOOL_CARD_CODES } from "./plannerPrompt.mjs";
 import { preparePlannerContext } from "./plannerContext.mjs";
 import { STATUS, aggregateQuestion, branchOutcome, renderQuestion, reproductionFailure } from "./aggregate.mjs";
 import { engineReproDigest } from "./concise.mjs";
@@ -12,7 +16,8 @@ import { estimateTokens } from "./modelCalls.mjs";
 import { checkSelectProbes, evaluateSelectProbes, normalizeSelectProbes, selectProbeCodes } from "./selectProbes.mjs";
 
 export const DEFAULT_PLANNER = Object.freeze({ model: "gpt-6.1-sol", effort: "low", maxOutput: 1600, maxInput: 16000 });
-const REASON_CODES = ["pure_rule", "archetype_level", "tournament_policy", "ruleset_version"];
+// Reason codes of plans written before 2026-11-30 (stored records, the batch script's old plans).
+const LEGACY_REASON_CODES = ["archetype_level"];
 
 // The main answer's card resolution -> the identity record used here.
 export function identityFromCardResolution(cardResolution = {}, groupMentions = []) {
@@ -60,14 +65,151 @@ export function expandPlanDefaults(scenario, actions) {
 }
 
 // Tool cards are the same for every question on one engine build: fetch once per engine and process.
-const toolCardCache = new Map();
-function toolCardsFor(engine) {
-  const key = engine.cacheKey || null;
-  const load = () => engine("cards", { codes: [...TOOL_CARD_CODES], with_text: true })
-    .then((r) => r.cards.map((c) => ({ code: c.code, name: c.name, types: c.types.join("/"), text: c.text })));
+const fixedCardCache = new Map();
+function fixedCardsFor(engine, kind, codes, shape) {
+  const key = engine.cacheKey ? `${engine.cacheKey}|${kind}` : null;
+  const load = () => engine("cards", { codes: [...codes], with_text: true }).then((r) => r.cards.map(shape).filter(Boolean));
   if (!key) return load();
-  if (!toolCardCache.has(key)) toolCardCache.set(key, load().catch((error) => { toolCardCache.delete(key); throw error; }));
-  return toolCardCache.get(key);
+  if (!fixedCardCache.has(key)) fixedCardCache.set(key, load().catch((error) => { fixedCardCache.delete(key); throw error; }));
+  return fixedCardCache.get(key);
+}
+const toolCardsFor = (engine) => fixedCardsFor(engine, "tool", TOOL_CARD_CODES,
+  (c) => ({ code: c.code, name: c.name, types: c.types.join("/"), text: c.text }));
+// A card with engine text for the planner: printed data, text, and the effect numbers when the card has
+// several (a card this engine build does not have, or has no script for, is left out).
+function cardWithText(c) {
+  if (c?.exists !== true || (c.script === null && !needsNoScript(c))) return null;
+  const out = { code: c.code, name: c.name, types: c.types.join("/") };
+  for (const key of ["level", "rank", "link_rating", "atk", "def", "attribute", "race"]) if (c[key] !== undefined) out[key] = c[key];
+  out.text = c.text;
+  if (Array.isArray(c.effect_descs) && c.effect_descs.length > 1) out.effect_descs = c.effect_descs;
+  return out;
+}
+const mechanismCardsFor = (engine) => fixedCardsFor(engine, "mechanism", MECHANISM_CARD_CODES, cardWithText);
+
+// ---- cards a plan refers to by name -------------------------------------------------------------------
+// Wherever a plan writes a card number it may write the card's name instead (a string). The names are looked
+// up once, exactly, and replaced by the engine's card numbers before anything else reads the plan.
+const CARD_LIST_KEYS = new Set(["hand", "deck", "extra", "extra_faceup", "grave", "overlay"]);
+const CARD_KEYS = new Set(["code", "card"]);
+const asWrittenCard = (value) => (typeof value === "string" && /^\d+$/u.test(value.trim()) ? Number(value.trim()) : value);
+function walkCardPositions(node, visit) {
+  if (Array.isArray(node)) { for (const item of node) walkCardPositions(item, visit); return; }
+  if (!node || typeof node !== "object") return;
+  for (const [key, value] of Object.entries(node)) {
+    if (CARD_LIST_KEYS.has(key) && Array.isArray(value)) {
+      value.forEach((item, i) => { if (typeof item === "string") value[i] = visit(item); });
+    } else if (CARD_KEYS.has(key) && typeof value === "string") node[key] = visit(value);
+    else if (key === "choose" && node.decision === "announce_card" && typeof value?.value === "string") value.value = visit(value.value);
+    if (value && typeof value === "object") walkCardPositions(value, visit);
+  }
+}
+/** The names a plan uses in card positions (trimmed, in order of first use). */
+export function planCardNames(plan) {
+  const names = [];
+  walkCardPositions(structuredClone(plan?.sub_questions ?? []), (value) => {
+    const written = asWrittenCard(value);
+    if (typeof written === "string" && written.trim() && !names.includes(written.trim())) names.push(written.trim());
+    return value;
+  });
+  return names;
+}
+/** A copy of the plan with every looked-up name replaced by its card number (others stay as written). */
+export function withCardNumbers(plan, numbers) {
+  const copy = structuredClone(plan);
+  walkCardPositions(copy?.sub_questions ?? [], (value) => {
+    const written = asWrittenCard(value);
+    return typeof written === "string" ? numbers.get(written.trim()) ?? written.trim() : written;
+  });
+  return copy;
+}
+
+/**
+ * Exact-name index over the main answer's card list (official names in every language it carries; no
+ * nicknames, no partial matches). `find(name)` -> the cards with that name ([{ cid, name }]).
+ * `normalize` is the main answer's own name normalization (ragCardExtractor.normalizeCardKey).
+ */
+const catalogCache = new WeakMap();
+export function cardCatalog(cards, normalize = (value) => String(value ?? "").normalize("NFKC").trim().toLowerCase()) {
+  if (!Array.isArray(cards)) return null;
+  const cached = catalogCache.get(cards);
+  if (cached) return cached;
+  let index = null;
+  const build = () => {
+    index = new Map();
+    for (const card of cards) {
+      const cid = String(card?.id ?? "");
+      if (!cid) continue;
+      const names = [card.name, card.cnName, card.jaName, card.enName, ...(Array.isArray(card.aliases) ? card.aliases : []),
+        ...(Array.isArray(card.chineseNameSources) ? card.chineseNameSources.map((item) => item?.name) : [])];
+      for (const name of names) {
+        const key = typeof name === "string" ? normalize(name) : "";
+        if (!key) continue;
+        if (!index.has(key)) index.set(key, new Map());
+        index.get(key).set(cid, card.name || name);
+      }
+    }
+  };
+  const catalog = { find(name) {
+    if (!index) build();
+    return [...(index.get(normalize(name)) || [])].map(([cid, cardName]) => ({ cid, name: cardName }));
+  } };
+  catalogCache.set(cards, catalog);
+  return catalog;
+}
+
+// Look the names up: the main answer's card list first (any official name -> CID -> card number), then the
+// engine's own card database by its exact Chinese name. A name is usable when exactly one card carries it
+// and this engine build can run that card. Returns numbers (name -> card number), cards (what was found,
+// with engine text, for the repair round) and problems (name -> { text, plain }).
+async function lookUpCardNames(names, { catalog, cidMap, engine }) {
+  const numbers = new Map();
+  const problems = new Map();
+  const cards = [];
+  if (!names.length) return { numbers, problems, cards };
+  const candidates = new Map();            // name -> card numbers
+  const missing = [];
+  for (const name of names) {
+    const found = catalog ? catalog.find(name) : [];
+    if (found.length > 1) {
+      problems.set(name, { text: `卡名「${name}」对应不止一张卡：${found.slice(0, 4).map((c) => `「${c.name}」`).join("、")}，请写完整的正式卡名`,
+        plain: `计划里写的卡名「${name}」对应不止一张卡` });
+    } else if (found.length === 1 && cidMap?.[found[0].cid]) candidates.set(name, [cidMap[found[0].cid]]);
+    else missing.push(name);
+  }
+  if (missing.length) {
+    const response = await engine("names", { names: missing });
+    for (const name of missing) {
+      const codes = Array.isArray(response?.names?.[name]) ? response.names[name].filter(Number.isSafeInteger) : [];
+      if (codes.length) candidates.set(name, codes);
+      else problems.set(name, { text: `卡名「${name}」在卡库里查不到（要写正式卡名；俗称、简称不行）`,
+        plain: `计划里写的卡名「${name}」在卡库里查不到` });
+    }
+  }
+  const codes = [...new Set([...candidates.values()].flat())];
+  let facts = codes.length ? (await engine("cards", { codes, with_text: true })).cards : [];
+  // a released card MyCard has not converted yet runs under its pre-release number (see `twins` below)
+  const twinOf = new Map(facts.filter((f) => f?.exists && f.script === null && Number.isSafeInteger(f.twin)).map((f) => [f.code, f.twin]));
+  if (twinOf.size) facts = [...facts, ...(await engine("cards", { codes: [...twinOf.values()], with_text: true })).cards];
+  const fact = (code) => facts.find((f) => f?.code === (twinOf.get(code) ?? code));
+  for (const [name, list] of candidates) {
+    // alternate artworks share the name; the card itself is the entry that is not an alias of another
+    const own = list.filter((code) => fact(code)?.exists === true && !fact(code).alias_of);
+    const usable = own.map(fact).filter((f) => f.script !== null || needsNoScript(f));
+    if (usable.length === 1) {
+      numbers.set(name, usable[0].code);
+      cards.push({ written: name, ...cardWithText(usable[0]) });
+    } else if (own.length > 1) {
+      problems.set(name, { text: `卡名「${name}」在引擎卡库里对应不止一张卡`, plain: `计划里写的卡名「${name}」对应不止一张卡` });
+    } else if (own.length === 1) {
+      problems.set(name, { text: `「${name}」在 ygopro 引擎里没有效果脚本，不能使用，请换一张卡`,
+        plain: `计划里用到的「${name}」在 ygopro 引擎里没有效果脚本` });
+    } else {
+      problems.set(name, { text: `「${name}」不在 ygopro 引擎的卡库里，不能使用，请换一张卡`,
+        plain: `计划里用到的「${name}」不在 ygopro 引擎的卡库里` });
+    }
+  }
+  return { numbers, problems, cards };
 }
 
 function parseJsonObject(text) {
@@ -96,6 +238,16 @@ export function collectCodes(scenario, actions) {
   return codes;
 }
 
+// A branch has to point at something: a probe, a selection check point, result cards or the life points.
+// Without one the engine's run answers nothing (2026-11-26 audit: 14 sections read 已复现 over a listing of the
+// whole field). Such a branch still runs, and the one repair round is asked to add the check point.
+export const NO_CHECK_POINT = "这个分支没有观察点：actions.probes / select_probes / result_cards / result_lp 至少写一项，对着题目问的那件事";
+export function pointsAtSomething(branch) {
+  return (Array.isArray(branch?.actions?.probes) && branch.actions.probes.length > 0)
+    || (Array.isArray(branch?.selectProbes) && branch.selectProbes.length > 0)
+    || (Array.isArray(branch?.resultCards) && branch.resultCards.length > 0) || branch?.resultLp === true;
+}
+
 // The cards whose state at the end of the replay answers a "what happens" question (plan branch
 // result_cards): at most three, each {card, controller?}. The short section reports exactly these.
 export const MAX_RESULT_CARDS = 3;
@@ -110,13 +262,15 @@ export function normalizeResultCards(value) {
 // Besides the problems in the checker's own words (sent back to the planner for the repair and kept in the
 // record), `plain` / `branchPlain` say the same thing in players' words for the short section (concise.mjs):
 // only what a reader can use (which card was not available), never field names or card numbers of a known card.
-async function checkPlan(plan, allowedCodes, engine) {
+// `named`: lookUpCardNames' result for the names this plan wrote in card positions (the plan passed in already
+// carries the numbers of the names that were found; a name that was not found is still a string).
+async function checkPlan(plan, allowedCodes, engine, named = null) {
   const problems = [];
   const plain = [];
   const branchPlain = new Map();
   if (!["applicable", "not_applicable"].includes(plan.applicability)) problems.push("applicability 取值无效");
-  if (plan.applicability === "not_applicable" && !REASON_CODES.includes(plan.reason_code)) {
-    problems.push("not_applicable 需要有效的 reason_code");
+  if (plan.applicability === "not_applicable" && ![...REASON_CODES, ...LEGACY_REASON_CODES].includes(plan.reason_code)) {
+    problems.push(`not_applicable 需要有效的 reason_code（${REASON_CODES.join(" / ")}）`);
   }
   if (plan.applicability === "applicable" && !(Array.isArray(plan.sub_questions) && plan.sub_questions.length)) {
     problems.push("applicable 时 sub_questions 不能为空");
@@ -125,6 +279,8 @@ async function checkPlan(plan, allowedCodes, engine) {
     if (plan[field] === "null") problems.push(`${field} 写成了字符串 "null"，应为 JSON null`);
   }
   const allowed = new Set(allowedCodes);
+  for (const code of named?.numbers.values() ?? []) allowed.add(code);
+  // extra_cards ({code, name}, checked letter by letter) is how plans named other cards before 2026-11-30
   const extra = Array.isArray(plan.extra_cards) ? plan.extra_cards : [];
   const extraCodes = extra.map((c) => Number(c?.code)).filter(Number.isSafeInteger);
   const extraInfo = extraCodes.length ? (await engine("cards", { codes: extraCodes })).cards : [];
@@ -159,10 +315,17 @@ async function checkPlan(plan, allowedCodes, engine) {
       const bp = [];
       if (!b.scenario || typeof b.scenario !== "object") bp.push("缺少 scenario");
       if (!b.actions || typeof b.actions !== "object") bp.push("缺少 actions");
+      const key = `${sq.id}/${b.id}`;
+      const notFound = [];     // names this branch wrote that the card library did not give one usable card for
+      const nameProblem = (name) => {
+        const problem = named?.problems.get(name) || { text: `卡名「${name}」没有查到`, plain: `计划里写的卡名「${name}」没有查到` };
+        bp.push(problem.text);
+        if (!notFound.includes(problem.plain)) notFound.push(problem.plain);
+      };
       for (const code of collectCodes(b.scenario, b.actions)) {
         if (allowed.has(code)) continue;
-        bp.push(`卡号 ${code} 不在允许的卡号列表中（题目中的卡、填充卡、相关卡、通用工具卡、extra_cards）`);
-        const key = `${sq.id}/${b.id}`;
+        if (typeof code === "string") { nameProblem(code); continue; }
+        bp.push(`卡号 ${code} 不在允许的卡号列表中（题目中的卡、填充卡、相关卡、通用工具卡、机制示例卡；其他卡写卡名）`);
         if (!unknown.has(key)) unknown.set(key, new Set());
         unknown.get(key).add(code);
       }
@@ -172,13 +335,16 @@ async function checkPlan(plan, allowedCodes, engine) {
         } else {
           for (const [i, item] of b.result_cards.entries()) {
             const code = Number(item?.card);
-            if (!Number.isSafeInteger(code) || !allowed.has(code)) bp.push(`result_cards[${i}] 的卡号 ${item?.card} 不在允许的卡号列表中`);
+            if (typeof item?.card === "string" && !Number.isSafeInteger(code)) nameProblem(item.card);
+            else if (!Number.isSafeInteger(code) || !allowed.has(code)) bp.push(`result_cards[${i}] 的卡号 ${item?.card} 不在允许的卡号列表中`);
             if (item?.controller !== undefined && item.controller !== 0 && item.controller !== 1) bp.push(`result_cards[${i}].controller 只能是 0 或 1`);
           }
         }
       }
+      if (b.result_lp !== undefined && b.result_lp !== null && typeof b.result_lp !== "boolean") bp.push("result_lp 只能是 true 或 false");
       // selection check points (selectProbes.mjs): shape, the selection step they point at, candidate cards
       bp.push(...checkSelectProbes(b.select_probes, b.actions?.setup, allowed));
+      if (notFound.length) branchPlain.set(key, notFound);
       if (bp.length) branchProblems.set(`${sq.id}/${b.id}`, [...new Set(bp)]);
     }
   }
@@ -197,7 +363,7 @@ async function checkPlan(plan, allowedCodes, engine) {
       }
     } catch { /* the names are a courtesy; the check result stands without them */ }
   }
-  for (const [key, codes] of unknown) branchPlain.set(key, [unregisteredCardsText([...codes], looked)]);
+  for (const [key, codes] of unknown) branchPlain.set(key, [...(branchPlain.get(key) || []), unregisteredCardsText([...codes], looked)]);
   return { problems, branchProblems, plain: [...new Set(plain)], branchPlain };
 }
 
@@ -377,6 +543,8 @@ function summarizeEngine(r) {
  * @param identity     identityFromCardResolution(...) of the main answer's resolution
  * @param cardsById    Map CID -> card record of the same data snapshot the main answer used
  * @param cidMap       { CID: passcode }
+ * @param catalog      cardCatalog(all cards of that snapshot) or null: where a card the plan refers to by name
+ *                     is looked up (without it only the engine's own exact Chinese names are)
  * @param engine       async (op, body) -> engine response object for that op
  * @param modelCall    async ({stage, model, instructions, input, reasoningEffort, maxOutputTokens, maxInputTokens})
  *                     -> {status, incomplete, outputText, usage, costUsd, ms, cacheHit}
@@ -391,7 +559,7 @@ function needsNoScript(fact) {
   return types.includes("衍生物") || (types.includes("怪兽") && types.includes("通常") && !types.includes("灵摆"));
 }
 
-export async function runEngineReproduction({ question, identity, cardsById, cidMap, engine, modelCall,
+export async function runEngineReproduction({ question, identity, cardsById, cidMap, catalog = null, engine, modelCall,
   planner = DEFAULT_PLANNER, includeOfficialQa = false, clock = () => 0, conclusion = null, record: base = {} }) {
   const record = { ...base, text: question, promptVersion: PROMPT_VERSION, planner, includeOfficialQa,
     plannerCalled: false, identity, plannerContext: [], modelUsage: [],
@@ -468,29 +636,32 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
   const modelOpts = (stage, input) => ({ stage, model: planner.model, instructions: PLANNER_INSTRUCTIONS, input,
     reasoningEffort: planner.effort, maxOutputTokens: planner.maxOutput, maxInputTokens: planner.maxInput });
 
-  if (!identity.resolved.length && !identity.unresolved.length) {
-    record.preStatus = { status: STATUS.NA, reason: "no_card_mentioned",
-      detail: identity.groupMentions.length ? `只提到集合名称：${identity.groupMentions.join("、")}` : "没有抽取到卡名" };
-    return finish();
-  }
+  // A question that names no card (a rule, a mechanism, a whole class of cards) goes to the planner all the
+  // same: it chooses example cards itself and says which (2026-11-30; until then such a question ended here as
+  // 不适用 / no_card_mentioned). A name the main answer's resolution could not place goes to the planner as it
+  // was written: the planner may refer to the card it is sure of by its official name, and says so in its
+  // assumptions (until then one such name ended the whole reproduction as 未复现 / identity).
+  const cardless = !identity.resolved.length;
+  if (cardless) record.cardless = true;
+  const unresolvedNames = [...new Set(identity.unresolved.map((m) => m.input).filter(Boolean))];
+  if (unresolvedNames.length) record.unresolvedNames = unresolvedNames;
   const unmapped = identity.resolved.filter((c) => !cidMap[c.cid]);
-  if (identity.unresolved.length || unmapped.length) {
-    const names = [...identity.unresolved.map((m) => `「${m.input}」`),
-      ...unmapped.map((c) => `CID ${c.cid}（${cardsById.get(c.cid)?.name || "?"}）无卡号`)];
-    // Structured for the short section: the mentions that did not resolve, and the cards the CID -> passcode
-    // map has no entry for (`unmapped`: no ygopro card number is known for them; whether ygopro has the card
-    // was not asked).
+  if (unmapped.length) {
+    const names = unmapped.map((c) => `CID ${c.cid}（${cardsById.get(c.cid)?.name || "?"}）无卡号`);
+    // Structured for the short section: the cards the CID -> passcode map has no entry for (`unmapped`: no
+    // ygopro card number is known for them; whether ygopro has the card was not asked).
     record.preStatus = { status: STATUS.FAIL, reason: "identity", detail: `无法确认身份：${names.join("、")}`,
-      unresolved: identity.unresolved.map((m) => m.input).filter(Boolean),
-      unmapped: unmapped.map((c) => cardsById.get(c.cid)?.name || `CID ${c.cid}`) };
+      unresolved: [], unmapped: unmapped.map((c) => cardsById.get(c.cid)?.name || `CID ${c.cid}`) };
     return finish();
   }
 
   // planner context: engine facts by passcode + the main answer's card text by CID
   const mapped = identity.resolved.map((c) => cidMap[c.cid]);
   let codes = mapped;
-  let [factsResponse, relatedResponse, toolCards] = await enginePhase(() => Promise.all([
-    engine("cards", { codes }), engine("related", { codes }), toolCardsFor(engine)]));
+  // the example cards go to the planner only when the question itself names no card it can use
+  let [factsResponse, relatedResponse, toolCards, mechanismCards] = await enginePhase(() => Promise.all([
+    codes.length ? engine("cards", { codes }) : { cards: [] }, codes.length ? engine("related", { codes }) : { related: [] },
+    toolCardsFor(engine), cardless ? mechanismCardsFor(engine) : []]));
   // A released card MyCard has not converted yet: an official code with no script, and the engine names
   // the pre-release code of the same card that has one (its "twin"). That code is the one that runs.
   const twins = factsResponse.cards.map((f) => (f?.exists && f.script === null && Number.isSafeInteger(f.twin) ? f.twin : null));
@@ -531,12 +702,26 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
     ...(twins[i] !== null ? { twinOf: mapped[i] } : {}) }));
   const relatedCards = relatedResponse.related;
   record.relatedRefs = relatedCards.map((e) => ({ ref: e.ref, kind: e.kind, total: e.total ?? e.cards.length, shown: e.cards.length }));
-  offeredNames = new Map([...toolCards, ...relatedCards.flatMap((e) => e.cards)]
+  offeredNames = new Map([...toolCards, ...mechanismCards, ...relatedCards.flatMap((e) => e.cards)]
     .filter((card) => Number.isSafeInteger(card?.code) && typeof card.name === "string" && card.name)
     .map((card) => [card.code, card.name]));
-  const allowed = [...codes, ...FILLER_CARDS.map((c) => c.code), ...TOOL_CARD_CODES,
+  const allowed = [...codes, ...FILLER_CARDS.map((c) => c.code), ...TOOL_CARD_CODES, ...mechanismCards.map((c) => c.code),
     ...relatedCards.flatMap((e) => e.cards.map((c) => c.code))];
-  const contextOptions = { question, cards, relatedCards, toolCards, includeOfficialQa, maxInput: planner.maxInput };
+  const contextOptions = { question, cards, relatedCards, toolCards, mechanismCards, unresolvedNames, includeOfficialQa,
+    maxInput: planner.maxInput };
+  // The cards plans referred to by name and the card library found (first plan and repair): allowed from then
+  // on, named in the record, and given to the repair round with their engine text.
+  const namedCards = new Map();          // card number -> { written, code, name, ..., text }
+  const lookUp = async (written) => {
+    const named = await lookUpCardNames(planCardNames(written), { catalog, cidMap, engine: timedEngine });
+    for (const card of named.cards) {
+      if (!namedCards.has(card.code)) namedCards.set(card.code, card);
+      offeredNames.set(card.code, card.name);
+    }
+    for (const code of namedCards.keys()) named.numbers.set(`#${code}`, code);   // keeps earlier finds allowed
+    if (namedCards.size) record.namedCards = [...namedCards.values()].map(({ written: as, code, name }) => ({ written: as, code, name }));
+    return named;
+  };
   const planned = preparePlannerContext(contextOptions);
   record.plannerContext.push(planned.context);
 
@@ -578,8 +763,10 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
     }
     for (const b of probed) b.selectProbeResults = evaluateSelectProbes(b, { facts, factsUnavailable });
   };
-  const adoptPlan = async (plan) => {
-    const check = await checkPlan(plan, allowed, timedEngine);
+  const adoptPlan = async (written) => {
+    const named = await lookUp(written);
+    const plan = withCardNumbers(written, named.numbers);
+    const check = await checkPlan(plan, allowed, timedEngine, named);
     record.plan = plan;
     record.planProblems = check.problems;
     record.subQuestions = (plan.sub_questions || []).map((sq) => ({ id: sq.id, quoted_span: sq.quoted_span,
@@ -587,7 +774,8 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
       branches: (sq.unrepresentable ? [] : (sq.branches || [])).map((b) => {
         const selectProbes = normalizeSelectProbes(b.select_probes);
         return { id: b.id, assumption: b.assumption || null,
-          observe: b.observe || null, resultCards: normalizeResultCards(b.result_cards), ...expandPlanDefaults(b.scenario, b.actions),
+          observe: b.observe || null, resultCards: normalizeResultCards(b.result_cards),
+          ...(b.result_lp === true ? { resultLp: true } : {}), ...expandPlanDefaults(b.scenario, b.actions),
           ...(selectProbes ? { selectProbes } : {}),
           planProblems: check.branchProblems.get(`${sq.id}/${b.id}`) || null,
           ...(check.branchPlain.get(`${sq.id}/${b.id}`) ? { planProblemsPlain: check.branchPlain.get(`${sq.id}/${b.id}`) } : {}) };
@@ -630,11 +818,16 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
   // call 2: one repair, only if something failed
   const failures = [];
   if (planLevelProblems.length) failures.push({ plan_level: true, problems: planLevelProblems });
-  else for (const sq of record.subQuestions) for (const b of sq.branches) if (!branchOutcome(b).ok) failures.push(compactFailure(sq, b));
+  else for (const sq of record.subQuestions) for (const b of sq.branches) {
+    if (!branchOutcome(b).ok) failures.push(compactFailure(sq, b));
+    // ran to the end, but the plan named nothing to look at
+    else if (!pointsAtSomething(b)) failures.push({ sub_question: sq.id, branch: b.id, reason_code: "no_check_point", problems: [NO_CHECK_POINT] });
+  }
   if (!failures.length) return finish();
   record.repairCalled = true;
   const repaired = preparePlannerContext({ ...contextOptions,
-    repair: { previousPlan: plan || String(r1.outputText || "").slice(0, 4000), failures, planLevel: planLevelProblems.length > 0 } });
+    repair: { previousPlan: plan || String(r1.outputText || "").slice(0, 4000), failures, planLevel: planLevelProblems.length > 0,
+      namedCards: [...namedCards.values()] } });
   record.plannerContext.push(repaired.context);
   const r2 = await timedModel(modelOpts("repair", repaired.input));
   record.planRaw.push({ call: "repair", status: r2.status, incomplete: r2.incomplete, text: r2.outputText });
@@ -660,7 +853,7 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
   const fixed = new Set();
   // A repaired branch that does not restate its select_probes keeps the first plan's, checked again against
   // the repaired setup (its step numbers may have moved).
-  const fixSubQuestions = (Array.isArray(fix.sub_questions) ? fix.sub_questions : []).map((fsq) => {
+  const fixWritten = (Array.isArray(fix.sub_questions) ? fix.sub_questions : []).map((fsq) => {
     if (!fsq || typeof fsq !== "object" || !Array.isArray(fsq.branches)) return fsq;
     const sq = record.subQuestions.find((x) => x.id === fsq.id);
     return { ...fsq, branches: fsq.branches.map((fb) => {
@@ -669,20 +862,23 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
       return previous ? { ...fb, select_probes: previous } : fb;
     }) };
   });
+  const fixNamed = await lookUp({ sub_questions: fixWritten });
+  const fixSubQuestions = withCardNumbers({ sub_questions: fixWritten }, fixNamed.numbers).sub_questions;
   const extraCheck = await checkPlan({ ...fix, applicability: "applicable", sub_questions: fixSubQuestions,
-    extra_cards: [...(record.plan.extra_cards || []), ...(fix.extra_cards || [])] }, allowed, timedEngine);
+    extra_cards: [...(record.plan.extra_cards || []), ...(fix.extra_cards || [])] }, allowed, timedEngine, fixNamed);
   for (const fsq of fixSubQuestions) {
     const sq = record.subQuestions.find((x) => x.id === fsq?.id);
     if (!sq) continue;
     if (fsq.unrepresentable && fsq.unrepresentable !== "null") { sq.unrepresentable = fsq.unrepresentable; sq.branches = []; sq.repaired = true; continue; }
     for (const fb of fsq.branches || []) {
       const b = sq.branches.find((x) => x.id === fb.id);
-      if (!b || branchOutcome(b).ok) continue;
+      if (!b || (branchOutcome(b).ok && pointsAtSomething(b))) continue;
       const selectProbes = normalizeSelectProbes(fb.select_probes);
       if (b.selectProbes && !selectProbes) delete b.selectProbes;
       delete b.planProblemsPlain;
       Object.assign(b, { ...expandPlanDefaults(fb.scenario, fb.actions), observe: fb.observe || b.observe,
         resultCards: fb.result_cards !== undefined ? normalizeResultCards(fb.result_cards) : b.resultCards,
+        ...(fb.result_lp !== undefined ? { resultLp: fb.result_lp === true } : {}),
         ...(selectProbes ? { selectProbes } : {}),
         assumption: fb.assumption ?? b.assumption, repaired: true, firstEngine: b.engine ? summarizeEngine(b.engine) : null,
         firstPlanProblems: b.planProblems, planProblems: extraCheck.branchProblems.get(`${sq.id}/${b.id}`) || null,

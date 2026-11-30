@@ -122,7 +122,9 @@ test("planner prompt: the asked action is probed, not a step; responses come bef
   // checked on the pinned engine: a lone optional trigger with no chain is asked by effect_yn; a chain step
   // does not match the prompt, which is then passed (苦纹样的土像 ③; ocg-sim-core frozen probe P02)
   assert.match(PLANNER_INSTRUCTIONS, /只有它一个触发、且当时没有连锁时，引擎用 effect_yn 询问是否发动/u);
-  assert.match(PLANNER_INSTRUCTIONS, /写成 chain 步骤对不上这个询问，询问会被自动放弃（不发动）/u);
+  // worded so that it holds for the engine before and after 2026-11-30 (a chain step that names the card
+  // answers the inquiry on the newer engine; a chain step without a card never does)
+  assert.match(PLANNER_INSTRUCTIONS, /这种询问不要写成没有卡号的 chain 步骤：那样对不上这个询问，询问会被自动放弃（不发动）/u);
   // "can it be activated" probes use chain (it also counts the core's activation prompt); an effect_yn probe
   // of a trigger that did not trigger is never reached (赐炎之咎姬 ③, checked on the pinned engine)
   assert.match(PLANNER_INSTRUCTIONS, /问一个效果（包括诱发效果）能不能发动时，decision_kind 用 chain/u);

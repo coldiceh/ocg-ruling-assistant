@@ -15,7 +15,8 @@ import { fileURLToPath } from "node:url";
 import { createHttpEngineClient, warmHttpEngine } from "./engineClient.mjs";
 import { createEngineReproLimits, redisCommand } from "./limits.mjs";
 import { createOfficialModelCall } from "./modelCalls.mjs";
-import { DEFAULT_PLANNER, identityFromCardResolution, runEngineReproduction } from "./reproduce.mjs";
+import { DEFAULT_PLANNER, cardCatalog, identityFromCardResolution, runEngineReproduction } from "./reproduce.mjs";
+import { normalizeCardKey } from "../ragCardExtractor.mjs";
 import { STATUS, renderQuestion } from "./aggregate.mjs";
 import { CONCISE_HEADER, engineReproConciseText, engineReproDigest, engineReproShownStatus, officialQaLineApplies } from "./concise.mjs";
 import { conclusionConfigFromEnv, conclusionSummary } from "./conclusion.mjs";
@@ -170,6 +171,8 @@ export function createEngineReproSession({
           await lim.admit();
           return await runEngineReproduction({
             question, identity, cardsById, cidMap: cidMap || loadCidMap(), clock,
+            // where a card the plan names itself is looked up: the same card list, by exact official name
+            catalog: cardCatalog(cards, normalizeCardKey),
             planner: planner || plannerFromEnv(env),
             // the conclusion sentence: on unless ENGINE_REPRO_CONCLUSION=off, same model call and budget bucket
             conclusion: conclusion || conclusionConfigFromEnv(env),

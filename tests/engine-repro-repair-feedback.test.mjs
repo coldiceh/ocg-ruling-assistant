@@ -131,7 +131,7 @@ test("legacy replayed-at-required-choice results reach the same repair diagnosti
 
 test("a rejected legacy completion gets one repair; a good branch is preserved and budgets do not change", async () => {
   const makeBranch = (id, firstPlayer) => ({ id, scenario: { first_player: firstPlayer, players: [{ hand: [CARD] }, {}] },
-    actions: { setup: [] }, observe: "测试结果" });
+    actions: { setup: [] }, observe: "测试结果", result_lp: true });
   const bad = makeBranch("bad", 0), good = makeBranch("good", 1);
   const initial = { applicability: "applicable", reason_code: null, what_not_why: false, assumptions: [], extra_cards: [],
     sub_questions: [{ id: "q1", quoted_span: "测试问题", unrepresentable: null, branches: [bad, good] }] };

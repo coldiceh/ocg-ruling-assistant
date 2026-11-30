@@ -100,7 +100,7 @@ export const REASON_PLAIN = Object.freeze({
   engine_error: "引擎运行出错",
   budget_exceeded: "超出引擎运行限制",
   invalid_input: "规划模型给出的局面和操作步骤没有通过检查",
-  pure_rule: "这是纯规则问题，不针对具体卡的具体局面",
+  pure_rule: "这题没有可以在对局里演示的动作或结果（问的是名词、条文本身，或与对局处理无关的事）",
   archetype_level: "这题问的是一整个字段的卡，引擎只能运行具体的卡",
   tournament_policy: "这题问的是比赛规程或裁判处理，引擎不涉及",
   ruleset_version: "这题涉及其他规则版本（TCG、历史卡文或禁限表），引擎只按当前 OCG 规则运行",
@@ -204,6 +204,8 @@ export function engineReproDigest(record = {}) {
     reasonCodes: (record.summary?.reasonCodes || []).filter((code) => typeof code === "string" && code),
     admissionLimit: Object.hasOwn(ADMISSION_LIMIT_LINES, errorCode) ? errorCode : null,
     assumptions: cleanTexts(record.plan?.assumptions),
+    // the question named no card: the cards were chosen by the planner, which says so in its assumptions
+    cardless: record.cardless === true,
     subQuestions,
     observations: collectObservations(subQuestions),
     notReproduced: notReproducedReasons(record, subQuestions, errorCode),
@@ -401,7 +403,10 @@ export function engineReproConciseText(digest, { officialQaMatches = [] } = {}) 
     if (boards.length === 1) lines.push(`局面：${boards[0].text}。`);
     else for (const board of boards) lines.push(`局面（${board.label}）：${board.text}。`);
     const assumptions = digestAssumptions(digest);
-    if (assumptions.length) lines.push(`假设：${assumptions.slice(0, 3).join("；")}${assumptions.length > 3 ? "等" : ""}。`);
+    // a question that named no card: the assumptions are where the planner says which cards it chose, so more of
+    // them are shown
+    const shown = digest.cardless ? 6 : 3;
+    if (assumptions.length) lines.push(`假设：${assumptions.slice(0, shown).join("；")}${assumptions.length > shown ? "等" : ""}。`);
     const placed = cleanTexts(digest.autoPlaced);
     if (placed.length) {
       lines.push(`${listText(placed.map((name) => `「${name}」`))}放在哪个格子，步骤里没有指定，引擎里放在第一个可用的格子。`);
@@ -569,8 +574,10 @@ function branchDigest(branch, names, namedCodes, label) {
     failure: outcome.ok ? null : failureDigest({ ...engine, failure }, names, branch?.actions?.setup),
     // the state where the engine stopped: for a branch without check points, or one whose only check points are
     // selections when the plan names result cards
-    end: outcome.ok && !probes.length && (!(branch?.selectProbes || []).length || resultCards.length)
-      ? endStateDigest(engine, branch?.scenario, names, branch?.resultCards) : null,
+    // (a plan that asks for life points, result_lp, gets them next to whatever else it points at)
+    end: outcome.ok && ((!probes.length && (!(branch?.selectProbes || []).length || resultCards.length)) || branch?.resultLp === true)
+      ? endStateDigest(engine, branch?.scenario, names, branch?.resultCards, branch?.resultLp === true,
+        probes.length > 0 || ((branch?.selectProbes || []).length > 0 && !resultCards.length)) : null,
     board: boardDigest(branch?.scenario, names, namedCodes),
     // the cards the plan said answer the question (plan result_cards), by name
     resultCards: (Array.isArray(branch?.resultCards) ? branch.resultCards : [])
@@ -690,7 +697,7 @@ function probeDecided(probe) {
 // field. Every card item says when: the moment the engine stopped (the next choice the plan had no step for).
 function endObservationItems(end) {
   const when = end.stop?.time ? `到${end.stop.time}时，` : "操作做完后，";
-  const lp = (end.lp || []).map(({ side, from, to }) => `${SIDE[side]} ${from}→${to}`);
+  const lp = (end.lp || []).map(({ side, from, to, unchanged }) => (unchanged ? `${SIDE[side]} ${to}（没有变化）` : `${SIDE[side]} ${from}→${to}`));
   const lpItems = lp.length ? [{ body: `${when}基本分 ${lp.join("，")}`, kind: "lp" }] : [];
   // the plan's result cards, then life points that changed (a question about damage has no result card)
   // a result card that was not found while the engine left out some of the zones: nothing is decided about it
@@ -715,7 +722,9 @@ function endObservationItems(end) {
 // stopped at (the harness records it with by "end"). With the plan's result_cards only those cards are
 // reported (wherever they are); without them every card on both fields, life points that changed and the
 // cards that left the field for a reason other than finishing their own resolution.
-function endStateDigest(engine, scenario, names, resultCards = null) {
+// `lpAsked` (the plan's result_lp): the question is about life points, so both sides are reported, changed or not.
+// `lpOnly`: the branch has check points of its own, so only the life points are taken from the end state.
+function endStateDigest(engine, scenario, names, resultCards = null, lpAsked = false, lpOnly = false) {
   const players = engine?.state?.players;
   if (!players || typeof players !== "object") return null;
   const stateOf = (player) => players[player] || players[String(player)] || {};
@@ -731,8 +740,10 @@ function endStateDigest(engine, scenario, names, resultCards = null) {
   const lp = [0, 1].map((side) => {
     const from = Number(scenario?.players?.[side]?.lp ?? 8000);
     const to = Number(stateOf(side).lp);
-    return Number.isFinite(from) && Number.isFinite(to) && from !== to ? { side, from, to } : null;
+    if (!Number.isFinite(from) || !Number.isFinite(to)) return null;
+    return from !== to ? { side, from, to } : lpAsked ? { side, from, to, unchanged: true } : null;
   }).filter(Boolean);
+  if (lpOnly) return { stop, focus: [], lp };
   if (Array.isArray(resultCards) && resultCards.length) {
     const focus = resultCards.map(({ card, controller }) => {
       const found = findCard(stateOf, field, card, controller);
@@ -1422,6 +1433,11 @@ function probeDigest(probe, names, turnPlayers, effects = new Map()) {
       ? { cardLevel: probe.declined.card_level_only === true } : null,
     interval: probe?.interval?.end === "chain_end" ? { end: "chain_end", completed: probe.interval.completed === true } : null,
     when: whenLabels(hits.length ? hits : items, time),
+    // The chances of that kind the player had earlier in the stretch that did not list the target (2026-11-30: a
+    // card first offered once the chain had resolved read like a card that could be chained; the engine's own
+    // list of the stretch says it was not among the choices while the chain was being built).
+    missedBefore: whenLabels(earlierMisses(items, hits), time),
+    missedBeforeOffers: [...new Set(earlierMisses(items, hits).flatMap(({ window }) => window.options.map((option) => option.name)))].slice(0, 3),
     // how many decisions of the kind the check point looks at the engine put to that player in the stretch
     windowCount: items.length,
     prompts: [...new Set(hits.map(({ window }) => promptText(window)).filter(Boolean))],
@@ -1441,6 +1457,19 @@ function probeDigest(probe, names, turnPlayers, effects = new Map()) {
     // where else in the stretch the engine showed this card without it being the target
     sameCard: sameCardDigest(probe, items, effects, names.get(Number(target.card)) || ""),
   };
+}
+
+// Only a chance that listed some card counts: the engine also asks when nothing at all can be activated, and such
+// an empty list says nothing about the target in particular.
+function earlierMisses(items, hits) {
+  const order = (item) => Number(item.window?.decision);
+  const first = Math.min(...hits.map(order).filter(Number.isFinite));
+  const listsCards = (window) => Array.isArray(window?.options)
+    && window.options.some((option) => typeof option?.name === "string" && option.name);
+  return Number.isFinite(first)
+    ? items.filter((item) => !item.window?.contains_target && order(item) < first && listsCards(item.window))
+      .map((item) => ({ ...item, window: { ...item.window, options: item.window.options.filter((option) => typeof option?.name === "string" && option.name) } }))
+    : [];
 }
 
 // The texts of the effect descriptions that are a card's own strings (code * 16 + index): what the engine's card
@@ -1755,6 +1784,9 @@ function probeSentence(probe) {
   // the effect of an activation the engine announced
   const activated = probe.activatedText ? `的效果“${probe.activatedText}”` : "的效果";
   const elsewhere = sameCardTail(probe, cardName);
+  // earlier chances of the same kind in the stretch that did not list it
+  const notBefore = probe.missedBefore?.length
+    ? `（在这之前，${who}在${listText(probe.missedBefore)}也有过${LOOKED_AT_ZH[probe.decisionKind] || "选择"}，当时列出的是${listText((probe.missedBeforeOffers || []).map((name) => `「${name}」`))}，没有它）` : "";
   switch (probe.result) {
     case "present":
       if (yesNo && probe.prompts?.length) return `${who}${at}被询问${listText(probe.prompts.map((text) => `「${text}」`))}${pending}`;
@@ -1764,7 +1796,7 @@ function probeSentence(probe) {
       if (activation && probe.effectNamed && probe.cardLevelOnly) {
         return `${who}${at}有过一次${shown}的发动机会，但引擎没有说明那是这张卡的哪个效果，所以看不出所检查的那个效果能否发动${passedHere}${pending}`;
       }
-      return `${who}${at}可以选择「${action}」${which}${cardOnly}${passedHere}${pending}`;
+      return `${who}${at}可以选择「${action}」${which}${cardOnly}${notBefore}${passedHere}${pending}`;
     case "present_auto":
       if (probe.effectNamed && probe.cardLevelOnly) {
         return `${shown}有一个效果没有经过选择就进了连锁，但引擎没有说明是哪个效果，所以看不出是不是所检查的那个`;
