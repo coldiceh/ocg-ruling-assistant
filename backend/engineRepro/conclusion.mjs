@@ -11,9 +11,13 @@
 //
 // Nothing here inspects a sentence. Only the response shape is checked, fail closed: a completed response, a
 // JSON object whose perQuestion has exactly one entry for every sub-question id given, each with a known
-// verdict, a non-empty sentence and cited observation ids that are all listed ones (at least one for
-// "observed"). Anything else (or the switch ENGINE_REPRO_CONCLUSION=off, a budget refusal, a timeout, an HTTP
-// error) leaves the section on the mechanical list of all observations.
+// verdict, a non-empty sentence and cited observation ids that are all listed ones. An "observed" verdict must
+// cite at least one observation that is a result: not one that says the engine returned nothing, and not a
+// check point that decided nothing (never reached, or an activation the engine could only tie to the card when
+// one effect was asked about; concise.mjs marks these `empty` / `undecided`). A sentence that reports a result
+// from such observations alone has nothing under it (2026-11-29). Anything else (or the switch
+// ENGINE_REPRO_CONCLUSION=off, a budget refusal, a timeout, an HTTP error) leaves the section on the mechanical
+// list of all observations.
 //
 // It runs inside the reproduction (reproduce.mjs, after the engine results and before the record is
 // stored) through the reproduction's own model call (production: modelCalls.mjs createOfficialModelCall,
@@ -134,6 +138,7 @@ export function parseConclusionOutput(outputText, observations = [], questions =
   if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return { ok: false, error: "output_not_object" };
   if (!Array.isArray(parsed.perQuestion) || !parsed.perQuestion.length) return { ok: false, error: "per_question_missing" };
   const known = new Set(observations.map((item) => item.id));
+  const results = new Set(observations.filter((item) => !item.empty && !item.undecided).map((item) => item.id));
   const byId = new Map(questions.map((item) => [item.id, item]));
   const answered = new Map();
   for (const entry of parsed.perQuestion) {
@@ -152,6 +157,9 @@ export function parseConclusionOutput(outputText, observations = [], questions =
       cited.add(observation);
     }
     if (entry.verdict === "observed" && !cited.size) return { ok: false, error: `used_missing:${id}` };
+    if (entry.verdict === "observed" && ![...cited].some((observation) => results.has(observation))) {
+      return { ok: false, error: `used_undecided:${id}` };
+    }
     answered.set(id, { id, index: byId.get(id).index, verdict: entry.verdict, sentence,
       used: observations.filter((item) => cited.has(item.id)).map(({ id: observed, text }) => ({ id: observed, text })) });
   }

@@ -129,11 +129,18 @@ async function checkPlan(plan, allowedCodes, engine) {
   const extraCodes = extra.map((c) => Number(c?.code)).filter(Number.isSafeInteger);
   const extraInfo = extraCodes.length ? (await engine("cards", { codes: extraCodes })).cards : [];
   for (const [i, c] of extra.entries()) {
-    const info = extraInfo.find((x) => x.code === Number(c?.code));
+    const info = (Array.isArray(extraInfo) ? extraInfo : []).find((x) => x?.code === Number(c?.code));
     const written = typeof c?.name === "string" && c.name.trim() ? `「${c.name.trim()}」` : "一张卡";
-    if (!info?.exists) {
+    // "not in the card database" only when the engine said so; a card the answer does not cover was not checked
+    if (!Number.isSafeInteger(Number(c?.code)) || Number(c?.code) <= 0) {
+      problems.push(`extra_cards[${i}] 没有有效的卡号`);
+      plain.push(`另外用到的${written}没有写出有效的卡号`);
+    } else if (info?.exists === false) {
       problems.push(`extra_cards[${i}] 卡号 ${c?.code} 不在卡库`);
       plain.push(`另外用到的${written}在 ygopro 的卡库里找不到`);
+    } else if (info?.exists !== true) {
+      problems.push(`extra_cards[${i}] 卡号 ${c?.code} 没有查到：引擎的查卡结果里没有这张卡`);
+      plain.push(`另外用到的${written}没能在 ygopro 的卡库里查到（查卡没有返回这张卡）`);
     } else if (info.name !== c?.name) {
       problems.push(`extra_cards[${i}] 卡号 ${c?.code} 在卡库中名为「${info.name}」，与所写「${c?.name}」不一致`);
       plain.push(`另外用到的${written}和 ygopro 卡库里那个卡号的卡「${info.name}」对不上`);
@@ -175,24 +182,43 @@ async function checkPlan(plan, allowedCodes, engine) {
       if (bp.length) branchProblems.set(`${sq.id}/${b.id}`, [...new Set(bp)]);
     }
   }
-  // which cards those were, by the engine's own names (one lookup; without it the count is still told)
+  // Which cards those were, by the engine's own names (one lookup). What is known about each card after it:
+  // its name, that the engine's database has no such card (exists: false), or nothing, because the lookup
+  // failed or did not cover it. Only the second is "ygopro 卡库里没有" (2026-11-29 review: a lookup that timed
+  // out read as cards the database does not have).
   const unknownCodes = [...new Set([...unknown.values()].flatMap((codes) => [...codes]))]
     .filter((code) => Number.isSafeInteger(code) && code > 0);
-  let unknownNames = new Map();
+  const looked = new Map();
   if (unknownCodes.length) {
     try {
       const response = await engine("cards", { codes: unknownCodes });
-      unknownNames = new Map((Array.isArray(response?.cards) ? response.cards : [])
-        .filter((card) => card?.exists && typeof card.name === "string" && card.name).map((card) => [card.code, card.name]));
+      for (const card of Array.isArray(response?.cards) ? response.cards : []) {
+        if (Number.isSafeInteger(card?.code) && typeof card.exists === "boolean") looked.set(card.code, card);
+      }
     } catch { /* the names are a courtesy; the check result stands without them */ }
   }
-  for (const [key, codes] of unknown) {
-    const named = [...codes].map((code) => unknownNames.get(code)).filter(Boolean).map((name) => `「${name}」`);
-    const rest = codes.size - named.length;
-    const list = [...named.slice(0, 3), ...(rest > 0 ? [`${named.length ? "另外 " : ""}${rest} 张 ygopro 卡库里没有的卡`] : [])].join("、");
-    branchPlain.set(key, [`用到了没有登记的卡：${list}${named.length > 3 ? "等" : ""}`]);
-  }
+  for (const [key, codes] of unknown) branchPlain.set(key, [unregisteredCardsText([...codes], looked)]);
   return { problems, branchProblems, plain: [...new Set(plain)], branchPlain };
+}
+
+// "用到了没有登记的卡：「A」、「B」、另外 1 张 ygopro 卡库里没有的卡、1 张没查到卡名的卡". `looked`: code -> the engine's
+// answer for that card ({ exists, name }); a code without an entry was not looked up successfully.
+export function unregisteredCardsText(codes, looked = new Map()) {
+  const named = [];
+  let absent = 0;
+  let unchecked = 0;
+  for (const code of codes) {
+    const card = looked.get(code);
+    if (card?.exists === true && typeof card.name === "string" && card.name) named.push(`「${card.name}」`);
+    else if (card?.exists === false) absent += 1;
+    else unchecked += 1;
+  }
+  const more = named.length > 3 ? `等 ${named.length} 张` : "";
+  const parts = [named.length ? `${named.slice(0, 3).join("、")}${more}` : "",
+    absent ? `${absent} 张 ygopro 卡库里没有的卡` : "",
+    unchecked ? `${unchecked} 张没查到卡名的卡` : ""].filter(Boolean);
+  if (parts.length > 1 && named.length) parts[1] = `另外 ${parts[1]}`;
+  return `用到了没有登记的卡：${parts.join("、")}`;
 }
 
 function compactDecision(d) {
@@ -451,7 +477,9 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
   if (identity.unresolved.length || unmapped.length) {
     const names = [...identity.unresolved.map((m) => `「${m.input}」`),
       ...unmapped.map((c) => `CID ${c.cid}（${cardsById.get(c.cid)?.name || "?"}）无卡号`)];
-    // structured for the short section: the mentions that did not resolve, the cards without a passcode
+    // Structured for the short section: the mentions that did not resolve, and the cards the CID -> passcode
+    // map has no entry for (`unmapped`: no ygopro card number is known for them; whether ygopro has the card
+    // was not asked).
     record.preStatus = { status: STATUS.FAIL, reason: "identity", detail: `无法确认身份：${names.join("、")}`,
       unresolved: identity.unresolved.map((m) => m.input).filter(Boolean),
       unmapped: unmapped.map((c) => cardsById.get(c.cid)?.name || `CID ${c.cid}`) };
@@ -478,7 +506,8 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
     const name = (cid) => cardsById.get(cid)?.name;
     record.preStatus = { status: STATUS.FAIL, reason: "identity",
       detail: `无法确认身份：${missing.map((m) => `CID ${m.cid}（${name(m.cid) || "?"}）的卡号 ${m.code} 不在引擎卡库`).join("、")}`,
-      unresolved: [], unmapped: missing.map((m) => name(m.cid) || `CID ${m.cid}`) };
+      // `notInEngine`: the engine itself said its card database has no card with that number
+      unresolved: [], unmapped: [], notInEngine: missing.map((m) => name(m.cid) || `CID ${m.cid}`) };
     return finish();
   }
   // MyCard often lists a released card before it has a script; the engine then reports "script": null. Only a

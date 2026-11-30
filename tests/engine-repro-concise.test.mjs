@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { aggregateQuestion, renderQuestion } from "../backend/engineRepro/aggregate.mjs";
-import { ADMISSION_LIMIT_LINES, CONCISE_DISCLAIMER, CONCISE_NO_CONCLUSION, CONCISE_RESULTS_LEAD, cardStateText, engineReproConciseText,
+import { ADMISSION_LIMIT_LINES, CONCISE_DISCLAIMER, CONCISE_NO_CONCLUSION, CONCISE_RECORDED_LEAD, CONCISE_RESULTS_LEAD, cardStateText, engineReproConciseText,
   engineReproDigest, engineReproShownStatus, normalizeCardState, officialQaExactLine, REASON_PLAIN } from "../backend/engineRepro/concise.mjs";
 import { runEngineReproduction } from "../backend/engineRepro/reproduce.mjs";
 import { appendEngineReproSection, engineReproSectionText } from "../backend/engineRepro/session.mjs";
@@ -129,8 +129,10 @@ test("对照分支: one line per assumption; differing boards are labelled the s
   const lines = engineReproConciseText(engineReproDigest(record),
     { officialQaMatches: [{ id: "qa-1", title: "测试手坑能否在对方回合发动？" }] }).split("\n\n");
   assert.deepEqual(lines, [
-    "【ygopro 引擎复现（实验性）】已复现",
-    // the second branch has no check point and no result card: nothing of it is listed, and that is said
+    // The second branch has no check point and no result card: nothing of it is listed, and that is said. A
+    // sub-question that asked about two assumptions and got a result for one is 部分复现: the first line may
+    // not read 已复现 above "没有得出结果的部分" (2026-11-29 review).
+    "【ygopro 引擎复现（实验性）】部分复现",
     results("假设「对方手卡有测试手坑」：对方在我方主要阶段1可以选择「发动测试手坑」"),
     "没有得出结果的部分：无额外假设——引擎跑完了步骤，但没有记录到要看的结果。",
     "局面（假设「对方手卡有测试手坑」）：我方手卡 测试融合魔法，额外卡组 测试融合怪兽；对方场上 测试怪兽A（表侧攻击）、测试怪兽B（里侧守备），手卡 测试手坑（另有填充卡）。",
@@ -159,9 +161,13 @@ test("部分复现: an unreached check point and an unrepresentable sub-question
   assert.equal(record.summary.status, "部分复现");
   const text = engineReproConciseText(engineReproDigest(record));
   assert.deepEqual(text.split("\n\n"), [
-    "【ygopro 引擎复现（实验性）】部分复现",
-    results("子问题 1：我方在主要阶段1可以选择「发动测试融合魔法」（只能确认到卡，不能确认是哪个效果）",
-      "子问题 2：要看的这段过程里对方一次也没有得到发动或连锁的机会，所以看不出「测试手坑」能否发动"),
+    // Sub-question 1 asked about one effect (target.desc) and the engine could only tie the activation to the
+    // card; sub-question 2's check point was never reached; sub-question 3 could not be built. Nothing here is
+    // a result, so the first line says so and the list is what the engine recorded (2026-11-29 review).
+    "【ygopro 引擎复现（实验性）】未得出结果",
+    [CONCISE_RECORDED_LEAD,
+      "- 子问题 1：我方在主要阶段1有过一次「测试融合魔法」的发动机会，但引擎没有说明那是这张卡的哪个效果，所以看不出所检查的那个效果能否发动",
+      "- 子问题 2：要看的这段过程里对方一次也没有得到发动或连锁的机会，所以看不出「测试手坑」能否发动"].join("\n"),
     "局面：我方手卡 测试融合魔法，额外卡组 测试融合怪兽；对方场上 测试怪兽A（表侧攻击）、测试怪兽B（里侧守备），手卡 测试手坑（另有填充卡）。",
     "假设：甲；乙；丙等。",
     "没能复现的部分：子问题 3：搭不出题目说的局面——本回合已通常召唤。",
@@ -226,6 +232,37 @@ test("未复现: where the replay stopped, in words, from the engine's failure r
   // no window of that player at all after the last executed step
   const noWindow = failedRun({ reason: "not_found", step: 1, step_spec: handTrapChain, decision: idleAt }, [executed(1, "idle", 0, 0)]);
   assert.equal(text(noWindow), `${head}复现到「对方发动「测试手坑」」这一步时走不下去了：之后对方再也没有发动或连锁的机会，接着就到了我方的主要阶段1。`);
+  // A yes/no step (2026-11-29). "Asked" and "never asked again" are what the passed windows show.
+  const ask = (index, card, from) => ({ decision: { ...decision(index, "effect_yn", 0), turn_player: 0, passable: true, activation_offer: true,
+    desc: 221, card: { card, name: "测试怪兽A", controller: 0, from, seq: 0 } }, by: "pass", choice: "pass", log_pos: 0 });
+  const yes = (choose) => ({ player: 0, decision: "effect_yn", choose: { answer: true, ...choose } });
+  const stopped = (step, decisions) => text(failedRun({ reason: "not_found", step: 1, step_spec: step, decision: idleAt }, [executed(1, "idle", 0, 0), ...decisions]));
+  const yesHead = `${head}复现到「我方在是否发动效果的询问里选“是”」这一步时走不下去了：`;
+  // the step gave a place and no card; the question came, for the card somewhere else
+  assert.equal(stopped(yes({ from: "grave" }), [passed(2, "chain", 0), ask(3, MONSTER_A, "mzone")]),
+    `${yesHead}之后我方被问到过是否发动效果，但和这一步写的条件（时点、位置或效果）对不上，接着就到了我方的主要阶段1。`);
+  // the step named a card; the question was about another one
+  assert.equal(stopped(yes({ card: MONSTER_B }), [ask(2, MONSTER_A, "mzone")]),
+    `${yesHead}之后我方被问到是否发动效果时，问的都不是这张卡，接着就到了我方的主要阶段1。`);
+  // ... or about that card somewhere else
+  assert.equal(stopped(yes({ card: MONSTER_A, from: "grave" }), [ask(2, MONSTER_A, "mzone")]),
+    `${yesHead}这张卡在之后的发动机会里出现过，但这一步写的时机、区域或效果没有对上，接着就到了我方的主要阶段1。`);
+  // only windows without a question: nobody was asked
+  for (const step of [yes({}), yes({ card: MONSTER_B })]) {
+    assert.equal(stopped(step, [passed(2, "chain", 0), passed(3, "chain", 0)]),
+      `${yesHead}之后我方再也没有被问到是否发动效果，接着就到了我方的主要阶段1。`);
+  }
+  // a chain step without a card: windows that offered something did not fit it; windows that offered nothing are no chance
+  const anyChain = { player: 1, decision: "chain", choose: { from: "grave" } };
+  const chainHead = `${head}复现到「对方的发动或连锁的机会」这一步时走不下去了：`;
+  assert.equal(stopped(anyChain, [passed(2, "chain", 1, [{ id: 0, cmd: "chain", card: HAND_TRAP, name: "测试手坑", controller: 1, from: "hand" }])]),
+    `${chainHead}之后对方有过发动或连锁的机会，但和这一步写的条件对不上，接着就到了我方的主要阶段1。`);
+  assert.equal(stopped(anyChain, [passed(2, "chain", 1)]), `${chainHead}之后对方再也没有发动或连锁的机会，接着就到了我方的主要阶段1。`);
+  // a step that lacks what its kind of choice needs (the engine's "bad_step"): nothing is said about the game
+  const incomplete = failedRun({ reason: "bad_step", step: 1, step_spec: { player: 0, decision: "effect_yn", choose: { card: MONSTER_A } },
+    decision: { ...decision(2, "effect_yn", 0), card: { card: MONSTER_A, name: "测试怪兽A" } }, detail: "effect_yn steps need choose.answer" },
+  [executed(1, "idle", 0, 0)]);
+  assert.equal(text(incomplete), `${yesHead}这一步写得不完整（缺少这种选择必须写明的内容），引擎没法照着做。`);
   // A mismatched decision does not prove a missing step: the plan may contain an extra or misordered choice.
   const position = failedRun({ reason: "not_found", step: 1, step_spec: { player: 0, decision: "idle", choose: { cmd: "summon", card: MONSTER_A } },
     decision: { kind: "select_position", player: 0, phase: "main1", card: { card: MONSTER_B, name: "测试怪兽B" },
@@ -368,7 +405,21 @@ test("a result question: the plan's result cards at the moment the engine stoppe
   assert.equal(focused[1], results(
     `取消攻击后测试怪兽B是否仍被无效——到我方战斗阶段时，对方场上的「测试怪兽B」：表侧守备表示，攻击力 3000，守备力 2000，效果被无效；${MONSTER_MISSING}`,
     "到我方战斗阶段时，对方的「测试手坑」在墓地：种类、属性、种族、等级、攻守等状态未取得",
-    "到我方战斗阶段时，我方的「测试融合怪兽」不在场上，也不在手卡、墓地、除外区、卡组和额外卡组里"));
+    // this engine state leaves out our banished cards, Extra Deck and Deck: "it is nowhere" is not known
+    // (2026-11-29; the card is in fact in the planned Extra Deck)
+    "到我方战斗阶段时，我方的「测试融合怪兽」不在引擎返回的区域里，但除外区、额外卡组、卡组未取得，看不出它在哪里"));
+  const kinds = engineReproDigest(record([{ card: FUSION, controller: 0 }])).observations.map((item) => [item.kind, Boolean(item.undecided)]);
+  assert.deepEqual(kinds, [["state", true]], "nothing is decided about a card that may be in a zone the engine left out");
+  assert.equal(engineReproShownStatus(engineReproDigest(record([{ card: FUSION, controller: 0 }]))), "未得出结果");
+  // with every zone reported, a card that is in none of them is nowhere, and that is a result
+  const complete = structuredClone(end);
+  for (const side of [0, 1]) for (const zone of ["mzone", "szone", "hand", "grave", "removed", "extra", "deck"]) complete.state.players[side][zone] ??= [];
+  const nowhere = (controller) => engineReproConciseText(engineReproDigest(finished({ cards, plan: { applicability: "applicable", assumptions: [], extra_cards: [] },
+    subQuestions: [{ id: "q1", unrepresentable: null, branches: [{ id: "b1", assumption: null, scenario: equipped, engine: complete,
+      resultCards: [{ card: FUSION, controller }] }] }] }))).split("\n\n");
+  assert.deepEqual(nowhere(0).slice(0, 2), ["【ygopro 引擎复现（实验性）】已复现",
+    results("到我方战斗阶段时，我方的「测试融合怪兽」不在场上，也不在手卡、墓地、除外区、卡组和额外卡组里")]);
+  assert.equal(nowhere(null)[1], results("到我方战斗阶段时，「测试融合怪兽」不在双方的场上，也不在双方的手卡、墓地、除外区、卡组和额外卡组里"));
   // the field cards are all on the board line (the attacker is a filler card), an equip card names its monster
   assert.equal(focused[2], "局面：我方场上 魔物狩人（表侧攻击）、测试融合魔法（装备给魔物狩人），手卡 测试融合魔法，额外卡组 测试融合怪兽；"
     + "对方场上 测试怪兽A（表侧攻击）、测试怪兽B（里侧守备），手卡 测试手坑（另有填充卡）。");
@@ -767,6 +818,54 @@ test("no plan came out of the planner: each round's own outcome is the reason", 
     assertConcise(sectionOf(record));
     assert.doesNotMatch(sectionOf(record), new RegExp(REASON_PLAIN.invalid_input.replace(/[()（）]/gu, "."), "u"));
   }
+});
+
+test("a card the plan was not given: what is said about it is what the lookup established", async () => {
+  // 2026-11-29 review: the lookup of the card's name timed out, and the section said ygopro's database has no
+  // such card. Three things can be known about such a card: its name, that the engine's database has no card
+  // with that number (exists: false), or nothing (the lookup failed, or its answer did not cover the card).
+  const head = "【ygopro 引擎复现（实验性）】未复现\n\n原因：复现器为这一问写的局面和操作步骤没有通过检查：";
+  const planWith = (codes, extra = []) => ({ status: "completed", outputText: JSON.stringify({ ...ashPlan([{ id: "q1", quoted_span: "q",
+    unrepresentable: null, branches: [ashBranch("b1", { scenario: { first_player: 0, players: [{ hand: codes }, {}] } })] }]), extra_cards: extra }) });
+  const known = (code) => ({ code, exists: true, name: code === 23434538 ? "增殖的G" : "灰流丽", types: ["怪兽"], text: "t" });
+  const UNKNOWN = [23434538, 99999999, 88888888];
+  const run = async (lookup, codes = UNKNOWN, extra = []) => {
+    const engine = async (op, body) => (op === "cards" && (body.codes || []).some((code) => UNKNOWN.includes(code) || code === 77777777)
+      ? lookup(body.codes) : engineFor()(op, body));
+    const plan = planWith(codes, extra);
+    return reproduceWith({ plan, repair: plan }, { engine });
+  };
+  const plainOf = (record) => record.subQuestions[0].branches[0].planProblemsPlain;
+
+  // the lookup times out: nothing is known about the cards, and nothing is claimed about ygopro's database
+  const timedOut = await run(async () => { throw Object.assign(new Error("timeout"), { name: "TimeoutError" }); }, [23434538]);
+  assert.deepEqual(plainOf(timedOut), ["用到了没有登记的卡：1 张没查到卡名的卡"]);
+  assert.equal(sectionOf(timedOut), `${head}用到了没有登记的卡：1 张没查到卡名的卡。`);
+  assert.doesNotMatch(sectionOf(timedOut), /卡库里没有|卡库里找不到/u);
+  // the checker's own words, for the planner and the record, are the same as before
+  assert.deepEqual(timedOut.subQuestions[0].branches[0].planProblems,
+    ["卡号 23434538 不在允许的卡号列表中（题目中的卡、填充卡、相关卡、通用工具卡、extra_cards）"]);
+
+  // one named, one the database does not have, one the answer left out
+  const mixed = await run(async (codes) => ({ cards: codes.filter((code) => code !== 88888888)
+    .map((code) => (code === 99999999 ? { code, exists: false } : known(code))) }));
+  assert.deepEqual(plainOf(mixed), ["用到了没有登记的卡：「增殖的G」、另外 1 张 ygopro 卡库里没有的卡、1 张没查到卡名的卡"]);
+  // an answer without a yes or no for the card is no answer
+  const vague = await run(async (codes) => ({ cards: codes.map((code) => ({ code, name: "?" })) }), [99999999]);
+  assert.deepEqual(plainOf(vague), ["用到了没有登记的卡：1 张没查到卡名的卡"]);
+  const malformed = await run(async () => ({ cards: null }), [99999999, 88888888]);
+  assert.deepEqual(plainOf(malformed), ["用到了没有登记的卡：2 张没查到卡名的卡"]);
+  // only the engine's own "no such card" is reported as that
+  const absent = await run(async (codes) => ({ cards: codes.map((code) => ({ code, exists: false })) }), [99999999]);
+  assert.deepEqual(plainOf(absent), ["用到了没有登记的卡：1 张 ygopro 卡库里没有的卡"]);
+
+  // the plan's own extra_cards: the same three states
+  const extra = (lookup) => run(lookup, [14558127], [{ code: 77777777, name: "测试外加卡" }]).then((record) => record.planFailures.at(-1).plain);
+  assert.deepEqual(await extra(async (codes) => ({ cards: codes.map((code) => ({ code, exists: false })) })),
+    ["另外用到的「测试外加卡」在 ygopro 的卡库里找不到"]);
+  assert.deepEqual(await extra(async () => ({ cards: [] })), ["另外用到的「测试外加卡」没能在 ygopro 的卡库里查到（查卡没有返回这张卡）"]);
+  assert.deepEqual(await extra(async (codes) => ({ cards: codes.map((code) => ({ code, exists: true, name: "别的名字" })) })),
+    ["另外用到的「测试外加卡」和 ygopro 卡库里那个卡号的卡「别的名字」对不上"]);
 });
 
 test("a branch the plan check or the engine refused: the reason in players' words, the checker's own text only in the record", async () => {
