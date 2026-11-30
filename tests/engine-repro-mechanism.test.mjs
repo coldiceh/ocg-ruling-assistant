@@ -154,6 +154,7 @@ test("a name the main answer could not place goes to the planner; a card without
   const calls2 = [];
   await run({ plan: planOf([branch("b1")]) }, { identity: { resolved: [], unresolved: [{ input: "兔子" }], groupMentions: [] }, calls: calls2 });
   assert.match(calls2[0].input, /## 没能确认身份的名称\n\["兔子"\]/u);
+  assert.doesNotMatch(calls2[0].input, /题目没有点名具体的卡：按/u);
   assert.match(calls2[0].input, /## 机制示例卡/u);
   // a card the main answer placed but ygopro has no number for: the engine cannot run it, no planner call
   const calls3 = [];
@@ -172,8 +173,8 @@ test("cards written by name: every card position, looked up exactly, never guess
     { player: 0, decision: "announce_card", choose: { value: "癸" } }, { player: 0, decision: "announce_number", choose: { value: "4" } }],
   probes: [{ after: 1, player: 0, decision_kind: "chain", target: { card: " 甲 " } }] },
   result_cards: [{ card: "子", controller: 0 }], select_probes: [{ after: 1, player: 0, candidates: [{ card: "丑", from: "deck", side: "meets" }] }] }]);
-  assert.deepEqual(planCardNames(written), ["甲", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸", "子", "丑"]);
-  const numbers = new Map(planCardNames(written).map((name, i) => [name, 100 + i]));
+  assert.deepEqual(planCardNames(written), ["甲", "12", "乙", "丙", "丁", "戊", "己", "庚", "辛", "壬", "癸", "子", "丑"]);
+  const numbers = new Map(planCardNames(written).filter((name) => name !== "12").map((name, i) => [name, 100 + i]));
   const b = withCardNumbers(written, numbers).sub_questions[0].branches[0];
   assert.deepEqual(b.scenario.players[0].hand, [100, 1, 12], "a number written as a string is a number, not a name");
   assert.deepEqual([b.scenario.players[0].deck, b.scenario.players[0].extra, b.scenario.players[0].grave], [[101], [102], [100]]);
@@ -222,7 +223,8 @@ test("a branch that points at nothing runs, and the one repair round is asked fo
   const calls = [];
   const log = [];
   const fixed = await run({ plan: planOf([bare]), repair: { sub_questions: [{ id: "q1", branches: [{ ...bare, result_cards: [{ card: ASH, controller: 0 }] }] }] } },
-    { calls, engine: scripted({ log }) });
+    { calls, engine: scripted({ log, reproduce: () => ({ status: "replayed", probes: [],
+      state: { players: { 0: { hand: [{ card: ASH, name: "灰流丽" }] }, 1: {} } } }) }) });
   assert.deepEqual(calls.map((call) => call.stage), ["plan", "repair"]);
   assert.ok(calls[1].input.includes(JSON.stringify({ sub_question: "q1", branch: "b1", reason_code: "no_check_point", problems: [NO_CHECK_POINT] })));
   assert.equal(log.filter((call) => call.op === "reproduce").length, 2, "it ran as written, and again as repaired");
@@ -238,6 +240,20 @@ test("a branch that points at nothing runs, and the one repair round is asked fo
   assert.deepEqual(calls2.map((call) => call.stage), ["plan"]);
 });
 
+test("an exact name shared by distinct cards stays ambiguous when just one has a script", async () => {
+  const record = await run({ plan: planOf([branch("b1", { scenario: { first_player: 0, players: [{ hand: ["同名"] }, {}] } })]), repair: {} },
+    { engine: scripted({ names: { 同名: [111, 888] }, cards: { 111: fact(111), 888: fact(888, { script: null }) } }) });
+  assert.equal(record.summary.status, "未复现");
+  assert.match(sectionOf(record), /对应不止一张卡/u);
+});
+
+test("a numeric printed name resolves as a name; a quoted passcode still works", async () => {
+  const plan = planOf([branch("b1", { scenario: { first_player: 0, players: [{ hand: ["7", String(ASH)] }, {}] } })]);
+  const record = await run({ plan }, { engine: scripted({ names: { 7: [67048711] }, cards: { 67048711: fact(67048711, { name: "7" }) } }) });
+  assert.deepEqual(record.subQuestions[0].branches[0].scenario.players[0].hand, [67048711, ASH]);
+  assert.equal(record.summary.status, "已复现");
+});
+
 test("life points the plan asks for are reported next to its check points, changed or not", async () => {
   const item = FIXTURE.cases.find((entry) => entry.id === "damage-step");
   const plan = structuredClone(item.plan);
@@ -249,6 +265,52 @@ test("life points the plan asks for are reported next to its check points, chang
   assert.match(text, /基本分 我方 8000（没有变化），对方 8000→7400/u);
   assert.doesNotMatch(sectionOf(await runEngineReproduction({ question: item.question, identity: NO_CARDS, cardsById: new Map(), cidMap: {},
     engine: recorded("patched"), clock: () => 0, modelCall: async () => completed(item.plan) })), /基本分/u, "not asked for: only changes after a result question are listed");
+});
+
+test("an unsuccessful optional repair preserves the original replay and its completed sibling", async () => {
+  const bare = branch("b1", { result_lp: undefined });
+  const plan = planOf([bare, branch("b2")]);
+  const candidate = branch("b1", { scenario: { first_player: 1, players: [{}, {}] } });
+  const replay = { status: "replayed", probes: [], state: { players: { 0: { lp: 8000 }, 1: { lp: 6500 } } } };
+  for (const mode of ["invalid branch", "failed replay", "no observation", "missing end state", "unrepresentable", "model unavailable", "engine unavailable", "invalid shape"]) {
+    const engine = scripted({ reproduce: (body) => {
+      if (body.scenario.first_player === 0) return structuredClone(replay);
+      if (mode === "engine unavailable") throw new Error("engine_unavailable");
+      if (mode === "missing end state") return { status: "replayed", probes: [] };
+      return { status: "not_reproduced", reason_code: "action_mismatch", probes: [] };
+    } });
+    const fix = mode === "unrepresentable" ? { unrepresentable: "搭不出这个局面", branches: [] }
+      : { branches: [mode === "invalid branch" ? { id: "b1" } : mode === "invalid shape" ? null
+        : mode === "no observation" ? { ...bare, observe: "改了文字" } : candidate] };
+    const record = await runEngineReproduction({ question: "q", identity: ashIdentity, cardsById: ashCards,
+      cidMap: { 12950: ASH }, engine, modelCall: async ({ stage }) => {
+        if (stage === "plan") return completed(plan);
+        if (mode === "model unavailable") throw Object.assign(new Error("budget"), { code: "engine_repro_budget" });
+        return completed({ sub_questions: [{ id: "q1", ...fix }] });
+      } });
+    assert.equal(record.subQuestions[0].branches.length, 2, mode);
+    for (const b of record.subQuestions[0].branches) assert.deepEqual(b.engine, replay, mode);
+    assert.equal(record.subQuestions[0].branches[0].observe, bare.observe, mode);
+    assert.match(sectionOf(record), /6500/u, mode);
+  }
+});
+
+test("one branch can request an activation, a result card and both life points together", async () => {
+  const item = FIXTURE.cases.find((entry) => entry.id === "damage-step");
+  const plan = structuredClone(item.plan);
+  const b = plan.sub_questions[0].branches[0];
+  b.result_cards = [{ card: 14087893, controller: 0 }];
+  b.result_lp = true;
+  const record = await runEngineReproduction({ question: item.question, identity: NO_CARDS, cardsById: new Map(),
+    cidMap: FIXTURE.cidMap, engine: recorded("next"), modelCall: async () => completed(plan) });
+  const observations = () => engineReproDigest(record).observations.filter((o) => o.branch === "0/0");
+  assert.ok(observations().some((o) => o.kind === "probe" && !o.undecided));
+  assert.ok(observations().some((o) => o.kind === "state" && o.body.includes("月之书")));
+  assert.ok(observations().some((o) => o.kind === "lp" && o.body.includes("7400")));
+  const raw = record.subQuestions[0].branches[0].engine;
+  delete raw.state.players[1].lp;
+  assert.match(sectionOf(record).split("\n")[0], /部分复现/u);
+  assert.ok(observations().some((o) => o.undecided && o.body.includes("对方") && o.body.includes("基本分")));
 });
 
 test("plans stored before 2026-11-30 still read: archetype_level, extra_cards", async () => {
@@ -312,4 +374,7 @@ test("the record marks what the planner was left to decide", async () => {
   assert.deepEqual(unplaced.summary.flags.filter((flag) => flag === "self_chosen_cards" || flag === "unplaced_names"), ["unplaced_names"]);
   const named = await run({ plan: planOf([branch("b1")]) });
   assert.deepEqual(named.summary.flags, []);
+  const neverRan = await run({ plan: { applicability: "not_applicable", reason_code: "tournament_policy", sub_questions: [] } },
+    { identity: NO_CARDS });
+  assert.ok(!neverRan.summary.flags.includes("self_chosen_cards"));
 });

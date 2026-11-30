@@ -10,7 +10,7 @@ import { DEFAULT_DECK, DEFAULT_SEED, FILLER_CARDS, MECHANISM_CARD_CODES, PLANNER
   REASON_CODES, TOOL_CARD_CODES } from "./plannerPrompt.mjs";
 import { preparePlannerContext } from "./plannerContext.mjs";
 import { STATUS, aggregateQuestion, branchOutcome, renderQuestion, reproductionFailure } from "./aggregate.mjs";
-import { engineReproDigest } from "./concise.mjs";
+import { branchHasVisibleResult, engineReproDigest } from "./concise.mjs";
 import { writeConclusion } from "./conclusion.mjs";
 import { estimateTokens } from "./modelCalls.mjs";
 import { checkSelectProbes, evaluateSelectProbes, normalizeSelectProbes, selectProbeCodes } from "./selectProbes.mjs";
@@ -108,8 +108,8 @@ function walkCardPositions(node, visit) {
 export function planCardNames(plan) {
   const names = [];
   walkCardPositions(structuredClone(plan?.sub_questions ?? []), (value) => {
-    const written = asWrittenCard(value);
-    if (typeof written === "string" && written.trim() && !names.includes(written.trim())) names.push(written.trim());
+    const written = value.trim();
+    if (written && !names.includes(written)) names.push(written);
     return value;
   });
   return names;
@@ -118,8 +118,8 @@ export function planCardNames(plan) {
 export function withCardNumbers(plan, numbers) {
   const copy = structuredClone(plan);
   walkCardPositions(copy?.sub_questions ?? [], (value) => {
-    const written = asWrittenCard(value);
-    return typeof written === "string" ? numbers.get(written.trim()) ?? written.trim() : written;
+    const written = value.trim();
+    return numbers.get(written) ?? asWrittenCard(written);
   });
   return copy;
 }
@@ -195,13 +195,13 @@ async function lookUpCardNames(names, { catalog, cidMap, engine }) {
   for (const [name, list] of candidates) {
     // alternate artworks share the name; the card itself is the entry that is not an alias of another
     const own = list.filter((code) => fact(code)?.exists === true && !fact(code).alias_of);
-    const usable = own.map(fact).filter((f) => f.script !== null || needsNoScript(f));
-    if (usable.length === 1) {
-      numbers.set(name, usable[0].code);
-      cards.push({ written: name, ...cardWithText(usable[0]) });
-    } else if (own.length > 1) {
+    const unique = [...new Map(own.map((code) => [fact(code).code, fact(code)])).values()];
+    if (unique.length > 1) {
       problems.set(name, { text: `卡名「${name}」在引擎卡库里对应不止一张卡`, plain: `计划里写的卡名「${name}」对应不止一张卡` });
-    } else if (own.length === 1) {
+    } else if (unique.length && (typeof unique[0].script === "string" || needsNoScript(unique[0]))) {
+      numbers.set(name, unique[0].code);
+      cards.push({ written: name, ...cardWithText(unique[0]) });
+    } else if (unique.length) {
       problems.set(name, { text: `「${name}」在 ygopro 引擎里没有效果脚本，不能使用，请换一张卡`,
         plain: `计划里用到的「${name}」在 ygopro 引擎里没有效果脚本` });
     } else {
@@ -300,6 +300,9 @@ async function checkPlan(plan, allowedCodes, engine, named = null) {
     } else if (info.name !== c?.name) {
       problems.push(`extra_cards[${i}] 卡号 ${c?.code} 在卡库中名为「${info.name}」，与所写「${c?.name}」不一致`);
       plain.push(`另外用到的${written}和 ygopro 卡库里那个卡号的卡「${info.name}」对不上`);
+    } else if (info.script === null && !needsNoScript(info)) {
+      problems.push(`extra_cards[${i}]「${info.name}」在引擎里没有效果脚本`);
+      plain.push(`另外用到的${written}在 ygopro 引擎里没有效果脚本`);
     } else allowed.add(info.code);
   }
   const branchProblems = new Map();
@@ -641,9 +644,9 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
   // 不适用 / no_card_mentioned). A name the main answer's resolution could not place goes to the planner as it
   // was written: the planner may refer to the card it is sure of by its official name, and says so in its
   // assumptions (until then one such name ended the whole reproduction as 未复现 / identity).
-  const cardless = !identity.resolved.length;
-  if (cardless) record.cardless = true;
+  const needsExamples = !identity.resolved.length;
   const unresolvedNames = [...new Set(identity.unresolved.map((m) => m.input).filter(Boolean))];
+  if (needsExamples && !unresolvedNames.length) record.cardless = true;
   if (unresolvedNames.length) record.unresolvedNames = unresolvedNames;
   const unmapped = identity.resolved.filter((c) => !cidMap[c.cid]);
   if (unmapped.length) {
@@ -661,7 +664,7 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
   // the example cards go to the planner only when the question itself names no card it can use
   let [factsResponse, relatedResponse, toolCards, mechanismCards] = await enginePhase(() => Promise.all([
     codes.length ? engine("cards", { codes }) : { cards: [] }, codes.length ? engine("related", { codes }) : { related: [] },
-    toolCardsFor(engine), cardless ? mechanismCardsFor(engine) : []]));
+    toolCardsFor(engine), needsExamples ? mechanismCardsFor(engine) : []]));
   // A released card MyCard has not converted yet: an official code with no script, and the engine names
   // the pre-release code of the same card that has one (its "twin"). That code is the one that runs.
   const twins = factsResponse.cards.map((f) => (f?.exists && f.script === null && Number.isSafeInteger(f.twin) ? f.twin : null));
@@ -726,21 +729,18 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
   record.plannerContext.push(planned.context);
 
   // All branches in parallel (each is an independent duel on the engine service).
-  const runBranches = async (onlyKeys = null) => {
-    const jobs = [];
-    for (const sq of record.subQuestions) {
-      if (sq.unrepresentable) continue;
-      for (const b of sq.branches) {
-        const key = `${sq.id}/${b.id}`;
-        if (onlyKeys && !onlyKeys.has(key)) continue;
-        if (b.planProblems) { b.engine = null; if (b.selectProbeResults) delete b.selectProbeResults; continue; }
-        jobs.push(b);
-      }
-    }
+  const runBranches = async (branches = record.subQuestions.flatMap((sq) => sq.branches), repairing = false) => {
+    const jobs = branches.filter((b) => !b.planProblems);
+    for (const b of branches) if (b.planProblems) b.engine = null;
     if (!jobs.length) return;
-    const results = await enginePhase(() => Promise.all(jobs.map((b) =>
-      engine("reproduce", { scenario: b.scenario, actions: b.actions }).then((r) => r.result))));
-    jobs.forEach((b, i) => { b.engine = results[i]; });
+    const results = await enginePhase(() => Promise.allSettled(jobs.map((b) =>
+      engine("reproduce", { scenario: b.scenario, actions: b.actions }))));
+    jobs.forEach((b, i) => {
+      const reply = results[i];
+      if (reply.status === "fulfilled") b.engine = reply.value.result;
+      else if (repairing) b.engine = { status: "not_reproduced", reason_code: "engine_error" };
+      else throw reply.reason;
+    });
     await readSelections(jobs);
   };
   // The branches' selection check points (select_probes, never sent to the engine): what the engine offered at
@@ -825,68 +825,91 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
   }
   if (!failures.length) return finish();
   record.repairCalled = true;
-  const repaired = preparePlannerContext({ ...contextOptions,
-    repair: { previousPlan: plan || String(r1.outputText || "").slice(0, 4000), failures, planLevel: planLevelProblems.length > 0,
-      namedCards: [...namedCards.values()] } });
-  record.plannerContext.push(repaired.context);
-  const r2 = await timedModel(modelOpts("repair", repaired.input));
-  record.planRaw.push({ call: "repair", status: r2.status, incomplete: r2.incomplete, text: r2.outputText });
-  let fix = null;
-  try { fix = parseJsonObject(r2.outputText); } catch (e) {
-    record.repairProblems = [`修复输出不是完整的 JSON：${e.message}`];
-    record.planFailures.push(unparsed("repair", r2));
+  // A later failure (including admission, name lookup or transport) cannot undo a completed replay.
+  try {
+    await repair();
+  } catch (error) {
+    if (!(record.subQuestions || []).some((sq) => sq.branches.some((b) => branchOutcome(b).observed))) throw error;
+    record.repairError = String(error?.code || error?.name || "repair_failed").slice(0, 100);
   }
-  if (!fix) {
-    if (planLevelProblems.length) record.planFailure = "invalid_input";
-    return finish();
-  }
-  if (planLevelProblems.length) {
-    const check = await adoptPlan(fix);
-    if (check.problems.length) {
-      record.planFailure = "invalid_input"; record.repairProblems = check.problems; record.plan = null;
-      record.planFailures.push({ call: "repair", kind: "check", problems: check.problems, plain: check.plain });
-    }
-    else if (fix.applicability === "applicable") await runBranches();
-    else await verifyArchetype(fix);
-    return finish();
-  }
-  const fixed = new Set();
-  // A repaired branch that does not restate its select_probes keeps the first plan's, checked again against
-  // the repaired setup (its step numbers may have moved).
-  const fixWritten = (Array.isArray(fix.sub_questions) ? fix.sub_questions : []).map((fsq) => {
-    if (!fsq || typeof fsq !== "object" || !Array.isArray(fsq.branches)) return fsq;
-    const sq = record.subQuestions.find((x) => x.id === fsq.id);
-    return { ...fsq, branches: fsq.branches.map((fb) => {
-      if (!fb || typeof fb !== "object" || fb.select_probes !== undefined) return fb;
-      const previous = sq?.branches.find((x) => x.id === fb.id)?.selectProbes;
-      return previous ? { ...fb, select_probes: previous } : fb;
-    }) };
-  });
-  const fixNamed = await lookUp({ sub_questions: fixWritten });
-  const fixSubQuestions = withCardNumbers({ sub_questions: fixWritten }, fixNamed.numbers).sub_questions;
-  const extraCheck = await checkPlan({ ...fix, applicability: "applicable", sub_questions: fixSubQuestions,
-    extra_cards: [...(record.plan.extra_cards || []), ...(fix.extra_cards || [])] }, allowed, timedEngine, fixNamed);
-  for (const fsq of fixSubQuestions) {
-    const sq = record.subQuestions.find((x) => x.id === fsq?.id);
-    if (!sq) continue;
-    if (fsq.unrepresentable && fsq.unrepresentable !== "null") { sq.unrepresentable = fsq.unrepresentable; sq.branches = []; sq.repaired = true; continue; }
-    for (const fb of fsq.branches || []) {
-      const b = sq.branches.find((x) => x.id === fb.id);
-      if (!b || (branchOutcome(b).ok && pointsAtSomething(b))) continue;
-      const selectProbes = normalizeSelectProbes(fb.select_probes);
-      if (b.selectProbes && !selectProbes) delete b.selectProbes;
-      delete b.planProblemsPlain;
-      Object.assign(b, { ...expandPlanDefaults(fb.scenario, fb.actions), observe: fb.observe || b.observe,
-        resultCards: fb.result_cards !== undefined ? normalizeResultCards(fb.result_cards) : b.resultCards,
-        ...(fb.result_lp !== undefined ? { resultLp: fb.result_lp === true } : {}),
-        ...(selectProbes ? { selectProbes } : {}),
-        assumption: fb.assumption ?? b.assumption, repaired: true, firstEngine: b.engine ? summarizeEngine(b.engine) : null,
-        firstPlanProblems: b.planProblems, planProblems: extraCheck.branchProblems.get(`${sq.id}/${b.id}`) || null,
-        ...(extraCheck.branchPlain.get(`${sq.id}/${b.id}`) ? { planProblemsPlain: extraCheck.branchPlain.get(`${sq.id}/${b.id}`) } : {}) });
-      fixed.add(`${sq.id}/${b.id}`);
-    }
-  }
-  if (fix.extra_cards) record.plan.extra_cards = [...(record.plan.extra_cards || []), ...fix.extra_cards];
-  await runBranches(fixed);
   return finish();
+
+  async function repair() {
+    const repaired = preparePlannerContext({ ...contextOptions,
+      repair: { previousPlan: plan || String(r1.outputText || "").slice(0, 4000), failures, planLevel: planLevelProblems.length > 0,
+        namedCards: [...namedCards.values()] } });
+    record.plannerContext.push(repaired.context);
+    const r2 = await timedModel(modelOpts("repair", repaired.input));
+    record.planRaw.push({ call: "repair", status: r2.status, incomplete: r2.incomplete, text: r2.outputText });
+    let fix = null;
+    try { fix = parseJsonObject(r2.outputText); } catch (e) {
+      record.repairProblems = [`修复输出不是完整的 JSON：${e.message}`];
+      record.planFailures.push(unparsed("repair", r2));
+    }
+    if (!fix) {
+      if (planLevelProblems.length) record.planFailure = "invalid_input";
+      return;
+    }
+    if (planLevelProblems.length) {
+      const check = await adoptPlan(fix);
+      if (check.problems.length) {
+        record.planFailure = "invalid_input"; record.repairProblems = check.problems; record.plan = null;
+        record.planFailures.push({ call: "repair", kind: "check", problems: check.problems, plain: check.plain });
+      }
+      else if (fix.applicability === "applicable") await runBranches();
+      else await verifyArchetype(fix);
+      return;
+    }
+    const replacements = new Map();
+    // A repaired branch that does not restate its select_probes keeps the first plan's, checked again against
+    // the repaired setup (its step numbers may have moved).
+    const fixWritten = (Array.isArray(fix.sub_questions) ? fix.sub_questions : []).map((fsq) => {
+      if (!fsq || typeof fsq !== "object" || !Array.isArray(fsq.branches)) return fsq;
+      const sq = record.subQuestions.find((x) => x.id === fsq.id);
+      return { ...fsq, branches: fsq.branches.map((fb) => {
+        if (!fb || typeof fb !== "object" || fb.select_probes !== undefined) return fb;
+        const previous = sq?.branches.find((x) => x.id === fb.id)?.selectProbes;
+        return previous ? { ...fb, select_probes: previous } : fb;
+      }) };
+    });
+    const fixNamed = await lookUp({ sub_questions: fixWritten });
+    const fixSubQuestions = withCardNumbers({ sub_questions: fixWritten }, fixNamed.numbers).sub_questions;
+    const extraCheck = await checkPlan({ ...fix, applicability: "applicable", sub_questions: fixSubQuestions,
+      extra_cards: [...(record.plan.extra_cards || []), ...(fix.extra_cards || [])] }, allowed, timedEngine, fixNamed);
+    if (extraCheck.problems.length) { record.repairProblems = extraCheck.problems; return; }
+    for (const fsq of fixSubQuestions) {
+      const sq = record.subQuestions.find((x) => x.id === fsq?.id);
+      if (!sq) continue;
+      if (fsq.unrepresentable) {
+        if (!sq.branches.some((b) => branchOutcome(b).observed)) {
+          sq.unrepresentable = fsq.unrepresentable;
+          sq.branches = [];
+          sq.repaired = true;
+        }
+        continue;
+      }
+      for (const fb of fsq.branches || []) {
+        const b = sq.branches.find((x) => x.id === fb.id);
+        if (!b || (branchOutcome(b).ok && pointsAtSomething(b))) continue;
+        const selectProbes = normalizeSelectProbes(fb.select_probes);
+        const candidate = { id: b.id, ...expandPlanDefaults(fb.scenario, fb.actions), observe: fb.observe || b.observe,
+          resultCards: fb.result_cards !== undefined ? normalizeResultCards(fb.result_cards) : b.resultCards,
+          ...(fb.result_lp === true || (fb.result_lp === undefined && b.resultLp) ? { resultLp: true } : {}),
+          ...(selectProbes ? { selectProbes } : {}),
+          assumption: fb.assumption ?? b.assumption, repaired: true, firstEngine: b.engine ? summarizeEngine(b.engine) : null,
+          firstPlanProblems: b.planProblems, planProblems: extraCheck.branchProblems.get(`${sq.id}/${b.id}`) || null,
+          ...(extraCheck.branchPlain.get(`${sq.id}/${b.id}`) ? { planProblemsPlain: extraCheck.branchPlain.get(`${sq.id}/${b.id}`) } : {}) };
+        if (branchOutcome(b).ok && (!pointsAtSomething(candidate) || candidate.planProblems)) continue;
+        replacements.set(b, { sq, candidate });
+      }
+    }
+    if (fix.extra_cards) record.plan.extra_cards = [...(record.plan.extra_cards || []), ...fix.extra_cards];
+    await runBranches([...replacements.values()].map(({ candidate }) => candidate), true);
+    for (const [original, { sq, candidate }] of replacements) {
+      const first = branchOutcome(original);
+      const next = branchOutcome(candidate);
+      if ((first.ok && (!next.ok || !branchHasVisibleResult(candidate))) || (first.observed && !next.observed)) continue;
+      sq.branches[sq.branches.indexOf(original)] = candidate;
+    }
+  }
 }

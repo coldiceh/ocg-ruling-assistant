@@ -268,6 +268,14 @@ test("the conclusion input: question, plan focus, numbered observations with 未
   assert.doesNotMatch(CONCLUSION_INSTRUCTIONS, /直说引擎没有给出这一项/u, "the vague wording is gone");
 });
 
+test("a second question cannot claim an observed result solely from the first question's run", () => {
+  const observations = [{ id: "o1", text: "第一问观察", question: 0 }, { id: "o2", text: "第二问未取得", question: 1, undecided: true }];
+  const questions = [{ id: "q1", index: 0 }, { id: "q2", index: 1 }];
+  const output = { perQuestion: questions.map(({ id }) => ({ id, verdict: "observed", sentence: "可以发动", used: ["o1"] })) };
+  assert.deepEqual(parseConclusionOutput(JSON.stringify(output), observations, questions),
+    { ok: false, error: "used_undecided:q2" });
+});
+
 test("output shape check only: one entry per sub-question, ids resolved in section order; nothing about the sentences", () => {
   const observations = [{ id: "o1", text: "甲" }, { id: "o2", text: "乙" }, { id: "o3", text: "丙" }];
   const questions = conclusionQuestions({ subQuestions: [{ quotedSpan: "一" }, { quotedSpan: "二" }] });

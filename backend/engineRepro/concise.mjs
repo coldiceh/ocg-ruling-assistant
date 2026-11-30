@@ -318,7 +318,7 @@ function coverage(digest) {
     const used = Array.isArray(item.used) ? resolve(item.used) : null;
     for (const observation of used || []) cited.add(observation);
     if (item.verdict !== "observed") continue;
-    if (!used || used.some(decided)) answered.add(item.index);
+    if (!used || used.some((o) => decided(o) && (o.question == null || o.question === item.index))) answered.add(item.index);
     else unsupported.push(item.index);
   }
   // the assumptions for which a sentence cited a result
@@ -455,6 +455,12 @@ function listedObservations(observations) {
   return (Array.isArray(observations) ? observations : []).filter((item) => !item?.kind || LISTED_KINDS.has(item.kind));
 }
 
+// An optional repair of an already completed replay needs to produce something the short section can show.
+export function branchHasVisibleResult(branch) {
+  const { observations } = engineReproDigest({ subQuestions: [{ branches: [branch] }] });
+  return listedObservations(observations).some(decided);
+}
+
 // The items a list shows, in their own order: about `cap` of them. Two kinds of lines are never dropped, so that
 // the first line's claim about a part is always backed by what is printed: every part of the question (branch)
 // keeps a line, its result when it has one; and every line that says why a part has no result (a check point
@@ -559,6 +565,7 @@ function branchDigest(branch, names, namedCodes, label) {
     (Array.isArray(probe?.candidates) ? probe.candidates : []).map((item) => ({ name: names.get(Number(item?.card)) || "卡",
       side: item?.side || null, from: item?.from || null })));
   const resultCards = Array.isArray(branch?.resultCards) ? branch.resultCards : [];
+  const hasChecks = probes.length > 0 || Boolean(branch?.selectProbes?.length);
   return {
     label,
     assumption: typeof branch?.assumption === "string" && branch.assumption.trim() ? branch.assumption.trim() : null,
@@ -572,12 +579,10 @@ function branchDigest(branch, names, namedCodes, label) {
     selectProbes,
     selectCandidates,
     failure: outcome.ok ? null : failureDigest({ ...engine, failure }, names, branch?.actions?.setup),
-    // the state where the engine stopped: for a branch without check points, or one whose only check points are
-    // selections when the plan names result cards
-    // (a plan that asks for life points, result_lp, gets them next to whatever else it points at)
-    end: outcome.ok && ((!probes.length && (!(branch?.selectProbes || []).length || resultCards.length)) || branch?.resultLp === true)
-      ? endStateDigest(engine, branch?.scenario, names, branch?.resultCards, branch?.resultLp === true,
-        probes.length > 0 || ((branch?.selectProbes || []).length > 0 && !resultCards.length)) : null,
+    // Each requested end-state observation is independent of the decision or selection checks.
+    end: outcome.ok && (!hasChecks || resultCards.length || branch?.resultLp)
+      ? endStateDigest(engine, branch?.scenario, names, resultCards, branch?.resultLp === true,
+        hasChecks && !resultCards.length) : null,
     board: boardDigest(branch?.scenario, names, namedCodes),
     // the cards the plan said answer the question (plan result_cards), by name
     resultCards: (Array.isArray(branch?.resultCards) ? branch.resultCards : [])
@@ -699,10 +704,13 @@ function endObservationItems(end) {
   const when = end.stop?.time ? `到${end.stop.time}时，` : "操作做完后，";
   const lp = (end.lp || []).map(({ side, from, to, unchanged }) => (unchanged ? `${SIDE[side]} ${to}（没有变化）` : `${SIDE[side]} ${from}→${to}`));
   const lpItems = lp.length ? [{ body: `${when}基本分 ${lp.join("，")}`, kind: "lp" }] : [];
+  if (end.missingLp?.length) lpItems.push({
+    body: `${when}引擎没有返回${end.missingLp.map((side) => SIDE[side]).join("和")}的基本分`, kind: "lp", undecided: true, empty: true });
   // the plan's result cards, then life points that changed (a question about damage has no result card)
   // a result card that was not found while the engine left out some of the zones: nothing is decided about it
   if (Array.isArray(end.focus)) {
     return [...end.focus.map((state) => ({ body: `${when}${cardStateText(state)}`, kind: "state",
+      ...(state.unreported?.length === SEARCHED_ZONES.length ? { empty: true } : {}),
       ...(!state.location && state.unreported?.length ? { undecided: true } : {}) })), ...lpItems];
   }
   const items = (end.field || []).map((state) => ({ body: `${when}${cardStateText(state)}`, kind: "field" }));
@@ -726,8 +734,8 @@ function endObservationItems(end) {
 // `lpOnly`: the branch has check points of its own, so only the life points are taken from the end state.
 function endStateDigest(engine, scenario, names, resultCards = null, lpAsked = false, lpOnly = false) {
   const players = engine?.state?.players;
-  if (!players || typeof players !== "object") return null;
-  const stateOf = (player) => players[player] || players[String(player)] || {};
+  if (!players && !lpAsked && !resultCards?.length) return null;
+  const stateOf = (player) => players?.[player] || {};
   const log = Array.isArray(engine.log) ? engine.log : [];
   const field = fieldEntries(stateOf, names);
   const context = { names, field, log };
@@ -739,11 +747,12 @@ function endStateDigest(engine, scenario, names, resultCards = null, lpAsked = f
   // life points that differ from the planned board (8000 when the plan wrote none)
   const lp = [0, 1].map((side) => {
     const from = Number(scenario?.players?.[side]?.lp ?? 8000);
-    const to = Number(stateOf(side).lp);
+    const to = stateOf(side).lp;
     if (!Number.isFinite(from) || !Number.isFinite(to)) return null;
     return from !== to ? { side, from, to } : lpAsked ? { side, from, to, unchanged: true } : null;
   }).filter(Boolean);
-  if (lpOnly) return { stop, focus: [], lp };
+  const missingLp = lpAsked ? [0, 1].filter((side) => !lp.some((value) => value.side === side)) : [];
+  if (lpOnly) return { stop, focus: [], lp, missingLp };
   if (Array.isArray(resultCards) && resultCards.length) {
     const focus = resultCards.map(({ card, controller }) => {
       const found = findCard(stateOf, field, card, controller);
@@ -755,7 +764,7 @@ function endStateDigest(engine, scenario, names, resultCards = null, lpAsked = f
       }
       return normalizeCardState(found.entry, { ...context, side: found.side, location: found.location, host: found.host });
     });
-    return { stop, focus, lp };
+    return { stop, focus, lp, missingLp };
   }
   const shown = field.slice(0, FIELD_CARDS_MAX).map((item) => normalizeCardState(item.entry,
     { ...context, side: item.player, location: item.location }));
@@ -766,7 +775,7 @@ function endStateDigest(engine, scenario, names, resultCards = null, lpAsked = f
       reasons: event.reason.map((reason) => MOVE_REASON_ZH[reason]).filter(Boolean), to: DESTINATION_ZH[event.to?.location] || null }));
   // an engine that lists no zone at all reported nothing about the field (not "both fields are empty")
   const fieldReported = [0, 1].some((side) => ["mzone", "szone", "fzone", "pzone"].some((zone) => Object.hasOwn(stateOf(side), zone)));
-  return { stop, field: shown, fieldOmitted: Math.max(0, field.length - shown.length), fieldReported, lp, left };
+  return { stop, field: shown, fieldOmitted: Math.max(0, field.length - shown.length), fieldReported, lp, missingLp, left };
 }
 
 // "我方战斗阶段" / "我方主要阶段1（连锁 1 处理中）" / "对方回合的伤害计算后": the turn player's phase or battle

@@ -215,7 +215,8 @@ test("a sentence that reports a result from observations that decided nothing do
     { id: "q2", verdict: "observed", sentence: "引擎里的结果是：可以发动。", used: ["o2"] }] });
   assert.deepEqual(observations.map((item) => [item.id, Boolean(item.undecided)]), [["o1", true], ["o2", false]]);
   assert.deepEqual(parseConclusionOutput(output(["o1"]), observations, questions), { ok: false, error: "used_undecided:q1" });
-  assert.equal(parseConclusionOutput(output(["o1", "o2"]), observations, questions).ok, true, "one cited result is enough");
+  assert.deepEqual(parseConclusionOutput(output(["o1", "o2"]), observations, questions), { ok: false, error: "used_undecided:q1" },
+    "the only decided result is from the other question's run");
   const notObservable = JSON.stringify({ perQuestion: [
     { id: "q1", verdict: "not_observable", sentence: "引擎记录里看不出：缺少发动机会的观察。", used: ["o1"] },
     { id: "q2", verdict: "observed", sentence: "引擎里的结果是：可以发动。", used: ["o2"] }] });
@@ -469,7 +470,7 @@ function expectedStatus(record, digest, text) {
     if (stored) {
       const entry = stored.find((item) => item.index === index);
       const cited = (entry?.used || []).map((used) => digest.observations.find((item) => item.id === used.id)).filter(Boolean);
-      if (entry?.verdict === "observed" && cited.some(decided)) answered.add(index);
+      if (entry?.verdict === "observed" && cited.some((item) => item.question === index && decided(item))) answered.add(index);
     } else if (digest.observations.some((item) => item.question === index && decided(item) && printed(item)
       && ["probe", "select", "state", "lp"].includes(item.kind))) answered.add(index);
   }
@@ -537,12 +538,13 @@ test(`randomized: the first line is what the printed lines support (${ROUNDS} ge
       // every part the replay ran for is on the page by its label, unless its sub-question's own sentence (or
       // the note under an unsupported one) already says there is no result
       const stored = sentences ? record.conclusion.perQuestion : null;
-      const isResult = (used) => { const item = digest.observations.find((observation) => observation.id === used.id); return item && !item.empty && !item.undecided; };
       for (const [sqIndex, sq] of digest.subQuestions.entries()) {
         const entry = stored?.find((item) => item.index === sqIndex);
+        const resultIds = new Set(digest.observations.filter((item) => item.question === sqIndex && !item.empty && !item.undecided)
+          .map((item) => item.id));
         for (const [branchIndex, part] of sq.branches.entries()) {
           if (!part.label || !digest.observations.some((item) => item.branch === `${sqIndex}/${branchIndex}`)) continue;
-          if (stored && !(entry?.verdict === "observed" && entry.used.some(isResult))) continue;
+          if (stored && !(entry?.verdict === "observed" && entry.used.some((used) => resultIds.has(used.id)))) continue;
           if (!sentences && !text.includes(CONCISE_RESULTS_LEAD) && !text.includes(CONCISE_RECORDED_LEAD)) continue;   // nothing listed at all
           assert.ok(text.includes(part.label), `${part.label} is not on the page\n${context()}`);
         }

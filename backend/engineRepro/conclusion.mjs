@@ -59,7 +59,7 @@ export const CONCLUSION_INSTRUCTIONS = [
   "3. 观察值里确实没有能回答这个小问的事实时，verdict 写 \"not_observable\"，句子写成“引擎记录里看不出：缺少……的观察”，写明缺的是哪一种观察（例如没有记录选卡时可选的卡、要看的那一项未取得、这一问没能复现）。不要写“引擎没有给出结果”这类笼统的话。",
   "4. 只用引擎观察值里写出来的值，卡名和数值照抄；不补充、不换算、不推测观察值里没有的内容；不用游戏规则推断引擎“本该”怎样；不评价任何回答或官方裁定的对错。",
   "5. 时点用玩家的说法（“我方主要阶段1”“对方回合的伤害计算前”“效果处理时”）。不要写“日志、回放、决策、窗口、探测、分支、setup”和步骤编号，也不要在句子里写观察值或小问的编号。",
-  "6. used 列出句子用到的观察值编号，只能是输入里出现的编号：observed 至少一条；not_observable 没有可引的就写空数组。",
+  "6. used 列出句子用到的观察值编号，只能是输入里出现的编号。observed 至少引用一条在本小问实际取得的结果。not_observable 没有可引的就写空数组。",
   "",
   "## 输出",
   "只输出一个单行 JSON 对象：{\"perQuestion\":[{\"id\":\"q1\",\"verdict\":\"observed\",\"sentence\":\"一句中文\",\"used\":[\"o1\"]}]}。每个小问恰好一项，按小问编号的顺序。不要 markdown，不要解释。",
@@ -138,7 +138,7 @@ export function parseConclusionOutput(outputText, observations = [], questions =
   if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return { ok: false, error: "output_not_object" };
   if (!Array.isArray(parsed.perQuestion) || !parsed.perQuestion.length) return { ok: false, error: "per_question_missing" };
   const known = new Set(observations.map((item) => item.id));
-  const results = new Set(observations.filter((item) => !item.empty && !item.undecided).map((item) => item.id));
+  const results = new Map(observations.filter((item) => !item.empty && !item.undecided).map((item) => [item.id, item]));
   const byId = new Map(questions.map((item) => [item.id, item]));
   const answered = new Map();
   for (const entry of parsed.perQuestion) {
@@ -157,7 +157,10 @@ export function parseConclusionOutput(outputText, observations = [], questions =
       cited.add(observation);
     }
     if (entry.verdict === "observed" && !cited.size) return { ok: false, error: `used_missing:${id}` };
-    if (entry.verdict === "observed" && ![...cited].some((observation) => results.has(observation))) {
+    if (entry.verdict === "observed" && ![...cited].some((key) => {
+      const observation = results.get(key);
+      return observation && (observation.question == null || observation.question === byId.get(id).index);
+    })) {
       return { ok: false, error: `used_undecided:${id}` };
     }
     answered.set(id, { id, index: byId.get(id).index, verdict: entry.verdict, sentence,

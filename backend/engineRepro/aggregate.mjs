@@ -85,7 +85,9 @@ export function aggregateQuestion(record) {
   // planFailure: the planner's rounds gave no valid plan (an unparsable repair leaves the invalid first plan in place)
   if (!plan || record.planFailure) return { status: STATUS.FAIL, reasonCodes: [record.planFailure || "invalid_input"], flags: contextFlags };
   const flags = new Set(contextFlags);
-  if (record.cardless === true) flags.add("self_chosen_cards");
+  if (record.cardless === true && (record.subQuestions || []).some((sq) => !sq.unrepresentable && sq.branches?.length)) {
+    flags.add("self_chosen_cards");
+  }
   if (record.unresolvedNames?.length) flags.add("unplaced_names");
   if (plan.what_not_why === true) flags.add("what_not_why");
   if (plan.applicability === "not_applicable") {
