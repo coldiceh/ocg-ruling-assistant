@@ -3,7 +3,8 @@
 // name the main answer could not place goes to the planner instead of ending the reproduction; a branch
 // that points at nothing is sent to the one repair round.
 // The engine answers in tests/fixtures/engine-mechanism-2026-11-30.json were recorded from local ocg-sim-core
-// checkouts (the deployed commit and the patched one); only the planner call is replaced by a written plan.
+// checkouts (the deployed commit, the patched one, and the patched one on MyCard's newer sources); only the
+// planner call is replaced by a written plan.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
@@ -39,8 +40,10 @@ const SAYS = {
   damage: [/基本分 我方 8000（没有变化），对方 8000→6500/u],
 };
 
-test("questions that name no card are reproduced on the deployed and on the patched engine", async () => {
-  assert.deepEqual(Object.keys(FIXTURE.engines), ["deployed", "patched"]);
+test("questions that name no card are reproduced on the deployed, the patched and the upgraded engine", async () => {
+  // deployed: the engine in production on 2026-11-30; patched: with the replay fixes of 2026-11-29/30; next: the
+  // patched engine on MyCard's sources of 2026-11-30 (the pending daily sync: newer core, scripts and card database)
+  assert.deepEqual(Object.keys(FIXTURE.engines), ["deployed", "patched", "next"]);
   for (const name of Object.keys(FIXTURE.engines)) {
     for (const item of FIXTURE.cases) {
       const calls = [];
@@ -69,7 +72,7 @@ test("questions that name no card are reproduced on the deployed and on the patc
   assert.deepEqual(byName.subQuestions[0].branches[0].scenario.players[0].hand, [18144506]);
 });
 
-test("every example card is in the engine's pool with a script, on both engine versions", () => {
+test("every example card is in the engine's pool with a script, on every engine version", () => {
   assert.equal(new Set(MECHANISM_CARD_CODES).size, MECHANISM_CARD_CODES.length);
   assert.ok(MECHANISM_CARD_CODES.every((code) => !TOOL_CARD_CODES.includes(code)), "no card is listed twice");
   for (const name of Object.keys(FIXTURE.engines)) {
