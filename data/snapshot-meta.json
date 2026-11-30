@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "status": "synced-with-warnings",
-  "generatedAt": "2026-11-28T03:33:26.084Z",
+  "generatedAt": "2026-11-30T02:58:26.802Z",
   "freshnessDays": 7,
   "sourceFreshness": "fresh",
-  "previousSourceRevision": "33355",
-  "sourceRevision": "33356",
+  "previousSourceRevision": "33356",
+  "sourceRevision": "33369",
   "pendingQaIds": [],
-  "lastSuccessfulSyncAt": "2026-11-28T03:33:26.084Z",
+  "lastSuccessfulSyncAt": "2026-11-30T02:58:26.802Z",
   "lastFailedSyncAt": null,
   "syncFailureCount": 0,
   "aliasWarnings": [],
@@ -18,10 +18,10 @@
   "parseFailedCount": 0,
   "contentQualityWarningCount": 0,
   "dataQualityWarningCount": 0,
-  "newItems": 0,
-  "changedItems": 3,
-  "removedItems": 0,
-  "qaDetailCursor": 3696,
+  "newItems": 1,
+  "changedItems": 1,
+  "removedItems": 1,
+  "qaDetailCursor": 3761,
   "qaDiscoveryCardCount": 14444,
   "qaDiscoveryQaCount": 11427,
   "qaDiscoveryComplete": true,
@@ -32,7 +32,7 @@
     "eligibleCardCount": 14527,
     "matchedCardCount": 14406,
     "backfilledCardCount": 0,
-    "addedAliasCount": 8
+    "addedAliasCount": 0
   },
   "sources": [
     {
@@ -59,8 +59,14 @@
   ],
   "sourceRetirementWarningCount": 2,
   "changedPaths": [
-    "/data/card/21420",
-    "/data/card/24014",
-    "/data/card/24022"
+    "/data/card/6448",
+    "/data/card/9675",
+    "/data/idx/qa",
+    "/data/meta/index",
+    "/data/meta/recent",
+    "/data/qa/8819",
+    "/data/qa/11068",
+    "/data/qa/23604",
+    "/data/qa/24358"
   ]
 }

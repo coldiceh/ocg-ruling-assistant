@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-11-28T03:33:26.084Z",
+  "generatedAt": "2026-11-30T02:58:26.802Z",
   "cardCount": 14527,
   "rulingCount": 40729,
   "cardAliasCount": 60326,
   "qaIndexCount": 37639,
-  "qaIndexBytes": 74381180,
+  "qaIndexBytes": 74394120,
   "maxQaIndexBytes": 94371840,
   "syncAllReleasedCards": true,
   "syncOnlyReleasedCards": true,
@@ -14,13 +14,13 @@
     "selectedCount": 250,
     "discoveredCount": 11427,
     "truncatedCount": 11177,
-    "changedSelectedCount": 0,
+    "changedSelectedCount": 4,
     "recentSelectedCount": 120,
     "prioritySelectedCount": 2,
-    "hotSelectedCount": 64,
-    "coverageSelectedCount": 64,
-    "detailCursor": 3631,
-    "nextDetailCursor": 3696
+    "hotSelectedCount": 63,
+    "coverageSelectedCount": 62,
+    "detailCursor": 3696,
+    "nextDetailCursor": 3761
   },
   "pendingQaCount": 0,
   "qaJapaneseIndexQaCount": 11458,
@@ -37,7 +37,7 @@
     "eligibleCardCount": 14527,
     "matchedCardCount": 14406,
     "backfilledCardCount": 0,
-    "addedAliasCount": 8
+    "addedAliasCount": 0
   },
   "warnings": [
     "Q&A 12400 was removed upstream (404)",
@@ -49,8 +49,14 @@
   ],
   "dataQualityWarnings": [],
   "changedPaths": [
-    "/data/card/21420",
-    "/data/card/24014",
-    "/data/card/24022"
+    "/data/card/6448",
+    "/data/card/9675",
+    "/data/idx/qa",
+    "/data/meta/index",
+    "/data/meta/recent",
+    "/data/qa/8819",
+    "/data/qa/11068",
+    "/data/qa/23604",
+    "/data/qa/24358"
   ]
 }
