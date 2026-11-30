@@ -21,12 +21,14 @@ const FLAG_ZH = Object.freeze({
 });
 
 // Probe results the engine decided (the target was or was not offered); "not_reached" decides nothing.
-export const DEFINITE_PROBE_RESULTS = new Set(["present", "present_auto", "absent"]);
+// present_chosen (ocg-sim-core, 2026-11-30): the target was not listed in the interval, and its activation
+// there is the one a setup step itself had chosen (before that it was reported as present_auto).
+export const DEFINITE_PROBE_RESULTS = new Set(["present", "present_auto", "present_chosen", "absent"]);
 
 // Old engines could call a replay complete while a required selection was still pending, or use a
 // CHAINING event as proof of a yes/no prompt. Do not promote those responses to completed observations.
 export function probeResult(probe) {
-  if (probe?.result === "present_auto" && probe.decision_kind !== "chain") return "incomplete";
+  if ((probe?.result === "present_auto" || probe?.result === "present_chosen") && probe.decision_kind !== "chain") return "incomplete";
   if (probe?.interval?.end === "chain_end" && probe.interval.completed !== true
     && probe.result === "absent") return "incomplete";
   return probe?.result || null;

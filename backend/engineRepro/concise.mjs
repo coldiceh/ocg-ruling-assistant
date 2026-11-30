@@ -180,6 +180,7 @@ const LINK_MARKER_BITS = Object.freeze([["左下", 0x1], ["下", 0x2], ["右下"
  */
 export function engineReproDigest(record = {}) {
   const names = cardNameIndex(record);
+  names.effects = effectTextIndex(record);
   const namedCodes = new Set((record.cards || []).map((card) => Number(card?.code)).filter(Number.isSafeInteger));
   const errorCode = typeof record.error?.code === "string" ? record.error.code : "";
   const allSubQuestions = Array.isArray(record.subQuestions) ? record.subQuestions : [];
@@ -226,19 +227,25 @@ export function officialQaLineApplies(digest) {
 /**
  * The status the section's first line shows. 未复现 / 不适用 are the engine-level status. For a replay that
  * ran it follows what the reader gets (coverage below): 未得出结果 when no sub-question has a result; 已复现
- * only when the engine reproduced every part, every sub-question has a result and so has every assumption
- * (branch) the replay ran for; 部分复现 otherwise. The body is printed from the same coverage, so the first
- * line never says more than the lines under it (2026-11-29 review: two assumptions under one sub-question,
- * one without a result, read 已复现 above "没有得出结果的部分").
+ * only when the engine reproduced every part, every sub-question has a result, so has every assumption
+ * (branch) the replay ran for, and nothing the plan pointed at (a check point, a selection, a result card) is
+ * left without a result; 部分复现 otherwise. The body is printed from the same coverage, so the first line
+ * never says more than the lines under it (2026-11-29 review: two assumptions under one sub-question, one
+ * without a result, read 已复现 above "没有得出结果的部分"; 2026-11-30 review: two check points of one
+ * assumption, one of them undecided, read 已复现 above "看不出…").
  */
 export function engineReproShownStatus(digest) {
   const status = SHOWN_STATUS[digest?.status] || STATUS.FAIL;
   if (status !== STATUS.OK && status !== STATUS.PARTIAL) return status;
   const cover = coverage(digest);
   // an older record's single sentence: nothing per sub-question is known, only whether it cited any result
-  if (cover.mode === "single") return cover.unsupported.length ? NO_ANSWER_STATUS : status;
+  if (cover.mode === "single") {
+    if (cover.unsupported.length) return NO_ANSWER_STATUS;
+    return status === STATUS.OK && cover.open.length ? STATUS.PARTIAL : status;
+  }
   if (!cover.answered.size) return NO_ANSWER_STATUS;
-  const complete = status === STATUS.OK && cover.answered.size >= cover.questions && cover.branches.every((branch) => branch.covered);
+  const complete = status === STATUS.OK && cover.answered.size >= cover.questions
+    && cover.branches.every((branch) => branch.covered) && !cover.open.length;
   return complete ? STATUS.OK : STATUS.PARTIAL;
 }
 
@@ -259,8 +266,10 @@ const decided = (item) => Boolean(item) && !item.empty && !item.undecided;
  * branches: every assumption the replay ran for ({ key, label, question, covered, shown }). covered: a result
  *   of it is in the section ("list": listed; "sentences": cited, or listed under 引擎记录到的). shown: anything
  *   of it is in the section at all.
- * cited / recorded: the observations printed as evidence / under "这个局面里引擎记录到的" ("sentences" only).
+ * cited / recorded: the observations printed as evidence / under "这个局面里引擎记录到的" (with a conclusion).
  * unsupported: sub-questions whose sentence says "observed" on observations that decided nothing.
+ * open: what the plan pointed at (listed kinds) that has no result. Each of them is in the section, with its
+ *   own reason: listed ("list"), or cited or recorded (with a conclusion).
  */
 function coverage(digest) {
   const observations = Array.isArray(digest?.observations) ? digest.observations : [];
@@ -272,7 +281,9 @@ function coverage(digest) {
       ran.push({ key: `${sqIndex}/${branchIndex}`, label: branch.label || "", question: sqIndex });
     }
   }));
-  const base = { questions: Math.max(subQuestions.length, 1), cited: [], recorded: [], unsupported: [] };
+  const pointed = listedObservations(observations);
+  const base = { questions: Math.max(subQuestions.length, 1), cited: [], recorded: [], unsupported: [],
+    open: pointed.filter((item) => !decided(item)) };
   const conclusion = conclusionBlock(digest?.conclusion, subQuestions) ? digest.conclusion : null;
   // The observation a citation means: by its id (the numbering follows the record, and a later version may word
   // the same observation differently), else by the text that was stored with it.
@@ -283,7 +294,10 @@ function coverage(digest) {
     // An older record's single sentence has no verdict. The one thing known is what it cited: when that is on
     // record and none of it is a result, the sentence has nothing under it.
     const cited = resolve(conclusion.used);
+    const texts = new Set(cited.map((item) => item.text));
     return { ...base, mode: "single", cited, branches: [], answered: new Set(),
+      // what the plan pointed at and got no result for is said under the sentence, unless the sentence cited it
+      recorded: base.open.filter((item) => item.kind && !cited.includes(item) && !texts.has(item.text)),
       unsupported: cited.length && !cited.some(decided) ? [0] : [] };
   }
   if (!conclusion) {
@@ -310,15 +324,17 @@ function coverage(digest) {
   const citedTexts = new Set([...cited].map((item) => item.text));
   const citedBodies = new Set([...cited].map((item) => item.body || item.text));
   // What the plan pointed at and no sentence cited, where the reader has nothing else:
+  //   - anywhere: a check point, selection or result card that has no result (it says why; the first line
+  //     counts it, so it is never left out);
   //   - in a sub-question with a result: an assumption no sentence cited a result for (its lines carry its own
-  //     label, so they are printed even when another assumption's evidence reads the same), and a check point
-  //     that decided nothing (it says why that part has no result);
+  //     label, so they are printed even when another assumption's evidence reads the same);
   //   - in a sub-question without a result: what the engine recorded for it, unless the evidence above already
   //     shows the same fact (the same card state is not printed twice).
-  const recorded = listedObservations(observations).filter((item) => {
-    if (!item.kind || item.empty || cited.has(item) || citedTexts.has(item.text)) return false;
+  const recorded = pointed.filter((item) => {
+    if (!item.kind || cited.has(item) || citedTexts.has(item.text)) return false;
+    if (!decided(item)) return true;          // a part without a result always says so, with its reason
     if (!answered.has(questionOf(item))) return !citedBodies.has(item.body || item.text);
-    return !citedResults.has(item.branch) || Boolean(item.undecided);
+    return !citedResults.has(item.branch);
   });
   const printed = new Set([...cited, ...recorded]);
   const shown = new Set([...printed].map((item) => item.branch));
@@ -529,7 +545,7 @@ function branchDigest(branch, names, namedCodes, label) {
   const failure = reproductionFailure(branch);
   const turnPlayers = new Map((Array.isArray(engine?.decisions) ? engine.decisions : [])
     .map((entry) => [entry?.decision?.index, entry?.decision?.turn_player]));
-  const probes = (engine?.probes || []).map((probe) => probeDigest(probe, names, turnPlayers));
+  const probes = (engine?.probes || []).map((probe) => probeDigest(probe, names, turnPlayers, names.effects));
   // selection check points (plan select_probes): what the engine offered there, and the candidates the plan put
   // on both sides of the question's condition (their sides are the plan's description, not an engine result)
   const selectProbes = (Array.isArray(branch?.selectProbeResults) ? branch.selectProbeResults : [])
@@ -1237,6 +1253,13 @@ function failureDigest(engine, names, setup = []) {
     passedOffers: passed.filter((entry) => entry.decision.kind === "effect_yn"
       || (Array.isArray(entry.decision.options) && entry.decision.options.length > 0)).length,
     passedListedCard: Number.isSafeInteger(stepCard) && passed.some((entry) => listsCard(entry.decision)),
+    // The step named an effect, and the choice it was held to lists an activation of that card at that place
+    // without a description (the script gave the effect none): the engine cannot say whether it is that effect.
+    unlabelled: Number.isSafeInteger(spec.choose?.desc) && options.some((option) => Number(option?.card) === stepCard
+      && (option.cmd === "activate" || option.cmd === "chain") && !(Number(option.desc) > 0)
+      && ["controller", "from", "seq"].every((key) => spec.choose[key] === undefined || spec.choose[key] === null || option[key] === spec.choose[key])),
+    // The step said which card a zone or a position is chosen for, and the engine is asking for another card.
+    otherCard: Number.isSafeInteger(stepCard) && Number.isSafeInteger(Number(decision?.card?.card)) && Number(decision.card.card) !== stepCard,
     at: decision ? {
       player: decision.player,
       kind: decision.kind,
@@ -1347,6 +1370,13 @@ function failureText(failure) {
     else if (!failure.hasCard && failure.passedOffers) detail = `之后${side}有过发动或连锁的机会，但和这一步写的条件对不上`;
     else detail = `之后${side}再也没有发动或连锁的机会`;
     if (at && !at.sameAsStep) detail += `，接着就到了${reachedText(at)}`;
+  } else if (at?.sameAsStep && failure.stepKind === "yesno") {
+    // the answers of a yes/no are always there: what did not fit is the question (its card or its description)
+    detail = "引擎这时问的是另一个是/否问题，和这一步写的卡或询问对不上";
+  } else if (at?.sameAsStep && failure.otherCard && (at.kind === "select_place" || at.kind === "select_position")) {
+    detail = `引擎这时是在为${at.card ? `「${at.card}」` : "另一张卡"}${DECISION_ZH[at.kind]}，不是这一步写的那张卡${choices}`;
+  } else if (at?.sameAsStep && failure.unlabelled) {
+    detail = `引擎列出了这张卡的发动，但没有说明是哪个效果，没法确认是不是这一步点名的那个${choices}`;
   } else if (at?.sameAsStep) detail = `引擎给出的选项里没有这一项${choices}`;
   else if (at) {
     const what = at.card && (at.kind === "select_position" || at.kind === "select_place")
@@ -1362,16 +1392,25 @@ function failureText(failure) {
 
 // The times of the windows that offered the target (of every window when none did), each with the chain
 // state at that window when it differs between windows at the same time.
-function probeDigest(probe, names, turnPlayers) {
+function probeDigest(probe, names, turnPlayers, effects = new Map()) {
   const windows = Array.isArray(probe?.windows) ? probe.windows : [];
+  const target = probe?.target && typeof probe.target === "object" ? probe.target : {};
   const time = (window) => timeLabel(window?.phase, turnPlayers.get(window?.decision), probe?.player, window?.timing?.at);
   const items = windows.map((window) => ({ window, chain: windowChainText(window) }));
   const hits = items.filter(({ window }) => window?.contains_target);
+  const given = (key) => target[key] !== undefined && target[key] !== null;
+  // 0 is a description too (the effect the script gave none): a check point that wrote it named an effect
+  const effectNamed = Number.isSafeInteger(target.desc) && target.desc >= 0;
+  const result = probeResult(probe);
   return {
     player: probe?.player,
-    result: probeResult(probe),
-    card: names.get(Number(probe?.target?.card)) || null,
-    cmd: typeof probe?.target?.cmd === "string" ? probe.target.cmd : null,
+    result,
+    card: names.get(Number(target.card)) || null,
+    cmd: typeof target.cmd === "string" ? target.cmd : null,
+    // where the check point said the card is: said back in every sentence about it
+    place: ["controller", "from", "seq"].some(given)
+      ? { controller: given("controller") ? target.controller : null, from: given("from") ? target.from : null,
+        seq: given("seq") ? target.seq : null } : null,
     decisionKind: probe?.decision_kind || null,
     cardLevelOnly: probe?.card_level_only === true,
     // ocg-sim-core, 2026-11-29: the engine listed the target only as an option a step of the replay had
@@ -1383,37 +1422,116 @@ function probeDigest(probe, names, turnPlayers) {
       ? { cardLevel: probe.declined.card_level_only === true } : null,
     interval: probe?.interval?.end === "chain_end" ? { end: "chain_end", completed: probe.interval.completed === true } : null,
     when: whenLabels(hits.length ? hits : items, time),
+    // how many decisions of the kind the check point looks at the engine put to that player in the stretch
+    windowCount: items.length,
     prompts: [...new Set(hits.map(({ window }) => promptText(window)).filter(Boolean))],
-    effects: offeredEffects(probe?.target, hits),
-    offered: offeredCommands(probe?.target, hits),
-    // the check point named one effect of the card (target.desc), and the activations of that card the engine
-    // offered in the windows it looked at that are not it
-    effectNamed: Number.isSafeInteger(probe?.target?.desc) && probe.target.desc > 0,
-    otherEffects: otherActivations(probe?.target, items),
+    effects: offeredEffects(target, hits, probe?.decision_kind === "effect_yn" || probe?.decision_kind === "yesno"),
+    offered: offeredCommands(target, hits),
+    // the check point named one effect of the card (target.desc) and, when the card's strings have it, its text
+    effectNamed,
+    effectText: effectNamed ? effects.get(target.desc) || null : null,
+    // An activation of the target the engine announced without listing it in the stretch (ocg-sim-core,
+    // 2026-11-30): nobody chose it (automatic; duringResolution: another effect was being resolved), or a step
+    // of the replay had chosen it (chosen). Neither flag: an engine before that date, which could not tell.
+    automatic: result === "present_auto" && probe?.automatic === true,
+    duringResolution: result === "present_auto" && probe?.during_resolution === true,
+    chosen: result === "present_chosen" && probe?.chosen && typeof probe.chosen === "object"
+      ? { kind: typeof probe.chosen.kind === "string" ? probe.chosen.kind : null, forced: probe.chosen.forced === true } : null,
+    activatedText: Number.isSafeInteger(probe?.auto_desc) && probe.auto_desc > 0 ? effects.get(probe.auto_desc) || null : null,
+    // where else in the stretch the engine showed this card without it being the target
+    sameCard: sameCardDigest(probe, items, effects, names.get(Number(target.card)) || ""),
   };
 }
 
-// Activations of the target card in these windows other than the effect the check point named: null when
-// there is none, otherwise the engine's own labels of them (possibly none has a label). "No chance to activate
-// X" would be wrong at card level when another effect of X was on offer.
-function otherActivations(target, items) {
-  if (!(Number.isSafeInteger(target?.desc) && target.desc > 0)) return null;
-  const labels = [];
-  let any = false;
-  for (const { option } of targetOptions(target, items)) {
-    if ((option.cmd !== "activate" && option.cmd !== "chain") || !option.desc || option.desc === target.desc) continue;
-    any = true;
-    const label = typeof option.desc_text === "string" ? option.desc_text.replace(/\s+/gu, " ").trim() : "";
-    if (label && !labels.includes(label)) labels.push(label);
+// The texts of the effect descriptions that are a card's own strings (code * 16 + index): what the engine's card
+// info lists for the question's cards, and every text the engine sent with such a number in this record.
+function effectTextIndex(record) {
+  const texts = new Map();
+  const add = (desc, text) => {
+    const key = Number(desc);
+    const value = typeof text === "string" ? text.replace(/\s+/gu, " ").trim() : "";
+    if (Number.isSafeInteger(key) && key >= 16 && value && !texts.has(key)) texts.set(key, value);
+  };
+  for (const card of Array.isArray(record?.cards) ? record.cards : []) {
+    for (const item of Array.isArray(card?.engine?.effect_descs) ? card.engine.effect_descs : []) add(item?.desc, item?.text);
   }
-  // the engine's yes/no offers for the card that turned out to be for another effect (window.offered)
-  for (const offered of offersFor(target, items)) {
-    if (!offered.desc || offered.desc === target.desc) continue;
-    any = true;
-    const label = typeof offered.desc_text === "string" ? offered.desc_text.replace(/\s+/gu, " ").trim() : "";
-    if (label && !labels.includes(label)) labels.push(label);
+  const own = (card, desc, text) => { if (Math.floor(Number(desc) / 16) === Number(card)) add(desc, text); };
+  for (const sq of Array.isArray(record?.subQuestions) ? record.subQuestions : []) {
+    for (const branch of Array.isArray(sq?.branches) ? sq.branches : []) {
+      const engine = branch?.engine;
+      if (!engine || typeof engine !== "object") continue;
+      for (const event of Array.isArray(engine.log) ? engine.log : []) if (event?.type === "chaining") own(event.card, event.desc, event.desc_text);
+      const windows = (Array.isArray(engine.probes) ? engine.probes : []).flatMap((probe) => (Array.isArray(probe?.windows) ? probe.windows : []));
+      const decisions = (Array.isArray(engine.decisions) ? engine.decisions : []).map((entry) => entry?.decision).filter(Boolean);
+      for (const shown of [...windows, ...decisions]) {
+        for (const option of Array.isArray(shown.options) ? shown.options : []) own(option?.card, option?.desc, option?.desc_text);
+        if (shown.offered) own(shown.offered.card, shown.offered.desc, shown.offered.desc_text);
+      }
+    }
   }
-  return any ? labels : null;
+  return texts;
+}
+
+// Where else the engine showed the check point's card in the stretch it looked at, without that being the
+// target: another command or effect of the card, another place, another kind of decision, the other player,
+// another timing, another yes/no about it, an activation of it that is not the target. A check point's result
+// is about the target as it was written; these are what keep "not this one" from being read as "nothing about
+// this card" (2026-11-30 review: the engine had asked about the card, for another of its effects, and the
+// section said no inquiry about the card had appeared).
+// The engine reports them as same_card (ocg-sim-core, 2026-11-30). For a result of an engine before that, they
+// are read from the windows that did not list the target: there, whatever is shown of the card is not the target.
+function sameCardDigest(probe, items, effects, name = "") {
+  const code = Number(probe?.target?.card);
+  if (!Number.isSafeInteger(code)) return [];
+  const entries = Array.isArray(probe?.same_card) ? probe.same_card
+    : items.filter(({ window }) => window && !window.contains_target).map(({ window }) => windowSighting(window, code, probe.player)).filter(Boolean);
+  const text = (desc, own) => (typeof own === "string" && own.trim() ? own.replace(/\s+/gu, " ").trim() : effects.get(Number(desc)) || null);
+  const seen = [];
+  for (const entry of entries) {
+    if (!entry || typeof entry !== "object") continue;
+    const base = { player: entry.player, at: typeof entry.at === "string" ? entry.at : null };
+    if (entry.event === "chaining") {
+      seen.push({ ...base, type: "chaining", from: entry.from || null, effect: text(entry.desc, entry.desc_text),
+        origin: entry.origin === "chosen" || entry.origin === "automatic" ? entry.origin : null });
+    } else if (Array.isArray(entry.options)) {
+      for (const option of entry.options) {
+        if (!option || typeof option.cmd !== "string") continue;
+        const activation = option.cmd === "activate" || option.cmd === "chain";
+        const described = activation && Number(option.desc) > 0;     // 0: the script gave the effect no description
+        seen.push({ ...base, type: "option", kind: entry.kind, cmd: option.cmd, controller: option.controller, from: option.from || null,
+          effect: activation ? text(option.desc, option.desc_text) : null, described,
+          // an effect with a description of its own that is not the one the check point named
+          another: described && Number.isSafeInteger(probe.target.desc) && option.desc !== probe.target.desc });
+      }
+    } else if (entry.kind === "effect_yn" && entry.activation_offer === true) {
+      const offered = entry.offered && typeof entry.offered === "object" ? entry.offered : null;
+      // the check point named an effect (not this prompt itself), and the offer turned out to be for another one
+      const named = Number.isSafeInteger(probe.target.desc) && probe.target.desc !== (Number(entry.desc) || 0);
+      seen.push({ ...base, type: "offer", from: entry.card?.from || null, controller: entry.card?.controller,
+        known: Boolean(offered), effect: offered ? text(offered.desc, offered.desc_text) : null,
+        another: Boolean(offered) && named && Number(offered.desc) > 0 && offered.desc !== probe.target.desc });
+    } else if (entry.kind === "effect_yn" || entry.kind === "yesno") {
+      seen.push({ ...base, type: "prompt", prompt: promptText({ kind: entry.kind, desc: entry.desc, desc_text: entry.desc_text,
+        card: { name } }) });
+    }
+  }
+  return seen;
+}
+
+// One window that did not list the target, as a same_card entry (the engine's own shape).
+function windowSighting(window, code, player) {
+  const at = typeof window.timing?.at === "string" ? { at: window.timing.at } : {};
+  if (window.kind === "effect_yn" || window.kind === "yesno") {
+    const desc = Number(window.desc) || 0;
+    const about = window.kind === "effect_yn" ? Number(window.card?.card) : desc >= 16 ? Math.floor(desc / 16) : NaN;
+    if (about !== code) return null;
+    return { decision: window.decision, kind: window.kind, player, ...at, desc: window.desc, desc_text: window.desc_text,
+      ...(window.kind === "effect_yn" ? { card: window.card } : {}),
+      ...(window.activation_offer === true ? { activation_offer: true } : {}),
+      ...(window.offered ? { offered: window.offered } : {}) };
+  }
+  const options = (Array.isArray(window.options) ? window.options : []).filter((option) => Number(option?.card) === code);
+  return options.length ? { decision: window.decision, kind: window.kind, player, ...at, options } : null;
 }
 
 // What the engine's yes/no activation offers in these windows were for, where the offer was about the target
@@ -1474,7 +1592,7 @@ function offeredCommands(target, hits) {
 // does not say which one was offered (2026-11-26 audit: 圣母悼歌③, 千枪龙②). Options without a label
 // (the script set no description) add nothing. The engine's yes/no activation offer carries no effect
 // identity itself; what it was for comes with the window as `offered` (offersFor).
-function offeredEffects(target, hits) {
+function offeredEffects(target, hits, promptNamed = false) {
   const labels = [];
   for (const { option } of targetOptions(target, hits)) {
     if (option.cmd !== "activate" && option.cmd !== "chain") continue;
@@ -1483,7 +1601,8 @@ function offeredEffects(target, hits) {
     if (label && !labels.includes(label)) labels.push(label);
   }
   for (const offered of offersFor(target, hits)) {
-    if (target.desc !== undefined && target.desc !== null && offered.desc && offered.desc !== target.desc) continue;
+    // a yes/no check point's description names the prompt, not the effect: whatever the offer was for is said
+    if (!promptNamed && target.desc !== undefined && target.desc !== null && offered.desc && offered.desc !== target.desc) continue;
     const label = typeof offered.desc_text === "string" ? offered.desc_text.replace(/\s+/gu, " ").trim() : "";
     if (label && !labels.includes(label)) labels.push(label);
   }
@@ -1555,12 +1674,65 @@ function commandAction(cmd, name) {
   return CMD_ZH[cmd] ? `${CMD_ZH[cmd]}${name}` : null;
 }
 
+// Where a check point said the card is, in players' words: "墓地的" / "对方怪兽区的" / "魔法与陷阱区第 2 格的"; ""
+// when it named no place.
+const TARGET_ZONE_ZH = Object.freeze({ hand: "手卡", deck: "卡组", grave: "墓地", removed: "除外区", extra: "额外卡组",
+  mzone: "怪兽区", szone: "魔法与陷阱区", fzone: "场地区", pzone: "灵摆区", overlay: "超量素材" });
+function placeWords(place) {
+  if (!place) return "";
+  const words = `${SIDE[place.controller] || ""}${TARGET_ZONE_ZH[place.from] || ""}${Number.isSafeInteger(place.seq) ? `第 ${place.seq + 1} 格` : ""}`;
+  return words ? `${words}的` : "";
+}
+
+// The kinds of decision a check point looks at, as the place something is (not) listed in.
+const LOOKED_AT_ZH = Object.freeze({ idle: "主要阶段的可选操作", battle: "战斗阶段的可选操作", chain: "发动或连锁的机会",
+  effect_yn: "是否发动效果的询问", yesno: "是/否询问" });
+const SAME_CARD_SHOWN = 3;
+
+// One other sighting of the check point's card (sameCardDigest), in players' words.
+function sightingWords(seen, name) {
+  const who = SIDE[seen.player] || "";
+  const timing = BATTLE_TIMING_ZH[seen.at] ? `${BATTLE_TIMING_ZH[seen.at]}，` : "";
+  const where = placeWords({ controller: null, from: seen.from, seq: null });
+  const effect = seen.effect ? `效果“${seen.effect}”` : "";
+  if (seen.type === "option") {
+    const activation = seen.cmd === "activate" || seen.cmd === "chain";
+    const what = effect ? `的${effect}` : seen.another ? "的另一个效果" : seen.described ? "的一个效果" : "（引擎没有说明是哪个效果）";
+    const action = activation ? `发动${where}${name}${what}` : commandAction(seen.cmd, `${where}${name}`) || `${where}${name}`;
+    return `${timing}${who}${LOOKED_AT_ZH[seen.kind] || "选择"}里有「${action}」`;
+  }
+  if (seen.type === "offer") {
+    const what = !seen.known ? "那次询问没有说明是哪个效果" : effect ? `问的是它的${effect}`
+      : seen.another ? "问的是它的另一个效果" : "问的是它的一个引擎没有给出说明的效果";
+    return `${timing}引擎问过${who}是否发动${where}${name}，${what}`;
+  }
+  if (seen.type === "prompt") return seen.prompt ? `${timing}引擎就这张卡问过${who}「${seen.prompt}」` : `${timing}引擎就这张卡问过${who}另一个是/否问题`;
+  if (seen.type === "chaining") {
+    const how = seen.origin === "chosen" ? "（操作步骤选的发动）" : seen.origin === "automatic" ? "（没有经过询问）" : "";
+    return `${timing}${who}${where}${name}${effect ? `的${effect}` : "的一个效果"}进了连锁${how}`;
+  }
+  return null;
+}
+
+// "（同一段过程里，这张卡在别处出现过：…）" after a sentence that says the target, as written, was not there.
+function sameCardTail(probe, name) {
+  const texts = [...new Set((probe.sameCard || []).map((seen) => sightingWords(seen, name)).filter(Boolean))];
+  if (!texts.length) return "";
+  return `（同一段过程里，这张卡在别处出现过：${texts.slice(0, SAME_CARD_SHOWN).join("；")}${texts.length > SAME_CARD_SHOWN ? "等" : ""}）`;
+}
+
+// One sentence per check point. Every condition the check point wrote is said back (the card, where it is, which
+// effect, which command, which kind of decision): a sentence says what the engine was asked, not more. A sentence
+// that says the target was not there is followed by where else the card was shown (sameCardTail).
 function probeSentence(probe) {
   const who = SIDE[probe.player] || "";
-  const name = probe.card || "目标卡";
+  const cardName = probe.card || "目标卡";
+  const place = placeWords(probe.place);
+  const shown = `${place}「${cardName}」`;      // 墓地的「X」
+  const inner = `${place}${cardName}`;          // inside the brackets of an action: 「发动墓地的X」
   const at = probe.when?.length ? `在${listText(probe.when)}` : "";
   const activation = !probe.cmd || probe.cmd === "activate" || probe.cmd === "chain";
-  const action = activation ? `发动${name}` : commandAction(probe.cmd, name) || name;
+  const action = activation ? `发动${inner}` : commandAction(probe.cmd, inner) || inner;
   const cardOnly = probe.cardLevelOnly ? "（只能确认到卡，不能确认是哪个效果）" : "";
   // the engine's own label of the offered effect(s), for an activation it listed as a choice
   const which = activation && !probe.cardLevelOnly && probe.effects?.length
@@ -1570,40 +1742,71 @@ function probeSentence(probe) {
   // The check point named no command and what the engine offered for the card was not an activation: the
   // sentence names what was offered (see offeredCommands).
   const others = !probe.cmd && Array.isArray(probe.offered) && probe.offered.length && !probe.offered.includes("activate")
-    ? [...new Set(probe.offered.map((cmd) => commandAction(cmd, name)).filter(Boolean))] : [];
+    ? [...new Set(probe.offered.map((cmd) => commandAction(cmd, inner)).filter(Boolean))] : [];
   // The replay's own steps passed on the target: the engine made the offer, and that is what is reported.
   const passedHere = probe.declinedOnly ? "；复现的操作步骤在这里选择了不发动它" : "";
   const passedBefore = !probe.declinedBefore ? ""
     : probe.declinedBefore.cardLevel ? "（在这之前，操作步骤拒绝过一次这张卡的发动询问，那次询问不说明是哪个效果）"
       : "（在这之前，操作步骤已经对它选择过不发动）";
   const again = probe.declinedBefore && !probe.declinedBefore.cardLevel ? "再" : "";
+  // what the check point asked about: the card, or the one effect of it that it named
+  const asked = !probe.effectNamed ? shown : probe.effectText ? `${shown}的效果“${probe.effectText}”`
+    : `所检查的「${cardName}」${place ? `（${place}那张）` : ""}那个效果`;
+  // the effect of an activation the engine announced
+  const activated = probe.activatedText ? `的效果“${probe.activatedText}”` : "的效果";
+  const elsewhere = sameCardTail(probe, cardName);
   switch (probe.result) {
     case "present":
       if (yesNo && probe.prompts?.length) return `${who}${at}被询问${listText(probe.prompts.map((text) => `「${text}」`))}${pending}`;
-      if (probe.decisionKind === "yesno") return `${who}${at}出现了与「${name}」有关的是/否询问${pending}`;
-      if (others.length) return `${who}${at}可以选择${listText(others.map((text) => `「${text}」`))}，没有出现「发动${name}」的选项${pending}`;
+      if (probe.decisionKind === "yesno") return `${who}${at}出现了与${shown}有关的是/否询问${pending}`;
+      if (others.length) return `${who}${at}可以选择${listText(others.map((text) => `「${text}」`))}，没有出现「发动${inner}」的选项${elsewhere}${pending}`;
       // one effect was asked about and the engine could only tie the activation to the card: not an answer
       if (activation && probe.effectNamed && probe.cardLevelOnly) {
-        return `${who}${at}有过一次「${name}」的发动机会，但引擎没有说明那是这张卡的哪个效果，所以看不出所检查的那个效果能否发动${passedHere}${pending}`;
+        return `${who}${at}有过一次${shown}的发动机会，但引擎没有说明那是这张卡的哪个效果，所以看不出所检查的那个效果能否发动${passedHere}${pending}`;
       }
       return `${who}${at}可以选择「${action}」${which}${cardOnly}${passedHere}${pending}`;
     case "present_auto":
       if (probe.effectNamed && probe.cardLevelOnly) {
-        return `「${name}」有一个必发效果由引擎自动发动，但引擎没有说明是哪个效果，所以看不出是不是所检查的那个`;
+        return `${shown}有一个效果没有经过选择就进了连锁，但引擎没有说明是哪个效果，所以看不出是不是所检查的那个`;
       }
-      return `「${name}」作为必发效果由引擎自动发动${cardOnly}`;
-    case "absent":
-      if (yesNo && probe.interval?.completed) return `从观察开始到本次连锁处理完，${who}没有出现所检查的「${name}」询问`;
-      if (yesNo) return `${who}${at}没有出现与「${name}」有关的询问`;
-      if (activation && probe.effectNamed) {
-        // one effect was asked about: say so, and what else of the card was on offer
-        const others = probe.otherEffects;
-        const tail = !others ? "" : others.length
-          ? `（当时这张卡能发动的是别的效果：${others.slice(0, 3).map((text) => `“${text}”`).join("、")}${others.length > 3 ? "等" : ""}）`
-          : "（当时这张卡有别的效果可以发动）";
-        return `${who}${at}没有${again}出现所检查的「${name}」那个效果的发动机会${tail}${passedBefore}`;
+      // An engine before 2026-11-30 reports this for any activation it had not listed in the stretch, also one a
+      // step of the replay had chosen just before (review 2026-11-30: an optional trigger read "必发效果"). Only
+      // the engine's own word that nobody chose it makes it the engine acting by itself.
+      if (!probe.automatic) {
+        return `${shown}${activated}进了连锁，而这段过程里引擎没有把它列为可以选择的发动；这份记录分不清它是必发效果，还是此前的操作步骤选的发动${cardOnly}`;
       }
-      return activation ? `${who}${at}没有${again}出现「${name}」的发动机会${passedBefore}` : `${who}${at}没有出现「${action}」的选项`;
+      if (probe.duringResolution) return `${shown}${activated}是在另一个效果处理的过程中被直接发动的，引擎没有就这次发动询问${who || "玩家"}${cardOnly}`;
+      return `引擎没有询问${who || "玩家"}，直接把${shown}${activated}放上了连锁（必发效果是这样处理的）${cardOnly}`;
+    case "present_chosen": {
+      if (probe.effectNamed && probe.cardLevelOnly) {
+        return `复现的操作步骤选择了发动${shown}，但引擎没有说明发动的是哪个效果，所以看不出是不是所检查的那个`;
+      }
+      const how = probe.chosen?.kind === "effect_yn" ? "对引擎“是否发动”的询问回答了发动"
+        : probe.chosen?.kind === "chain" ? "在发动或连锁的机会里选了它"
+          : probe.chosen?.kind === "battle" ? "在战斗阶段选择了发动它" : probe.chosen?.kind === "idle" ? "在主要阶段选择了发动它" : "选择了发动它";
+      // the chances of the kind this check point looks at that came after that step, none listing the target
+      const after = probe.windowCount ? `；这一步之后${who}的 ${probe.windowCount} 次${LOOKED_AT_ZH[probe.decisionKind] || "选择"}里没有再列出它` : "";
+      if (probe.chosen?.forced) {
+        return `${shown}${activated}是必须发动的效果：引擎让${who || "玩家"}在同时要发动的效果里选处理顺序，复现的操作步骤选了它${after}${cardOnly}`;
+      }
+      return `${shown}${activated}进了连锁，是因为复现的操作步骤${how}：这是步骤的选择，不是引擎自动发动${after}${cardOnly}`;
+    }
+    case "absent": {
+      if (yesNo) {
+        // a check point that named a description asks for that one inquiry; the card may have been asked about otherwise
+        const inquiry = probe.effectNamed ? `所检查的那个关于${shown}的询问` : `关于${shown}的${probe.cmd ? "发动询问" : "是/否询问"}`;
+        const span = probe.interval?.completed ? `从观察开始到本次连锁处理完，${who}` : `${who}${at}`;
+        return `${span}没有被问到${inquiry}${elsewhere}${passedBefore}`;
+      }
+      // an action choice (Main Phase / Battle Phase menu) is one kind of chance among others: say that it is the menu
+      const menu = probe.decisionKind === "idle" || probe.decisionKind === "battle" ? "的可选操作里" : "";
+      if (activation && (probe.effectNamed || probe.cmd || probe.decisionKind === "chain")) {
+        return `${who}${at}${menu}没有${again}出现${asked}的发动机会${elsewhere}${passedBefore}`;
+      }
+      // an action choice asked for the card without a command: nothing of the card was among the options
+      if (activation) return `${who}${at}${menu}没有${again}出现${shown}${elsewhere}${passedBefore}`;
+      return `${who}${at}没有出现「${action}」的选项${elsewhere}`;
+    }
     case "not_reached": {
       // No decision of that kind for that player in the interval (the core asks nothing when nothing can be
       // activated), so this check point decides nothing.
@@ -1612,9 +1815,9 @@ function probeSentence(probe) {
           : probe.decisionKind === "chain" ? `${who}一次也没有得到发动或连锁的机会`
             : probe.decisionKind === "idle" ? `没有轮到${who}在主要阶段行动`
               : probe.decisionKind === "battle" ? `没有轮到${who}在战斗阶段行动` : `没有轮到${who}做选择`;
-      const open = probe.decisionKind === "yesno" ? `会不会被问到与「${name}」有关的问题`
-        : activation || probe.decisionKind === "effect_yn" ? `「${name}」能否发动` : `能否「${action}」`;
-      return `要看的这段过程里${missing}，所以看不出${open}${passedBefore}`;
+      const open = probe.decisionKind === "yesno" ? `会不会被问到与${shown}有关的问题`
+        : activation || probe.decisionKind === "effect_yn" ? `${asked}能否发动` : `能否「${action}」`;
+      return `要看的这段过程里${missing}，所以看不出${open}${elsewhere}${passedBefore}`;
     }
     default: return "引擎提前停下了，没有看完要看的这段过程";
   }

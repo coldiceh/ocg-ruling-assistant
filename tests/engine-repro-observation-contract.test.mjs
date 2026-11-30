@@ -55,7 +55,7 @@ test("absence is a valid observation after the explicitly bounded chain has fini
   })]));
   assert.equal(record.summary.status, "已复现");
   const text = engineReproDigest(record).observations.map((o) => o.text).join("\n");
-  assert.match(text, /从观察开始到本次连锁处理完.*没有出现所检查的「测试卡」询问/u);
+  assert.match(text, /从观察开始到本次连锁处理完，我方没有被问到所检查的那个关于「测试卡」的询问/u);
   assert.doesNotMatch(text, /不能发动|无法判断|看不出/u);
 });
 
@@ -89,7 +89,7 @@ test("a later required choice preserves an already completed negative observatio
   const digest = engineReproDigest(record);
   assert.equal(digest.subQuestions[0].branches[0].end, null);
   const text = engineReproConciseText(digest);
-  assert.match(text, /本次连锁处理完.*没有出现所检查/u);
+  assert.match(text, /本次连锁处理完，我方没有被问到所检查的那个关于「测试卡」的询问/u);
   assert.match(text, /没能复现的部分：.*引擎还在等我方选择区域/u);
   assert.doesNotMatch(text, /没有出现在引擎运行的局面里/u, "the check point's own card counts as used");
 });

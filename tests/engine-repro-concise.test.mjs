@@ -75,7 +75,7 @@ test("已复现: two sub-questions, one core auto-activation; board, assumptions
       { id: "q2", quoted_span: "会怎样", unrepresentable: null, branches: [{ id: "b1", assumption: null, scenario: board(),
         engine: replayed([
           { index: 0, after: 1, player: 1, decision_kind: "chain", target: { card: MONSTER_B }, result: "present_auto",
-            windows: [], ambiguous: false, auto_desc: 0, card_level_only: true },
+            windows: [], ambiguous: false, auto_desc: 0, automatic: true },
           { index: 1, after: 1, player: 1, decision_kind: "chain", target: { card: HAND_TRAP }, result: "absent",
             windows: [window(chain, false)], ambiguous: false },
         ], [chain]) }] },
@@ -87,7 +87,7 @@ test("已复现: two sub-questions, one core auto-activation; board, assumptions
   assert.deepEqual(text.split("\n\n"), [
     "【ygopro 引擎复现（实验性）】已复现",
     results("子问题 1「能发动吗」：我方在主要阶段1可以选择「发动测试融合魔法」",
-      "子问题 2「会怎样」：「测试怪兽B」作为必发效果由引擎自动发动（只能确认到卡，不能确认是哪个效果）",
+      "子问题 2「会怎样」：引擎没有询问对方，直接把「测试怪兽B」的效果放上了连锁（必发效果是这样处理的）",
       "子问题 2「会怎样」：对方在我方主要阶段1没有出现「测试手坑」的发动机会"),
     "局面：我方手卡 测试融合魔法，额外卡组 测试融合怪兽；对方场上 测试怪兽A（表侧攻击）、测试怪兽B（里侧守备），手卡 测试手坑（另有填充卡）。",
     "假设：双方无其他适用效果；我方有填充卡可供舍弃。",
@@ -316,7 +316,7 @@ test("a check point not reached: its result is told; another check point's resul
   const both = record([chain, effectYn]);
   assert.equal(both.summary.status, "部分复现", "the chain probe decided");
   const partly = engineReproConciseText(engineReproDigest(both));
-  assert.equal(partly.split("\n\n")[1], results("我方在主要阶段1（连锁处理完毕后）没有出现「测试融合怪兽」的发动机会",
+  assert.equal(partly.split("\n\n")[1], results("我方在主要阶段1（连锁处理完毕后）没有出现墓地的「测试融合怪兽」的发动机会",
     "要看的这段过程里我方一次也没有被询问是否发动效果，所以看不出「测试融合怪兽」能否发动"));
   assert.doesNotMatch(partly, /没能复现的部分/u, "the unreached check point is already among the results");
   assertConcise(partly);
@@ -597,7 +597,7 @@ test("yes/no probes: a prompt that names the card is quoted; only the generic of
   assert.ok(text.includes("我方在主要阶段1（连锁 1 处理中）被询问「是否使用测试怪兽A的效果代替破坏？」"), text);
   assert.ok(text.includes("我方在主要阶段1可以选择「发动测试怪兽B」（只能确认到卡，不能确认是哪个效果）"), text);
   assert.ok(text.includes("对方在我方主要阶段1（连锁 1 处理中）被询问「是否把怪兽从手卡特殊召唤？」"), text);
-  assert.ok(text.includes("对方在我方主要阶段1没有出现与「测试融合魔法」有关的询问"), text);
+  assert.ok(text.includes("对方在我方主要阶段1没有被问到关于「测试融合魔法」的是/否询问"), text);
   assert.doesNotMatch(text, /发动测试怪兽A|发动测试手坑/u);
   assertConcise(text);
 });
@@ -1245,21 +1245,27 @@ test("a check point that named one effect and did not find it: the sentence is a
   };
   const wanted = { card: SPELL, desc: SPELL * 16 + 1 };
   // nothing of the card was on offer
-  assert.equal(line([], wanted), "- 我方在主要阶段1没有出现所检查的「测试融合魔法」那个效果的发动机会");
+  const head = "- 我方在主要阶段1的可选操作里没有出现所检查的「测试融合魔法」那个效果的发动机会";
+  const also = (text) => `（同一段过程里，这张卡在别处出现过：${text}）`;
+  assert.equal(line([], wanted), head);
   // another effect of the card was: named by the engine's own label
-  assert.equal(line([option(0, "融合召唤")], wanted),
-    "- 我方在主要阶段1没有出现所检查的「测试融合魔法」那个效果的发动机会（当时这张卡能发动的是别的效果：“融合召唤”）");
-  // ... or said without a label when the script gave none
-  assert.equal(line([option(0, "")], wanted), "- 我方在主要阶段1没有出现所检查的「测试融合魔法」那个效果的发动机会（当时这张卡有别的效果可以发动）");
-  // setting the card is not an effect of it; another card's effect says nothing about this card
+  assert.equal(line([option(0, "融合召唤")], wanted), `${head}${also("我方主要阶段的可选操作里有「发动手卡的测试融合魔法的效果“融合召唤”」")}`);
+  // ... or said without a label when the cards' strings have none for it
+  assert.equal(line([option(0, "")], wanted), `${head}${also("我方主要阶段的可选操作里有「发动手卡的测试融合魔法的另一个效果」")}`);
+  // (an activation the script gave no description at all is not "absent": the engine reports it present at card level)
+  // setting the card is not an effect of it, and is said as what it is; another card's effect says nothing about this card
   assert.equal(line([{ id: 0, cmd: "sset", card: SPELL, name: "测试融合魔法", controller: 0, from: "hand" },
     { id: 1, cmd: "activate", card: MONSTER_A, name: "测试怪兽A", controller: 0, from: "mzone", desc: MONSTER_A * 16, desc_text: "别的卡" }], wanted),
-  "- 我方在主要阶段1没有出现所检查的「测试融合魔法」那个效果的发动机会");
+  `${head}${also("我方主要阶段的可选操作里有「盖放手卡的测试融合魔法」")}`);
   // a chain window reads the same way
   assert.equal(line([option(0, "融合召唤", { cmd: "chain" })], wanted, "chain"),
-    "- 我方在主要阶段1没有出现所检查的「测试融合魔法」那个效果的发动机会（当时这张卡能发动的是别的效果：“融合召唤”）");
-  // a check point that named only the card: unchanged
-  assert.equal(line([], { card: SPELL }), "- 我方在主要阶段1没有出现「测试融合魔法」的发动机会");
+    `- 我方在主要阶段1没有出现所检查的「测试融合魔法」那个效果的发动机会${also("我方发动或连锁的机会里有「发动手卡的测试融合魔法的效果“融合召唤”」")}`);
+  // the number 0 names an effect too (the one the script gave no description): it is not "no effect was named"
+  assert.equal(line([option(1, "融合召唤")], { card: SPELL, desc: 0 }), `${head}${also("我方主要阶段的可选操作里有「发动手卡的测试融合魔法的效果“融合召唤”」")}`);
+  // a check point that named only the card, without a command: nothing of the card was among the choices
+  assert.equal(line([], { card: SPELL }), "- 我方在主要阶段1的可选操作里没有出现「测试融合魔法」");
+  // ... and one that asked for its activation
+  assert.equal(line([], { card: SPELL, cmd: "activate" }), "- 我方在主要阶段1的可选操作里没有出现「测试融合魔法」的发动机会");
 });
 
 test("only check points that decided nothing: listed as what was recorded, under a first line that claims no result", () => {

@@ -74,7 +74,7 @@ test("an option a step declined is still an offer the engine made; the sentence 
     probe(second, "present", [window], { declined_only: true, declined: { step: 5 } })]))])]));
   assert.equal(status, "已复现");
   assert.equal(body[0], [CONCISE_RESULTS_LEAD,
-    "- 我方在主要阶段1可以选择「发动测试骑士」（引擎给出的是这张卡的效果：“送墓”）；复现的操作步骤在这里选择了不发动它"].join("\n"));
+    "- 我方在主要阶段1可以选择「发动我方怪兽区第 2 格的测试骑士」（引擎给出的是这张卡的效果：“送墓”）；复现的操作步骤在这里选择了不发动它"].join("\n"));
 });
 
 test("nothing more is offered after a step declined: the result is about that stretch, and says what came before", () => {
@@ -123,7 +123,7 @@ test("a check point that asked about one effect: a card-level answer is not a re
   // an automatic activation without an effect number, when one effect was asked about
   const auto = render(finished([question([branch(replayed([probe(named, "present_auto", [], { auto_desc: 0, card_level_only: true })]))])]));
   assert.equal(auto.status, NO_ANSWER_STATUS);
-  assert.match(auto.body[0], /有一个必发效果由引擎自动发动，但引擎没有说明是哪个效果，所以看不出是不是所检查的那个$/u);
+  assert.match(auto.body[0], /「测试骑士」有一个效果没有经过选择就进了连锁，但引擎没有说明是哪个效果，所以看不出是不是所检查的那个$/u);
 });
 
 test("what a yes/no offer was for (the engine's `offered`): the effect is named, or the check point loses the window", () => {
@@ -139,7 +139,7 @@ test("what a yes/no offer was for (the engine's `offered`): the effect is named,
     [offerWindow(5, false, { offered: offered(EFFECT_A, "送墓", "lookahead") })])]))])]));
   assert.equal(other.status, "已复现");
   assert.equal(other.body[0], [CONCISE_RESULTS_LEAD,
-    "- 我方在主要阶段1没有出现所检查的「测试骑士」那个效果的发动机会（当时这张卡能发动的是别的效果：“送墓”）"].join("\n"));
+    "- 我方在主要阶段1没有出现所检查的「测试骑士」那个效果的发动机会（同一段过程里，这张卡在别处出现过：引擎问过我方是否发动怪兽区的测试骑士，问的是它的效果“送墓”）"].join("\n"));
   // a check point for the card: the offer answers it, and now says which effect it was
   const cardOnly = render(finished([question([branch(replayed([probe({ card: KNIGHT }, "present",
     [offerWindow(5, true, { offered: offered(EFFECT_A, "送墓", "answer") })])]))])]));
@@ -148,7 +148,9 @@ test("what a yes/no offer was for (the engine's `offered`): the effect is named,
   // an offer for a copy somewhere else is not about the card the check point names
   const elsewhere = offerWindow(5, false, { offered: offered(EFFECT_A, "送墓", "lookahead") });
   const grave = render(finished([question([branch(replayed([probe({ card: KNIGHT, desc: EFFECT_B, from: "grave" }, "absent", [elsewhere])]))])]));
-  assert.equal(grave.body[0], [CONCISE_RESULTS_LEAD, "- 我方在主要阶段1没有出现所检查的「测试骑士」那个效果的发动机会"].join("\n"));
+  // the sentence is about the copy the check point named; the copy the engine did ask about is said after it
+  assert.equal(grave.body[0], [CONCISE_RESULTS_LEAD, "- 我方在主要阶段1没有出现所检查的「测试骑士」（墓地的那张）那个效果的发动机会"
+    + "（同一段过程里，这张卡在别处出现过：引擎问过我方是否发动怪兽区的测试骑士，问的是它的效果“送墓”）"].join("\n"));
 });
 
 test("two assumptions under one sub-question, no conclusion: 已复现 only when both have a result", () => {
@@ -252,9 +254,17 @@ test("a stored conclusion is read by what it cited, whatever the wording of that
     old.conclusion = { status: "done", text: "引擎里可以发动。", used: observations.filter((item) => ids.includes(item.id)).map(({ id, text }) => ({ id, text })) };
     return render(old);
   };
-  assert.equal(single(["o2"]).status, "已复现");
-  assert.equal(single(["o1", "o2"]).status, "已复现");
-  assert.equal(single([]).status, "已复现", "nothing on record about what it used: the engine-level status stands");
+  // the other check point of that record decided nothing: whatever the sentence cited, the first line is not
+  // 已复现, and that check point is printed with its reason (2026-11-30)
+  const undecidedLine = "- 我方在主要阶段1有过一次「测试骑士」的发动机会，但引擎没有说明那是这张卡的哪个效果，所以看不出所检查的那个效果能否发动";
+  for (const ids of [["o2"], []]) {
+    const shown = single(ids);
+    assert.equal(shown.status, "部分复现", JSON.stringify(ids));
+    assert.ok(shown.body.includes(`${CONCISE_RECORDED_LEAD}\n${undecidedLine}`), shown.text);
+  }
+  const both = single(["o1", "o2"]);
+  assert.equal(both.status, "部分复现");
+  assert.ok(both.body.some((block) => block.includes(undecidedLine)), "cited: it is among the evidence");
   const unsupported = single(["o1"]);
   assert.equal(unsupported.status, NO_ANSWER_STATUS, "all it cited is a check point that decided nothing");
   assert.ok(unsupported.body.includes(`注意：上面的结论引用的引擎记录都没有给出确定的结果，${UNSUPPORTED_NOTE}。`));
@@ -283,7 +293,7 @@ test("more observations than the list shows: every part keeps its result, and th
   // the second part comes last in the record and would have been cut off: its result and its unreached check point
   assert.deepEqual(items.filter((item) => item.startsWith("- 子问题 2")).map((item) => item.replace(/^- 子问题 2「第二问」：/u, "")), [
     "要看的这段过程里我方一次也没有得到发动或连锁的机会，所以看不出「测试术士」能否发动",
-    "我方在主要阶段1可以选择「发动测试骑士」（引擎给出的是这张卡的效果：“送墓”）"]);
+    "我方在主要阶段1可以选择「发动第 1 格的测试骑士」（引擎给出的是这张卡的效果：“送墓”）"]);
   assert.equal(status, "部分复现", "the second part's other check point was not reached, and the page shows it");
   // more such lines than the list holds are all kept
   const unreachedOnly = finished([question([branch(replayed([present(0)]))], "第一问"),
@@ -308,7 +318,10 @@ function mulberry32(seed) {
   };
 }
 
-// One branch of a random kind (15 kinds). Every kind is a shape the engine and reproduce.mjs really produce.
+// One branch of a random kind. Every kind is a shape the engine and reproduce.mjs really produce.
+// "probes" / "selections" / "resultCards" put several things the plan pointed at into one part, each with or
+// without a result, in any mix (2026-11-30 review: one check point with a result and one without, in the same
+// part, read 已复现; the fixed kinds below never had that mix while the engine itself reported success).
 function randomBranch(random, id, assumption) {
   const pick = (list) => list[Math.floor(random() * list.length)];
   // sometimes with the plan's own words for what this part looks at (they lead the part's first line)
@@ -330,8 +343,45 @@ function randomBranch(random, id, assumption) {
   const field = { players: { 0: { lp: 8000, mzone: [{ card: KNIGHT, seq: 0, position: "faceup_attack" }] }, 1: { lp: 7000 + Math.floor(random() * 3) * 500 } } };
   const end = { decision: { index: 20, kind: "idle", player: 0, phase: "main1", turn: 1, turn_player: 0, options: [] }, by: "end", choice: null };
   const stopped = (state) => ({ ...replayed([], state), decisions: [end] });
+  // what the engine reports since 2026-11-30 about an activation it had not listed, and about other sightings
+  const sighting = { decision: 4, kind: "idle", player: 0, options: [{ cmd: "summon", controller: 0, from: "hand", seq: 0 }] };
+  const newer = () => pick([
+    () => probe({ card: KNIGHT }, "present_auto", [], { auto_desc: EFFECT_A, automatic: true }),
+    () => probe({ card: KNIGHT }, "present_auto", [], { auto_desc: EFFECT_A }),
+    () => probe({ card: KNIGHT }, "present_auto", [], { auto_desc: EFFECT_A, automatic: true, during_resolution: true }),
+    () => probe({ card: KNIGHT }, "present_chosen", [empty()], { auto_desc: EFFECT_A, chosen: { step: 0, decision: 3, kind: "effect_yn" } }),
+    () => probe({ card: KNIGHT }, "present_chosen", [], { auto_desc: EFFECT_A, chosen: { step: 0, decision: 3, kind: "chain", forced: true } }),
+    () => probe({ card: KNIGHT, desc: EFFECT_B }, "absent", [empty()], { same_card: [sighting] }),
+    () => probe({ card: KNIGHT, desc: 0 }, "absent", [empty()]),
+  ])();
+  // a check point without a result although the engine finished the part: card level only, in each form
+  const noResult = () => pick([
+    cardLevel,
+    () => probe({ card: KNIGHT, desc: EFFECT_B }, "present_auto", [], { auto_desc: 0, card_level_only: true, automatic: true }),
+    () => probe({ card: KNIGHT, desc: EFFECT_B }, "present_chosen", [], { auto_desc: 0, card_level_only: true, chosen: { step: 0, decision: 3, kind: "chain" } }),
+    () => probe({ card: KNIGHT, desc: EFFECT_B, cmd: "activate" }, "present", [{ decision: 11, kind: "idle", phase: "main1", hint: null, contains_target: true,
+      card_level_only: true, options: [{ id: 0, cmd: "activate", card: KNIGHT, name: "测试骑士", controller: 0, from: "hand", seq: 0, desc: 0 }] }],
+    { decision_kind: "idle", card_level_only: true }),
+  ])();
+  const several = (makers) => Array.from({ length: 1 + Math.floor(random() * 3) }, () => pick(makers)()).map((item, index) => ({ ...item, index }));
+  const observedSelection = () => ({ status: "observed", player: 0, decision: { phase: "main1", turn_player: 0 },
+    selectable: [{ card: KNIGHT, name: "测试骑士", controller: 0, from: "deck" }], candidates: [] });
+  const missedSelection = () => ({ status: "not_reached", player: 0, selectable: [], candidates: [] });
   switch (pick(["definite", "definite", "two", "cardLevel", "unreached", "mixed", "resultCard", "lostCard", "field", "nothing", "failed",
-    "planProblem", "selection", "emptySelection", "refused"])) {
+    "planProblem", "selection", "emptySelection", "refused", "probes", "probes", "probes", "selections", "resultCards"])) {
+    case "probes": {
+      const probes = several([definite, definite, newer, newer, noResult, unreached]);
+      return { ...base, engine: probes.some((item) => item.result === "not_reached") ? notReached(probes) : replayed(probes) };
+    }
+    case "selections": {
+      const results = Array.from({ length: 1 + Math.floor(random() * 2) }, () => pick([observedSelection, observedSelection, missedSelection])());
+      return { ...base, engine: stopped(field), selectProbes: results.map((_, index) => ({ step: index + 1, candidates: [] })), selectProbeResults: results };
+    }
+    case "resultCards": {
+      // one card the end state shows, and sometimes one that is in no zone it reports while zones are left out
+      const cards = [{ card: KNIGHT, controller: 0 }, ...(random() < 0.6 ? [{ card: OTHER, controller: 0 }] : [])];
+      return { ...base, engine: stopped(field), resultCards: cards };
+    }
     case "definite": return { ...base, engine: replayed([definite()]) };
     case "two": return { ...base, engine: replayed([definite(), definite()].map((item, index) => ({ ...item, index }))) };
     case "cardLevel": return { ...base, engine: replayed([cardLevel()]) };
@@ -373,6 +423,12 @@ function randomRecord(random) {
   if (mode < 0.4) return record;                       // no sentence: the mechanical list
   // sentences with any verdict and any citations: the section has to hold whatever was stored
   const observations = engineReproDigest(record).observations;
+  if (mode < 0.48) {
+    // a record from before there was one sentence per sub-question: a single sentence and what it cited
+    record.conclusion = { status: "done", text: "引擎里的结果是这样。",
+      used: observations.filter(() => random() < 0.4).map(({ id, text }) => ({ id, text })) };
+    return record;
+  }
   const entries = subQuestions.map((_, index) => {
     const own = observations.filter((item) => item.question === index);
     const pool = random() < 0.85 ? own : observations;
@@ -400,6 +456,12 @@ function expectedStatus(record, digest, text) {
     || (item.observe && text.includes(`- ${item.label ? `${item.label}：` : ""}${item.observe}——${item.body}`))
     // evidence is printed as it was stored, which may be an older wording of the same observation
     || (record.conclusion?.used || []).some((used) => used.id === item.id && text.includes(`- ${used.text}`));
+  if (record.conclusion?.status === "done" && !Array.isArray(record.conclusion.perQuestion)) {
+    // a single sentence has no verdict: all that is known is what it cited, and what the plan pointed at
+    const cited = record.conclusion.used.map((used) => digest.observations.find((item) => item.id === used.id)).filter(Boolean);
+    if (cited.length && !cited.some(decided)) return NO_ANSWER_STATUS;
+    return engineStatus === "已复现" && pointedAt(digest).some((item) => !decided(item)) ? "部分复现" : engineStatus;
+  }
   const stored = record.conclusion?.status === "done" ? record.conclusion.perQuestion : null;
   const count = record.subQuestions.length;
   const answered = new Set();
@@ -415,8 +477,13 @@ function expectedStatus(record, digest, text) {
   // every part the replay ran for has a result on the page
   const ran = [...new Set(digest.observations.map((item) => item.branch))];
   const covered = ran.every((key) => digest.observations.some((item) => item.branch === key && decided(item) && printed(item)));
-  return engineStatus === "已复现" && answered.size === count && covered ? "已复现" : "部分复现";
+  // and nothing the plan pointed at (a check point, a selection, a result card) is left without one
+  const open = pointedAt(digest).filter((item) => !decided(item));
+  return engineStatus === "已复现" && answered.size === count && covered && !open.length ? "已复现" : "部分复现";
 }
+
+// What the plan pointed at: check points, selections, result cards, life points.
+const pointedAt = (digest) => digest.observations.filter((item) => ["probe", "select", "state", "lp"].includes(item.kind));
 
 // ENGINE_SECTION_ROUNDS / ENGINE_SECTION_SEED run it longer or from another seed.
 const ROUNDS = Number(process.env.ENGINE_SECTION_ROUNDS) || 4000;
@@ -433,8 +500,10 @@ test(`randomized: the first line is what the printed lines support (${ROUNDS} ge
     const context = () => `round ${round}\n${text}\n${JSON.stringify(record.conclusion?.perQuestion?.map((item) => [item.verdict, item.used.map((used) => used.id)]))}`;
     assert.equal(status, engineReproShownStatus(digest), context());
     assert.equal(status, expectedStatus(record, digest, text), context());
-    const sentences = record.conclusion?.status === "done";
-    seen.set(`${status}/${sentences ? "sentences" : "list"}`, (seen.get(`${status}/${sentences ? "sentences" : "list"}`) || 0) + 1);
+    const single = record.conclusion?.status === "done" && !Array.isArray(record.conclusion.perQuestion);
+    const sentences = record.conclusion?.status === "done" && !single;
+    const mode = single ? "single" : sentences ? "sentences" : "list";
+    seen.set(`${status}/${mode}`, (seen.get(`${status}/${mode}`) || 0) + 1);
     const markers = { silent: text.includes(CONCISE_UNANSWERED_LEAD), unreproduced: text.includes(UNREPRODUCED_LEAD),
       nothing: text.includes(CONCISE_NO_CONCLUSION), unsupported: text.includes(UNSUPPORTED_NOTE) };
     if (status === "已复现") {
@@ -442,10 +511,15 @@ test(`randomized: the first line is what the printed lines support (${ROUNDS} ge
       assert.deepEqual(markers, { silent: false, unreproduced: false, nothing: false, unsupported: false }, context());
       assert.equal(record.summary.status, "已复现", context());
       if (sentences) assert.ok(record.conclusion.perQuestion.every((item) => item.verdict === "observed"), context());
-      else assert.ok(text.includes(CONCISE_RESULTS_LEAD), context());
-      for (const item of digest.observations.filter((observation) => observation.undecided && text.includes(observation.body))) {
-        // an undecided line may be printed next to a result of the same part, never instead of one
-        assert.ok(digest.observations.some((other) => other.branch === item.branch && !other.undecided && !other.empty && text.includes(other.body)), context());
+      else if (!single) assert.ok(text.includes(CONCISE_RESULTS_LEAD), context());
+      // nothing the plan pointed at is without a result, printed or not (2026-11-30: an undecided check point
+      // next to a result of the same part used to be allowed here)
+      assert.deepEqual(pointedAt(digest).filter((item) => item.undecided || item.empty).map((item) => item.body), [], context());
+    } else if (status === "部分复现" || status === NO_ANSWER_STATUS) {
+      // whatever the plan pointed at and got no result for is on the page, with its own reason
+      // (a 未复现 section is a list of reasons, which may be cut short and then says how many it left out)
+      for (const item of pointedAt(digest).filter((observation) => observation.undecided || observation.empty)) {
+        assert.ok(text.includes(item.body), `not printed: ${item.body}\n${context()}`);
       }
     }
     if (status === NO_ANSWER_STATUS) {
@@ -459,7 +533,7 @@ test(`randomized: the first line is what the printed lines support (${ROUNDS} ge
         || digest.observations.some((item) => (item.undecided || item.empty) && text.includes(item.body));
       assert.ok(explained, context());
     }
-    if (["已复现", "部分复现", NO_ANSWER_STATUS].includes(status)) {
+    if (!single && ["已复现", "部分复现", NO_ANSWER_STATUS].includes(status)) {
       // every part the replay ran for is on the page by its label, unless its sub-question's own sentence (or
       // the note under an unsupported one) already says there is no result
       const stored = sentences ? record.conclusion.perQuestion : null;
@@ -480,5 +554,8 @@ test(`randomized: the first line is what the printed lines support (${ROUNDS} ge
   // the generator reaches every header in both modes
   for (const key of ["已复现/list", "部分复现/list", `${NO_ANSWER_STATUS}/list`, "已复现/sentences", "部分复现/sentences", `${NO_ANSWER_STATUS}/sentences`, "未复现/list"]) {
     assert.ok((seen.get(key) || 0) >= ROUNDS / 200, `${key}: ${seen.get(key) || 0} of ${ROUNDS}\n${JSON.stringify([...seen])}`);
+  }
+  for (const key of ["已复现/single", "部分复现/single", `${NO_ANSWER_STATUS}/single`]) {
+    assert.ok((seen.get(key) || 0) >= ROUNDS / 1000, `${key}: ${seen.get(key) || 0} of ${ROUNDS}\n${JSON.stringify([...seen])}`);
   }
 });
