@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-30T02:58:26.802Z",
+  "generatedAt": "2026-12-01T10:09:00.692Z",
   "records": [
     {
       "id": "ygoresources-qa-24345",
@@ -3064,7 +3064,7 @@
       "questionLocales": {
         "en": {
           "title": "If a monster cannot be used as material for a Fusion Summon, can I send it to the Graveyard to Special Summon <<7403>>?",
-          "question": "If a monster cannot be used as material for a Fusion Summon due to the effects of <<22559>>, <<22169>>, <<14530>>, <<18001>>, <<17400>>, <<15557>>, or similar, can I send that monster to the Graveyard to Special Summon <<7403>> using its listed procedure?"
+          "question": "If a monster cannot be used as material for a Fusion Summon due to the effects of <<22559>>, <<22169>>, <<14530>>, <<18001>>, <<17400>>, <<15557>>, <<22346>>, or similar, can I send that monster to the Graveyard to Special Summon <<7403>> using its listed procedure?"
         },
         "ja": {
           "title": "融合召喚の素材にできないモンスターを墓地へ送って「<<7403>>」を特殊召喚できますか?",
@@ -169953,7 +169953,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/10593",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "What happens if 5 Fusion/Synchro/Xyz/Link Monsters are targeted in the Graveyard with <<6511>>?",
+          "question": "If I target 5 Fusion, Synchro, Xyz, or Link Monsters in my Graveyard with <<6511>>, how does the effect resolve?"
+        },
+        "ja": {
+          "title": "「<<6511>>」の効果の対象として、自分の墓地の融合・シンクロ・エクシーズ・リンクモンスター5体を選択した場合、処理はどうなりますか?",
+          "question": "「<<6511>>」の効果の対象として、自分の墓地の融合・シンクロ・エクシーズ・リンクモンスター5体を選択した場合、『そのモンスター5体をデッキに加えてシャッフルする。その後、自分はデッキから2枚ドローする』処理はどうなりますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-10594",
@@ -171549,7 +171559,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/10736",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "After Normal Summoning an <<14367>> by Tributing 5 monsters, I activate <<5560>> and banish it until the End Phase. When <<14367>> returns to the field, what happens to its ATK and DEF?",
+          "question": "After Normal Summoning an <<14367>> by Tributing 5 monsters, I activate <<5560>> and banish it until the End Phase. When <<14367>> returns to the field, what happens to its ATK and DEF? Additionally, if <<14367>>『destroys a DARK Fiend monster owned by your opponent』after returning, will you win the Duel?"
+        },
+        "ja": {
+          "title": "モンスター5体をリリースして召喚された「<<14367>>」が「<<5560>>」の効果によって除外された場合、どうなりますか?",
+          "question": "自身の『1:このカードはモンスター5体をリリースして召喚する事もできる』の方法によって召喚されている「<<14367>>」が「<<5560>>」などの効果によってエンドフェイズまで一時的に除外されました。\n\nエンドフェイズに「<<14367>>」がフィールドに戻った場合、攻撃力・守備力はどうなりますか?\nまた、その「<<14367>>」が『元々の持ち主が相手となる悪魔族・闇属性モンスターを戦闘で破壊した時』、自分はデュエルに勝利しますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-10738",
@@ -201515,7 +201535,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/13244",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "My opponent's <<14337>> and my <<14282>> are the Extra Monster Zone. In this situation, when those 2 monsters battle, can I activate the effect of my <<14282>>?",
+          "question": "My opponent's <<14337>> and my <<14282>> are the Extra Monster Zone. In this situation, when those 2 monsters battle, can I activate the effect of my <<14282>>?"
+        },
+        "ja": {
+          "title": "元々の攻撃力が0の相手のリンクモンスターと戦闘を行う場合、「<<14282>>」のモンスター効果を発動できますか?",
+          "question": "エクストラモンスターゾーンに相手の「<<14337>>」と、自分の「<<14282>>」が存在しています。\n\nこの状況で、自分が「<<14282>>」で「<<14337>>」を攻撃した際に、「<<14282>>」の『2:このカードが相手のリンクモンスターと戦闘を行う攻撃宣言時、その相手モンスターとリンクマーカーの数が同じリンクモンスターを自分のフィールド・墓地から1体除外して発動できる。その相手モンスターを破壊し、その元々の攻撃力分のダメージを相手に与える』モンスター効果を発動する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-13245",
@@ -201539,7 +201569,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/13245",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "<<12693>> (Pendulum Scale 1) and <<11938>> (Pendulum Scale 8) are in my Pendulum Zones. In this situation, can I activate the first effect of <<14225>>?",
+          "question": "<<12693>> (Pendulum Scale 1) and <<11938>> (Pendulum Scale 8) are in my Pendulum Zones. In this situation, can I activate the first effect of <<14225>>?"
+        },
+        "ja": {
+          "title": "「<<14225>>」の効果の対象として、ペンデュラムスケールが1のペンデュラムモンスターを選択できますか?",
+          "question": "自分のペンデュラムゾーンに、ペンデュラムスケールが1の「<<12693>>」と、ペンデュラムスケールが8の「<<11938>>」が存在しています。\n\nこの状況で、自分はその2枚のペンデュラムゾーンのカードを対象として、「<<14225>>」の『1:自分のPゾーンのカード2枚を対象として発動できる。対象のカードのPスケールをそれぞれ、1つ上げるか下げる(最小1まで)』効果を発動する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-13247",
@@ -233020,7 +233060,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/15179",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "While <<14292>> is in my Monster Zone, I activate <<13292>>. When resolving its effect, if I activate a <<13941>> from my Deck, can I then activate the effect of <<14292>> that adds a \"Dinowrestler\" monster from my Graveyard to my hand?",
+          "question": "While <<14292>> is in my Monster Zone, I activate <<13292>>. When resolving its effect, if I activate a <<13941>> from my Deck, can I then activate the effect of <<14292>> that adds a \"Dinowrestler\" monster from my Graveyard to my hand?"
+        },
+        "ja": {
+          "title": "「<<13292>>」の効果で「<<13941>>」を発動した場合、「<<14292>>」のモンスター効果を発動できますか?",
+          "question": "自分のモンスターゾーンに「<<14292>>」が存在する状態で、自分は「<<13292>>」の『1:デッキからフィールド魔法カード1枚を選び、手札に加えるか自分フィールドに発動する』効果を発動しました。\n\nその「<<13292>>」の処理によって、自分フィールドに「<<13941>>」を発動した場合、「<<14292>>」の『1:自分が「<<13941>>」を発動した場合、自分の墓地の「ダイナレスラー」モンスター1体を対象として発動できる。そのモンスターを手札に加える』モンスター効果を発動する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-15181",
@@ -253180,7 +253230,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/16491",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "I activate the first effect of <<14384>>, and Special Summon an <<12777>> from my Graveyard that was previously Fusion Summoned. During the End Phase of this turn, will that <<12777>> be sent to the Graveyard?",
+          "question": "I activate the first effect of <<14384>>, and Special Summon an <<12777>> from my Graveyard that was previously Fusion Summoned. During the End Phase of this turn, will that <<12777>> be sent to the Graveyard?"
+        },
+        "ja": {
+          "title": "「<<14384>>」のモンスター効果によって特殊召喚された「<<12777>>」は、エンドフェイズに墓地へ送られますか?",
+          "question": "「<<14384>>」の『1:相手モンスターの攻撃宣言時にこのカードを手札から捨て、このカード以外の自分または相手の墓地のモンスター1体を対象として発動できる。そのモンスターを自分フィールドに特殊召喚する。この効果で特殊召喚したモンスターはエンドフェイズに墓地へ送られる』モンスター効果によって、融合召喚された後に墓地へ送られている「<<12777>>」を選択し、特殊召喚しました。\n\nそのターンのエンドフェイズに「<<12777>>」は墓地へ送られますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-16496",
@@ -268266,7 +268326,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/17607",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If <<14263>>'s Attribute is non-LIGHT, what Attribute of \"Super Quantal Mech Beast\" Xyz Monster can be Special Summoned using <<12223>>'s effect?",
+          "question": "Due to <<14263>>'s『send 1 \"Super Quant\" monster from your Deck to the Graveyard, and if you do, this card's Attribute and Level become the same as that monster's』effect, it is currently a Level 3 WATER monster.\n\nIn this situation, I now resolve <<12223>>'s『Special Summon from your Extra Deck, 1 \"Super Quantal Mech Beast\" Xyz Monster with the same Attribute as that monster you control by using it as material』effect by targeting that <<14263>>. What Attribute of \"Super Quantal Mech Beast\" can I now Special Summon?"
+        },
+        "ja": {
+          "title": "「<<14263>>」が光属性以外の属性になっている場合、「<<12223>>」の効果で特殊召喚できるのはどの属性の「超量機獣」エクシーズモンスターですか?",
+          "question": "「<<14263>>」が、自身の『2:このカードが召喚・特殊召喚に成功した時に発動できる。デッキから「超量」モンスター1体を墓地へ送る。このカードの属性・レベルはそのモンスターと同じになる』モンスター効果によって、水属性・レベル3になっています。\n\nこの状況で、「<<14263>>」を対象として、「<<12223>>」の『1:手札を1枚捨て、自分フィールドの「超量士」モンスター1体を対象としてこの効果を発動できる。その自分のモンスターと同じ属性の「超量機獣」Xモンスター1体を、対象のモンスターの上に重ねてX召喚扱いとしてエクストラデッキから特殊召喚する』効果を発動した場合、エクストラデッキからどの属性の「超量機獣」エクシーズモンスターが特殊召喚されますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-17608",
@@ -420052,7 +420122,7 @@
       "keywords": [
         "魔法"
       ],
-      "text": "伟魔少女 圣魔之阿耳忒弥斯 FAQ 2\n【2の効果について】\n装備カード扱いとしてモンスターに装備されているこのカードが発動できるチェーンブロックの作られる効果です(装備魔法カードの効果として扱われます)。"
+      "text": "伟魔少女 圣魔之阿耳忒弥斯 FAQ 2\n【2の効果について】\n装備カード扱いとしてモンスターに装備されているこのカードが発動できるチェーンブロックの作られる効果です。(装備魔法カードの効果として扱われます)。\n処理時に、このカードが魔法&罠ゾーンから離れている場合、処理は行われません。"
     },
     {
       "id": "card-faq-11044-0",
@@ -683017,7 +683087,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "拟声蜥蜴 FAQ 0.5\n【『このカード名はルール上「ズババ」、「ガガガ」、「ゴゴゴ」、「ドドド」カードとしても扱う』について】\n効果として扱いません。(効果が無効化されている状況でも「ズババ」、「ガガガ」、「ゴゴゴ」、「ドドド」カードとして扱います。)"
+      "text": "拟声蜥蜴 FAQ 0.5\n【『このカード名はルール上「ズババ」、「ガガガ」、「ゴゴゴ」、「ドドド」カードとしても扱う』について】\n効果として扱いません。(効果が無効化されている状況や、裏側守備表示、墓地・除外状態・エクシーズ素材の状態でも「ズババ」、「ガガガ」、「ゴゴゴ」、「ドドド」カードとして扱います。)"
     },
     {
       "id": "card-faq-10953-1",
@@ -716898,7 +716968,7 @@
       "keywords": [
         "魔法"
       ],
-      "text": "リ・バウンド FAQ 0.5\n【『フィールド上のカードを手札に戻す効果を相手が発動した時に発動できる。その効果を無効にし、相手の手札・フィールド上からカードを1枚選んで墓地へ送る』効果について】\n対象を取る効果ではありません。\nフィールドのカードを手札に戻す相手のモンスター効果の発動、フィールドのカードを手札に戻す相手の魔法・罠のカードの発動のいずれかに直接チェーンして発動できますす。(すでにフィールドに表側表示で存在する魔法・罠カードの効果の発動にチェーンして発動できません。)\nダメージステップ中にも発動できます。\n『相手の手札・フィールド上からカードを1枚選んで墓地へ送る』効果で相手の手札を墓地へ送る場合には、相手の手札からランダムに1枚を選び、墓地へ送ります。"
+      "text": "リ・バウンド FAQ 0.5\n【『フィールド上のカードを手札に戻す効果を相手が発動した時に発動できる。その効果を無効にし、相手の手札・フィールド上からカードを1枚選んで墓地へ送る』効果について】\n対象を取る効果ではありません。\nフィールドのカードを手札に戻す相手のモンスター効果の発動、フィールドのカードを手札に戻す相手の魔法・罠のカードの発動のいずれかに直接チェーンして発動できますす。(すでにフィールドに表側表示で存在する魔法・罠カードの効果の発動にチェーンして発動できません。)\nダメージステップ中にも発動できます。\n『相手の手札・フィールド上からカードを1枚選んで墓地へ送る』効果で相手の手札を墓地へ送る場合には、相手の手札からランダムに1枚を選び、墓地へ送ります。\nすでに効果が無効化されたモンスターが『フィールド上のカードを手札に戻す効果』を発動した時でも発動できます。その場合でも『その効果を無効にし、相手の手札・フィールド上からカードを1枚選んで墓地へ送る』処理をテキスト通りに行います。"
     },
     {
       "id": "card-faq-10209-0.75",
