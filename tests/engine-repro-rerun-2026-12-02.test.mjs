@@ -108,6 +108,17 @@ test("selection check point: a candidate that entered the zone during the replay
   const [inHand] = evaluateSelectProbes({ selectProbes: handProbes, engine: drawn, scenario: { players: [{ hand: [MATERIAL] }, {}] } },
     { facts: new Map() });
   assert.equal(inHand.candidates[1].result, "not_selectable");
+  // the pendulum and field zones are tracked through the spell & trap zone sequences the log reports
+  const pzoneProbes = normalizeSelectProbes([{ after: 0, player: 0, candidates: [
+    { card: MATERIAL, from: "hand", controller: 0, side: "meets" }, { card: OTHER, from: "pzone", controller: 0, side: "fails" }] }]);
+  const stayed = { status: "replayed", log: [], decisions: [{ decision: handSelect, by: "setup", step: 0, choice: [0], log_pos: 0 }] };
+  const pzoneBoard = { players: [{ hand: [MATERIAL], pzone: [{ code: OTHER }, null] }, {}] };
+  const [inPzone] = evaluateSelectProbes({ selectProbes: pzoneProbes, engine: stayed, scenario: pzoneBoard }, { facts: new Map() });
+  assert.equal(inPzone.candidates[1].result, "not_selectable");
+  const left = { ...stayed, log: [{ type: "move", card: OTHER, from: { player: 0, location: "szone", seq: 0 }, to: { player: 0, location: "extra" } }],
+    decisions: [{ decision: handSelect, by: "setup", step: 0, choice: [0], log_pos: 1 }] };
+  const [leftPzone] = evaluateSelectProbes({ selectProbes: pzoneProbes, engine: left, scenario: pzoneBoard }, { facts: new Map() });
+  assert.equal(leftPzone.candidates[1].result, "left_zone");
 });
 
 function providerAnswering(statuses) {

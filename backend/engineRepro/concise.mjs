@@ -869,7 +869,10 @@ function fieldEntries(stateOf, names) {
       for (const entry of list) {
         if (!entry || typeof entry !== "object") continue;
         const seq = Number.isSafeInteger(entry.seq) ? entry.seq : null;
-        out.push({ player, zone, location: zone === "szone" && seq === 5 ? "fzone" : zone, seq, entry,
+        // a face-up Pendulum card at spell/trap zone 0 or 4 is in a pendulum zone (Master Rule 2020)
+        const pendulum = zone === "szone" && (seq === 0 || seq === 4) && Number.isSafeInteger(entry.type) && (entry.type & 0x1000000)
+          && String(entry.position || "").startsWith("faceup");
+        out.push({ player, zone, location: zone === "szone" && seq === 5 ? "fzone" : pendulum ? "pzone" : zone, seq, entry,
           name: names.get(Number(entry.card)) || (typeof entry.name === "string" && entry.name.trim() ? entry.name.trim() : "卡") });
       }
     }
