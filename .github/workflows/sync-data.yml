@@ -114,6 +114,22 @@ jobs:
           if [ "$MAX_QA_TOTAL" -lt 1 ] || [ "$MAX_QA_TOTAL" -gt 3000 ]; then echo "max_qa_total must be between 1 and 3000" >&2; exit 1; fi
           node scripts/sync-data.mjs
 
+      # The engine reproduction finds a card's engine passcode through data/engine-repro/cid-passcode-map.json.
+      # When the live engine's card pool changes (ocg-sim-core merges its MyCard update and deploys it), or
+      # data/cards.json gains cards the map has not seen, rebuild the map here so new cards are not left at
+      # "没有卡号"; the rebuilt map is committed with the rest of this sync. The step only adds entries; any
+      # failure leaves the map unchanged, shows as a failed step with an error annotation and never stops
+      # the data sync. ENGINE_REPRO_URL is the engine address the Vercel backend uses (its /health needs no
+      # secret); it is a secret here only to keep the address out of this public repository.
+      - name: Rebuild the engine card-number map when the live engine's card pool changed
+        id: cid_map
+        if: steps.restore.outputs.resumed != 'true'
+        continue-on-error: true
+        env:
+          ENGINE_REPRO_URL: ${{ secrets.ENGINE_REPRO_URL }}
+          BAIGE_CARDS_JSON: ${{ steps.baige.outputs.path || '' }}
+        run: node scripts/update-cid-passcode-map.mjs --ygocdb "$BAIGE_CARDS_JSON"
+
       - name: Sync OCG rule corpus
         if: steps.restore.outputs.resumed != 'true'
         env:
