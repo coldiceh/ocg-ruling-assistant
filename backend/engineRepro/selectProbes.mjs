@@ -28,7 +28,11 @@ export const MAX_SELECT_CANDIDATES = 8;
 // ygopro HINT_SELECTMSG (ocg-sim-core messages.py): the hint the core sends right before a selection.
 const HINT_SELECTMSG = 3;
 // Zones whose membership the engine's move / draw log tells exactly (MSG_MOVE locations, MSG_DRAW).
-const TRACKED_ZONES = new Set(["hand", "deck", "grave", "removed", "extra", "mzone", "szone"]);
+const TRACKED_ZONES = new Set(["hand", "deck", "grave", "removed", "extra", "mzone", "szone", "fzone", "pzone"]);
+// The engine's log names the field zone and the pendulum zones as spell & trap zones (sequence 5, and 0 / 4).
+const LOG_PLACE = Object.freeze({ fzone: { location: "szone", seqs: [5] }, pzone: { location: "szone", seqs: [0, 4] } });
+const inZone = (place, zone) => (LOG_PLACE[zone]
+  ? place?.location === LOG_PLACE[zone].location && LOG_PLACE[zone].seqs.includes(place?.seq) : place?.location === zone);
 
 const isPlayer = (value) => value === 0 || value === 1;
 // MSG_DRAW sets 0x80000000 on a card drawn face-up; the passcode is the low 31 bits.
@@ -211,8 +215,8 @@ function presenceAt(engine, scenario, { card, from, controller }, logPos) {
   let arrived = false;
   for (const event of engine.log.slice(0, logPos)) {
     if (event?.type === "move" && passcode(event.card) === card) {
-      if (event.from?.player === controller && event.from?.location === from) count -= 1;
-      if (event.to?.player === controller && event.to?.location === from) { count += 1; arrived = true; }
+      if (event.from?.player === controller && inZone(event.from, from)) count -= 1;
+      if (event.to?.player === controller && inZone(event.to, from)) { count += 1; arrived = true; }
     } else if (event?.type === "draw" && event.player === controller && (from === "deck" || from === "hand")) {
       const drawn = (Array.isArray(event.cards) ? event.cards : []).filter((item) => passcode(item?.card ?? item) === card).length;
       count += from === "deck" ? -drawn : drawn;
