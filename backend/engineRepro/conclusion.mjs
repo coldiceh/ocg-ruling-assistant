@@ -25,7 +25,7 @@
 // with the engine section (timings.conclusionMs, modelUsage stage "conclusion"), never with the main
 // answer. It is called only for 已复现 / 部分复现 with at least one real observation.
 import { createHash } from "node:crypto";
-import { digestAssumptions, digestBoards } from "./concise.mjs";
+import { digestAskedNames, digestAssumptions, digestBoards } from "./concise.mjs";
 import { estimateTokens } from "./modelCalls.mjs";
 
 export const CONCLUSION_MODEL = Object.freeze({ model: "gpt-6-luna", effort: "low", maxOutput: 2000, timeoutMs: 20_000 });
@@ -52,10 +52,11 @@ export const CONCLUSION_INSTRUCTIONS = [
   "- 小问：计划把题目拆成的小问，每个前面有编号（如 [q1]）；每个小问都要写一句。",
   "- 引擎观察值：每条前面有编号（如 [o1]），是引擎实际运行给出的结果；“未取得”表示引擎没有返回这一项。",
   "- 没能复现的部分、计划补充的假设、局面：只是背景，不是观察值。",
+  "- 卡名对照：题目里对一张卡的叫法和 ygopro 卡库里的卡名不同时给出（题目的叫法→卡库的名字）。观察值用的是卡库的名字；题目问的卡就是对照里对应的那张。",
   "",
   "## 要求",
   "1. 每个小问单独写一句，不超过 120 字，只回答这个小问问的那件事在引擎里是什么结果：题目问哪一项就说哪一项（问能不能发动就说能不能发动，问还能不能特殊召唤就说召唤出来了没有，问数值、属性、种族、等级就说那个值，问卡去了哪里就说在哪里，问能选哪些卡就说哪些可选、哪些不可选）。",
-  "2. 观察值里有能直接回答这个小问的事实，就必须用它作答：verdict 写 \"observed\"，句子写成“引擎里的结果是……”。例如问效果处理后还能不能把怪兽特殊召唤，而观察值写着处理后那只怪兽在场上，这条就是答案。选卡类的小问照观察值说可选和不可选的卡；对照候选属于条件的哪一侧是计划的说明，可以用来说明可选的卡落在哪一侧，但不是引擎结果。",
+  "2. 观察值里有能直接回答这个小问的事实，就必须用它作答：verdict 写 \"observed\"，句子写成“引擎里的结果是……”。例如问效果处理后还能不能把怪兽特殊召唤，而观察值写着处理后那只怪兽在场上，这条就是答案。选卡类的小问照观察值说可选和不可选的卡；对照候选属于条件的哪一侧是计划的说明，可以用来说明可选的卡落在哪一侧，但不是引擎结果。计划在假设或看点里写明了某张卡、某次发动机会是用来检测什么的（例如“用X检测某种限制是否适用”、对照卡），就按计划的这个说明点出结果对应哪一边，并标明是计划的说明（例如“我方还能发动X（计划用它检测……），即……”）；计划没写的用途不要自己补。",
   "3. 观察值里确实没有能回答这个小问的事实时，verdict 写 \"not_observable\"，句子写成“引擎记录里看不出：缺少……的观察”，写明缺的是哪一种观察（例如没有记录选卡时可选的卡、要看的那一项未取得、这一问没能复现）。不要写“引擎没有给出结果”这类笼统的话。",
   "4. 只用引擎观察值里写出来的值，卡名和数值照抄；不补充、不换算、不推测观察值里没有的内容；不用游戏规则推断引擎“本该”怎样；不评价任何回答或官方裁定的对错。",
   "5. 时点用玩家的说法（“我方主要阶段1”“对方回合的伤害计算前”“效果处理时”）。不要写“日志、回放、决策、窗口、探测、分支、setup”和步骤编号，也不要在句子里写观察值或小问的编号。",
@@ -111,6 +112,7 @@ export function buildConclusionInput({ question, digest }) {
   background("## 计划补充的假设（背景，不是观察值）", digestAssumptions(digest).map((text) => `- ${text}`));
   background("## 局面（计划搭的初始局面，背景，不是观察值）", digestBoards(digest)
     .map((board) => `- ${board.label ? `${board.label}：` : ""}${board.text}`));
+  background("## 卡名对照（题目的叫法→ygopro 卡库的名字，背景，不是观察值）", digestAskedNames(digest).map((text) => `- ${text}`));
   parts.push("", "按要求输出 JSON。");
   return parts.join("\n");
 }

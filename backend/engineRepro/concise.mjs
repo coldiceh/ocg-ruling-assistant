@@ -214,6 +214,8 @@ export function engineReproDigest(record = {}) {
     conclusion: conclusionDigest(record.conclusion),
     // cards the question names that no branch put anywhere (board, steps, check points)
     unusedNamedCards: unusedNamedCards(record),
+    // the question's wording of a card next to the ygopro card name the section uses, where they differ
+    askedNames: askedCardNames(record),
     // cards whose zone the plan did not write and the engine's replay chose (ocg-sim-core, by "auto")
     autoPlaced: [...new Set(subQuestions.flatMap((sq) => sq.branches.flatMap((branch) => branch.autoPlaced || [])))],
     // named cards that ran on a MyCard pre-release ("超先行") script
@@ -409,6 +411,8 @@ export function engineReproConciseText(digest, { officialQaMatches = [] } = {}) 
     // them are shown
     const shown = digest.cardless ? 6 : 3;
     if (assumptions.length) lines.push(`假设：${assumptions.slice(0, shown).join("；")}${assumptions.length > shown ? "等" : ""}。`);
+    const asked = digestAskedNames(digest);
+    if (asked.length) lines.push(`卡名（题目里的叫法→ygopro 卡库里的名字）：${asked.slice(0, ASKED_NAMES_SHOWN).join("；")}${asked.length > ASKED_NAMES_SHOWN ? "等" : ""}。`);
     const placed = cleanTexts(digest.autoPlaced);
     if (placed.length) {
       lines.push(`${listText(placed.map((name) => `「${name}」`))}放在哪个格子，步骤里没有指定，引擎里放在第一个可用的格子。`);
@@ -624,6 +628,31 @@ function autoPlacedNames(engine, names) {
 // result card or a selection candidate, and not named by the engine's own log or end state either (a token
 // or a card the replay itself brought out is not on the planned board). Identity only (card codes); what
 // the omission means is not judged.
+// The names the observations use are the ygopro card database's (zh-CN) names, which often differ from the way the
+// question names the card (another translation, a nickname, the Japanese name): "黑衣龙 阿尔比昂" is 「黑衣龙 白界龙」 in
+// ygopro. The card recognition's pairing is shown so a reader (and the conclusion call) can tell which card the
+// observations are about, and can see a card that was recognized as the wrong one.
+const ASKED_NAMES_KEPT = 6;
+const ASKED_NAMES_SHOWN = 4;
+function askedCardNames(record) {
+  const out = [];
+  for (const card of Array.isArray(record?.cards) ? record.cards : []) {
+    const engine = typeof card?.engineName === "string" ? card.engineName.trim() : "";
+    const asked = (Array.isArray(card?.mentionedAs) ? card.mentionedAs : [])
+      .filter((name) => typeof name === "string").map((name) => name.trim()).filter(Boolean);
+    if (!engine || !asked.length || asked.includes(engine)) continue;
+    if (!out.some((item) => item.asked === asked[0] && item.engine === engine)) out.push({ asked: asked[0], engine });
+  }
+  return out.slice(0, ASKED_NAMES_KEPT);
+}
+
+/** "「黑衣龙 阿尔比昂」→「黑衣龙 白界龙」": the question's wording of a card and its ygopro name, where they differ. */
+export function digestAskedNames(digest) {
+  return (Array.isArray(digest?.askedNames) ? digest.askedNames : [])
+    .filter((item) => typeof item?.asked === "string" && item.asked && typeof item?.engine === "string" && item.engine)
+    .map((item) => `「${item.asked}」→「${item.engine}」`);
+}
+
 function unusedNamedCards(record) {
   const branches = (Array.isArray(record?.subQuestions) ? record.subQuestions : [])
     .flatMap((sq) => (sq?.unrepresentable ? [] : Array.isArray(sq?.branches) ? sq.branches : []));
