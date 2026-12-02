@@ -636,8 +636,9 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
       record.timings[opts.stage === "repair" ? "repairMs" : "plannerMs"] += clock() - t0;
     }
   };
+  // the planner's calls are retried once after a transient provider error (modelCalls.mjs retryTransient)
   const modelOpts = (stage, input) => ({ stage, model: planner.model, instructions: PLANNER_INSTRUCTIONS, input,
-    reasoningEffort: planner.effort, maxOutputTokens: planner.maxOutput, maxInputTokens: planner.maxInput });
+    reasoningEffort: planner.effort, maxOutputTokens: planner.maxOutput, maxInputTokens: planner.maxInput, retryTransient: true });
 
   // A question that names no card (a rule, a mechanism, a whole class of cards) goes to the planner all the
   // same: it chooses example cards itself and says which (2026-11-30; until then such a question ended here as

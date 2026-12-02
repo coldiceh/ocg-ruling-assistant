@@ -54,11 +54,13 @@ export const NOT_OBTAINED = "未取得";
 const FALLBACK_SHOWN = 8;     // observations listed when there is no conclusion sentence
 const RECORDED_SHOWN = 4;     // observations listed under sub-questions without a result
 const REASONS_SHOWN = 4;
-// Observation kinds (collectObservations). "probe" / "select": a check point's own result; "state": a result
+// Observation kinds (collectObservations). "duel": the duel ended during the replay (who won, why); "chain": a
+// chain of the replay with two links or more, or with a negation (result questions only);
+// "probe" / "select": a check point's own result; "state": a result
 // card the plan named; "lp": life points that changed; "field": a card of the whole-field listing; "left": a
 // card that left the field; "none": the engine returned nothing to look at. The section lists the first
 // four kinds: what the plan itself pointed at. The rest is material for the conclusion call only.
-const LISTED_KINDS = new Set(["probe", "select", "state", "lp"]);
+const LISTED_KINDS = new Set(["duel", "probe", "select", "chain", "state", "lp"]);
 const FIELD_CARDS_MAX = 12;   // cards listed for a result question without result cards
 const LEFT_CARDS_MAX = 6;
 
@@ -584,6 +586,12 @@ function branchDigest(branch, names, namedCodes, label) {
       ? endStateDigest(engine, branch?.scenario, names, resultCards, branch?.resultLp === true,
         hasChecks && !resultCards.length) : null,
     board: boardDigest(branch?.scenario, names, namedCodes),
+    // the duel ended during the replay (the engine's win event): who won and why, whatever the check points
+    duel: duelEnd(engine),
+    // for a result question: the chains of the replay where something answered something (two links or more,
+    // or a negation), so that the result cards can be read with what was activated against what (2026-12-02:
+    // "会被无效吗" questions showed the final card states only)
+    chains: Array.isArray(branch?.resultCards) && branch.resultCards.length ? chainSummaries(engine, names) : [],
     // the cards the plan said answer the question (plan result_cards), by name
     resultCards: (Array.isArray(branch?.resultCards) ? branch.resultCards : [])
       .map(({ card, controller }) => ({ card, controller, name: names.get(Number(card)) || "卡" })),
@@ -678,10 +686,13 @@ function collectObservations(subQuestions) {
       if (!(branch.ok || branch.probeNotReached || branch.probeObserved)) return;
       // an "empty" item says the engine reported nothing to look at; it is listed but is not a result
       // a check point that was never reached (or cut short) is listed with its reason, but decided nothing
-      const list = [...branch.probes.map((probe) => ({ body: probeSentence(probe), kind: "probe",
+      const list = [...(branch.duel ? [{ body: duelEndText(branch.duel), kind: "duel" }] : []),
+        ...branch.probes.map((probe) => ({ body: probeSentence(probe), kind: "probe",
         ...(probeDecided(probe) ? {} : { undecided: true }) })),
         ...(branch.selectProbes || []).map((probe) => ({ body: selectSentence(probe), kind: "select", empty: probe.status !== "observed" })),
-        ...(branch.end ? endObservationItems(branch.end) : [])];
+        ...(branch.end ? endObservationItems(branch.end) : []),
+        // after the branch's own observations, so that adding them left the numbering of those unchanged
+        ...(branch.chains || []).map((chain) => ({ body: chainText(chain), kind: "chain" }))];
       if (!list.length) list.push({ body: "引擎做完了计划里的操作，没有返回之后的局面", kind: "none", empty: true });
       list.forEach((item, index) => items.push({ ...item, label: branch.label, branch: `${sqIndex}/${branchIndex}`,
         question: sqIndex, first: index === 0, observe: branch.observe || null }));
@@ -696,6 +707,58 @@ function collectObservations(subQuestions) {
 // review: such a check point alone read 已复现).
 function probeDecided(probe) {
   return DEFINITE_PROBE_RESULTS.has(probe.result) && !(probe.effectNamed && probe.cardLevelOnly);
+}
+
+// The duel's end in the replay: the engine's win event (ocg-sim-core: winner 0 / 1, or null for a draw; from
+// 2026-12-02 also the reason as strings.conf words it, e.g. 「魂之接力」特殊胜利). null when the duel went on.
+function duelEnd(engine) {
+  const log = Array.isArray(engine?.log) ? engine.log : [];
+  const win = log.findLast((event) => event?.type === "win");
+  if (!win) return null;
+  return { winner: win.winner === 0 || win.winner === 1 ? win.winner : null,
+    reason: typeof win.reason === "string" && win.reason.trim() ? win.reason.trim() : null };
+}
+
+// The chains of the replay (engine log: chaining / chain_negated / chain_disabled / chain_end) in which something
+// answered something: two links or more, or a negated activation or effect. The last CHAINS_SHOWN of them.
+const CHAINS_SHOWN = 2;
+const CHAIN_LINKS_SHOWN = 5;
+function chainSummaries(engine, names) {
+  const log = Array.isArray(engine?.log) ? engine.log : [];
+  const chains = [];
+  let current = null;
+  for (const event of log) {
+    if (event?.type === "chaining") {
+      current ??= { links: [] };
+      const code = Number(event.card);
+      current.links.push({ link: event.link, side: event.player, name: names.get(code) || event.name || "卡" });
+    } else if (current && (event?.type === "chain_negated" || event?.type === "chain_disabled")) {
+      const link = current.links.find((item) => item.link === event.link);
+      if (link) link.negated = event.type === "chain_negated" ? "activation" : "effect";
+    } else if (current && event?.type === "chain_end") {
+      chains.push(current);
+      current = null;
+    }
+  }
+  if (current) chains.push({ ...current, open: true });
+  return chains.filter((chain) => chain.links.length >= 2 || chain.links.some((link) => link.negated)).slice(-CHAINS_SHOWN);
+}
+
+// "连锁：1 我方「A」→ 2 对方「B」；2 的效果被无效，1 正常处理"
+function chainText(chain) {
+  const shown = chain.links.slice(0, CHAIN_LINKS_SHOWN);
+  const links = shown.map((link) => `${link.link} ${SIDE[link.side] || ""}「${link.name}」`).join(" → ");
+  const more = chain.links.length > shown.length ? ` → 等共 ${chain.links.length} 个` : "";
+  const negated = chain.links.filter((link) => link.negated)
+    .map((link) => `${link.link} 的${link.negated === "activation" ? "发动" : "效果"}被无效`);
+  const outcome = chain.open ? "这组连锁在操作做完时还没有处理完"
+    : negated.length ? negated.join("，") : "没有哪个发动或效果被无效";
+  return `回放中的连锁：${links}${more}；${outcome}`;
+}
+
+function duelEndText({ winner, reason }) {
+  const result = winner === null ? "平局" : `${SIDE[winner]}胜利`;
+  return `决斗在这个过程中结束：${result}${reason ? `（${reason}）` : ""}`;
 }
 
 // One item per reported card (its full state), then life points that changed and the cards that left the
@@ -755,14 +818,19 @@ function endStateDigest(engine, scenario, names, resultCards = null, lpAsked = f
   if (lpOnly) return { stop, focus: [], lp, missingLp };
   if (Array.isArray(resultCards) && resultCards.length) {
     const focus = resultCards.map(({ card, controller }) => {
-      const found = findCard(stateOf, field, card, controller);
+      const copies = findCards(stateOf, field, card, controller);
+      const found = pickCopy(copies, log, card);
       if (!found) {
         // "it is nowhere" holds only for the zones the engine reported (findCard reads a missing zone as empty)
         const sides = controller === 0 || controller === 1 ? [controller] : [0, 1];
         const unreported = SEARCHED_ZONES.filter((zone) => sides.some((side) => !Object.hasOwn(stateOf(side), zone)));
         return { side: controller, name: names.get(card) || "卡", code: card, location: null, ...(unreported.length ? { unreported } : {}) };
       }
-      return normalizeCardState(found.entry, { ...context, side: found.side, location: found.location, host: found.host });
+      const state = normalizeCardState(found.entry, { ...context, side: found.side, location: found.location, host: found.host });
+      const others = otherCopies(copies, found);
+      if (others.length) state.otherCopies = others;
+      if (shownToOpponent(log, card, found.side)) state.shownToOpponent = true;
+      return state;
     });
     return { stop, focus, lp, missingLp };
   }
@@ -815,25 +883,62 @@ const SEARCHED_ZONES = Object.freeze(["mzone", "szone", "hand", "grave", "remove
 const SEARCHED_ZONE_ZH = Object.freeze({ mzone: "怪兽区", szone: "魔法与陷阱区", hand: "手卡", grave: "墓地", removed: "除外区",
   extra: "额外卡组", deck: "卡组" });
 
-function findCard(stateOf, field, code, controller) {
+// Every copy of the card in the zones the engine reported, in search order: the field, then hand, graveyard,
+// banished, Extra Deck and Deck, then Xyz materials.
+function findCards(stateOf, field, code, controller) {
   const sides = controller === 0 || controller === 1 ? [controller] : [0, 1];
+  const found = [];
   for (const side of sides) {
-    const onField = field.find((item) => item.player === side && Number(item.entry.card) === code);
-    if (onField) return { side, location: onField.location, entry: onField.entry };
+    for (const item of field) {
+      if (item.player === side && Number(item.entry.card) === code) found.push({ side, location: item.location, entry: item.entry });
+    }
     for (const location of ["hand", "grave", "removed", "extra", "deck"]) {
       const list = Array.isArray(stateOf(side)[location]) ? stateOf(side)[location] : [];
-      const entry = list.find((item) => item && typeof item === "object" && Number(item.card) === code);
-      if (entry) return { side, location, entry };
+      for (const entry of list) if (entry && typeof entry === "object" && Number(entry.card) === code) found.push({ side, location, entry });
     }
     for (const holder of field.filter((item) => item.player === side && item.location === "mzone")) {
-      const material = (Array.isArray(holder.entry.overlay) ? holder.entry.overlay : [])
-        .find((item) => Number(item && typeof item === "object" ? item.card : item) === code);
-      if (material !== undefined) {
-        return { side, location: "overlay", host: holder.name, entry: material && typeof material === "object" ? material : { card: code } };
+      for (const material of Array.isArray(holder.entry.overlay) ? holder.entry.overlay : []) {
+        if (Number(material && typeof material === "object" ? material.card : material) !== code) continue;
+        found.push({ side, location: "overlay", host: holder.name, entry: material && typeof material === "object" ? material : { card: code } });
       }
     }
   }
-  return null;
+  return found;
+}
+
+// The copy a result card is about when there are several (review 2026-12-02: a filler copy left in the Deck was
+// reported while the copy that had become an Xyz material was the one the question was about): the copy the
+// replay moved last, by where the log's last move of that card put it; without such a move, the first copy found.
+const FIELD_LOCATION = (location) => (["fzone", "pzone"].includes(location) ? "szone" : location);
+function pickCopy(copies, log, code) {
+  if (copies.length < 2) return copies[0] || null;
+  const sides = new Set(copies.map((copy) => copy.side));
+  for (let i = log.length - 1; i >= 0; i -= 1) {
+    const event = log[i];
+    if (event?.type !== "move" || Number(event.card) !== code || !event.to || !sides.has(event.to.player)) continue;
+    const there = copies.filter((copy) => copy.side === event.to.player && FIELD_LOCATION(copy.location) === event.to.location);
+    if (!there.length) continue;
+    return there.find((copy) => Number.isSafeInteger(event.to.seq) && copy.entry?.seq === event.to.seq) || there[0];
+  }
+  return copies[0];
+}
+
+// The other copies of a result card, counted by side and zone ("我方卡组 1 张").
+function otherCopies(copies, picked) {
+  const counts = new Map();
+  for (const copy of copies) {
+    if (copy === picked) continue;
+    const key = `${copy.side}:${copy.location}`;
+    counts.set(key, { side: copy.side, location: copy.location, count: (counts.get(key)?.count || 0) + 1 });
+  }
+  return [...counts.values()];
+}
+
+// Whether the replay showed the card to the other player (the engine's confirm event, e.g. a card summoned face-down
+// and then shown to the opponent, or a searched card shown from the hand; review 2026-12-02).
+function shownToOpponent(log, code, side) {
+  return log.some((event) => event?.type === "confirm" && (event.player === 0 || event.player === 1) && event.player !== side
+    && Array.isArray(event.cards) && event.cards.some((item) => Number(item?.card) === code && item?.player === side));
 }
 
 /**
@@ -1084,7 +1189,7 @@ export function cardStateText(state) {
   const missing = Array.isArray(state.missing) ? state.missing : [];
   const shown = [parts.join("，"), none.length ? `没有${none.join("、")}` : ""].filter(Boolean).join("，");
   const detail = [shown, missing.length ? `${missing.join("、")}${NOT_OBTAINED}` : ""].filter(Boolean).join("；");
-  const tail = detail ? `：${detail}` : "";
+  const tail = `${detail ? `：${detail}` : ""}${cardNotesText(state)}`;
   if (state.location === "overlay") return `${who}场上「${state.host || "卡"}」的超量素材「${state.name}」${tail}`;
   if (ON_FIELD.has(state.location)) {
     const where = state.location === "fzone" ? "场地区" : state.location === "pzone" ? "灵摆区" : "场上";
@@ -1092,6 +1197,18 @@ export function cardStateText(state) {
   }
   const note = [state.facing, state.moved].filter(Boolean).join("，");
   return `${who}的「${state.name}」${LOCATION_ZH[state.location] || "不在场上"}${note ? `（${note}）` : ""}${tail}`;
+}
+
+const COPY_ZONE_ZH = Object.freeze({ mzone: "怪兽区", szone: "魔法与陷阱区", fzone: "场地区", pzone: "灵摆区", hand: "手卡",
+  grave: "墓地", removed: "除外区", extra: "额外卡组", deck: "卡组", overlay: "超量素材" });
+// "；回放中给对方确认过这张卡；另有同名卡：我方卡组 1 张"
+function cardNotesText(state) {
+  const notes = [];
+  if (state.shownToOpponent) notes.push(`回放中给${SIDE[1 - state.side] || "对方"}确认过这张卡`);
+  if (Array.isArray(state.otherCopies) && state.otherCopies.length) {
+    notes.push(`另有同名卡：${state.otherCopies.map(({ side, location, count }) => `${SIDE[side] || ""}${COPY_ZONE_ZH[location] || location} ${count} 张`).join("、")}`);
+  }
+  return notes.length ? `；${notes.join("；")}` : "";
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -1770,7 +1887,9 @@ function probeSentence(probe) {
   const inner = `${place}${cardName}`;          // inside the brackets of an action: 「发动墓地的X」
   const at = probe.when?.length ? `在${listText(probe.when)}` : "";
   const activation = !probe.cmd || probe.cmd === "activate" || probe.cmd === "chain";
-  const action = activation ? `发动${inner}` : commandAction(probe.cmd, inner) || inner;
+  // a phase command names no card (ocg-sim-core 2026-12-02): whether the player could move on to that phase
+  const phaseAction = !probe.card && PHASE_CMD_ZH[probe.cmd] ? PHASE_CMD_ZH[probe.cmd] : null;
+  const action = phaseAction || (activation ? `发动${inner}` : commandAction(probe.cmd, inner) || inner);
   const cardOnly = probe.cardLevelOnly ? "（只能确认到卡，不能确认是哪个效果）" : "";
   // the engine's own label of the offered effect(s), for an activation it listed as a choice
   const which = activation && !probe.cardLevelOnly && probe.effects?.length

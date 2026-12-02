@@ -536,7 +536,7 @@ const SENTENCE_Q1 = "引擎里的结果是：「水晶机巧-继承玻纤·棱�
 test("golden (棱镜): one sentence per sub-question; the selection's offered and refused cards answer the Level question", async () => {
   const { record, transport, calls, text } = await reproducePrism({ q2Branch: { observe: "效果处理时可选的调整", select_probes: PRISM_SELECT_PROBES },
     conclusion: perQuestion([SENTENCE_Q1, ["o1", "o2"]],
-      ["引擎里的结果是：效果处理时可选的是 2 星的「方程式同调士」和 4 星的「测试同调调整甲」，6 星的「测试同调调整乙」不可选。", ["o3"]]) });
+      ["引擎里的结果是：效果处理时可选的是 2 星的「方程式同调士」和 4 星的「测试同调调整甲」，6 星的「测试同调调整乙」不可选。", ["o4"]]) });
   assert.equal(record.summary.status, "已复现");
   assert.equal(text, [
     "【ygopro 引擎复现（实验性）】已复现",
@@ -554,9 +554,11 @@ test("golden (棱镜): one sentence per sub-question; the selection's offered an
   const input = transport.calls.find((call) => call.stage === "conclusion").body.input;
   for (const line of [`- [q1] ${Q1}`, `- [q2] ${Q2}`,
     `- ${Q2}：看点：效果处理时可选的调整；选卡时放的对照候选：满足条件的「方程式同调士」「测试同调调整甲」，不满足条件的「测试同调调整乙」`,
-    `[o3] ${Q2}：${SELECTION_OBSERVATION}`]) assert.ok(input.includes(line), line);
+    // o3 is the first sub-question's chain (棱镜 then 幽鬼兔; listed after that branch's own observations, 2026-12-02)
+    `[o3] ${Q1}：回放中的连锁：1 我方「水晶机巧-继承玻纤·棱镜」 → 2 对方「幽鬼兔」；没有哪个发动或效果被无效`,
+    `[o4] ${Q2}：${SELECTION_OBSERVATION}`]) assert.ok(input.includes(line), line);
   assert.deepEqual(record.conclusion.perQuestion.map((item) => [item.id, item.verdict, item.used.map((used) => used.id)]),
-    [["q1", "observed", ["o1", "o2"]], ["q2", "observed", ["o3"]]]);
+    [["q1", "observed", ["o1", "o2"]], ["q2", "observed", ["o4"]]]);
   // two engine runs (one per sub-question), select_probes never sent; one card-data request for the selection's cards
   assert.equal(calls.filter((call) => call.op === "reproduce").length, 2);
   assert.ok(calls.filter((call) => call.op === "reproduce").every((call) => !JSON.stringify(call.body).includes("select_probes")));
@@ -571,16 +573,19 @@ test("golden (棱镜, as on the live site): no selection was recorded, so the Le
     ["结论：", `- ${Q1}：${SENTENCE_Q1}`, `- ${Q2}：${notObservable}`].join("\n"),
     ["依据的引擎观察值：", `- ${Q1}：${FORMULA_OBSERVATION}`, `- ${Q1}：${PRISM_OBSERVATION}`].join("\n"),
   ]);
-  assert.equal(engineReproDigest(record).observations.length, 3, "the second sub-question's own field observation exists, unused");
+  // the second sub-question's own field observation exists, unused; each sub-question's chain is listed after its own (2026-12-02)
+  assert.equal(engineReproDigest(record).observations.length, 5);
   assert.doesNotMatch(text, /引擎没有给出/u);
   // 2026-11-29: one of the two sub-questions has no result, so the first line no longer reads 已复现 (the
-  // engine-level status stays 已复现: every step ran). The second sub-question's own observation is the same
-  // card state the first one's evidence already shows, so it is not printed a second time.
+  // engine-level status stays 已复现: every step ran). The second sub-question's own card state is the same
+  // card state the first one's evidence already shows, so it is not printed a second time; the chain its replay
+  // recorded is not shown above, so it is listed under 引擎记录到的 (2026-12-02).
   assert.equal(record.summary.status, "已复现");
   assert.equal(text.split("\n\n")[0], "【ygopro 引擎复现（实验性）】部分复现");
   assert.equal(engineReproShownStatus(engineReproDigest(record)), "部分复现");
-  assert.doesNotMatch(text, new RegExp(CONCISE_RECORDED_LEAD, "u"));
-  assert.match(text.split("\n\n")[3], /^局面：/u);
+  assert.equal(text.split("\n\n")[3], [CONCISE_RECORDED_LEAD,
+    `- ${Q2}：效果处理后的场面——回放中的连锁：1 我方「水晶机巧-继承玻纤·棱镜」 → 2 对方「幽鬼兔」；没有哪个发动或效果被无效`].join("\n"));
+  assert.match(text.split("\n\n")[4], /^局面：/u);
 });
 
 test("a single sub-question the engine record cannot answer: the sentence says what is missing; the observations are still listed", async () => {

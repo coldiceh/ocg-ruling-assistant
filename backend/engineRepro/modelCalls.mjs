@@ -149,22 +149,32 @@ export function engineReproApiKey(env = {}) {
     || env.OCG_CARD_OPENAI_API_KEY || "").trim();
 }
 
-export function createOfficialModelCall({ env, limits, fetchImpl = globalThis.fetch }) {
+// HTTP statuses of a provider that was busy or failed before generating anything (nothing is charged for them).
+export const TRANSIENT_HTTP_STATUSES = Object.freeze([429, 500, 502, 503, 504]);
+export const TRANSIENT_RETRY_DELAY_MS = 2000;
+
+export function createOfficialModelCall({ env, limits, fetchImpl = globalThis.fetch,
+  sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)), retryDelayMs = TRANSIENT_RETRY_DELAY_MS }) {
   const apiKey = engineReproApiKey(env);
   // timeoutMs bounds one call (default 120 s); the official-Q&A judge passes a shorter one.
+  // retryTransient (the planner's calls): one more attempt after a transient provider error (2026-12-02: a planner
+  // call answered 503 server_is_overloaded and the whole section ended as 规划模型调用失败). A timeout or a
+  // transport failure is never retried: whether the provider generated (and charged) anything is unknown.
   return async function modelCall({ model, instructions = null, input, reasoningEffort, maxOutputTokens, maxInputTokens = null,
-    timeoutMs = 120000 }) {
+    timeoutMs = 120000, retryTransient = false }) {
     if (!apiKey) throw Object.assign(new Error("engine_repro_api_key_missing"), { code: "engine_repro_not_configured" });
     const body = { model, ...(instructions ? { instructions } : {}), input, reasoning: { effort: reasoningEffort },
       text: { format: { type: "json_object" } }, max_output_tokens: maxOutputTokens, stream: false,
       prompt_cache_options: OFFICIAL_PROMPT_CACHE_OPTIONS };
     const inputText = `${instructions || ""}\n${input}`;
-    // maxInputTokens is a soft trimming target, never a second rejection gate.
-    const reservation = await limits.reserve(worstCaseCostUsd(model, inputText, maxOutputTokens));
     const started = Date.now();
     let payload;
     let routing;
-    try {
+    let reservation;
+    for (let attempt = 0; ; attempt += 1) {
+      // maxInputTokens is a soft trimming target, never a second rejection gate.
+      reservation = await limits.reserve(worstCaseCostUsd(model, inputText, maxOutputTokens));
+      // Unknown outcome (a timeout, a transport failure): the reservation stays as charged.
       const response = await fetchImpl(OFFICIAL_RESPONSES_URL, {
         method: "POST", redirect: "error",
         headers: { authorization: `Bearer ${apiKey}`, "content-type": "application/json" },
@@ -174,13 +184,18 @@ export function createOfficialModelCall({ env, limits, fetchImpl = globalThis.fe
       if (!response.ok) {
         let code = "";
         try { code = JSON.parse(text)?.error?.code || ""; } catch { /* plain-text error */ }
-        throw Object.assign(new Error(`openai_http_${response.status}${code ? `:${code}` : ""}`), { code: "engine_repro_model_error" });
+        const error = Object.assign(new Error(`openai_http_${response.status}${code ? `:${code}` : ""}`), { code: "engine_repro_model_error" });
+        if (retryTransient && attempt === 0 && TRANSIENT_HTTP_STATUSES.includes(response.status)) {
+          // the provider answered that it generated nothing: release this attempt's reservation, then try once more
+          await limits.settle(reservation, 0).catch(() => null);
+          await sleep(retryDelayMs);
+          continue;
+        }
+        throw error;
       }
       payload = JSON.parse(text);
       routing = { organization: response.headers.get("openai-organization"), project: response.headers.get("openai-project") };
-    } catch (error) {
-      // Unknown outcome: the reservation stays as charged.
-      throw error;
+      break;
     }
     const usage = payload.usage || null;
     const costUsd = usageCostUsd(model, usage);
