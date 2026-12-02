@@ -1006,6 +1006,15 @@ export function normalizeCardState(entry, { side = null, location = null, names 
     values.position = card.position;
     state.facing = String(card.position).startsWith("facedown") ? "里侧" : "表侧";
   }
+  // the name the card has now when an effect changed it (ocg-sim-core code_now / name_now, 2026-12-02)
+  const nowCode = Number(card.code_now);
+  if (Number.isSafeInteger(nowCode) && nowCode > 0 && nowCode !== code) {
+    const nowName = names.get(nowCode) || (typeof card.name_now === "string" && card.name_now.trim() ? card.name_now.trim() : "");
+    if (nowName) {
+      values.nameNow = nowName;
+      parts.push(`卡名现在当作「${nowName}」`);
+    }
+  }
   if (type) {
     values.type = type.names;
     if (type.names.length) parts.push(`种类 ${type.names.join("/")}`);
