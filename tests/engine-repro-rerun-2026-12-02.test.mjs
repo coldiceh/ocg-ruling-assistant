@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { aggregateQuestion, renderQuestion } from "../backend/engineRepro/aggregate.mjs";
 import { engineReproConciseText, engineReproDigest } from "../backend/engineRepro/concise.mjs";
+import { buildConclusionInput } from "../backend/engineRepro/conclusion.mjs";
 import { OFFICIAL_RESPONSES_URL, TRANSIENT_HTTP_STATUSES, createOfficialModelCall } from "../backend/engineRepro/modelCalls.mjs";
 import { evaluateSelectProbes, normalizeSelectProbes } from "../backend/engineRepro/selectProbes.mjs";
 
@@ -201,4 +202,22 @@ test("result questions list the chains where something answered something, with 
   assert.match(section(stoppedAt(state, lone), { resultCards: [{ card: HOST, controller: 0 }] }), /1 的发动被无效/u);
   assert.doesNotMatch(section(stoppedAt(state, lone, [{ index: 0, after: 0, player: 0, decision_kind: "idle", target: { card: HOST },
     result: "absent", windows: [] }])), /回放中的连锁/u);
+});
+
+test("a card the question names differently from the ygopro card database is shown with both names", () => {
+  const state = { players: {
+    0: { lp: 8000, mzone: [{ card: OTHER, name: "测试怪兽", seq: 0, position: "faceup_attack" }],
+      szone: [], hand: [], grave: [], removed: [], extra: [], deck: [] },
+    1: { lp: 8000, mzone: [], szone: [], hand: [], grave: [], removed: [], extra: [], deck: [] } } };
+  const named = cards.map((card) => (card.code === OTHER ? { ...card, mentionedAs: ["题目里的叫法"] } : card));
+  const record = finished({ cards: named, plan: { applicability: "applicable", assumptions: [], extra_cards: [] },
+    subQuestions: [{ id: "q1", unrepresentable: null, branches: [{ id: "b1", assumption: null, scenario: board(),
+      engine: stoppedAt(state), resultCards: [{ card: OTHER, controller: 0 }] }] }] });
+  const digest = engineReproDigest(record);
+  const text = engineReproConciseText(digest);
+  assert.match(text, /卡名（题目里的叫法→ygopro 卡库里的名字）：「题目里的叫法」→「测试怪兽」。/u);
+  // cards the question calls by their ygopro name are not in the line
+  assert.doesNotMatch(text.split("\n").find((line) => line.startsWith("卡名（")), /「测试素材」|「测试超量怪兽」/u);
+  assert.match(buildConclusionInput({ question: "题目", digest }), /## 卡名对照[^\n]*\n- 「题目里的叫法」→「测试怪兽」/u);
+  assert.doesNotMatch(section(stoppedAt(state), { resultCards: [{ card: OTHER, controller: 0 }] }), /卡名（/u);
 });
