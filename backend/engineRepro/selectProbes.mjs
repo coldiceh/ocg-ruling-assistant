@@ -198,24 +198,29 @@ function compactFacts(card) {
   return Object.keys(out).length ? out : null;
 }
 
-// Whether the candidate was still in its declared zone when the selection was asked: the copies the planned
-// board put there, minus those the engine's log moved out (MSG_MOVE / MSG_DRAW) before that decision, plus
-// those it moved in.
+// Whether the candidate was in its declared zone when the selection was asked: the copies the planned board
+// put there, minus those the engine's log moved out (MSG_MOVE / MSG_DRAW) before that decision, plus those it
+// moved in. A candidate the replay itself brought there (a monster special summoned earlier in the replay) is
+// counted from the log as well (until 2026-12-02 it was reported as never placed by the plan).
 function presenceAt(engine, scenario, { card, from, controller }, logPos) {
   const placed = placedCount(scenario, controller, from, card);
-  if (!placed) return "not_placed";
-  if (!TRACKED_ZONES.has(from) || !Array.isArray(engine?.log) || !Number.isSafeInteger(logPos)) return "presence_unknown";
+  if (!TRACKED_ZONES.has(from) || !Array.isArray(engine?.log) || !Number.isSafeInteger(logPos)) {
+    return placed ? "presence_unknown" : "not_placed";
+  }
   let count = placed;
+  let arrived = false;
   for (const event of engine.log.slice(0, logPos)) {
     if (event?.type === "move" && passcode(event.card) === card) {
       if (event.from?.player === controller && event.from?.location === from) count -= 1;
-      if (event.to?.player === controller && event.to?.location === from) count += 1;
+      if (event.to?.player === controller && event.to?.location === from) { count += 1; arrived = true; }
     } else if (event?.type === "draw" && event.player === controller && (from === "deck" || from === "hand")) {
       const drawn = (Array.isArray(event.cards) ? event.cards : []).filter((item) => passcode(item?.card ?? item) === card).length;
       count += from === "deck" ? -drawn : drawn;
+      if (from === "hand" && drawn) arrived = true;
     }
   }
-  return count > 0 ? "not_selectable" : "left_zone";
+  if (count > 0) return "not_selectable";
+  return placed || arrived ? "left_zone" : "not_placed";
 }
 
 // Copies of a card the planned board (ocg-repro-scenario/v1) puts in one zone of one player.
