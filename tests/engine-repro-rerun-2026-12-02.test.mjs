@@ -221,3 +221,14 @@ test("a card the question names differently from the ygopro card database is sho
   assert.match(buildConclusionInput({ question: "题目", digest }), /## 卡名对照[^\n]*\n- 「题目里的叫法」→「测试怪兽」/u);
   assert.doesNotMatch(section(stoppedAt(state), { resultCards: [{ card: OTHER, controller: 0 }] }), /卡名（/u);
 });
+
+test("a result card whose name an effect changed says what its name is now", () => {
+  const state = { players: {
+    0: { lp: 8000, mzone: [{ card: OTHER, name: "测试怪兽", code_now: MATERIAL, name_now: "测试素材", seq: 0, position: "faceup_attack" }],
+      szone: [], hand: [], grave: [], removed: [], extra: [], deck: [] },
+    1: { lp: 8000, mzone: [], szone: [], hand: [], grave: [], removed: [], extra: [], deck: [] } } };
+  assert.match(section(stoppedAt(state), { resultCards: [{ card: OTHER, controller: 0 }] }),
+    /我方场上的「测试怪兽」：表侧攻击表示，卡名现在当作「测试素材」/u);
+  const plain = { players: { ...state.players, 0: { ...state.players[0], mzone: [{ ...state.players[0].mzone[0], code_now: null, name_now: null }] } } };
+  assert.doesNotMatch(section(stoppedAt(plain), { resultCards: [{ card: OTHER, controller: 0 }] }), /卡名现在当作/u);
+});
