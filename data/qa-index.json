@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-01T10:09:00.692Z",
+  "generatedAt": "2026-12-02T17:10:49.005Z",
   "records": [
     {
       "id": "ygoresources-qa-24345",
@@ -5717,7 +5717,7 @@
       "questionLocales": {
         "en": {
           "title": "What kinds of cards can be added to your hand by the effect of <<16562>>?",
-          "question": "Using the effect of <<16562>> that activates in the Graveyard, what kinds of cards can be added to your hand?"
+          "question": "Using the『add 1 Spell/Trap from your Deck to your hand that specifically lists a \"Destiny HERO\" monster's card name or \"<<7615>>\" in its text, except \"<<16562>>\"』effect of <<16562>>, what kinds of cards can be added to your hand?"
         },
         "ja": {
           "title": "「<<16562>>」の効果で手札に加えることができる、『「D-HERO」モンスターのカード名が記された魔法・罠カード』とはどのようなカードですか?",
@@ -5814,8 +5814,8 @@
       "answerLocale": "ja",
       "questionLocales": {
         "en": {
-          "title": "It is a turn during which the effect of <<13549>> is applying. If my face-up Attack Position <<12487>> attacks my opponent's face-up Defense Position <<12495>>, what is the resulting battle damage?",
-          "question": "It is a turn during which the effect of <<13549>> is applying. If my face-up Attack Position <<12487>> attacks my opponent's face-up Defense Position <<12495>>, what is the resulting battle damage?"
+          "title": "It is a turn during which the effect of <<13549>> is applying. If my face-up Attack Position <<12487>> attacks my opponent's face-up Defense Position Sentry Soldier of Stone, what is the resulting battle damage?",
+          "question": "It is a turn during which the『this turn, double any battle damage that a player takes from battles involving 2 monsters』effect of <<13549>> is applying. If my face-up Attack Position <<12487>> (4000 ATK) attacks my opponent's Defense Position monster (2000 DEF), how much damage is inflicted as a result of <<12487>>'s『inflict double piercing battle damage to your opponent』effect?"
         },
         "ja": {
           "title": "『守備力を攻撃力が超えた分の倍の数値だけ戦闘ダメージを与える』効果と『お互いの戦闘ダメージは倍になる』効果が適用されている場合、戦闘ダメージはどうなりますか?",
@@ -9173,7 +9173,7 @@
       "answerLocale": "ja",
       "questionLocales": {
         "en": {
-          "title": "If <<9395>> and <<8036>> battle, which player takes battle damage?",
+          "title": "What happens if a『you take no battle damage』and an『your opponent takes any battle damage you would take』effect are both applied?",
           "question": "If <<9395>> (ATK 2000) and <<8036>> (ATK 2500) battle, which player takes battle damage?"
         },
         "ja": {
@@ -11769,7 +11769,7 @@
       "questionLocales": {
         "en": {
           "title": "Can the effect of <<15996>> be chained to an effect that can optionally destroy a card?",
-          "question": "The opponent activated the『Once per turn: You can target 1 face-up card on the field; negate its effects (until the end of this turn), then if you have no cards in your hand, you can destroy it』effect of <<15516>>.\n\nAt this time, can I activate the『When your opponent activates a card or effect that would destroy a card(s) (Quick Effect): You can Tribute this card; negate the activation, then you can Special Summon 1 \"<<7898>>\" from your Extra Deck or Graveyard』effect of <<15996>>?\n\nAlso, when the 1st effect of <<15516>> is activated, can the 2nd monster effect of <<21949>>, the 1st effect of <<7734>>, the 2nd effect of <<9117>>, <<5675>>, <<9365>>, or <<7645>>, be chained?"
+          "question": "The opponent activated the『Once per turn: You can target 1 face-up card on the field; negate its effects (until the end of this turn), then if you have no cards in your hand, you can destroy it』effect of <<15516>>.\n\nAt this time, can I activate the『When your opponent activates a card or effect that would destroy a card(s) (Quick Effect): You can Tribute this card; negate the activation, then you can Special Summon 1 \"<<7898>>\" from your Extra Deck or Graveyard』effect of <<15996>>?\n\nAlso, when the 1st effect of <<15516>> is activated, can the 2nd monster effect of <<21949>>, the 1st effect of <<7734>>, the 2nd effect of <<9117>>, <<5675>>, <<9365>>, <<7645>>, or <<23498>>, be chained?"
         },
         "ja": {
           "title": "任意でカードを破壊できる効果にチェーンして「<<15996>>」の効果を発動できますか?",
@@ -18274,7 +18274,7 @@
       "questionLocales": {
         "en": {
           "title": "If <<17069>> leaves my field due to a summoning procedure conducted by my opponent, can its effect be activated?",
-          "question": "I control a Fusion Summoned <<17069>>, and my opponent Tributes it to Special Summon <<12248>> to my field. Can its effect when it leaves the field be activated?\n\nAlso, if my opponent sends that <<17069>> to the Graveyard as Link Material for the Link Summon of <<15741>>, can its effect be activated?"
+          "question": "My opponent has sent my Fusion Summoned <<17069>> to the Graveyard to Special Summon one of the below using the respective listed procedure. Can I now activate <<17069>>'s『if this Fusion Summoned card in its owner's control leaves the field by an opponent』effect?\n\nA: My opponent Tributes it to Special Summon <<12248>> to my field.\nB: My uses it as Link Material to Link Summon <<15741>>.\nC: My opponent Tributes it to Tribute Summon <<23349>>."
         },
         "ja": {
           "title": "自分フィールドの「<<17069>>」が、相手の召喚・特殊召喚の手順によってフィールドを離れた場合、3の効果は発動できますか?",
@@ -56665,7 +56665,7 @@
       "questionLocales": {
         "en": {
           "title": "If『any card sent to the Graveyard is banished instead,』can <<23002>> use banished cards as material?",
-          "question": "If I resolve <<23002>> while <<14740>>'s『any card sent to the Graveyard is banished instead』effect is applying, can I『return banished monsters to the Graveyard as material』for the Fusion Summon?"
+          "question": "If I resolve <<23002>> while <<14740>>'s『any card sent to the Graveyard is banished instead』effect, or <<6682>>'s effect, is applying, can I『return banished monsters to the Graveyard as material』for the Fusion Summon?"
         },
         "ja": {
           "title": "『墓地へ送られるカードは墓地へは行かず除外される』効果が適用されている場合、「召喚魔術-「剣」」の効果で、除外状態のカードを墓地に戻して融合素材にできますか?",
@@ -62735,8 +62735,8 @@
       "answerLocale": "ja",
       "questionLocales": {
         "en": {
-          "title": "If <<12234>> is in your Graveyard, and <<5000>> and <<11664>> are sent from the field to the Graveyard at the same time, how will their effects be activated?",
-          "question": "While there is a <<12234>> in my Graveyard, both <<5000>> and <<11664>> are simultaneously sent to the Graveyard due to the effect of <<4342>>.\n\nIn this situation, how are the effect of <<12234>> that summons it from the Graveyard and the effect of <<11664>> that sends a Fiend monster to the Graveyard processed?"
+          "title": "If <<5000>> and a monster with an effect when it is sent to the Graveyard are both sent to the Graveyard, how can that monster's effect, and the effect of <<12234>>, be activated?",
+          "question": "A: If <<5000>> and <<11664>> are used as materials for a Link Summon, how can <<12234>>'s『if \"<<5000>>\" is sent from the field to your Graveyard while this card is in your Graveyard』and <<11664>>'s『if this card is sent to the Graveyard』effect be activated?\n\nB: If <<5000>> and <<4054>> are used as materials for a Link Summon, how can <<12234>>'s『if \"<<5000>>\" is sent from the field to your Graveyard while this card is in your Graveyard』and <<4054>>'s『if this card is sent from the field to the Graveyard』effect be activated?"
         },
         "ja": {
           "title": "「<<5000>>」と、墓地へ送られた場合に発動できる/する効果を持つモンスターが同時に墓地へ送られた場合、そのモンスターの効果と「<<12234>>」の効果はどのように発動できますか?",
@@ -164131,8 +164131,8 @@
       "answerLocale": "ja",
       "questionLocales": {
         "en": {
-          "title": "If <<7397>> is applying its effect, can <<8993>> be activated?",
-          "question": "There is a face-up <<7397>>, which is applying its effect that prevents cards from being added from the Main Deck to the hand. In this situation, can I activate <<8993>>?"
+          "title": "If an effect adds an excavated card to my hand, what happens if I cannot currently add cards from my Deck to my hand?",
+          "question": "In response to one of the following activations, <<7397>> is Special Summoned, causing its『neither player can add cards from their Deck to their hand except by drawing them』effect to be applying by the time they resolve. What happens?\n\nA: <<8993>>'s Spell Card activation\nB: The activation of <<13680>>'s 1st effect"
         },
         "ja": {
           "title": "”デッキの上からカードをめくって手札に加える”効果の処理時に、”デッキからカードを手札に加えることはできない”効果が適用されている場合、処理はどうなりますか?",
@@ -209662,8 +209662,8 @@
       "answerLocale": "ja",
       "questionLocales": {
         "en": {
-          "title": "If a Normal Summoned/Set <<13194>> is banished by the effect of <<13200>> and then returned to the Monster Zone, will its monster effect be applied again?",
-          "question": "I targeted a <<13194>> that was Normal Summoned in face-up Attack Position and activated the『Target 1 Cyberse monster you control; banish it, and if you do, add 1 Cyberse monster from your Deck to your hand, whose ATK is lower than that monster's original ATK. During your next Standby Phase, return that monster banished by this effect to the field, and it can attack directly that turn』effect of <<13200>>.\n\nThen, if the banished <<13194>> is returned to my Monster Zone during my next Standby Phase, will the『While this Normal Summoned/Set card is face-up on the field, all Cyberse monsters you control gain 500 ATK/DEF during your turn only』effect of <<13194>> be applied again?"
+          "title": "If a Normal Summoned/Set monster is flipped face-down, or temporarily banished, is it still treated as a Normal Summoned/Set monster?",
+          "question": "I Normal Summon/Set <<23349>>, and it is then either changed to face-down Defense Position (after it was face-up previously), or returns to the Monster Zone after being temporarily banished.\n\nCan I now still activate <<23349>>'s『when your opponent activates a card effect in the hand, Graveyard, or banishment, and you control this Normal Summoned/Set card』effect?"
         },
         "ja": {
           "title": "通常召喚したモンスターが裏側守備表示になったり、一時的に除外された場合、引き続き通常召喚したモンスターとして扱われますか?",
@@ -209741,8 +209741,8 @@
       "answerLocale": "ja",
       "questionLocales": {
         "en": {
-          "title": "If I activated <<13616>>, can I then activate a Pendulum Monster from my hand as a Spell Card to my Pendulum Zone?",
-          "question": "If I activated <<13616>>, can I then activate a Pendulum Monster from my hand as a Spell Card to my Pendulum Zone?"
+          "title": "If I activated <<13616>>, can I then activate a Pendulum Monster from my hand as a Spell Card to my Pendulum Zone, or activate a Continuous Spell (or similar) that has no effect as part of its activation?",
+          "question": "If I activated <<13616>>, and『you cannot activate Spell/Trap Cards or effects, except \"<<13616>>\"』is applying. Can I then activate a Pendulum Monster from my hand as a Spell Card to my Pendulum Zone? Can I activate a Field Spell, Equip Spell, Continuous Spell, or Continuous Trap Card?"
         },
         "ja": {
           "title": "『カードの効果を発動できない』状況で、ペンデュラムモンスターをペンデュラムゾーンに発動したり、発動時に行う処理のない永続魔法カード等を発動できますか?",
@@ -209787,8 +209787,8 @@
       "answerLocale": "ja",
       "questionLocales": {
         "en": {
-          "title": "If a monster is Special Summoned from the Graveyard face-up, and is then changed to face-down Defense Position, is it still considered to have been Special Summoned from the Graveyard?",
-          "question": "I control a <<13022>>, which was first Special Summoned from the Graveyard face-up, then flipped face-down by its own effect.\n\nIf the effect of my <<16079>> now resolves, will that <<13022>> be sent to the Graveyard?"
+          "title": "If a monster is Special Summoned from the Graveyard face-up, and is then changed to face-down Defense Position, or temporarily banished, is it still considered to have been Special Summoned from the Graveyard?",
+          "question": "If an EARTH monster that was Special Summoned from the Graveyard face-up then has one of the following happen to it, does it then still count towards『the number of EARTH monsters you control with different names that were Special Summoned from the Graveyard』for <<17477>>'s effect (in other words, is it still considered \"a monster that was Special Summoned from the Graveyard\"?\n\nA: It is changed to face-down Defense Position, and then back to a face-up Position.\nB: It is temporarily banished (such as by <<19188>>'s effect, or <<5560>>) and then returns to the Monster Zone."
         },
         "ja": {
           "title": "墓地から表側表示で特殊召喚したのち、裏側守備表示になったモンスターは、墓地から特殊召喚したモンスターとして扱われますか?",
@@ -240099,7 +240099,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/15619",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "When I declare an attack with <<14441>>, I activate its effect that places a Spell Counter on it. If my opponent chains <<5124>> and negates the attack, does the Spell Counter still get placed?",
+          "question": "When I declare an attack with <<14441>>, I activate its effect that places a Spell Counter on it. If my opponent chains <<5124>> and negates the attack, does the Spell Counter still get placed?"
+        },
+        "ja": {
+          "title": "「<<14441>>」の攻撃が無効になった場合、魔力カウンターは置かれますか?",
+          "question": "自分が「<<14441>>」で攻撃を宣言した際に、『1:このカードの攻撃宣言時に発動できる。このカードに魔力カウンターを1つ置く』モンスター効果を発動しました。\n\nその発動にチェーンして相手が「<<5124>>」を発動し、「<<14441>>」の攻撃が無効になった場合、魔力カウンターは置かれますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-15623",
@@ -259293,8 +259303,8 @@
       "answerLocale": "ja",
       "questionLocales": {
         "en": {
-          "title": "I activate the effect of <<12092>> when it is Normal or Special Summoned during my Main Phase. When performing a Tribute Summon by applying this effect, can the Tribute Summon be negated by <<4864>>?",
-          "question": "I activate the effect of <<12092>> when it is Normal or Special Summoned during my Main Phase. When performing a Tribute Summon by applying this effect, can the Tribute Summon be negated by <<4864>>?"
+          "title": "When performing a Tribute Summon using an effect that allows me to perform an additional Tribute Summon (in addition to my regular Normal Summon/Set), can that Summon be negated by cards such as <<4861>> or <<4864>>?",
+          "question": "An effect such as those of <<12092>> or <<11425>> has resolved. I apply the effect, allowing me to perform an additional Tribute Summon (in addition to my regular Normal Summon/Set).\n\nCan that Tribute Summon be negated using <<4861>> or <<4864>>?"
         },
         "ja": {
           "title": "\"通常召喚に加えて1度だけアドバンス召喚できる\"効果を適用してアドバンス召喚を行う際に、その召喚を「<<4861>>」や「<<4864>>」で無効にできますか?",
@@ -264700,8 +264710,8 @@
       "answerLocale": "ja",
       "questionLocales": {
         "en": {
-          "title": "If <<12151>> is applying its effect, will you be unable to activate mandatory effects?",
-          "question": "My opponent controls <<12151>>, while I control <<5496>>.\n\nIf I have less than 500 Life Points when entering the Standby Phase of my turn, what happens to <<5496>>'s effect?"
+          "title": "If <<16525>> is applying its effect, and your Life Points are 600 or less, will you be unable to activate mandatory effects?",
+          "question": "My opponent controls <<16525>>, while I control <<5496>>.\n\nIf I have 600 or fewer Life Points when entering the Standby Phase of my turn, what happens to <<5496>>'s effect?"
         },
         "ja": {
           "title": "相手の「<<16525>>」の効果が適用されており、自分のライフポイントが600以下の場合、必ず発動する効果も発動できなくなりますか?",
@@ -271382,8 +271392,8 @@
       "answerLocale": "ja",
       "questionLocales": {
         "en": {
-          "title": "Can <<12239>> be activated while the effect of <<7397>> is being applied? Also, if <<4989>> is activated in a chain to the activation of <<12239>>, Special Summoning <<7397>>, how does the effect of <<12239>> resolve?",
-          "question": "Can <<12239>> be activated while the effect of <<7397>> is being applied?\n\nAlso, if <<4989>> is activated in a chain to the activation of <<12239>>, Special Summoning <<7397>>, how does the effect of <<12239>> resolve?"
+          "title": "Can I activate an effect adds an excavated card to my hand if I cannot currently add cards from my Deck to my hand?",
+          "question": "If <<7397>>'s『neither player can add cards from their Deck to their hand except by drawing them』effect is applying, can each of the following be activated?\nA: <<8993>>\nB: <<13680>>'s 1st effect"
         },
         "ja": {
           "title": "”デッキからカードを手札に加えることはできない”効果が適用されている時に、”デッキの上からカードをめくって手札に加える”効果を発動できますか?",
@@ -339502,8 +339512,8 @@
       "answerLocale": "ja",
       "questionLocales": {
         "en": {
-          "title": "I activate <<13674>> and Special Summon a Sky Striker Ace Token while I have 3 or more Spell Cards in my Graveyard, so that its ATK and DEF become 1500. Afterward, if the effect of <<5355>> is applied to that Sky Striker Ace Token, what happens to its ATK?",
-          "question": "I activate <<13674>> and Special Summon a Sky Striker Ace Token while I have 3 or more Spell Cards in my Graveyard, so that its ATK and DEF become 1500. Afterward, if the effect of <<5355>> is applied to that Sky Striker Ace Token, what happens to its ATK?"
+          "title": "What happens if a Token with \"0\" or \"?\" original ATK has <<5355>> applied to it?",
+          "question": "What happens if <<5355>>'s『its original ATK becomes halved until the end of this turn』effect is applied to each of the following?\n\nA: The \"Sky Striker Ace Token\" Special Summoned by <<13674>>'s『Special Summon 1 \"Sky Striker Ace Token\" (Warrior/DARK/Level 1/ATK 0/DEF 0) in Defense Position, which cannot be Tributed, and if you have 3 or more Spells in your Graveyard when this effect resolves, the Token's ATK/DEF become 1500 instead』effect.\n\nB: The \"Emissary of Darkness Token\" Special Summoned by <<6558>>'s『●Battle damage: Special Summon 1 \"Emissary of Darkness Token\" (Fairy/LIGHT/Level 7/ATK ?/DEF ?). Its ATK/DEF are each equal to the amount of battle damage you took.』effect."
         },
         "ja": {
           "title": "元々の攻撃力が0や?であるモンスタートークンに「<<5355>>」の効果が適用された場合、どうなりますか?",
@@ -341601,6 +341611,10 @@
       "detailedQuestionLocale": "ja",
       "answerLocale": "ja",
       "questionLocales": {
+        "en": {
+          "title": "Can <<16655>>'s 2nd effect be activated if the material used was a card that was treated as a Normal Monster?",
+          "question": "If a card that is treated as a Normal Monster (such as one that was Special Summoned using one of the effects listed below) is used as material for a Ritual, Fusion, Synchro, or Xyz Summon, can I activate <<16655>>'s『when an attack is declared involving an opponent's monster and a monster you control that is a Level 5 or higher Normal Monster, or was Ritual Summoned using a Normal Monster, or was Fusion, Synchro, or Xyz Summoned using a Normal Monster as material』effect when the Summoned monster declares an attack?\n● <<5234>>\n● <<11404>>\n● <<22995>>\n● <<23538>>"
+        },
         "ja": {
           "title": "通常モンスター扱いのカードを使用しても、「<<16655>>」の2の効果は発動できますか?",
           "question": "以下のカードで特殊召喚された、通常モンスター扱いのカードを儀式・融合・シンクロ・エクシーズ召喚で使用したモンスターの攻撃宣言時に、「<<16655>>」の『2:以下のいずれかの自分のモンスターが相手モンスターと戦闘を行う攻撃宣言時に発動できる。その自分のモンスターの攻撃力はターン終了時まで、その相手モンスターの攻撃力分アップする』効果を発動できますか?\n・「<<5234>>」\n・「<<11404>>」\n・「<<22995>>」\n・「<<23538>>」"
@@ -341667,6 +341681,10 @@
       "detailedQuestionLocale": "ja",
       "answerLocale": "ja",
       "questionLocales": {
+        "en": {
+          "title": "Can the effect of <<23549>> be applied when resolving <<15756>>?",
+          "question": "Can the『when your opponent's activated card or effect that includes an effect that adds a card(s) from the Deck to the hand resolves, you can make that effect become \"Draw 1 card\"』effect of <<23549>> be applied when resolving <<15756>>?"
+        },
         "ja": {
           "title": "「<<15756>>」の効果の処理時に、「<<23549>>」の効果を適用できますか?",
           "question": "相手が発動した「<<15756>>」の効果の処理時に、自分は「<<23549>>」の効果を適用できますか?"
@@ -376170,7 +376188,7 @@
       "answerLocale": "ja",
       "questionLocales": {
         "en": {
-          "title": "If <<17145>> is face-down by the time its effect that places it in the Pendulum Zone resolves, what happens?",
+          "title": "What happens if a monster is in face-down Defense Position by the time its『place this card in the Pendulum Zone』effect resolves?",
           "question": "The 2nd effect of <<17145>>, which places it in the Pendulum Zone, has been activated. What happens of <<17145>> is in face-down Defense Position when by the time the effect resolves?"
         },
         "ja": {
@@ -387458,6 +387476,10 @@
       "detailedQuestionLocale": "ja",
       "answerLocale": "ja",
       "questionLocales": {
+        "en": {
+          "title": "Is <<13361>> a card that has a die rolling effect?",
+          "question": "<<13361>>'s Pendulum effect has you roll a six-sided die.\n\nA: Can <<13361>> be added to the hand using the effects of <<15301>> or <<23579>>, which『add 1 card from your Deck to your hand that requires a die roll?』\n\nB: If <<13361>> is face-up in a Monster Zone, or is being treated as an Equip Spell, or Continuous Spell, can the effects of <<17624>> or <<23584>> (which have the『you control a card with an effect that requires a die roll』activation condition) be activated?"
+        },
         "ja": {
           "title": "「<<13361>>」は『サイコロを振る効果を持つカード』ですか?",
           "question": "「<<13361>>」は『サイコロを1回振る』ペンデュラム効果を持つ通常モンスターですが、\n\n(A)「<<15301>>」や「<<23579>>」の『サイコロを振る効果を持つカード1枚をデッキから手札に加える』効果処理で、「<<13361>>」を手札に加えられますか?\n\n(B)「<<13361>>」がモンスターゾーンに表側表示で存在していたり、装備魔法カードや永続魔法カード扱いになっている場合、「<<17624>>」や「<<23584>>」の『サイコロを振る効果を持つカードが自分フィールドに存在する場合』の効果を発動できますか?"
@@ -612011,7 +612033,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "炎の平原を駆け抜ける百獣の王 FAQ 2\n【2の効果について】\nモンスターゾーンで発動できる誘発即時効果です。\n処理時に、『そのカードをデッキに戻す』処理を行います。でっきに戻す処理に成功した場合、その後、『相手フィールドの炎属性モンスター1体の攻撃力を、自分の墓地のモンスター1体の攻撃力と同じに』する処理を行うことができます。\nデッキに戻す処理と攻撃力を同じにする処理を両方行う場合、それらは同時には行われません。"
+      "text": "炎の平原を駆け抜ける百獣の王 FAQ 2\n【2の効果について】\nモンスターゾーンで発動できる誘発即時効果です。\n処理時に、『そのカードをデッキに戻す』処理を行います。デッキに戻す処理に成功した場合、その後、『相手フィールドの炎属性モンスター1体の攻撃力を、自分の墓地のモンスター1体の攻撃力と同じに』する処理を行うことができます。\nデッキに戻す処理と攻撃力を同じにする処理を両方行う場合、それらは同時には行われません。"
     },
     {
       "id": "card-faq-23859-0.5",
