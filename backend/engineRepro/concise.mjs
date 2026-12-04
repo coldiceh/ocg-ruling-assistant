@@ -126,6 +126,7 @@ const ERROR_PLAIN = Object.freeze({
   engine_busy: "引擎服务正忙，这次没有运行",
   engine_unavailable: "引擎服务出错或暂时连不上",
   engine_repro_model_error: "规划模型调用失败",
+  engine_repro_time_limit: "在限定的时间内没有跑完，这次没有结果",
   engine_repro_not_configured: "复现功能的配置不完整",
   engine_repro_store_not_configured: "复现功能的计数存储没有配置",
 });
@@ -229,6 +230,9 @@ export function engineReproDigest(record = {}) {
     askedNames: askedCardNames(record),
     // cards whose zone the plan did not write and the engine's replay chose (ocg-sim-core, by "auto")
     autoPlaced: [...new Set(subQuestions.flatMap((sq) => sq.branches.flatMap((branch) => branch.autoPlaced || [])))],
+    // what the time limit of the reproduction kept from being done (reproduce.mjs record.timeLimit)
+    ...(Array.isArray(record.timeLimit?.cut) && record.timeLimit.cut.length
+      ? { timeLimit: { seconds: Math.round(Number(record.timeLimit.ms) / 1000) || null, cut: record.timeLimit.cut.filter((x) => typeof x === "string") } } : {}),
     // runs with a result that the model did not get to look at (their labels; "" for an only branch)
     ...(subQuestions.some((sq) => sq.branches.some((branch) => branch.ok && branch.reviewed === false))
       ? { unreviewed: subQuestions.flatMap((sq) => sq.branches.filter((branch) => branch.ok && branch.reviewed === false).map((branch) => branch.label)) }
@@ -377,7 +381,8 @@ export function engineReproConciseText(digest, { officialQaMatches = [] } = {}) 
   if (status === STATUS.NA) return [head, `原因：${reasonText(digest.reasonCodes)}。`].join("\n\n");
   const reasons = Array.isArray(digest.notReproduced) ? digest.notReproduced : [];
   if (status === STATUS.FAIL) {
-    return [head, reasons.length ? reasonsBlock("原因：", reasons) : `原因：${reasonText(digest.reasonCodes)}。`].join("\n\n");
+    return [head, reasons.length ? reasonsBlock("原因：", reasons) : `原因：${reasonText(digest.reasonCodes)}。`, timeLimitLine(digest)]
+      .filter(Boolean).join("\n\n");
   }
 
   const lines = [`${CONCISE_HEADER}${engineReproShownStatus(digest)}`];
@@ -443,12 +448,24 @@ export function engineReproConciseText(digest, { officialQaMatches = [] } = {}) 
   // a branch whose check points were all unreached is already among the observations
   const unreproduced = reasons.filter((item) => !item.observedBranch);
   if (unreproduced.length) lines.push(reasonsBlock("没能复现的部分：", unreproduced));
+  const limited = timeLimitLine(digest);
+  if (limited) lines.push(limited);
   const officialQaLine = officialQaLineApplies(digest) ? officialQaExactLine(officialQaMatches) : "";
   if (officialQaLine) lines.push(officialQaLine);
   const prerelease = cleanTexts(digest.prereleaseCards);
   if (prerelease.length) lines.push(`${prerelease.map((name) => `「${name}」`).join("、")}用的是萌卡超先行（先行卡）脚本，可能和正式版不同。`);
   lines.push(CONCISE_DISCLAIMER);
   return lines.join("\n\n");
+}
+
+// What the time limit kept from being done, in the reader's words. A run nobody looked at has its own line
+// (unreviewed), so "look" is not repeated here.
+const TIME_CUT_ZH = Object.freeze({ answers: "把引擎后面问的决定答完", rewrite: "重写计划再试一次", closing_sentence: "写出结论句" });
+function timeLimitLine(digest) {
+  const parts = (Array.isArray(digest?.timeLimit?.cut) ? digest.timeLimit.cut : []).map((x) => TIME_CUT_ZH[x]).filter(Boolean);
+  if (!parts.length) return "";
+  const seconds = Number(digest.timeLimit.seconds) > 0 ? ` ${digest.timeLimit.seconds} 秒的` : "";
+  return `注意：这次复现有${seconds}时间限制，没有来得及${parts.join("、")}。`;
 }
 
 /** The planned starting boards of the branches that produced observations, one per distinct board. */

@@ -16,31 +16,27 @@
 // anything the engine did. Now every branch whose replay ran is shown to it once — the engine's account, the
 // board as it stands, and every choice the replay made without asking anybody (the activations it let pass,
 // with each moment they were possible; the zones it took) — and the model says that this is what the question
-// asks about, goes on acting, or goes back to a decision. The limits are set by the time the request has, not
-// by what a call costs.
+// asks about, goes on acting, or goes back to a decision. How far it gets is bounded by the time limit of the
+// whole reproduction (reproduce.mjs DEFAULT_TIME_LIMIT_MS, one minute), not by a count of answers.
 import { branchOutcome, probeResult } from "./aggregate.mjs";
 
 // maxTurns: answers per question (all its branches together). maxMs: the time those calls may take in all
-// (summed over branches that are answered side by side). untilMs: no call starts later than this long after
-// the request began (reproduce.mjs `clock`): the function that serves the request ends at 300 s (vercel.json),
-// and one call of callTimeoutMs, a replay and the closing sentence (20 s) still have to fit after it.
-// callTimeoutMs: one call. maxOutput covers the reply and the model's reasoning before it.
+// (summed over branches that are answered side by side). callTimeoutMs: one call (the reproduction's time limit
+// shortens it to what is left). maxOutput covers the reply and the model's reasoning before it.
 // (1600, the planner's own allowance: a reply cut off by its reasoning cannot be read, and ends the answering.)
-export const DEFAULT_STEPPER = Object.freeze({ enabled: true, maxTurns: 20, maxOutput: 1600, maxMs: 240_000,
-  untilMs: 225_000, callTimeoutMs: 45_000 });
+// What ends the answering in practice is the time limit of the reproduction (one minute): after the plan there
+// is time for a look and a few answers, so the counts here are only a backstop.
+export const DEFAULT_STEPPER = Object.freeze({ enabled: true, maxTurns: 20, maxOutput: 1600, maxMs: 240_000, callTimeoutMs: 45_000 });
 
 /** ENGINE_REPRO_STEPS=off switches the answering off (the planner is then sent its instructions as they were);
- *  ENGINE_REPRO_STEP_MAX_TURNS (1–40), ENGINE_REPRO_STEP_MAX_MS (5000–240000) and
- *  ENGINE_REPRO_STEP_UNTIL_MS (10000–240000) bound it. */
+ *  ENGINE_REPRO_STEP_MAX_TURNS (1–40) and ENGINE_REPRO_STEP_MAX_MS (5000–240000) bound it. */
 export function stepperFromEnv(env = {}) {
   const turns = Number(env.ENGINE_REPRO_STEP_MAX_TURNS);
   const ms = Number(env.ENGINE_REPRO_STEP_MAX_MS);
-  const until = Number(env.ENGINE_REPRO_STEP_UNTIL_MS);
   return { ...DEFAULT_STEPPER,
     enabled: !/^(?:0|false|no|off)$/iu.test(String(env.ENGINE_REPRO_STEPS ?? "").trim()),
     maxTurns: Number.isSafeInteger(turns) && turns >= 1 && turns <= 40 ? turns : DEFAULT_STEPPER.maxTurns,
-    maxMs: Number.isSafeInteger(ms) && ms >= 5000 && ms <= 240_000 ? ms : DEFAULT_STEPPER.maxMs,
-    untilMs: Number.isSafeInteger(until) && until >= 10_000 && until <= 240_000 ? until : DEFAULT_STEPPER.untilMs };
+    maxMs: Number.isSafeInteger(ms) && ms >= 5000 && ms <= 240_000 ? ms : DEFAULT_STEPPER.maxMs };
 }
 
 const KIND_ZH = Object.freeze({
@@ -93,7 +89,7 @@ export const STEP_INSTRUCTIONS = [
   "- \"skip_optional\": true（可省）：之后“可以发动也可以不发动”的窗口不用再问，一律不发动。",
   "- \"last\": true（可省）：这次回答之后就没有别的要做了。处理完、引擎回到“选择行动”时直接出结果，不再问你。",
   "  不写 last：处理完回到“选择行动”时会再问你一次，你可以接着操作（发动别的效果、进入战斗阶段……），或写 done。",
-  "  拿不准这次回答之后的处理是不是题目设想的，就不要写 last：看到结果再写 done。",
+  "  整个复现有时间限制，每多问一次要用掉几秒：这次回答之后的处理你有把握，就写 last；拿不准才留到看了结果再写 done。",
   "- \"done\": true：不用再往下走了，就按现在看到的出结果（这时不写 answer）。",
   "- \"rebuild\": true：局面本身摆错了、怎么选都走不到题目的情况，需要重写整个计划（这时不写 answer）。",
   "  同时用 \"why\" 写一句原因：是哪张卡、哪个条件让题目的情况出不来，该换成什么。重写时会照这句改。",

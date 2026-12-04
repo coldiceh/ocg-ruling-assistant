@@ -2,10 +2,10 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { aggregateQuestion, branchOutcome, reproductionFailure } from "../backend/engineRepro/aggregate.mjs";
 import { engineReproConciseText, engineReproDigest } from "../backend/engineRepro/concise.mjs";
-import { faceUpFieldCodes, runEngineReproduction } from "../backend/engineRepro/reproduce.mjs";
+import { DEFAULT_TIME_LIMIT_MS, faceUpFieldCodes, runEngineReproduction } from "../backend/engineRepro/reproduce.mjs";
 import { RELATED_TEXT_TOKENS, preparePlannerContext } from "../backend/engineRepro/plannerContext.mjs";
 import { PLANNER_INSTRUCTIONS, PLANNER_STEP_NOTE, PROMPT_VERSION, buildRepairInput, plannerInstructions } from "../backend/engineRepro/plannerPrompt.mjs";
-import { createEngineReproSession, plannerFromEnv } from "../backend/engineRepro/session.mjs";
+import { createEngineReproSession, plannerFromEnv, timeLimitFromEnv } from "../backend/engineRepro/session.mjs";
 import { safeQueryAuditEngineRepro } from "../backend/queryAuditStore.mjs";
 import { DEFAULT_STEPPER, STEP_INSTRUCTIONS, applyStepReply, atRest, boardText, decisionWords, madeDecisions, parseStepReply,
   passedChances, pendingOf, selectionHint, skippedChances, stepBegun, stepFeedback, stepperFromEnv, unwatchedChances, wantsTurn } from "../backend/engineRepro/stepLoop.mjs";
@@ -227,9 +227,6 @@ test("a plan that ran through with its check points settled is shown to the mode
   assert.equal(failed.record.summary.status, "已复现");
   assert.equal(failed.branch.stepSeen, undefined);
   assert.match(engineReproConciseText(engineReproDigest(failed.record)), /这次回放的结果没有经过模型复核/u);
-  // the answers ran out before this branch was shown at all: the same
-  const none = await run({ engineOf: settled, stepper: { enabled: true, maxTurns: 1, maxOutput: 300, untilMs: 1 }, replies: [{ done: true }] });
-  assert.deepEqual(none.modelCalls.map((c) => c.stage), ["plan", "step"], "a clock that stands still is under any limit");
 });
 
 test("whether a branch gets an answer is read from the engine's result alone", () => {
@@ -534,8 +531,12 @@ test("a plan step that listed too few cards is continued by the answer, not drop
 
 test("the answering is on unless switched off, and bounded; the planner is told about it only while it is on", async () => {
   assert.deepEqual(stepperFromEnv({}), { ...DEFAULT_STEPPER });
-  // bounded by the time the request has (the function ends at 300 s), not by what a call costs
-  assert.deepEqual({ ...DEFAULT_STEPPER }, { enabled: true, maxTurns: 20, maxOutput: 1600, maxMs: 240000, untilMs: 225000, callTimeoutMs: 45000 });
+  // what ends the answering in practice is the time limit of the whole reproduction (one minute); these are a backstop
+  assert.deepEqual({ ...DEFAULT_STEPPER }, { enabled: true, maxTurns: 20, maxOutput: 1600, maxMs: 240000, callTimeoutMs: 45000 });
+  assert.equal(DEFAULT_TIME_LIMIT_MS, 60_000);
+  assert.equal(timeLimitFromEnv({}), 60_000);
+  assert.equal(timeLimitFromEnv({ ENGINE_REPRO_TIME_LIMIT_MS: "90000" }), 90_000);
+  for (const bad of ["5000", "999999", "x", "60000.5"]) assert.equal(timeLimitFromEnv({ ENGINE_REPRO_TIME_LIMIT_MS: bad }), 60_000, bad);
   for (const off of ["off", "0", "false", "no", "OFF", " off "]) assert.equal(stepperFromEnv({ ENGINE_REPRO_STEPS: off }).enabled, false, off);
   for (const on of ["on", "1", "", "anything"]) assert.equal(stepperFromEnv({ ENGINE_REPRO_STEPS: on }).enabled, true, on);
   assert.equal(stepperFromEnv({ ENGINE_REPRO_STEP_MAX_TURNS: "3" }).maxTurns, 3);
@@ -543,8 +544,6 @@ test("the answering is on unless switched off, and bounded; the planner is told 
   for (const bad of ["0", "41", "x", "2.5", "-1"]) assert.equal(stepperFromEnv({ ENGINE_REPRO_STEP_MAX_TURNS: bad }).maxTurns, 20, bad);
   assert.equal(stepperFromEnv({ ENGINE_REPRO_STEP_MAX_MS: "30000" }).maxMs, 30000);
   for (const bad of ["100", "999999", "x"]) assert.equal(stepperFromEnv({ ENGINE_REPRO_STEP_MAX_MS: bad }).maxMs, 240000, bad);
-  assert.equal(stepperFromEnv({ ENGINE_REPRO_STEP_UNTIL_MS: "120000" }).untilMs, 120000);
-  for (const bad of ["100", "999999", "x"]) assert.equal(stepperFromEnv({ ENGINE_REPRO_STEP_UNTIL_MS: bad }).untilMs, 225000, bad);
   // the same model as the planner, no model of its own to configure
   assert.equal(plannerFromEnv({}).model, "gpt-6.1-sol");
 
@@ -567,13 +566,13 @@ test("the answering is on unless switched off, and bounded; the planner is told 
   assert.equal(none.modelCalls[0].instructions, PLANNER_INSTRUCTIONS, "no turns is off");
 });
 
-test("the calls of one question share a time allowance, and none starts too late for the request", async () => {
-  // maxMs: the calls' time added up; untilMs: the request's own clock (each call here takes 50 s of it)
-  for (const stepper of [{ enabled: true, maxTurns: 8, maxMs: 90_000 }, { enabled: true, maxTurns: 8, maxMs: 240_000, untilMs: 90_000 }]) {
+test("the calls of one question share a time allowance (the reproduction's own time limit aside)", async () => {
+  // maxMs: the calls' time added up (each call here takes 50 s); the time limit of the reproduction is switched off
+  for (const stepper of [{ enabled: true, maxTurns: 8, maxMs: 90_000 }]) {
   let t = 0;
   const replies = [{ note: true, drop: [1], answer: 0, watch: [SET, SHIELD] }, { answer: 5 }, { done: true }];
   const stages = [];
-  const record = await runEngineReproduction({ question: "能代替破坏吗", clock: () => t, stepper,
+  const record = await runEngineReproduction({ question: "能代替破坏吗", clock: () => t, stepper, timeLimitMs: 0,
     identity: { resolved: [{ cid: "1", mentionedAs: ["测试代替怪兽"] }, { cid: "2", mentionedAs: ["测试盖放怪兽"] }, { cid: "3", mentionedAs: ["测试全破怪兽"] }],
       unresolved: [], groupMentions: [] },
     cardsById: new Map([["1", { effectText: "可以代替破坏。" }], ["2", { effectText: "" }], ["3", { effectText: "全部破坏。" }]]),
@@ -997,4 +996,169 @@ test("a run in which the duel ended is shown to the model too, although no decis
   assert.equal(wantsTurn({ ...ended, stepConfirm: { look: true, asked: true } }), false);
   assert.equal(wantsTurn({ ...ended, stepConfirm: { look: true, asked: true }, stepAsk: true }), true, "the model's own answer ended the duel: it sees that");
   assert.equal(wantsTurn({ actions: { setup: [], probes: [] }, engine: { status: "replayed", failure: null, probes: [] }, stepConfirm: { look: true } }), false);
+});
+
+// 2026-12-04 (night). The owner: "时间限制1分钟，不然我要做这个干嘛，比找证据模拟跑一遍都慢". The whole reproduction is
+// scheduled back from one minute: what cannot be back in time is not started, and the section says what was not done.
+
+const SETTLED = (actions) => ({ ...engineResult({ ...actions, answers: [{ decision: 11, choice: [0] }] }),
+  probes: actions.probes.map((p) => ({ ...probeResult(p, "absent"), interval: { end: "chain_end", completed: true } })) });
+// One reproduction on a clock the calls move: `durations` says how long each kind of call takes (ms).
+async function timed({ durations = {}, replies = [], engineOf = SETTLED, plan = PLAN, fix = "", timeLimitMs, conclusion = null,
+  failPlan = null, hang = null } = {}) {
+  let t = 1000;                                      // the reproduction starts one second into the request
+  const calls = [];
+  const pending = [...replies];
+  const run = runEngineReproduction({ question: "对方全破时，能用测试代替怪兽给盖放的怪兽代替破坏吗", clock: () => t, conclusion,
+    ...(timeLimitMs === undefined ? {} : { timeLimitMs }),
+    identity: { resolved: [{ cid: "1", mentionedAs: ["测试代替怪兽"] }, { cid: "2", mentionedAs: ["测试盖放怪兽"] }, { cid: "3", mentionedAs: ["测试全破怪兽"] }],
+      unresolved: [], groupMentions: [] },
+    cardsById: new Map([["1", { effectText: "可以代替破坏。" }], ["2", { effectText: "" }], ["3", { effectText: "全部破坏。" }]]),
+    cidMap: { 1: SHIELD, 2: SET, 3: WIPE },
+    engine: async (op, body) => {
+      if (op === "cards") return { cards: body.codes.map((code) => ({ code, exists: true, name: NAMES.get(code) || `卡${code}`, types: ["怪兽", "效果"], text: "测试卡文", script: "stable" })) };
+      if (op === "related") return { related: [] };
+      if (op === "names") return { names: {} };
+      if (hang === "engine") return new Promise(() => {});
+      t += durations.engine ?? 0;
+      return { result: engineOf(body.actions) };
+    },
+    modelCall: async (opts) => {
+      calls.push({ stage: opts.stage, timeoutMs: opts.timeoutMs, at: t - 1000 });
+      if (opts.stage === "plan" && failPlan) throw failPlan;
+      t += durations[opts.stage] ?? 0;
+      const text = opts.stage === "plan" ? JSON.stringify(plan) : opts.stage === "repair" ? fix
+        : opts.stage === "step" ? JSON.stringify(pending.shift() ?? { done: true }) : "{}";
+      return { status: "completed", outputText: text, usage: { input_tokens: 10, output_tokens: 5 }, costUsd: 0.001 };
+    } });
+  const record = await run;
+  return { record, calls, branch: record.subQuestions?.[0]?.branches?.[0], section: engineReproConciseText(engineReproDigest(record)),
+    elapsed: record.timings.finishedAtMs - record.timings.startedAtMs };
+}
+const CLOSING = { enabled: true, model: "closing-model", effort: "low", maxOutput: 100, timeoutMs: 20_000 };
+
+test("within the time limit: the plan, its replay, the model's look, the closing sentence — each call given what is left", async () => {
+  const usual = await timed({ durations: { plan: 20_000, engine: 1500, step: 6000, conclusion: 5000 }, conclusion: CLOSING });
+  assert.deepEqual(usual.calls.map((c) => c.stage), ["plan", "step", "conclusion"]);
+  assert.equal(usual.elapsed, 32_500);
+  assert.equal(usual.record.timeLimit, undefined, "nothing was cut");
+  // a planning call leaves three seconds for its replay; a look leaves four for the closing sentence
+  assert.deepEqual(usual.calls.map((c) => c.timeoutMs), [57_000, 34_500, 20_000]);
+  // late in the minute the timeouts are what is left
+  const late = await timed({ durations: { plan: 44_000, engine: 1500, step: 6000, conclusion: 5000 }, conclusion: CLOSING });
+  assert.deepEqual(late.calls.map((c) => [c.stage, c.timeoutMs]), [["plan", 57_000], ["step", 10_500], ["conclusion", 8200]]);
+  assert.equal(late.elapsed, 56_500);
+  // the default is one minute; 0 switches it off (a call then keeps its own timeout)
+  const free = await timed({ durations: { plan: 200_000, step: 6000 }, timeLimitMs: 0 });
+  assert.deepEqual(free.calls.map((c) => [c.stage, c.timeoutMs]), [["plan", undefined], ["step", 45_000]]);
+});
+
+test("a look that could not be back before the limit is not started; the run stands and the section says nobody looked", async () => {
+  const { calls, record, branch, section, elapsed } = await timed({ durations: { plan: 48_000, engine: 2500, step: 6000, conclusion: 5000 }, conclusion: CLOSING });
+  // 50.5 s gone: 9.5 s are left, 4 of them the closing sentence's: less than a look takes
+  assert.deepEqual(calls.map((c) => c.stage), ["plan", "conclusion"]);
+  assert.equal(branch.stepStopped, "time_limit");
+  assert.equal(branch.stepSeen, undefined);
+  assert.equal(record.summary.status, "已复现");
+  assert.deepEqual(record.timeLimit, { ms: 60_000, cut: ["look"] });
+  assert.match(section, /这次回放的结果没有经过模型复核/u);
+  assert.ok(elapsed <= 60_000);
+});
+
+test("while the model is answering, the time runs out: where the replay stands is not a result, and the section says why", async () => {
+  // the plan leaves an unanswered question; each answer takes 9 s
+  const { calls, record, branch, section, elapsed } = await timed({ engineOf: engineResult,
+    durations: { plan: 30_000, engine: 1000, step: 9000 }, replies: [{ answer: 5 }, { note: true, drop: [1], answer: 0 }, { done: true }] });
+  // 31 s, 40 s, 50 s (the second answer and its replay): 10 s left, the prompt says how many answers still fit
+  assert.deepEqual(calls.map((c) => [c.stage, c.at]), [["plan", 0], ["step", 31_000], ["step", 40_000], ["step", 50_000]]);
+  assert.equal(branch.stepDone, true, "the third reply came back at 59 s");
+  assert.ok(elapsed <= 60_000);
+  // one second less for each call: the third could not be back, and the model was still driving
+  const cutOff = await timed({ engineOf: engineResult, durations: { plan: 35_000, engine: 1000, step: 9000 },
+    replies: [{ answer: 5 }, { note: true, drop: [1], answer: 0 }, { done: true }] });
+  assert.deepEqual(cutOff.calls.map((c) => c.stage), ["plan", "step", "step"]);
+  assert.equal(cutOff.branch.stepStopped, "time_limit");
+  assert.equal(cutOff.record.summary.status, "未复现");
+  // (an unfinished branch would have gone to the rewrite next: there was no time for that either)
+  assert.deepEqual(cutOff.record.timeLimit, { ms: 60_000, cut: ["answers", "rewrite"] });
+  assert.match(cutOff.section, /复现器在引擎里一步步操作，在限定的时间内没有走完/u);
+  assert.match(cutOff.section, /注意：这次复现有 60 秒的时间限制，没有来得及把引擎后面问的决定答完、重写计划再试一次。/u);
+  assert.ok(record.steps.length === 3 && cutOff.elapsed <= 60_000);
+});
+
+test("the model is told how many answers still fit in the time, and that the next one is the last", async () => {
+  const { calls, record } = await timed({ engineOf: engineResult, durations: { plan: 36_000, engine: 1000, step: 7000 },
+    replies: [{ answer: 5 }, { note: true, drop: [1], answer: 0, last: true }] });
+  assert.deepEqual(calls.map((c) => c.stage), ["plan", "step", "step"]);
+  const inputs = [];
+  await timed({ engineOf: engineResult, durations: { plan: 36_000, engine: 1000, step: 7000 }, replies: [{ answer: 5 }, { note: true, drop: [1], answer: 0, last: true }],
+    plan: PLAN }).then(() => null);
+  // read what the two prompts said from a run that keeps them
+  let t = 1000;
+  await runEngineReproduction({ question: "能代替破坏吗", clock: () => t,
+    identity: { resolved: [{ cid: "1", mentionedAs: ["测试代替怪兽"] }, { cid: "2", mentionedAs: ["测试盖放怪兽"] }, { cid: "3", mentionedAs: ["测试全破怪兽"] }], unresolved: [], groupMentions: [] },
+    cardsById: new Map([["1", { effectText: "可以代替破坏。" }], ["2", { effectText: "" }], ["3", { effectText: "全部破坏。" }]]), cidMap: { 1: SHIELD, 2: SET, 3: WIPE },
+    engine: async (op, body) => (op === "cards" ? { cards: body.codes.map((code) => ({ code, exists: true, name: NAMES.get(code), types: ["怪兽", "效果"], text: "", script: "stable" })) }
+      : op === "related" ? { related: [] } : op === "names" ? { names: {} } : (t += 1000, { result: engineResult(body.actions) })),
+    modelCall: async (opts) => {
+      if (opts.stage === "step") inputs.push(opts.input);
+      t += opts.stage === "plan" ? 36_000 : 7000;
+      return { status: "completed", usage: {}, outputText: opts.stage === "plan" ? JSON.stringify(PLAN)
+        : JSON.stringify(inputs.length === 1 ? { answer: 5 } : { note: true, drop: [1], answer: 0, last: true }) };
+    } });
+  assert.match(inputs[0], /这道题还可以再回答 3 次。$/u, "23 s left: three calls of six seconds");
+  assert.match(inputs[1], /这道题还可以再回答 2 次。$/u);
+  assert.equal(record.summary.status, "已复现");
+  // with 8 s left, one call fits: the prompt says this is the last answer
+  const last = [];
+  let u = 1000;
+  await runEngineReproduction({ question: "能代替破坏吗", clock: () => u,
+    identity: { resolved: [{ cid: "1", mentionedAs: ["测试代替怪兽"] }, { cid: "2", mentionedAs: ["测试盖放怪兽"] }, { cid: "3", mentionedAs: ["测试全破怪兽"] }], unresolved: [], groupMentions: [] },
+    cardsById: new Map([["1", { effectText: "可以代替破坏。" }], ["2", { effectText: "" }], ["3", { effectText: "全部破坏。" }]]), cidMap: { 1: SHIELD, 2: SET, 3: WIPE },
+    engine: async (op, body) => (op === "cards" ? { cards: body.codes.map((code) => ({ code, exists: true, name: NAMES.get(code), types: ["怪兽", "效果"], text: "", script: "stable" })) }
+      : op === "related" ? { related: [] } : op === "names" ? { names: {} } : (u += 1000, { result: engineResult(body.actions) })),
+    modelCall: async (opts) => {
+      if (opts.stage === "step") last.push(opts.input);
+      u += opts.stage === "plan" ? 51_000 : 5000;
+      return { status: "completed", usage: {}, outputText: opts.stage === "plan" ? JSON.stringify(PLAN) : JSON.stringify({ note: true, drop: [1], answer: 0, last: true }) };
+    } });
+  assert.match(last[0], /这是这道题最后一次回答。回答之后就走完了的话，写上 "last": true/u);
+});
+
+test("a rewrite that could not be back before the limit is not started, and the section says so", async () => {
+  // the plan's run leaves the question unanswered and the model calls the board wrong at 44 s: a rewrite takes 10–21 s
+  const { calls, record, section, elapsed } = await timed({ engineOf: engineResult, durations: { plan: 36_000, engine: 1000, step: 7000 },
+    replies: [{ rebuild: true, why: "换一张卡" }], fix: "{}" });
+  assert.deepEqual(calls.map((c) => c.stage), ["plan", "step"]);
+  assert.equal(record.repairSkipped, "time_limit");
+  assert.equal(record.repairCalled, undefined);
+  assert.equal(record.summary.status, "未复现");
+  assert.deepEqual(record.timeLimit, { ms: 60_000, cut: ["rewrite"] });
+  assert.match(section, /注意：这次复现有 60 秒的时间限制，没有来得及重写计划再试一次。/u);
+  assert.ok(elapsed <= 60_000);
+  // with the time for it, the rewrite is made as before, with what is left as its timeout
+  const made = await timed({ engineOf: engineResult, durations: { plan: 20_000, engine: 1000, step: 7000, repair: 15_000 },
+    replies: [{ rebuild: true, why: "换一张卡" }], fix: "{}" });
+  assert.deepEqual(made.calls.map((c) => [c.stage, c.timeoutMs]), [["plan", 57_000], ["step", 39_000], ["repair", 29_000]]);
+});
+
+test("the closing sentence is left out when there is no time for it; nothing is waited for past the limit", async () => {
+  const { calls, record, section, elapsed } = await timed({ durations: { plan: 47_000, engine: 1500, step: 8500 }, conclusion: CLOSING });
+  // the look came back at 57 s: three seconds are not enough for the sentence
+  assert.deepEqual(calls.map((c) => c.stage), ["plan", "step"]);
+  assert.deepEqual(record.conclusion, { status: "skipped", reason: "time_limit" });
+  assert.deepEqual(record.timeLimit, { ms: 60_000, cut: ["closing_sentence"] });
+  assert.equal(record.summary.status, "已复现");
+  assert.match(section, /注意：这次复现有 60 秒的时间限制，没有来得及写出结论句。/u);
+  assert.equal(elapsed, 57_000);
+  // a planning call that ran into the limit ends the reproduction with that as its reason
+  const timeout = Object.assign(new Error("The operation was aborted due to timeout"), { name: "TimeoutError" });
+  await assert.rejects(timed({ failPlan: timeout }), (error) => error.code === "engine_repro_time_limit" && error.cause === timeout
+    && error.engineReproRecord?.plannerCalled === true);
+  // without a limit the same failure is passed on as it is
+  await assert.rejects(timed({ failPlan: timeout, timeLimitMs: 0 }), (error) => error === timeout);
+  // an engine that does not answer: the wait ends at the limit (80 ms here), not when the engine's own timeout would
+  const started = Date.now();
+  await assert.rejects(timed({ hang: "engine", timeLimitMs: 80 }), (error) => error.code === "engine_repro_time_limit");
+  assert.ok(Date.now() - started < 2000);
 });

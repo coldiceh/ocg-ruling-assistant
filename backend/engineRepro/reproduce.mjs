@@ -23,6 +23,22 @@ import { DEFAULT_STEPPER, STEP_INSTRUCTIONS, applyStepReply, parseStepReply, pen
 // until 2026-12-04; the instructions have grown by about 1000 tokens since it was set (a question whose
 // context had just fit lost its related cards to that growth), so the target went up by as much.
 export const DEFAULT_PLANNER = Object.freeze({ model: "gpt-6.1-sol", effort: "low", maxOutput: 1600, maxInput: 17000 });
+/**
+ * How long one reproduction may take from its start to its result (the owner, 2026-12-04: "时间限制1分钟，不然我要做这个
+ * 干嘛，比找证据模拟跑一遍都慢" — the main answer itself took 79 s at the median when it was measured). Everything is
+ * scheduled back from it: a call that could not be back in time is not started, a call that runs is given what is
+ * left as its timeout, and nothing is waited for past the limit; the section is written from what the engine has
+ * given by then, and says what was not done. 0: no limit.
+ */
+export const DEFAULT_TIME_LIMIT_MS = 60_000;
+// What is kept back, and what a call needs at least to be worth starting. Measured 2026-10-16: a planning call
+// takes about 2 s + 16 ms per output token (6–23 s), a rewrite 10–21 s, an engine phase 0.7–2.2 s. The calls of
+// the step loop and the closing sentence have not been measured; these are estimates from the same rate.
+const REPLAY_RESERVE_MS = 3000;       // after a plan or its rewrite: the replay
+const STEP_MIN_MS = 6000;             // a look at a run, or an answer to one decision
+const REPAIR_MIN_MS = 15000;          // a rewrite of the plan
+const CONCLUSION_MIN_MS = 4000;       // the closing sentence; kept for it while single decisions are answered
+const isTimeLimit = (error) => error?.code === "engine_repro_time_limit";
 // Reason codes of plans written before 2026-11-30 (stored records, the batch script's old plans).
 const LEGACY_REASON_CODES = ["archetype_level"];
 
@@ -593,13 +609,36 @@ function needsNoScript(fact) {
 
 export async function runEngineReproduction({ question, identity, cardsById, cidMap, catalog = null, engine, modelCall,
   planner = DEFAULT_PLANNER, stepper = DEFAULT_STEPPER, includeOfficialQa = false, clock = () => 0, conclusion = null,
-  record: base = {} }) {
+  timeLimitMs = DEFAULT_TIME_LIMIT_MS, record: base = {} }) {
   // single decisions are answered after the plan (stepLoop.mjs) unless that is switched off; the planner is told so
   const stepping = stepper?.enabled !== false && Number(stepper?.maxTurns ?? DEFAULT_STEPPER.maxTurns) > 0;
   const instructions = plannerInstructions(stepping);
   const record = { ...base, text: question, promptVersion: instructions.version, planner, includeOfficialQa,
     plannerCalled: false, identity, plannerContext: [], modelUsage: [],
     timings: { startedAtMs: clock(), plannerMs: 0, repairMs: 0, stepMs: 0, engineMs: 0, conclusionMs: 0 } };
+  // The time limit (DEFAULT_TIME_LIMIT_MS), on the caller's clock from the start of this reproduction.
+  const limitMs = Number(timeLimitMs) > 0 ? Number(timeLimitMs) : 0;
+  const left = () => (limitMs ? limitMs - (clock() - record.timings.startedAtMs) : Infinity);
+  const cut = new Set();                // what the limit kept from being done (record.timeLimit.cut)
+  const timeLimitError = (cause) => Object.assign(new Error("engine_repro_time_limit"),
+    { code: "engine_repro_time_limit", ...(cause ? { cause } : {}) });
+  // Wait for a call no longer than the limit allows. The call is not cancelled here (its own timeout ends it);
+  // whatever it brings after the limit is dropped.
+  const beforeLimit = (promise) => {
+    const ms = left();
+    if (ms === Infinity) return promise;
+    promise.catch(() => null);
+    if (ms <= 0) return Promise.reject(timeLimitError());
+    let timer;
+    const limit = new Promise((_, reject) => { timer = setTimeout(() => reject(timeLimitError()), ms); timer.unref?.(); });
+    return Promise.race([promise, limit]).finally(() => clearTimeout(timer));
+  };
+  // the timeout a call is given: its own, or what the limit leaves after `reserve`
+  const callTimeout = (own, reserve = 0) => (limitMs ? Math.max(1000, Math.min(own, left() - reserve)) : own);
+  // with a limit, a call that timed out ran into it (its timeout was what the limit left)
+  const limitFailure = (error) => (limitMs && (isTimeLimit(error) || error?.name === "TimeoutError" || error?.name === "AbortError")
+    ? (isTimeLimit(error) ? error : timeLimitError(error)) : error);
+  const closing = Boolean(conclusion) && conclusion.enabled !== false;
   // The conclusion sentence (conclusion.mjs) only for a question with engine observations; it never fails
   // the reproduction. Its time and cost are the engine section's own (timings.conclusionMs, modelUsage).
   const addConclusion = async () => {
@@ -608,10 +647,17 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
       record.conclusion = { status: "skipped", reason: "not_reproduced" };
       return;
     }
+    // the sentence is the last thing written: without the time for it, the section lists the engine's observations
+    if (closing && left() < CONCLUSION_MIN_MS) {
+      record.conclusion = { status: "skipped", reason: "time_limit" };
+      cut.add("closing_sentence");
+      return;
+    }
     const t0 = clock();
     let result;
     try {
-      result = await writeConclusion({ question, digest: engineReproDigest(record), modelCall, config: conclusion });
+      result = await writeConclusion({ question, digest: engineReproDigest(record), modelCall,
+        config: limitMs ? { ...conclusion, timeoutMs: callTimeout(Number(conclusion.timeoutMs) || 20_000, 300) } : conclusion });
     } catch (error) {
       // writeConclusion records every call outcome itself; this only catches a fault while building its input
       result = { status: "failed", error: `conclusion_internal_error:${String(error?.message || error).slice(0, 80)}` };
@@ -644,6 +690,7 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
     nameUsedCards();
     record.summary = aggregateQuestion(record);
     if (conclusion) await addConclusion();
+    if (cut.size) record.timeLimit = { ms: limitMs, cut: [...cut] };
     record.rendered = renderQuestion(record, record.summary);
     record.timings.finishedAtMs = clock();
     return record;
@@ -653,16 +700,19 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
     const t0 = clock();
     try { return await fn(); } finally { record.timings.engineMs += clock() - t0; }
   };
-  const timedEngine = (op, body) => enginePhase(() => engine(op, body));
+  const timedEngine = (op, body) => enginePhase(() => beforeLimit(engine(op, body)));
+  // A planning call (the plan, or its rewrite): it has to leave the time for its replay.
   const timedModel = async (opts) => {
     const t0 = clock();
     try {
-      const result = await modelCall(opts);
+      if (left() <= REPLAY_RESERVE_MS + 1000) throw timeLimitError();
+      const result = await beforeLimit(modelCall(limitMs ? { ...opts, timeoutMs: callTimeout(opts.timeoutMs ?? 120_000, REPLAY_RESERVE_MS) } : opts));
       record.modelUsage.push({ stage: opts.stage, inputTokensEstimate: record.plannerContext.at(-1).inputTokensEstimate,
         inputTokens: result.usage?.input_tokens ?? null, outputTokens: result.usage?.output_tokens ?? null,
         costUsd: Number.isFinite(result.costUsd) ? result.costUsd : null });
       return result;
-    } catch (error) {
+    } catch (raised) {
+      const error = limitFailure(raised);
       if (error && typeof error === "object") error.engineReproRecord = record;
       throw error;
     } finally {
@@ -793,7 +843,7 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
     for (const b of branches) if (b.planProblems) b.engine = null;
     if (!jobs.length) return;
     const results = await enginePhase(() => Promise.allSettled(jobs.map((b) =>
-      engine("reproduce", { scenario: b.scenario, actions: b.actions }))));
+      beforeLimit(engine("reproduce", { scenario: b.scenario, actions: b.actions })))));
     jobs.forEach((b, i) => {
       const reply = results[i];
       if (reply.status === "fulfilled") b.engine = reply.value.result;
@@ -860,8 +910,8 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
   // result (wantsTurn); an engine without the step interface (no result.pending) never does.
   let stepsLeft = stepper?.enabled === false ? 0 : Math.max(0, Number(stepper?.maxTurns ?? DEFAULT_STEPPER.maxTurns) || 0);
   const stepMaxMs = Number(stepper?.maxMs ?? DEFAULT_STEPPER.maxMs) || DEFAULT_STEPPER.maxMs;
-  // on the request's own clock (`clock` counts from the start of the request); 0 or absent: no such limit
-  const stepUntilMs = Number(stepper?.untilMs ?? 0) || 0;
+  // what the time limit leaves for looks and answers: the closing sentence keeps its share
+  const stepTimeLeft = () => left() - (closing ? CONCLUSION_MIN_MS : 0);
   // The cards of a branch's duel with their texts. A card the plan took from a list by its name alone can be
   // what decides which choices the engine offers (a monster that keeps Spell Cards from targeting, a missing
   // activation condition), so the texts the planner was not given are read from the engine's card library:
@@ -920,9 +970,13 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
   const stepBranch = async (sq, b) => {
     let problems = [];
     while (stepsLeft > 0 && wantsTurn(b, pointsAtSomething)) {
-      // the answer and the section wait for this: the calls of one question share a time allowance, and none
-      // starts so late that the request would end before the result is written
-      if (record.timings.stepMs >= stepMaxMs || (stepUntilMs > 0 && clock() >= stepUntilMs)) { b.stepStopped = "time_limit"; return; }
+      // the answer and the section wait for this: the calls of one question share a time allowance, and a look
+      // or an answer that could not be back before the time limit is not started
+      if (record.timings.stepMs >= stepMaxMs || stepTimeLeft() < STEP_MIN_MS) {
+        b.stepStopped = "time_limit";
+        cut.add(b.stepSeen || b.stepped ? "answers" : "look");
+        return;
+      }
       stepsLeft -= 1;
       const pending = pendingOf(b.engine);
       const cardTexts = await cardTextsOf(b);
@@ -930,7 +984,9 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
       // the plan's assumptions as they stand (another branch's answer may have dropped one): the reply names them by number
       const assumptions = (Array.isArray(record.plan?.assumptions) ? record.plan.assumptions : [])
         .filter((text) => typeof text === "string" && text.trim());
-      const input = stepFeedback({ question, branch: b, cardTexts, names, turnsLeft: stepsLeft + 1, problems, assumptions });
+      // how many more answers there can be: by the count, and by the time (the model is told, and says `last` in time)
+      const turnsLeft = Math.max(1, Math.min(stepsLeft + 1, limitMs ? Math.floor(stepTimeLeft() / STEP_MIN_MS) : Infinity));
+      const input = stepFeedback({ question, branch: b, cardTexts, names, turnsLeft, problems, assumptions });
       // (a duel that ended during the replay has no decision waiting: the run is shown all the same)
       const entry = { sub_question: sq.id, branch: b.id, decision: pending?.decision?.index ?? null, kind: pending?.decision?.kind ?? "duel_over",
         ...(b.stepConfirm && !b.stepConfirm.asked ? { confirm: { ...b.stepConfirm } } : {}) };
@@ -940,14 +996,16 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
       const t0 = clock();
       let response;
       try {
-        response = await modelCall({ stage: "step", model: planner.model, instructions: STEP_INSTRUCTIONS, input,
+        response = await beforeLimit(modelCall({ stage: "step", model: planner.model, instructions: STEP_INSTRUCTIONS, input,
           reasoningEffort: planner.effort, maxOutputTokens: Number(stepper?.maxOutput ?? DEFAULT_STEPPER.maxOutput),
           maxInputTokens: planner.maxInput, retryTransient: true,
-          timeoutMs: Number(stepper?.callTimeoutMs ?? DEFAULT_STEPPER.callTimeoutMs) });
-      } catch (error) {
-        // budget, rate limit or provider trouble: the replay that already ran stays as it is
+          timeoutMs: callTimeout(Number(stepper?.callTimeoutMs ?? DEFAULT_STEPPER.callTimeoutMs), closing ? CONCLUSION_MIN_MS : 0) }));
+      } catch (raised) {
+        // budget, rate limit, provider trouble or the time limit: the replay that already ran stays as it is
+        const error = limitFailure(raised);
         entry.error = String(error?.code || error?.name || "step_failed").slice(0, 100);
-        b.stepStopped = "model_error";
+        b.stepStopped = isTimeLimit(error) ? "time_limit" : "model_error";
+        if (isTimeLimit(error)) cut.add(b.stepSeen || b.stepped ? "answers" : "look");
         return;
       } finally {
         record.timings.stepMs += clock() - t0;
@@ -981,7 +1039,8 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
         b.engine = (await timedEngine("reproduce", { scenario: b.scenario, actions: b.actions })).result;
       } catch (error) {
         b.engine = { status: "not_reproduced", reason_code: "engine_error" };
-        b.stepStopped = "engine_error";
+        b.stepStopped = isTimeLimit(error) ? "time_limit" : "engine_error";
+        if (isTimeLimit(error)) cut.add("answers");
         return;
       }
       await readSelections([b]);
@@ -1034,6 +1093,12 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
     else if (!pointsAtSomething(b)) failures.push({ sub_question: sq.id, branch: b.id, reason_code: "no_check_point", problems: [NO_CHECK_POINT] });
   }
   if (!failures.length) return finish();
+  // a rewrite takes 10–21 s (measured) and its replay follows: not started when the time limit leaves less
+  if (left() < REPAIR_MIN_MS + REPLAY_RESERVE_MS) {
+    record.repairSkipped = "time_limit";
+    cut.add("rewrite");
+    return finish();
+  }
   record.repairCalled = true;
   // A later failure (including admission, name lookup or transport) cannot undo a completed replay.
   try {
@@ -1041,6 +1106,7 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
   } catch (error) {
     if (!(record.subQuestions || []).some((sq) => sq.branches.some((b) => branchOutcome(b).observed))) throw error;
     record.repairError = String(error?.code || error?.name || "repair_failed").slice(0, 100);
+    if (isTimeLimit(error)) cut.add("rewrite");
   }
   // a rewritten plan may stop at a question of its own
   if (!record.repairError) await stepBranches();
