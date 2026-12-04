@@ -860,6 +860,8 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
   // result (wantsTurn); an engine without the step interface (no result.pending) never does.
   let stepsLeft = stepper?.enabled === false ? 0 : Math.max(0, Number(stepper?.maxTurns ?? DEFAULT_STEPPER.maxTurns) || 0);
   const stepMaxMs = Number(stepper?.maxMs ?? DEFAULT_STEPPER.maxMs) || DEFAULT_STEPPER.maxMs;
+  // on the request's own clock (`clock` counts from the start of the request); 0 or absent: no such limit
+  const stepUntilMs = Number(stepper?.untilMs ?? 0) || 0;
   // The cards of a branch's duel with their texts. A card the plan took from a list by its name alone can be
   // what decides which choices the engine offers (a monster that keeps Spell Cards from targeting, a missing
   // activation condition), so the texts the planner was not given are read from the engine's card library:
@@ -891,20 +893,18 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
     return codes.map((code) => known.get(code) || boardTexts.get(code)
       || (offeredNames.has(code) ? { code, name: offeredNames.get(code), text: "" } : null)).filter(Boolean);
   };
-  // What the model is asked to confirm once before a branch's own run is used. Both are read off the records;
-  // whether they matter to the question is the model's call.
-  //  - an activation the replay passed after the plan's last step, in a window no check point of the plan was
-  //    looking at (the plan may have left out a step the question needs: nothing stops for a window nobody
-  //    has to answer);
-  //  - a card with effects that the scenario puts face-up on the field, that no step, check point or result card
-  //    of the plan refers to, and whose text the planner was not sent (it named the card itself, or took it from
-  //    a list whose texts did not fit). Such a bystander acts only through what it does while it stands there,
-  //    which applies without any step and shows in no line about it: nothing else would bring it up (2026-12-04:
-  //    a monster put there to meet a condition kept Spell Cards from targeting, and the question's effect was
-  //    never offered).
-  // The other cards whose text the planner had not been sent (the ones a step uses or a result reports, and the
-  // ones in the hand, the Deck, the Graveyard or set) are pointed out, with their texts, in whatever prompt the
-  // branch gets; of the stored plans, asking about every such card would have meant a question for over half.
+  // Every branch's own run is shown to the model once before its result is used (2026-12-04 evening: the model
+  // that controls the engine sees what the engine did, always; until then only when one of the two findings
+  // below turned up, which left 123 of 170 stored plans unseen). It is shown the engine's account, the board as
+  // it stands, the texts of all the cards, and everything the replay settled without asking (stepLoop.mjs
+  // stepFeedback), and says that this is what the question asks about, goes on, or goes back.
+  // What is noted for the record beside that (read off the records; whether it matters is the model's call):
+  //  - `skipped`: an activation the replay passed after the plan's last step, in a window no check point of the
+  //    plan was looking at;
+  //  - `unseen`: a card with effects that the scenario puts face-up on the field, that no step, check point or
+  //    result card of the plan refers to, and whose text the planner was not sent (2026-12-04: a monster put
+  //    there to meet a condition kept Spell Cards from targeting, and the question's effect was never offered).
+  // The cards whose text the planner had not been sent are pointed out, with their texts, in that first prompt.
   const prepareConfirm = async (b) => {
     if (b.stepConfirm !== undefined || b.stepped || pendingOf(b.engine) === undefined) return;
     const seen = seenTexts.get(b);
@@ -915,13 +915,14 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
       ...(b.selectProbes || []).flatMap((probe) => (probe.candidates || []).map((c) => c.card))]);
     const field = unseen.filter((code) => standing.has(code) && !referred.has(code));
     const skipped = unwatchedChances(b.engine).length > 0;
-    b.stepConfirm = field.length || skipped ? { ...(field.length ? { unseen: field } : {}), ...(skipped ? { skipped: true } : {}) } : null;
+    b.stepConfirm = { look: true, ...(field.length ? { unseen: field } : {}), ...(skipped ? { skipped: true } : {}) };
   };
   const stepBranch = async (sq, b) => {
     let problems = [];
     while (stepsLeft > 0 && wantsTurn(b, pointsAtSomething)) {
-      // the answer and the section wait for this: the calls of one question share a time allowance
-      if (record.timings.stepMs >= stepMaxMs) { b.stepStopped = "time_limit"; return; }
+      // the answer and the section wait for this: the calls of one question share a time allowance, and none
+      // starts so late that the request would end before the result is written
+      if (record.timings.stepMs >= stepMaxMs || (stepUntilMs > 0 && clock() >= stepUntilMs)) { b.stepStopped = "time_limit"; return; }
       stepsLeft -= 1;
       const pending = pendingOf(b.engine);
       const cardTexts = await cardTextsOf(b);
@@ -930,7 +931,8 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
       const assumptions = (Array.isArray(record.plan?.assumptions) ? record.plan.assumptions : [])
         .filter((text) => typeof text === "string" && text.trim());
       const input = stepFeedback({ question, branch: b, cardTexts, names, turnsLeft: stepsLeft + 1, problems, assumptions });
-      const entry = { sub_question: sq.id, branch: b.id, decision: pending.decision.index, kind: pending.decision.kind,
+      // (a duel that ended during the replay has no decision waiting: the run is shown all the same)
+      const entry = { sub_question: sq.id, branch: b.id, decision: pending?.decision?.index ?? null, kind: pending?.decision?.kind ?? "duel_over",
         ...(b.stepConfirm && !b.stepConfirm.asked ? { confirm: { ...b.stepConfirm } } : {}) };
       if (b.stepConfirm) b.stepConfirm.asked = true;
       if (b.stepUnseen) b.stepUnseenShown = true;
@@ -956,6 +958,8 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
       entry.text = String(response.outputText ?? "").slice(0, 2000);
       const parsed = parseStepReply(response.outputText);
       if (!parsed.reply) { entry.problems = parsed.problems; b.stepStopped = "unreadable_reply"; return; }
+      // the model has seen this branch's run and said something about it
+      b.stepSeen = true;
       const applied = applyStepReply(b, parsed.reply, { knownCodes: new Set(collectCodes(b.scenario, b.actions)),
         maxWatch: MAX_RESULT_CARDS, assumptions });
       if (applied.problems.length) entry.problems = applied.problems;

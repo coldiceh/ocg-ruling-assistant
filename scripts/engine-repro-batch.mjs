@@ -10,7 +10,7 @@
 //        [--budget-usd 2] [--planner-model gpt-6.1-sol] [--planner-effort low] [--planner-max-output 1600] \
 //        [--skip-conclusion]   (the conclusion sentence, conclusion.mjs, runs by default like in production;
 //                               with --mock it reads DIR/<qid>/conclusion.json)
-//        [--no-steps] [--step-max-turns 8]   (answering single decisions after the plan, stepLoop.mjs: on by
+//        [--no-steps] [--step-max-turns 20]   (answering single decisions after the plan, stepLoop.mjs: on by
 //                               default like in production; with --mock the n-th answer of a question is
 //                               DIR/<qid>/step.json for the first and step-<n>.json after it)
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";

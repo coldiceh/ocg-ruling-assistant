@@ -229,6 +229,10 @@ export function engineReproDigest(record = {}) {
     askedNames: askedCardNames(record),
     // cards whose zone the plan did not write and the engine's replay chose (ocg-sim-core, by "auto")
     autoPlaced: [...new Set(subQuestions.flatMap((sq) => sq.branches.flatMap((branch) => branch.autoPlaced || [])))],
+    // runs with a result that the model did not get to look at (their labels; "" for an only branch)
+    ...(subQuestions.some((sq) => sq.branches.some((branch) => branch.ok && branch.reviewed === false))
+      ? { unreviewed: subQuestions.flatMap((sq) => sq.branches.filter((branch) => branch.ok && branch.reviewed === false).map((branch) => branch.label)) }
+      : {}),
     // named cards that ran on a MyCard pre-release ("超先行") script
     prereleaseCards: [...new Set((record.cards || []).filter((card) => card?.script === "prerelease")
       .map((card) => card?.engineName).filter((name) => typeof name === "string" && name.trim()).map((name) => name.trim()))],
@@ -428,6 +432,11 @@ export function engineReproConciseText(digest, { officialQaMatches = [] } = {}) 
     if (placed.length) {
       lines.push(`${listText(placed.map((name) => `「${name}」`))}放在哪个格子，步骤里没有指定，引擎里放在第一个可用的格子。`);
     }
+    // the model that controls the engine is meant to look at every run before its result is used
+    if (Array.isArray(digest.unreviewed) && digest.unreviewed.length) {
+      const which = cleanTexts(digest.unreviewed).slice(0, 3);
+      lines.push(`注意：${which.length ? `${which.join("、")}的回放结果` : "这次回放的结果"}没有经过模型复核（模型没有回应，或已到时间、次数的上限），以上是照计划跑出的记录。`);
+    }
   }
   const unused = cleanTexts(digest.unusedNamedCards);
   if (unused.length) lines.push(`注意：题目提到的${listText(unused.map((name) => `「${name}」`))}没有出现在引擎运行的局面里。`);
@@ -625,7 +634,16 @@ function branchDigest(branch, names, namedCodes, label) {
     engineRefusal: engineRefusalText(engine),
     // cards whose zone the replay chose because the plan had no step for it (ocg-sim-core by "auto")
     autoPlaced: autoPlacedNames(engine, names),
+    // whether the model that controls the engine looked at this run (stepLoop.mjs: every branch's own run is
+    // shown to it once). false: the showing was due and did not happen (the call failed, or the time or the
+    // answers ran out); absent: none was due (the answering is off, or the engine has no step interface).
+    ...(reviewedByModel(branch) === null ? {} : { reviewed: reviewedByModel(branch) }),
   };
+}
+
+function reviewedByModel(branch) {
+  if (branch?.stepSeen === true || Number(branch?.stepped) > 0) return true;
+  return branch?.stepConfirm && typeof branch.stepConfirm === "object" ? false : null;
 }
 
 // The cards a replay placed in the first available zone: decisions answered by "auto" (the engine names the

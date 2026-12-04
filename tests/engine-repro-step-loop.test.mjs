@@ -7,8 +7,8 @@ import { RELATED_TEXT_TOKENS, preparePlannerContext } from "../backend/engineRep
 import { PLANNER_INSTRUCTIONS, PLANNER_STEP_NOTE, PROMPT_VERSION, buildRepairInput, plannerInstructions } from "../backend/engineRepro/plannerPrompt.mjs";
 import { createEngineReproSession, plannerFromEnv } from "../backend/engineRepro/session.mjs";
 import { safeQueryAuditEngineRepro } from "../backend/queryAuditStore.mjs";
-import { DEFAULT_STEPPER, STEP_INSTRUCTIONS, applyStepReply, atRest, decisionWords, madeDecisions, parseStepReply, pendingOf,
-  selectionHint, skippedChances, stepBegun, stepFeedback, stepperFromEnv, unwatchedChances, wantsTurn } from "../backend/engineRepro/stepLoop.mjs";
+import { DEFAULT_STEPPER, STEP_INSTRUCTIONS, applyStepReply, atRest, boardText, decisionWords, madeDecisions, parseStepReply,
+  passedChances, pendingOf, selectionHint, skippedChances, stepBegun, stepFeedback, stepperFromEnv, unwatchedChances, wantsTurn } from "../backend/engineRepro/stepLoop.mjs";
 
 // 2026-12-04: the engine is answered one decision at a time. A plan written in one go had to predict every
 // question the engine would ask; a replay that stopped at a question the plan had not foreseen got one blind
@@ -200,13 +200,36 @@ test("the model may ask for a rewrite; an engine without the step interface is d
   assert.deepEqual(old.modelCalls.map((c) => c.stage), ["plan", "repair"]);
 });
 
-test("a plan that ran through with its check points settled is not asked anything", async () => {
+// 2026-12-04 evening (the owner: "最大程度做到我想要的效果…让LLM控制引擎看结果"): until then such a plan was never
+// shown to the model again, and the model that controls the engine had not seen what the engine did.
+test("a plan that ran through with its check points settled is shown to the model once: it looks at the result", async () => {
   const settled = (actions) => ({ ...engineResult({ ...actions, answers: [{ decision: 11, choice: [0] }] }),
     probes: actions.probes.map((p) => ({ ...probeResult(p, "absent"), interval: { end: "chain_end", completed: true } })) });
-  const { modelCalls, record } = await run({ engineOf: settled });
-  assert.deepEqual(modelCalls.map((c) => c.stage), ["plan"]);
+  const { modelCalls, record, replays, branch } = await run({ engineOf: settled, replies: [{ done: true }] });
+  assert.deepEqual(modelCalls.map((c) => c.stage), ["plan", "step"]);
+  assert.equal(replays.length, 1, "looking costs no replay");
+  const shown = modelCalls[1].input;
+  assert.match(shown, /计划的步骤已经跑完。这一次是请你看结果：照说明里“先看结果，再决定做什么”来判断。/u);
+  assert.match(shown, /现在的场面（引擎报告的实际状态）：\n {2}第 1 回合，P1 的回合，主要阶段1\n {2}P0（我方）：LP 8000；怪兽区\[0\]：「测试盖放怪兽」（里侧守备）；除外：「测试代替怪兽」/u);
+  assert.match(shown, /现在等回答的是第 14 个决定（现在没有处理在进行，引擎在等下一个行动）/u);
+  assert.match(STEP_INSTRUCTIONS, /先看结果，再决定做什么。.*题目问的那件事，是不是已经能从过程和“现在的场面”里看到。\n- 都是：写 \{"done": true\}。/su);
   assert.equal(record.summary.status, "已复现");
-  assert.equal(record.stepCalled, undefined);
+  assert.equal(record.stepCalled, true);
+  assert.deepEqual(record.steps[0].confirm, { look: true });
+  assert.deepEqual([branch.stepSeen, branch.stepDone], [true, true]);
+  assert.doesNotMatch(engineReproConciseText(engineReproDigest(record)), /没有经过模型/u);
+  // the model sees that something the question needs has not happened yet, and goes on from where the engine waits
+  const more = await run({ engineOf: settled, replies: [{ answer: 0 }, { done: true }] });
+  assert.deepEqual(more.modelCalls.map((c) => c.stage), ["plan", "step", "step"]);
+  assert.deepEqual(more.replays[1].answers, [{ decision: 14, choice: [0] }]);
+  // the call for the look fails: the replay that ran stays, and the section says nobody looked at it
+  const failed = await run({ engineOf: settled, failStep: Object.assign(new Error("timeout"), { code: "model_timeout" }) });
+  assert.equal(failed.record.summary.status, "已复现");
+  assert.equal(failed.branch.stepSeen, undefined);
+  assert.match(engineReproConciseText(engineReproDigest(failed.record)), /这次回放的结果没有经过模型复核/u);
+  // the answers ran out before this branch was shown at all: the same
+  const none = await run({ engineOf: settled, stepper: { enabled: true, maxTurns: 1, maxOutput: 300, untilMs: 1 }, replies: [{ done: true }] });
+  assert.deepEqual(none.modelCalls.map((c) => c.stage), ["plan", "step"], "a clock that stands still is under any limit");
 });
 
 test("whether a branch gets an answer is read from the engine's result alone", () => {
@@ -218,7 +241,7 @@ test("whether a branch gets an answer is read from the engine's result alone", (
   assert.equal(atRest(IDLE), true);
   assert.equal(atRest(QUESTION), false);
   assert.equal(atRest({ ...IDLE, chain_links: 1 }), false);
-  // the duel is over / no interface: never
+  // the duel is over with nothing due to be shown (see the last test of this file) / no interface: no
   assert.equal(wantsTurn(branch(replayed(null))), false);
   assert.equal(wantsTurn(branch({ status: "replayed", failure: null, probes: [] })), false);
   // a question in the middle of a resolution that nobody answered: yes
@@ -317,6 +340,8 @@ test("every option of a decision is shown under the id the engine gave it", () =
     { id: 1, cmd: "activate", card: SHIELD, name: "测试代替怪兽", controller: 0, from: "mzone", seq: 5, desc_text: "代替破坏" }, { id: 2, cmd: "to_ep" }] });
   assert.match(decisionWords(act, NAMES), /0 = 特殊召唤「测试全破怪兽」（P0 额外卡组）；1 = 发动「测试代替怪兽」（P0 怪兽区\[5\]，效果：代替破坏）；2 = 结束回合/u);
   assert.match(decisionWords(OFFER, NAMES), /P1（对方）：是否发动「测试全破怪兽」的效果\n  选项：0 = 是；1 = 否\n  也可以不发动：写 "pass"/u);
+  const fight = decision(7, "battle", 1, { options: [{ id: 0, cmd: "attack", card: WIPE, name: "测试全破怪兽", controller: 1, from: "mzone", seq: 0 }, { id: 1, cmd: "to_ep" }] });
+  assert.match(decisionWords(fight, NAMES), /0 = 以「测试全破怪兽」（P1 怪兽区\[0\]）攻击；1 = 结束回合/u, "the card named is the attacker");
   // the windows the replay passed after the plan's last step are listed for going back to
   const records = [{ decision: decision(1, "idle"), by: "setup", step: 0, choice: [0] }, { decision: OFFER, by: "pass", choice: "pass" },
     { decision: decision(9, "chain", 0, { passable: true }), by: "pass", choice: "pass" }];
@@ -324,7 +349,7 @@ test("every option of a decision is shown under the id the engine gave it", () =
   const shown = stepFeedback({ question: "测试", names: NAMES, turnsLeft: 3,
     branch: { actions: { setup: [STEP], probes: [] }, engine: { status: "replayed", failure: null, probes: [], decisions: records,
       pending: { required: true, decision: IDLE }, rendered_zh: "局面：\n过程：\n" } } });
-  assert.match(shown, /下面这些可以发动的机会被跳过了[^\n]*\n  第 8 个决定：P1（对方） 可以发动「测试全破怪兽」的效果/u);
+  assert.match(shown, /程序替你做的决定（回放没有问任何人；和题目不一致就用 at 写那个决定的编号回去重选）：\n {2}没有发动的效果——[^\n]*\n {4}P1（对方）可以发动「测试全破怪兽」（P1 怪兽区\[0\]），整个过程中没有发动过。没有发动的时点：第 8 个（P1 回合·主要阶段1）/u);
   assert.match(shown, /现在等回答的是第 14 个决定（现在没有处理在进行，引擎在等下一个行动）/u);
   assert.match(shown, /这道题还可以再回答 3 次。$/u);
 });
@@ -366,7 +391,7 @@ test("the model goes on choosing actions until it says an answer was the last on
   assert.equal(closed.branch.stepStopped, undefined);
   assert.equal(closed.record.summary.status, "已复现");
   assert.match(closed.modelCalls[1].input, /这是这道题最后一次回答。回答之后就走完了的话，写上 "last": true/u);
-  assert.equal(DEFAULT_STEPPER.maxTurns, 8);
+  assert.equal(DEFAULT_STEPPER.maxTurns, 20);
 });
 
 test("only a number goes back to that decision and stops there, so that its options are shown", async () => {
@@ -395,7 +420,7 @@ test("only a number goes back to that decision and stops there, so that its opti
   // a number the replay never had is refused, and nothing is replayed
   const actions = { schema: "ocg-repro-actions/v1", setup: [STEP], probes: [] };
   const b = { actions, engine: engineResult(actions) };
-  assert.match(applyStepReply(b, { at: 7 }).problems[0], /at 应是“已经做过的决定”或“被跳过的机会”里的编号/u);
+  assert.match(applyStepReply(b, { at: 7 }).problems[0], /at 应是“已经做过的决定”或“程序替你做的决定”里的编号/u);
 });
 
 test("a board the model calls wrong goes to the rewrite with its reason, and is no result if nothing replaces it", async () => {
@@ -509,13 +534,17 @@ test("a plan step that listed too few cards is continued by the answer, not drop
 
 test("the answering is on unless switched off, and bounded; the planner is told about it only while it is on", async () => {
   assert.deepEqual(stepperFromEnv({}), { ...DEFAULT_STEPPER });
-  assert.deepEqual({ ...DEFAULT_STEPPER }, { enabled: true, maxTurns: 8, maxOutput: 1600, maxMs: 90000, callTimeoutMs: 45000 });
+  // bounded by the time the request has (the function ends at 300 s), not by what a call costs
+  assert.deepEqual({ ...DEFAULT_STEPPER }, { enabled: true, maxTurns: 20, maxOutput: 1600, maxMs: 240000, untilMs: 225000, callTimeoutMs: 45000 });
   for (const off of ["off", "0", "false", "no", "OFF", " off "]) assert.equal(stepperFromEnv({ ENGINE_REPRO_STEPS: off }).enabled, false, off);
   for (const on of ["on", "1", "", "anything"]) assert.equal(stepperFromEnv({ ENGINE_REPRO_STEPS: on }).enabled, true, on);
   assert.equal(stepperFromEnv({ ENGINE_REPRO_STEP_MAX_TURNS: "3" }).maxTurns, 3);
-  for (const bad of ["0", "21", "x", "2.5", "-1"]) assert.equal(stepperFromEnv({ ENGINE_REPRO_STEP_MAX_TURNS: bad }).maxTurns, 8, bad);
+  assert.equal(stepperFromEnv({ ENGINE_REPRO_STEP_MAX_TURNS: "40" }).maxTurns, 40);
+  for (const bad of ["0", "41", "x", "2.5", "-1"]) assert.equal(stepperFromEnv({ ENGINE_REPRO_STEP_MAX_TURNS: bad }).maxTurns, 20, bad);
   assert.equal(stepperFromEnv({ ENGINE_REPRO_STEP_MAX_MS: "30000" }).maxMs, 30000);
-  for (const bad of ["100", "999999", "x"]) assert.equal(stepperFromEnv({ ENGINE_REPRO_STEP_MAX_MS: bad }).maxMs, 90000, bad);
+  for (const bad of ["100", "999999", "x"]) assert.equal(stepperFromEnv({ ENGINE_REPRO_STEP_MAX_MS: bad }).maxMs, 240000, bad);
+  assert.equal(stepperFromEnv({ ENGINE_REPRO_STEP_UNTIL_MS: "120000" }).untilMs, 120000);
+  for (const bad of ["100", "999999", "x"]) assert.equal(stepperFromEnv({ ENGINE_REPRO_STEP_UNTIL_MS: bad }).untilMs, 225000, bad);
   // the same model as the planner, no model of its own to configure
   assert.equal(plannerFromEnv({}).model, "gpt-6.1-sol");
 
@@ -538,11 +567,13 @@ test("the answering is on unless switched off, and bounded; the planner is told 
   assert.equal(none.modelCalls[0].instructions, PLANNER_INSTRUCTIONS, "no turns is off");
 });
 
-test("the calls of one question share a time allowance", async () => {
+test("the calls of one question share a time allowance, and none starts too late for the request", async () => {
+  // maxMs: the calls' time added up; untilMs: the request's own clock (each call here takes 50 s of it)
+  for (const stepper of [{ enabled: true, maxTurns: 8, maxMs: 90_000 }, { enabled: true, maxTurns: 8, maxMs: 240_000, untilMs: 90_000 }]) {
   let t = 0;
   const replies = [{ note: true, drop: [1], answer: 0, watch: [SET, SHIELD] }, { answer: 5 }, { done: true }];
   const stages = [];
-  const record = await runEngineReproduction({ question: "能代替破坏吗", clock: () => t,
+  const record = await runEngineReproduction({ question: "能代替破坏吗", clock: () => t, stepper,
     identity: { resolved: [{ cid: "1", mentionedAs: ["测试代替怪兽"] }, { cid: "2", mentionedAs: ["测试盖放怪兽"] }, { cid: "3", mentionedAs: ["测试全破怪兽"] }],
       unresolved: [], groupMentions: [] },
     cardsById: new Map([["1", { effectText: "可以代替破坏。" }], ["2", { effectText: "" }], ["3", { effectText: "全部破坏。" }]]),
@@ -560,6 +591,7 @@ test("the calls of one question share a time allowance", async () => {
   assert.equal(branch.stepStopped, "time_limit");
   assert.equal(record.summary.status, "未复现", "the model was still driving");
   assert.match(engineReproConciseText(engineReproDigest(record)), /复现器在引擎里一步步操作，在限定的时间内没有走完/u);
+  }
 });
 
 test("a rewrite that changes the board may restate the plan's assumptions", async () => {
@@ -688,12 +720,12 @@ const chanceEngine = (actions) => {
 const planOf = (branch, more = {}) => ({ ...PLAN, ...more, sub_questions: [{ ...PLAN.sub_questions[0],
   branches: [{ ...PLAN.sub_questions[0].branches[0], actions: { setup: [STEP], probes: [] }, result_cards: [{ card: SET, controller: 0 }], ...branch }] }] });
 
-test("a plan that ran through but passed an activation after its last step is put to the model once", async () => {
+test("every activation the replay let pass is put before the model, which can go back to any moment it was possible", async () => {
   const left = await run({ engineOf: chanceEngine, plan: planOf({}), replies: [{ done: true }] });
   assert.deepEqual(left.modelCalls.map((c) => c.stage), ["plan", "step"], "one question, no rewrite");
-  assert.match(left.modelCalls[1].input, /计划的步骤用完之后，下面这些可以发动的机会被跳过了.*\n {2}第 8 个决定：P1（对方） 可以发动「测试全破怪兽」的效果/u);
-  assert.match(STEP_INSTRUCTIONS, /计划已经跑完、这次是请你确认.*就写 done；题目需要其中一个发动，用 at 回到那里发动它；卡不合适，写 rebuild 和 why。/su);
-  assert.deepEqual(left.record.steps[0].confirm, { skipped: true });
+  assert.match(left.modelCalls[1].input, /程序替你做的决定[^\n]*\n {2}没有发动的效果——[^\n]*\n {4}P1（对方）可以发动「测试全破怪兽」（P1 怪兽区\[0\]），整个过程中没有发动过。没有发动的时点：第 8 个（P1 回合·主要阶段1）/u);
+  assert.match(STEP_INSTRUCTIONS, /“程序替你做的决定”是回放没有问任何人就定下来的：没有发动的效果（列出了它每一个可以发动的时点），和取了第一个可用格子的位置。.*题目需要其中一个效果在某个时点发动，用 at 写那个时点的编号去发动它/su);
+  assert.deepEqual(left.record.steps[0].confirm, { look: true, skipped: true });
   assert.equal(left.replays.length, 1);
   assert.equal(left.record.summary.status, "已复现");
   assert.match(engineReproConciseText(engineReproDigest(left.record)), /我方场上的「测试盖放怪兽」：里侧守备表示/u);
@@ -702,28 +734,35 @@ test("a plan that ran through but passed an activation after its last step is pu
   assert.deepEqual(used.replays[1].answers, [{ decision: 8, choice: [0] }]);
   assert.equal(used.record.summary.status, "已复现");
   assert.equal(used.record.steps.length, 1, "asked once");
-  // nothing was passed: nothing to confirm, no call
+  // nothing was passed: the model looks at the result all the same, and no such list is shown
   const clean = await run({ engineOf: (actions) => ({ ...chanceEngine(actions), decisions: chanceEngine(actions).decisions.filter((r) => r.by !== "pass") }),
     plan: planOf({}) });
-  assert.deepEqual(clean.modelCalls.map((c) => c.stage), ["plan"]);
+  assert.deepEqual(clean.modelCalls.map((c) => c.stage), ["plan", "step"]);
+  assert.deepEqual(clean.record.steps[0].confirm, { look: true });
+  assert.ok(!clean.modelCalls[1].input.includes("程序替你做的决定"));
   // an engine without the step interface is never asked
   const old = await run({ plan: planOf({}), engineOf: (actions) => { const { pending, ...rest } = chanceEngine(actions); return rest; } });
   assert.deepEqual(old.modelCalls.map((c) => c.stage), ["plan"]);
-  // a window passed before a later plan step is the plan's own choice, as it always was
-  assert.equal(wantsTurn({ actions: { setup: [], probes: [] }, engine: chanceEngine({ setup: [], probes: [] }), stepConfirm: null }), false);
+  // a branch's own run waits for the model until it has been shown, and not after
+  const ranThrough = { actions: { setup: [], probes: [] }, engine: chanceEngine({ setup: [], probes: [] }) };
+  assert.equal(wantsTurn({ ...ranThrough, stepConfirm: { look: true } }), true);
+  assert.equal(wantsTurn({ ...ranThrough, stepConfirm: { look: true, asked: true } }), false);
   // the passed window is the one a check point of the plan was looking at ("can it be activated here?"): the
-  // plan knew of it, nothing to confirm
+  // plan knew of it, so it is not noted as skipped; the model looks at the run as at any other
   const probe = { after: 1, player: 1, decision_kind: "chain", target: { card: WIPE } };
   const watchedEngine = (actions) => ({ ...chanceEngine(actions), probes: actions.probes.map((x, i) => ({ ...x, index: i, result: "present",
     ambiguous: false, windows: [{ decision: 8, kind: "effect_yn", contains_target: true }] })) });
   const watched = await run({ engineOf: watchedEngine, plan: planOf({ actions: { setup: [STEP], probes: [probe] }, result_cards: [] }) });
-  assert.deepEqual(watched.modelCalls.map((c) => c.stage), ["plan"]);
+  assert.deepEqual(watched.modelCalls.map((c) => c.stage), ["plan", "step"]);
+  assert.deepEqual(watched.record.steps[0].confirm, { look: true });
+  assert.match(watched.modelCalls[1].input, /没有发动的时点：第 8 个（P1 回合·主要阶段1；检查点 1 看的就是这里）/u,
+    "the model is told that the plan meant to leave this window");
   assert.equal(watched.record.summary.status, "已复现");
   assert.deepEqual(unwatchedChances(watchedEngine({ setup: [STEP], probes: [probe] })), []);
   assert.equal(unwatchedChances(chanceEngine({ setup: [STEP], probes: [] })).length, 1);
 });
 
-test("a card with effects that went into the duel without the planner having seen its text is confirmed before the result is used", async () => {
+test("a card with effects that went into the duel without the planner having seen its text is put before the model with its text", async () => {
   const OTHER = 9700004;
   const plan = planOf({});
   plan.sub_questions[0].branches[0].scenario = structuredClone(plan.sub_questions[0].branches[0].scenario);
@@ -758,27 +797,30 @@ test("a card with effects that went into the duel without the planner having see
   assert.deepEqual(named.calls.map((c) => c.stage), ["plan", "step"]);
   assert.match(named.calls[1].input, /- 测试另一张卡（卡号 9700004）：①：双方不能把场上的其他怪兽作为效果的对象。/u);
   assert.match(named.calls[1].input, /写计划时没有给你看过卡文的卡：测试另一张卡（卡文在上面“涉及的卡”里）。对照卡文确认：.*不是这样就写 rebuild 和 why。/u);
-  assert.deepEqual(named.record.steps[0].confirm, { unseen: [OTHER] });
+  assert.deepEqual(named.record.steps[0].confirm, { look: true, unseen: [OTHER] });
   assert.equal(named.record.summary.status, "已复现", "the model saw the text and let the result stand");
   // the model finds the card in the way: the rewrite gets its reason
   const rejected = await drive({ replies: [{ rebuild: true, why: "测试另一张卡让效果不能取对象，换一张" }] });
   assert.deepEqual(rejected.calls.map((c) => c.stage), ["plan", "step", "repair"]);
   assert.match(rejected.calls[2].input, /"rebuild_reason":"测试另一张卡让效果不能取对象，换一张"/u);
   assert.equal(rejected.record.summary.status, "未复现");
-  // Only a bystander is asked about on its own. The same card in the hand, or one a step of the plan uses, acts
-  // when the plan makes it act: no question of its own ...
+  // Only a bystander is noted in the record (`unseen`). The same card in the hand, or one a step of the plan uses,
+  // is pointed out with its text in the same way: every branch is shown to the model.
   const inHand = await drive({ change: (b) => { b.scenario.players[1].mzone.pop(); b.scenario.players[1].hand = ["测试另一张卡"]; } });
-  assert.deepEqual(inHand.calls.map((c) => c.stage), ["plan"]);
+  assert.deepEqual(inHand.calls.map((c) => c.stage), ["plan", "step"]);
   assert.deepEqual(inHand.branch.stepUnseen, [OTHER]);
-  assert.equal(inHand.branch.stepConfirm, null);
+  assert.deepEqual(inHand.record.steps[0].confirm, { look: true });
+  assert.match(inHand.calls[1].input, /写计划时没有给你看过卡文的卡：测试另一张卡/u);
   const usedByStep = await drive({ change: (b) => { b.actions.setup.push({ player: 1, decision: "select_card", choose: { cards: [{ card: "测试另一张卡", from: "mzone" }] } }); } });
-  assert.deepEqual(usedByStep.calls.map((c) => c.stage), ["plan"]);
-  // ... but it is pointed out, with its text, in whatever prompt the branch gets (here: a question nobody answered)
+  assert.deepEqual(usedByStep.calls.map((c) => c.stage), ["plan", "step"]);
+  assert.deepEqual(usedByStep.record.steps[0].confirm, { look: true });
+  // the same in a prompt the branch gets because a question was left unanswered
   const asked = await drive({ engineOf: engineResult, replies: [{ note: true, answer: 0, last: true }],
     change: (b) => { b.scenario.players[1].mzone.pop(); b.scenario.players[1].hand = ["测试另一张卡"]; } });
   assert.deepEqual(asked.calls.map((c) => c.stage), ["plan", "step"]);
   assert.match(asked.calls[1].input, /写计划时没有给你看过卡文的卡：测试另一张卡/u);
-  assert.equal(asked.record.steps[0].confirm, undefined, "asked for the unanswered question, not for the card");
+  assert.deepEqual(asked.record.steps[0].confirm, { look: true }, "the first showing of the branch; the card is in the hand, not a bystander");
+  assert.ok(!asked.calls[1].input.includes("这一次是请你看结果"), "a replay that stopped at an unanswered question is not introduced as finished");
   assert.deepEqual(faceUpFieldCodes({ players: [{ mzone: [{ seq: 0, code: 1, position: "faceup_attack" }, { seq: 1, code: 2, position: "facedown_defense" }],
     szone: [{ seq: 0, code: 3, position: "facedown" }, { seq: 1, code: 4, position: "faceup" }], fzone: { code: 5, position: "faceup" }, pzone: [{ code: 6 }, null],
     hand: [7], grave: [8] }, { fzone: { code: 9, position: "facedown" } }] }), [1, 4, 5, 6]);
@@ -802,7 +844,8 @@ test("a card with effects that went into the duel without the planner having see
       modelCall: async (opts) => { calls.push(opts); return { status: "completed", usage: {}, outputText: opts.stage === "plan" ? JSON.stringify(listed) : "{\"done\":true}" }; } });
     return { calls, record };
   })();
-  assert.deepEqual(seen.calls.map((c) => c.stage), ["plan"]);
+  assert.deepEqual(seen.calls.map((c) => c.stage), ["plan", "step"]);
+  assert.ok(!seen.calls[1].input.includes("写计划时没有给你看过卡文的卡"), "its text went to the planner: nothing to point out");
   assert.match(seen.calls[0].input, /"code":9700004,"name":"测试另一张卡","types":"怪兽\/效果","text":"①：这张卡没有妨碍别人的效果。"/u);
   assert.deepEqual(seen.record.plannerContext[0].relatedTextCodes, [OTHER]);
 });
@@ -854,4 +897,104 @@ test("a change of approach can take back an assumption of the plan and state the
   assert.match(bad.problems[0], /unassume 应是“计划写的假设”的编号数组（1 到 2）/u);
   assert.equal(bad.unassumed, undefined);
   assert.equal(applyStepReply({ actions, engine: engineResult(actions) }, { answer: 0, assume: "  新的做法  " }).assumed, "新的做法");
+});
+
+// 2026-12-04 evening: the model that controls the engine is shown everything the replay settled by itself, and
+// what the engine makes of every change it asks for.
+
+test("the choices the replay made without asking are all listed: each effect it let pass with every moment, each zone it took", () => {
+  const TRAP = 9700006;
+  const names = new Map([...NAMES, [TRAP, "测试陷阱"]]);
+  const trap = (id = 0) => ({ id, card: TRAP, name: "测试陷阱", controller: 0, from: "szone", seq: 2, cmd: "chain", index: 0, desc: 0, desc_text: null, forced: false });
+  const window = (index, extra = {}) => decision(index, "chain", 0, { passable: true, options: [trap()], ...extra });
+  const place = decision(6, "select_place", 1, { card: { card: WIPE, name: "测试全破怪兽" }, options: [
+    { id: 0, cmd: "place", place: { player: 1, zone: "mzone", seq: 0 } }, { id: 1, cmd: "place", place: { player: 1, zone: "mzone", seq: 1 } }] });
+  const records = [
+    { decision: window(1, { phase: "draw", timing: { id: 20, text: "抽卡阶段中", at: null } }), by: "pass", choice: "pass" },
+    { decision: window(2, { phase: "standby", timing: { id: 21, text: "准备阶段中", at: null } }), by: "pass", choice: "pass" },
+    { decision: decision(3, "chain", 1, { passable: true }), by: "pass", choice: "pass" },                       // nothing offered: not a choice
+    { decision: decision(4, "idle", 1, { options: [{ id: 0, cmd: "summon", card: WIPE, name: "测试全破怪兽", controller: 1, from: "hand", seq: 0 }] }), by: "setup", step: 0, choice: [0] },
+    { decision: place, by: "auto", choice: [0], note: "计划没有写放在哪个区域，取引擎给出的第一个可用区域" },
+    { decision: OFFER, by: "pass", choice: "pass" },                                                              // a yes/no offer the replay declined
+    { decision: window(9, { phase: "battle_step", timing: { id: null, text: "攻击宣言时", at: "attack_declaration" }, chain_links: 1 }), by: "setup", step: 1, choice: [0] },
+    { decision: IDLE, by: "end", choice: null }];
+  const groups = passedChances({ decisions: records });
+  assert.deepEqual(groups.map((g) => [g.option.card, g.windows.map((d) => d.index), g.taken]), [[WIPE, [8], []], [TRAP, [1, 2], [9]]],
+    "the effect never activated comes first; the one a later step activated says where");
+  assert.deepEqual(skippedChances({ decisions: records }), [], "none of them after the plan's last step: the earlier rule saw nothing here");
+  const shown = stepFeedback({ question: "测试", names, turnsLeft: 5,
+    branch: { actions: { setup: [STEP, STEP], probes: [] }, stepConfirm: { look: true },
+      engine: { status: "replayed", failure: null, probes: [], decisions: records, pending: { required: true, decision: IDLE },
+        state: stateOf(false), rendered_zh: "局面：\n过程：\n" } } });
+  assert.match(shown, /已经做过的决定（at 用这里的编号）：\n {2}第 4 个：[^\n]*（计划第 1 步）\n {2}第 9 个：[^\n]*（计划第 2 步）\n\n程序替你做的决定/u,
+    "the zone the replay took is not among the decisions made by a step");
+  assert.match(shown, /位置——计划没有写放在哪一格，取了第一个可用的：\n {4}第 6 个：P1（对方）「测试全破怪兽」选区域 → P1 的怪兽区\[0\]（引擎自动取的第一个；全部选项：0 = P1 的怪兽区\[0\]；1 = P1 的怪兽区\[1\]）/u);
+  assert.match(shown, /没有发动的效果——下面每个时点都可以发动，回放一律没有发动：\n {4}P1（对方）可以发动「测试全破怪兽」（P1 怪兽区\[0\]），整个过程中没有发动过。没有发动的时点：第 8 个（P1 回合·主要阶段1）\n {4}P0（我方）可以发动「测试陷阱」（P0 魔法与陷阱区\[2\]），后来在第 9 个决定发动了。没有发动的时点：第 1 个（P1 回合·抽卡阶段中）、第 2 个（P1 回合·准备阶段中）/u);
+  // going back to a moment the replay passed: the answer is bound to that decision, what came after is undone
+  const b = { scenario: board(), actions: { schema: "ocg-repro-actions/v1", setup: [STEP, STEP], probes: [] },
+    engine: { status: "replayed", failure: null, setup_consumed: 2, probes: [], decisions: records, pending: { required: true, decision: IDLE } } };
+  assert.deepEqual(applyStepReply(b, { at: 2, answer: 0 }), { problems: [], replay: true });
+  assert.deepEqual(b.actions.answers, [{ decision: 2, choice: [0] }]);
+  assert.deepEqual(b.actions.setup, [], "the plan steps taken after that moment are undone");
+  // and to the zone the replay took
+  const z = { scenario: board(), actions: { schema: "ocg-repro-actions/v1", setup: [STEP, STEP], probes: [] },
+    engine: { status: "replayed", failure: null, setup_consumed: 2, probes: [], decisions: records, pending: { required: true, decision: IDLE } } };
+  assert.deepEqual(applyStepReply(z, { at: 6, answer: 1 }), { problems: [], replay: true });
+  assert.deepEqual(z.actions.answers, [{ decision: 6, choice: [1] }]);
+  assert.deepEqual(z.actions.setup, [STEP], "the step before the placement stays");
+});
+
+test("the board is shown as the engine reports it now", () => {
+  const state = { turn: 2, turn_player: 0, phase: "battle_step", players: {
+    0: { lp: 6500, mzone: [{ card: SHIELD, name: "测试代替怪兽", seq: 5, position: "faceup_attack", attack: 2500, defense: 2000, disabled: true,
+      counters: [{ type: 1, count: 2, name: "魔力指示物" }], overlay: [{ card: SET, name: "测试盖放怪兽" }] }, null],
+    szone: [{ card: WIPE, name: "测试全破怪兽", seq: 5, position: "faceup", attack: null }, { card: SET, name: "测试盖放怪兽", seq: 1, position: "facedown" }],
+    hand: [{ card: SET, name: "测试盖放怪兽", seq: 0, position: "facedown" }], grave: [], removed: [{ card: WIPE, name: "测试全破怪兽", position: "facedown" }],
+    extra: [], deck: [{ card: SET }, { card: SET }] },
+    1: { lp: 8000, mzone: [], szone: [], hand: [], grave: [{ card: WIPE, name_now: "改过的名字", name: "测试全破怪兽", position: "faceup" }], removed: [], extra: [], deck: [] } } };
+  const text = boardText({ state }, NAMES);
+  assert.equal(text, [
+    "  第 2 回合，P0 的回合，战斗步骤",
+    "  P0（我方）：LP 6500；额外怪兽区[5]：「测试代替怪兽」（表侧攻击，攻 2500 / 守 2000，效果被无效，魔力指示物×2，超量素材：测试盖放怪兽）；"
+      + "场地区：「测试全破怪兽」（表侧）；魔陷区[1]：「测试盖放怪兽」（里侧）；手卡：「测试盖放怪兽」；除外：「测试全破怪兽」（里侧）；卡组：2 张",
+    "  P1（对方）：LP 8000；墓地：「改过的名字」（原卡名「测试全破怪兽」）"].join("\n"));
+  assert.equal(boardText({}, NAMES), "", "an engine that reports no state: nothing is shown");
+});
+
+test("dropping plan steps without calling it the last answer keeps the model looking at what the engine makes of the rest", () => {
+  const listed = { player: 0, decision: "yesno", choose: { answer: true } };
+  const make = () => ({ actions: { schema: "ocg-repro-actions/v1", setup: [STEP, listed, STEP], probes: [] },
+    engine: { ...engineResult({ setup: [STEP], probes: [] }), failure: { reason: "not_found", step: 1, step_spec: listed, decision: QUESTION, detail: null } } });
+  let b = make();
+  assert.deepEqual(applyStepReply(b, { skip_step: true }), { problems: [], replay: true });
+  assert.equal(b.stepAsk, true, "it is shown the run again");
+  assert.equal(b.actions.ask_optional, undefined, "the steps that are left still drive");
+  b = make();
+  assert.deepEqual(applyStepReply(b, { skip_rest: true }), { problems: [], replay: true });
+  assert.deepEqual([b.stepAsk, b.actions.ask_optional, b.actions.ask_optional_from], [true, true, 11], "from where the replay stood, the model chooses");
+  b = make();
+  applyStepReply(b, { skip_rest: true, last: true });
+  assert.deepEqual([b.stepAsk, b.actions.ask_optional], [undefined, undefined]);
+});
+
+test("a run in which the duel ended is shown to the model too, although no decision is left to answer", async () => {
+  const over = (actions) => ({ ...engineResult({ ...actions, answers: [{ decision: 11, choice: [0] }] }), pending: null, ended: true,
+    probes: actions.probes.map((p) => ({ ...probeResult(p, "absent"), interval: { end: "chain_end", completed: true } })) });
+  const seen = await run({ engineOf: over, replies: [{ done: true }] });
+  assert.deepEqual(seen.modelCalls.map((c) => c.stage), ["plan", "step"]);
+  assert.match(seen.modelCalls[1].input, /计划的步骤已经跑完，对局在过程中结束了。这一次是请你看结果/u);
+  assert.match(seen.modelCalls[1].input, /对局已经结束（胜负见上面的过程），没有等回答的决定。/u);
+  assert.deepEqual([seen.record.steps[0].decision, seen.record.steps[0].kind], [null, "duel_over"]);
+  assert.deepEqual([seen.branch.stepSeen, seen.branch.stepDone], [true, true]);
+  // an answer has nothing to go to; going back to a decision of the run does
+  const b = { scenario: board(), actions: { schema: "ocg-repro-actions/v1", setup: [STEP], probes: [] }, engine: over({ setup: [STEP], probes: [] }) };
+  assert.match(applyStepReply(b, { answer: 0 }).problems[0], /对局已经结束，没有等回答的决定：要改前面的选择，用 at 写那个决定的编号/u);
+  assert.deepEqual(applyStepReply(b, { at: 11, answer: 1 }), { problems: [], replay: true });
+  assert.deepEqual(b.actions.answers, [{ decision: 11, choice: [1] }]);
+  // shown once; an engine that does not report the waiting decision at all is never asked
+  const ended = { actions: { setup: [], probes: [] }, engine: { status: "replayed", failure: null, probes: [], pending: null, decisions: [] } };
+  assert.equal(wantsTurn({ ...ended, stepConfirm: { look: true } }), true);
+  assert.equal(wantsTurn({ ...ended, stepConfirm: { look: true, asked: true } }), false);
+  assert.equal(wantsTurn({ ...ended, stepConfirm: { look: true, asked: true }, stepAsk: true }), true, "the model's own answer ended the duel: it sees that");
+  assert.equal(wantsTurn({ actions: { setup: [], probes: [] }, engine: { status: "replayed", failure: null, probes: [] }, stepConfirm: { look: true } }), false);
 });
