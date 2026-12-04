@@ -37,12 +37,17 @@ export function probeResult(probe) {
   return probe?.result || null;
 }
 
+// A check point that waits for the end of its chain (until "chain_end") needs that end only to say the question
+// never came. The question it asks about, once put to the player, is its result with or without that end
+// (ocg-sim-core, 2026-12-04: a plan that asks whether a question comes cannot write the answer to it first).
+const intervalOpen = (p) => p?.interval?.end === "chain_end" && p.interval.completed !== true && probeResult(p) !== "present";
+
 export function reproductionFailure(branch) {
   const r = branch?.engine;
   if (r?.failure) return r.failure;
   if (r?.status !== "replayed") return null;
   const probes = Array.isArray(r.probes) ? r.probes : [];
-  const unfinished = probes.flatMap((p, i) => p?.interval?.end === "chain_end" && p.interval.completed !== true ? [i] : []);
+  const unfinished = probes.flatMap((p, i) => intervalOpen(p) ? [i] : []);
   if (unfinished.length) return { reason: "probe_interval_incomplete", probes: unfinished };
   const undecided = probes.flatMap((p, i) => !DEFINITE_PROBE_RESULTS.has(probeResult(p)) ? [i] : []);
   if (undecided.length) return { reason: "probe_not_reached", probes: undecided };
@@ -51,9 +56,11 @@ export function reproductionFailure(branch) {
   if (!d) return null; // Older responses without terminal metadata retain their existing contract.
   const actionWindow = ["idle", "battle"].includes(d.kind)
     && !d.in_activation && !d.in_resolution && !(d.chain_links > 0);
+  // The decision the replay stopped at is one a check point listed its target at: the engine's own window record
+  // says so. The check point's kind need not be the decision's: a card's yes/no question reaches the player as
+  // SELECT_EFFECTYN or SELECT_YESNO, whichever the script calls, and a check point of either kind looks at both
+  // (ocg-sim-core, 2026-12-02; until 2026-12-04 this check asked for the same kind and refused such a stop).
   const observedHere = probes.some((p) => probeResult(p) === "present"
-    && (!p.interval || p.interval.completed === true)
-    && p.player === d.player && p.decision_kind === d.kind
     && (p.windows || []).some((w) => Number.isSafeInteger(d.index) && w.decision === d.index && w.contains_target === true));
   if (actionWindow || observedHere) return null;
   return { reason: "required_decision_pending", step: r.setup_consumed ?? branch.actions?.setup?.length,

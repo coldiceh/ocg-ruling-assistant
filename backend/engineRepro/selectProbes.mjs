@@ -102,8 +102,7 @@ export function selectProbeCodes(branches = []) {
   for (const branch of branches) {
     for (const probe of branch?.selectProbes || []) {
       for (const item of probe.candidates || []) codes.add(item.card);
-      const record = selectionRecord(branch?.engine, probe.after);
-      for (const option of cardOptions(record?.decision)) codes.add(option.card);
+      for (const option of offeredCards(branch?.engine, probe.after)) codes.add(option.card);
     }
   }
   return [...codes].filter(Boolean).sort((a, b) => a - b);
@@ -131,7 +130,7 @@ export function evaluateSelectProbes(branch, { facts = new Map(), factsUnavailab
     if (!record) return plain("not_reached");
     if (!CARD_SELECTION_KINDS.includes(record.decision?.kind)) return plain("not_card_selection");
     if (!Array.isArray(record.decision.options)) return plain("no_options");
-    const offered = cardOptions(record.decision);
+    const offered = offeredCards(engine, probe.after);
     const selectable = offered.map((option) => ({ card: option.card, name: cardName(option.card, facts, option.name),
       controller: option.controller, from: option.from, facts: compactFacts(facts.get(option.card)) }));
     const candidates = probe.candidates.map((item) => {
@@ -145,11 +144,38 @@ export function evaluateSelectProbes(branch, { facts = new Map(), factsUnavailab
   });
 }
 
-// The first decision the replay answered with setup step `after` (0-based; a selection made one card per
-// prompt has several records for that step, the first lists every card).
+// The first decision the replay answered with setup step `after` (0-based): the moment the selection was asked.
 function selectionRecord(engine, after) {
   const records = Array.isArray(engine?.decisions) ? engine.decisions : [];
   return records.find((entry) => entry?.by === "setup" && entry.step === after && entry.decision && typeof entry.decision === "object") || null;
+}
+
+// Every card the engine offered for the selection setup step `after` answered. One step can answer several
+// prompts. One card per prompt (select_unselect): the first prompt lists every card and the following ones what
+// is still left of the same list, so only the first is read. Prompts of different kinds one after the other
+// (ocg-sim-core, 2026-12-04: a Synchro Summon asks for the Tuner in one prompt and for the other materials in the
+// next, and one step lists them all): each of them offers cards of its own, and a card offered at any of them
+// could be chosen for this selection. The same physical card listed again is counted once.
+function offeredCards(engine, after) {
+  const records = (Array.isArray(engine?.decisions) ? engine.decisions : []).filter((entry) => entry?.by === "setup"
+    && entry.step === after && CARD_SELECTION_KINDS.includes(entry.decision?.kind) && Array.isArray(entry.decision.options));
+  const seen = new Set();
+  const offered = [];
+  let previousKind = null;
+  for (const entry of records) {
+    const continued = entry.decision.kind === "select_unselect" && previousKind === "select_unselect";
+    previousKind = entry.decision.kind;
+    if (continued) continue;
+    const options = entry.decision.options.filter((option) => option && typeof option === "object" && passcode(option.card) && option.selected !== true);
+    const listed = cardOptions(entry.decision);
+    options.forEach((option, index) => {
+      const key = [passcode(option.card), option.controller, option.from, option.seq, option.overlay_seq].join("|");
+      if (seen.has(key)) return;
+      seen.add(key);
+      offered.push(listed[index]);
+    });
+  }
+  return offered;
 }
 
 // The cards a selection offers: options naming a card that are not already chosen (select_unselect lists

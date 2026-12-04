@@ -792,7 +792,19 @@ function duelEndText({ winner, reason }) {
 
 // One item per reported card (its full state), then life points that changed and the cards that left the
 // field. Every card item says when: the moment the engine stopped (the next choice the plan had no step for).
+// A replay that stopped at a choice in the middle of the processing (a check point had its result there; ocg-sim-core
+// from 2026-12-04 also for a check point that waits for the end of its chain) has no state "after" to report: the
+// cards and life points at that moment are not what the plan asked for. The item says so, and is not a result.
 function endObservationItems(end) {
+  if (end.stop && end.stop.settled === false) {
+    const cards = (Array.isArray(end.focus) ? end.focus : []).map((state) => `「${state.name || "卡"}」`);
+    const asked = [cards.length ? `${listText(cards)}处理后的状态` : null,
+      end.lp?.length || end.missingLp?.length ? "处理后的基本分" : null].filter(Boolean);
+    if (!asked.length) return [];
+    const where = `回放停在${end.stop.time || "处理途中"}引擎等${SIDE[end.stop.player] || "玩家"}作答的地方`;
+    return [{ body: `${where}，之后的处理没有进行，所以没有取${asked.join("和")}`, kind: cards.length ? "state" : "lp",
+      undecided: true, empty: true }];
+  }
   const when = end.stop?.time ? `到${end.stop.time}时，` : "操作做完后，";
   const lp = (end.lp || []).map(({ side, from, to, unchanged }) => (unchanged ? `${SIDE[side]} ${to}（没有变化）` : `${SIDE[side]} ${from}→${to}`));
   const lpItems = lp.length ? [{ body: `${when}基本分 ${lp.join("，")}`, kind: "lp" }] : [];
@@ -834,7 +846,10 @@ function endStateDigest(engine, scenario, names, resultCards = null, lpAsked = f
   const entries = Array.isArray(engine.decisions) ? engine.decisions : [];
   const last = entries.length && entries.at(-1)?.by === "end" ? entries.at(-1).decision : null;
   const stop = last ? { kind: last.kind, player: last.player, phase: last.phase, turnPlayer: last.turn_player,
-    at: last.timing?.at || null, chain: windowChainText(last) || null } : null;
+    at: last.timing?.at || null, chain: windowChainText(last) || null,
+    // an action choice with no chain to resolve: what the plan did is done. Anything else is a choice the replay
+    // stopped at because a check point had its result there, with the processing around it still unfinished.
+    settled: ["idle", "battle"].includes(last.kind) && !last.in_activation && !last.in_resolution && !(last.chain_links > 0) } : null;
   if (stop) stop.time = momentText(stop);
   // life points that differ from the planned board (8000 when the plan wrote none)
   const lp = [0, 1].map((side) => {
@@ -1386,8 +1401,9 @@ function failureDigest(engine, names, setup = []) {
   if (!failure || typeof failure !== "object" || failure.reason === "probe_not_reached") return null;
   if (failure.reason === "required_decision_pending") {
     const d = failure.decision || {};
+    // a yes/no question in the engine's own words (是否使用X的效果代替破坏？); null for the core's offer to activate
     return { reason: failure.reason, at: { player: d.player, kind: d.kind,
-      card: names.get(Number(d.card?.card)) || d.card?.name || null } };
+      card: names.get(Number(d.card?.card)) || d.card?.name || null, prompt: promptText(d) } };
   }
   if (failure.reason === "engine_rejected_response") {
     // The core answered MSG_RETRY to the response of the last executed step (harness RetryError); the
@@ -1513,8 +1529,14 @@ function reachedText(at) {
 function failureText(failure) {
   if (failure?.reason === "required_decision_pending") {
     const at = failure.at;
+    // 2026-12-04: a pending yes/no question read "引擎还在等我方是否发动效果的询问", which named neither the question
+    // nor (for a question that is not an offer to activate) the right kind of thing
+    if (at?.prompt) {
+      return `写好的操作步骤都做完了，但引擎还在问${SIDE[at.player] || "玩家"}「${at.prompt}」，步骤里没有回答这一问，处理停在了半路`;
+    }
     const what = at?.card && ["select_position", "select_place"].includes(at.kind)
-      ? `为「${at.card}」${DECISION_ZH[at.kind]}` : DECISION_ZH[at?.kind] || "做选择";
+      ? `为「${at.card}」${DECISION_ZH[at.kind]}`
+      : at?.kind === "effect_yn" ? `回答是否发动${at.card ? `「${at.card}」的` : ""}效果` : DECISION_ZH[at?.kind] || "做选择";
     return `写好的操作步骤都做完了，但引擎还在等${SIDE[at?.player] || "玩家"}${what}，步骤里没有写这一项，处理停在了半路`;
   }
   if (!failure?.step) return null;
@@ -1936,7 +1958,10 @@ function probeSentence(probe) {
   const which = activation && !probe.cardLevelOnly && probe.effects?.length
     ? `（引擎给出的是这张卡的效果：${probe.effects.slice(0, 3).map((text) => `“${text}”`).join("、")}${probe.effects.length > 3 ? "等" : ""}）` : "";
   const yesNo = probe.decisionKind === "effect_yn" || probe.decisionKind === "yesno";
-  const pending = probe.interval && !probe.interval.completed ? "（询问已出现，但这段连锁尚未处理完）" : "";
+  // Until 2026-12-04 a question that had come while its chain was still unresolved read "（询问已出现，但这段连锁尚未
+  // 处理完）": the engine then called such a replay unfinished. The question is the check point's result (ocg-sim-core
+  // 2026-12-04); when it was asked is in the sentence ("连锁 n 处理中"), and a replay that broke off later says so itself.
+  const pending = "";
   // The check point named no command and what the engine offered for the card was not an activation: the
   // sentence names what was offered (see offeredCommands).
   const others = !probe.cmd && Array.isArray(probe.offered) && probe.offered.length && !probe.offered.includes("activate")

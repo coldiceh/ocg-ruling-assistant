@@ -412,7 +412,8 @@ function decisionContext(d) {
   for (const key of ["in_activation", "in_resolution"]) {
     if (typeof d[key] === "boolean") context[key] = d[key];
   }
-  for (const key of ["chain_links", "count", "min", "max"]) {
+  // desc: the number of a yes/no question (96: 是否使用[卡名]的效果代替破坏？), so that a repaired check point can name it
+  for (const key of ["chain_links", "count", "min", "max", "desc"]) {
     if (Number.isSafeInteger(d[key]) && d[key] >= 0) context[key] = d[key];
   }
   if (d.hint && typeof d.hint === "object") {

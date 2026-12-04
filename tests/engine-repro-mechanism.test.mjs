@@ -327,8 +327,9 @@ test("a repair that does not fit keeps the example cards its plan used before dr
   const plan = preparePlannerContext({ ...base, maxInput: 30000 });
   assert.equal(plan.context.trimmed, false);
   assert.match(plan.input, /## 机制示例卡/u);
-  // a budget the repair input fits only without the unused example cards (the planner instructions grew on 2026-12-02)
-  const repair = preparePlannerContext({ ...base, maxInput: 10000, repair: { previousPlan: { hand: [9003, 9007] }, failures: [] } });
+  // a budget the repair input fits only without the unused example cards (the planner instructions grew on
+  // 2026-12-02 and again on 2026-12-04)
+  const repair = preparePlannerContext({ ...base, maxInput: 10600, repair: { previousPlan: { hand: [9003, 9007] }, failures: [] } });
   assert.deepEqual(repair.context.removed.map((item) => item.kind), ["mechanism_cards_unused"]);
   assert.match(repair.input, /"code":9003/u);
   assert.match(repair.input, /"code":9007/u);

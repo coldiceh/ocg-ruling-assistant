@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { compactFailure, DEFAULT_PLANNER, replayExcerpt, runEngineReproduction } from "../backend/engineRepro/reproduce.mjs";
+import { branchOutcome, reproductionFailure } from "../backend/engineRepro/aggregate.mjs";
 import { estimateTokens } from "../backend/engineRepro/modelCalls.mjs";
 
 const CARD = 14558127;
@@ -108,16 +109,23 @@ test("MSG_RETRY retains the attempted step and its actual decision without raw r
 });
 
 test("an unfinished interval is tied to the precise probe even when the old status says replayed", () => {
+  // "never asked" before the chain has ended decides nothing: the branch goes to the repair round with that probe
   const probe = { index: 0, after: 1, player: 0, decision_kind: "yesno", target: { card: CARD, desc: 123 },
-    result: "present", interval: { end: "chain_end", completed: false }, windows: [] };
-  const result = compactFailure(sq, { id: "bad", actions: { setup }, engine: { status: "replayed", reason_code: null,
-    failure: null, probes: [probe], setup_consumed: 1, rendered_zh: replay } });
+    result: "absent", interval: { end: "chain_end", completed: false }, windows: [] };
+  const b = { id: "bad", actions: { setup }, engine: { status: "replayed", reason_code: null,
+    failure: null, probes: [probe], setup_consumed: 1, rendered_zh: replay } };
+  const result = compactFailure(sq, b);
   assert.equal(result.reason_code, "action_mismatch");
   assert.equal(result.failure.reason, "probe_interval_incomplete");
   assert.deepEqual(result.failure.probes, [0]);
-  assert.equal(result.probes[0].result, "present", "do not rewrite an actual positive observation as an absence");
+  assert.equal(result.probes[0].result, "absent", "the engine's own result is passed on as it is");
   assert.deepEqual(result.probes[0].target, probe.target);
   assert.equal(result.probes[0].interval.completed, false);
+  // 2026-12-04: a question that came is the probe's result with or without the end of its chain, so such a
+  // branch is complete and is not sent to the repair round (until then: probe_interval_incomplete)
+  probe.result = "present";
+  assert.equal(reproductionFailure(b), null);
+  assert.equal(branchOutcome(b).ok, true);
 });
 
 test("legacy replayed-at-required-choice results reach the same repair diagnostic", () => {

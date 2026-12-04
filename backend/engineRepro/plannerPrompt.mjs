@@ -122,7 +122,7 @@ export const PLANNER_INSTRUCTIONS = [
   "- idle（主要阶段行动）：{\"cmd\":\"activate|summon|spsummon|repos|mset|sset|to_bp|to_ep\",\"card\":卡号,\"from\":区域}",
   "- battle（战斗阶段行动）：{\"cmd\":\"activate|attack|to_m2|to_ep\",\"card\":卡号}",
   "- chain（连锁/发动窗口）：{\"card\":卡号,\"from\":区域}（同卡多个效果时加 \"desc\"）",
-  "- effect_yn / yesno：{\"answer\":true或false}",
+  "- effect_yn / yesno：{\"answer\":true或false}（两种写法回答同一类是/否询问，写哪种都行；要指明是哪张卡的询问时加 \"card\":卡号）",
   "- select_card / select_tribute / select_sum：{\"cards\":[{\"card\":卡号,\"from\":区域,\"controller\":0或1}]}",
   "- select_unselect（逐张选）：每一步 {\"cards\":[一张]} 或 {\"finish\":true}",
   "- select_place：{\"place\":{\"player\":0或1,\"zone\":\"mzone|szone\",\"seq\":n}}（必须选一个空位）",
@@ -147,7 +147,8 @@ export const PLANNER_INSTRUCTIONS = [
   "- 攻击：idle to_bp → battle attack → select_card(攻击对象；直接攻击时没有这一步)。",
   "- 特殊召唤到场上（效果处理时）：通常会有 select_place；卡文没有指定表示形式时（例如陷阱卡发动后变成效果怪兽特殊召唤），select_place 之后还有 select_position。",
   "- 两个以上必发效果同时触发时要选处理顺序（chain 窗口里依次选）。",
-  "- 召唤、特殊召唤（融合·同调·超量·仪式·连接召唤、死者苏生、从卡组特召等）之后，卡文没指定表示形式时都要回答 select_position。同调·超量的素材在一个 select_card 步骤里列全。",
+  "- “可以作为代替”的效果（“……被破坏的场合，可以作为代替……”、代替支付基本分、代替取除超量素材或指示物）不发动、不进连锁：处理到那一步时，引擎用是/否询问那张卡的控制者（例如“是否使用[卡名]的效果代替破坏？”），回答“是”才适用。它不出现在连锁窗口里，用 chain 探测看不到。效果处理中“那之后，可以……”这类可选的部分也是这样问的。",
+  "- 召唤、特殊召唤（融合·同调·超量·仪式·连接召唤、死者苏生、从卡组特召等）之后，卡文没指定表示形式时都要回答 select_position。融合·同调·超量·连接的素材、仪式和上级召唤要解放的卡，都在一个 select_card 步骤里列全：引擎分几次询问时（同调先单独问调整、再问其余素材；连接、融合逐张问）程序按你列出的顺序依次作答。",
   "- “可以从以下效果选择1个发动”的魔法·陷阱：先发动这张卡（idle activate 或 chain），再 select_option 选效果，选项编号是那个效果的描述号（effect_descs），不是卡的“发动”描述号。",
   "- 发动盖放的永续陷阱时，引擎还会问“是否现在使用这张卡的效果？”（effect_yn，对那张卡回答 true），然后才是这个效果的代价和对象。",
   "- 攻击对象的数量变化（卷回）时，攻击方先被问是否继续攻击（yesno）；回答 true 再选新的攻击对象，回答 false 就不攻击。",
@@ -155,8 +156,8 @@ export const PLANNER_INSTRUCTIONS = [
   "- 任意发动的诱发效果（“……的场合才能发动”）只有它一个触发、且当时没有连锁时，引擎用 effect_yn 询问是否发动：步骤写 {\"decision\":\"effect_yn\",\"choose\":{\"answer\":true}}，紧接着写它发动时要选的对象。这种询问不要写成没有卡号的 chain 步骤：那样对不上这个询问，询问会被自动放弃（不发动）。",
   "- 发动时宣言卡名的魔法（如抹杀之指名者）：idle activate → select_place(自己 szone 空位) → announce_card → 双方连锁窗口 → 处理时的选择（如 select_card 选卡组里宣言的那张）。",
   "- 战斗时点（at）：战斗步骤和伤害步骤里的窗口依次是 attack_declaration（攻击宣言时：攻击宣言之后、进入伤害步骤之前的窗口，攻击宣言时才能发动的卡就在这里）、damage_step_start（伤害步骤开始时）、before_damage_calc（伤害计算前）、damage_calc（伤害计算时）、after_damage_calc（伤害计算后）、damage_step_end（伤害步骤结束时）。同一张卡在几个时点都能发动时（如欧尼斯特在伤害步骤开始时和伤害计算前都能发动），步骤写 \"at\" 指定时点，其他时点的发动机会自动放弃；不写 at 就在第一个出现它的窗口匹配。探测也可以写 at，只看该时点的窗口。",
-  "probes（探测，题目问“能不能发动/选择”时用）：{\"after\":k,\"player\":0或1,\"decision_kind\":\"idle|battle|chain|effect_yn|yesno\",\"target\":{\"card\":卡号,\"cmd\":\"可选\",\"desc\":可选},\"at\":\"可选：战斗时点\"}。默认观察第 k 步之后到第 k+1 步之前，k=setup长度时到停止。问一个效果（包括诱发效果）能不能发动时，decision_kind 用 chain，它也记录核心的发动询问。问某个是/否询问本身才用 effect_yn / yesno，按 effect_descs 指定 desc，不猜编号。问能不能进入或跳过某个阶段（例如“是否必须进入战斗阶段”）时，idle / battle 探测的 target 写不带卡的阶段指令 {\"cmd\":\"to_bp|to_m2|to_ep\"}（idle 只有 to_bp、to_ep；battle 只有 to_m2、to_ep）。",
-  "要确认本次连锁处理中某询问是否出现，探测加 \"until\":\"chain_end\"（仅 effect_yn/yesno）：after 从相关连锁开始处理前或处理中起，跨后续 setup 选择观察到实际连锁结束；setup 必须包含处理所需选择。连锁已结束且未出现询问是有效结果，没走完则未完成；发动事件不等于是/否询问。题目问“处理结果如何”时用 result_cards，setup 写到题目要求的处理或阶段结束，别预设结果值作为成功条件。",
+  "probes（探测，题目问“能不能发动/选择”时用）：{\"after\":k,\"player\":0或1,\"decision_kind\":\"idle|battle|chain|effect_yn|yesno\",\"target\":{\"card\":卡号,\"cmd\":\"可选\",\"desc\":可选},\"at\":\"可选：战斗时点\"}。默认观察第 k 步之后到第 k+1 步之前，k=setup长度时到停止。问一个效果（包括诱发效果）能不能发动时，decision_kind 用 chain，它也记录核心的发动询问。不发动、而是在处理途中由引擎问玩家“是 / 否”的事（能不能用“作为代替”的效果、要不要适用可选的部分、是否改变效果、是否继续攻击）用 yesno 探测（引擎用两种问法里的哪一种发都看得到；写 effect_yn 还会把“是否发动”的询问也算进来），target 只写 card。这种探测不要写 desc：这类询问大多用引擎的通用问句，卡自己没有对应的编号，effect_descs 里的编号对不上，写了反而看不到；只有 effect_descs 里某一条的文字本身就是那句问话、又需要和同一张卡的另一个询问区分时，才写那一条的编号。问能不能进入或跳过某个阶段（例如“是否必须进入战斗阶段”）时，idle / battle 探测的 target 写不带卡的阶段指令 {\"cmd\":\"to_bp|to_m2|to_ep\"}（idle 只有 to_bp、to_ep；battle 只有 to_m2、to_ep）。",
+  "要确认本次连锁处理中某询问是否出现，探测加 \"until\":\"chain_end\"（仅 effect_yn/yesno）：after 从相关连锁开始处理前或处理中起，跨后续 setup 选择一直观察到实际连锁结束。探测要找的那个询问不用写回答步骤：它一出现，探测就有结果，回放停在那里。它没有出现时，要等连锁处理完才算“未出现”，所以处理途中其他必需的选择（选卡、选区域、表示形式等）仍要写在 setup 里，没走完则未完成；发动事件不等于是/否询问。题目把“用了这个效果”当作前提、问之后会怎样时，才把回答写成步骤（effect_yn，choose 写 card 和 answer，按它在处理中出现的先后写进 setup），并用 result_cards 看处理后的结果：回放停在询问上时，处理还没做完，没有处理后的结果可看。题目问“处理结果如何”时用 result_cards，setup 写到题目要求的处理或阶段结束，别预设结果值作为成功条件。",
 ].join("\n");
 
 export const PROMPT_VERSION = createHash("sha256").update(PLANNER_INSTRUCTIONS).digest("hex").slice(0, 12);
@@ -222,6 +223,6 @@ export function buildRepairInput({ plannerInput, previousPlan, failures, planLev
     "",
     ...tail,
     "以实际 decision、failure.step_spec 和回放为准：漏必需选择就补，多写未出现的选择就删，误序就重排；不要只插入新步骤又保留虚构选择。单个合法对象可能由脚本直接确认，卡文不能证明有选卡窗口。保留正确前段，不改题意或局面迁就步骤；多选项用 from/seq/desc 区分。",
-    "required_decision_pending 是操作写完但处理未完；probe_interval_incomplete 是连锁观察未完。错过发动窗口应调整步骤位置；题目问的动作应探测，不能删除失败探测冒充成功。按 problems 改格式。",
+    "required_decision_pending 是操作写完但处理未完；probe_interval_incomplete 是连锁观察未完。停在一个是/否询问上（decision 里有问句 desc_text 和被问的卡 card）时：这个询问就是题目问的那件事，就让探测对上它（yesno 探测，target 只写 card，去掉对不上的 desc），不必回答；它只是处理途中的选择，就在 setup 末尾补上回答它的步骤。错过发动窗口应调整步骤位置；题目问的动作应探测，不能删除失败探测冒充成功。按 problems 改格式。",
   ].join("\n");
 }
