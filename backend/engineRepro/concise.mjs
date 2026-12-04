@@ -1380,10 +1380,12 @@ export function cardStatePlain(state) {
     if (current !== null) return `${label} ${current}${original !== null && original !== current ? `（原本 ${original}）` : ""}`;
     return original !== null ? `原本${label} ${original}` : null;
   };
-  // "通常怪兽" / "效果·连接怪兽" / "永续魔法" / "反击陷阱"
+  // "通常怪兽" / "效果·连接怪兽" / "永续魔法" / "反击陷阱"; a Spell or Trap with no further kind is a Normal one
+  // ("通常魔法"), as players call it
   const kinds = Array.isArray(v.type) ? v.type : [];
   const base = ["怪兽", "魔法", "陷阱"].find((name) => kinds.includes(name));
-  const kind = kinds.length ? (base ? `${kinds.filter((name) => name !== base).join("·")}${base}` : kinds.join("/")) : null;
+  const further = kinds.filter((name) => name !== base);
+  const kind = kinds.length ? (base ? `${further.length ? further.join("·") : base === "怪兽" ? "" : "通常"}${base}` : kinds.join("/")) : null;
   const effectless = base === "怪兽" && !kinds.includes("效果");
   const size = v.link !== undefined ? `连接 ${v.link}${v.linkMarkers?.length ? `（标记 ${v.linkMarkers.join("、")}）` : ""}`
     : v.rank !== undefined ? `${v.rank} 阶` : v.level !== undefined ? `${v.level} 星` : null;

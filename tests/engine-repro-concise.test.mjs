@@ -1063,6 +1063,11 @@ test("the reader's form of a card state: the same facts as people say them; noth
   assert.equal(cardStatePlain(vanilla(false)), "我方场上的「测试通常怪兽」：里侧守备表示（通常怪兽，炎属性·炎族·1 星），攻 100 / 守 2100");
   assert.match(cardStatePlain(vanilla(true)), /守 2100，效果被无效$/u);
   assert.match(cardStateText(vanilla(false)), /效果没有被无效/u, "the model is still given it");
+  // a Spell with no further kind is called a Normal Spell, in the Graveyard as anywhere
+  const used = state({ card: 7, name: "测试通常魔法", type: 0x2 }, { side: 0, location: "grave",
+    log: [{ type: "move", card: 7, from: { location: "szone" }, to: { location: "grave" }, reason: [] }] });
+  assert.match(cardStateText(used), /：种类 魔法$/u);
+  assert.match(cardStatePlain(used), /^我方的「测试通常魔法」在墓地（[^）]*）：通常魔法$/u);
   const nowhere = { side: 0, name: "测试怪兽A", code: 5, location: null };
   assert.equal(cardStatePlain(nowhere), cardStateText(nowhere));
   // the digest keeps both: `text` for the model and for what a stored answer cites, `show` for the page
