@@ -42,10 +42,27 @@ export function probeResult(probe) {
 // (ocg-sim-core, 2026-12-04: a plan that asks whether a question comes cannot write the answer to it first).
 const intervalOpen = (p) => p?.interval?.end === "chain_end" && p.interval.completed !== true && probeResult(p) !== "present";
 
+// Decisions the step driver marked for the result while it answered the engine one decision at a time
+// (stepLoop.mjs "note"). One it left unanswered on purpose is where the replay was meant to end, like the
+// question of a check point: the engine itself only knows that a required decision is still waiting.
+const notedSet = (branch) => new Set((Array.isArray(branch?.noted) ? branch.noted : []).map((item) => item?.decision)
+  .filter(Number.isSafeInteger));
+export function endsOnNoted(branch) {
+  const failure = branch?.engine?.failure;
+  return failure?.reason === "required_decision_pending" && notedSet(branch).has(failure.decision?.index);
+}
+
 export function reproductionFailure(branch) {
   const r = branch?.engine;
-  if (r?.failure) return r.failure;
-  if (r?.status !== "replayed") return null;
+  const onNoted = endsOnNoted(branch);
+  if (r?.failure && !onNoted) return r.failure;
+  // The step driver, shown what the engine did with this board, said the board itself cannot reach the
+  // question's situation (stepLoop.mjs "rebuild"), and no rewritten board replaced it: its replay is no result.
+  if (branch?.stepRebuild) return { reason: "board_rejected" };
+  // The step driver was still choosing actions when its turns ran out, its reply could not be read or a call
+  // failed: where the replay stands is not where it meant to end.
+  if (branch?.stepAsk && branch.stepStopped) return { reason: "step_unfinished", stopped: branch.stepStopped };
+  if (r?.status !== "replayed" && !onNoted) return null;
   const probes = Array.isArray(r.probes) ? r.probes : [];
   const unfinished = probes.flatMap((p, i) => intervalOpen(p) ? [i] : []);
   if (unfinished.length) return { reason: "probe_interval_incomplete", probes: unfinished };
@@ -62,7 +79,9 @@ export function reproductionFailure(branch) {
   // (ocg-sim-core, 2026-12-02; until 2026-12-04 this check asked for the same kind and refused such a stop).
   const observedHere = probes.some((p) => probeResult(p) === "present"
     && (p.windows || []).some((w) => Number.isSafeInteger(d.index) && w.decision === d.index && w.contains_target === true));
-  if (actionWindow || observedHere) return null;
+  // A window nobody has to answer (the replay was asked to stop at it, ocg-sim-core ask_optional) leaves nothing
+  // unanswered; a decision the step driver marked for the result is where it meant to stop.
+  if (actionWindow || observedHere || d.passable === true || notedSet(branch).has(d.index)) return null;
   return { reason: "required_decision_pending", step: r.setup_consumed ?? branch.actions?.setup?.length,
     step_spec: null, decision: d };
 }
@@ -75,12 +94,17 @@ export function reproductionFailure(branch) {
 export function branchOutcome(branch) {
   const r = branch.engine;
   if (!r) return { ok: false, reason: branch.planReason || "invalid_input", observed: false };
+  // a board the step driver rejected: nothing its replay showed is a result of the question
+  if (branch.stepRebuild) return { ok: false, reason: r.reason_code || "action_mismatch", observed: false };
   const failure = reproductionFailure(branch);
-  if (r.status === "replayed" && !failure) return { ok: true, reason: null, observed: true };
+  if ((r.status === "replayed" || endsOnNoted(branch)) && !failure) return { ok: true, reason: null, observed: true };
   if (r.status === "invalid_input") return { ok: false, reason: "invalid_input", observed: false };
   const observed = ["probe_not_reached", "probe_interval_incomplete", "required_decision_pending"].includes(failure?.reason)
     && ((Array.isArray(r.probes) ? r.probes : []).some((probe) => DEFINITE_PROBE_RESULTS.has(probeResult(probe)))
-      || (Array.isArray(branch.selectProbeResults) ? branch.selectProbeResults : []).some((result) => result?.status === "observed"));
+      || (Array.isArray(branch.selectProbeResults) ? branch.selectProbeResults : []).some((result) => result?.status === "observed")
+      // a decision marked for the result that this replay went through (or stopped at)
+      || [...notedSet(branch)].some((index) => (Array.isArray(r.decisions) ? r.decisions : []).some((entry) => entry?.decision?.index === index)
+        || r.pending?.decision?.index === index));
   return { ok: false, reason: r.reason_code || (failure ? "action_mismatch" : "engine_error"), observed };
 }
 

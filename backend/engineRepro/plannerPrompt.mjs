@@ -162,6 +162,26 @@ export const PLANNER_INSTRUCTIONS = [
 
 export const PROMPT_VERSION = createHash("sha256").update(PLANNER_INSTRUCTIONS).digest("hex").slice(0, 12);
 
+// 2026-12-04: after its plan the engine is answered one decision at a time (stepLoop.mjs), so the plan no longer
+// has to predict every question the engine asks. This section goes after the instructions above only while
+// that answering is switched on (reproduce.mjs stepper): with it off the planner is sent the text above as it was.
+export const PLANNER_STEP_NOTE = [
+  "",
+  "",
+  "## 计划交出去之后：逐个决定作答",
+  "引擎照 setup 走，停在计划没有回答的决定上、或某一步对不上时，你会再被叫到：那时能看到引擎的实际过程、那个决定的全部选项和场上每张卡的卡文，每次回答一个决定；也可以回到前面的决定重选、去掉对不上的步骤、补上要报告的卡，或者说明局面摆错了、带着原因重写一次。所以：",
+  "- 有把握的步骤照常写全：写对了一次就跑完，不用再问。",
+  "- 没把握引擎这里问不问、怎么问、选项怎么排的选择，不要硬猜着写：漏掉的必答选择，引擎会停下来等你回答；猜错的步骤却可能对上别的决定，把流程带偏。",
+  "- 题目需要的发动一定要写成步骤：“可以发动也可以不发动”的机会没有步骤去接就被放弃，回放不会为它停下来。",
+  "- 拿不准引擎的询问形式不是写 unrepresentable 的理由。",
+].join("\n");
+const WITH_STEP_NOTE = `${PLANNER_INSTRUCTIONS}${PLANNER_STEP_NOTE}`;
+const STEP_PROMPT_VERSION = createHash("sha256").update(WITH_STEP_NOTE).digest("hex").slice(0, 12);
+/** The planner's instructions and their version: `steps` says whether single decisions are answered afterwards. */
+export function plannerInstructions(steps) {
+  return steps ? { text: WITH_STEP_NOTE, version: STEP_PROMPT_VERSION } : { text: PLANNER_INSTRUCTIONS, version: PROMPT_VERSION };
+}
+
 // `mechanismCards`: the example cards (MECHANISM_CARD_CODES with engine text), given when the question names no
 // card. `unresolvedNames`: what the question calls a card the main answer's resolution could not place.
 export function buildPlannerInput({ question, cards, relatedCards = [], toolCards = [], mechanismCards = [],
@@ -206,6 +226,7 @@ export function buildRepairInput({ plannerInput, previousPlan, failures, planLev
     : [
       "只修复上面失败的分支。只输出 {\"sub_questions\":[{\"id\":原id,\"branches\":[{\"id\":原id,\"scenario\":{...},\"actions\":{...}}]}]}（单行紧凑 JSON），不要重复其他字段，也不要输出没有失败的分支；分支的 assumption / observe / result_cards / result_lp 确需改变时才写。分支有 select_probes 而改动后它指向的选卡步骤序号变了，就把改好的 select_probes 一起写出（不写则沿用原来的）。需要换卡或加卡时照“卡号”一节写：附了卡文的卡写卡号，其他卡写卡名。",
       "某个子问题确实无法搭出时，该子问题写 {\"id\":原id,\"unrepresentable\":\"给玩家看的一句原因：缺的前置条件、复现器为什么补不上\",\"branches\":[]}。",
+      "这次的改动（换卡、换发动方式）让上一次计划最外层 assumptions 里的某条不再成立时，在输出的最外层加上改好的完整 \"assumptions\" 数组（其余条目照抄）；都还成立就不写。",
     ];
   return [
     plannerInput,
@@ -223,6 +244,9 @@ export function buildRepairInput({ plannerInput, previousPlan, failures, planLev
     "",
     ...tail,
     "以实际 decision、failure.step_spec 和回放为准：漏必需选择就补，多写未出现的选择就删，误序就重排；不要只插入新步骤又保留虚构选择。单个合法对象可能由脚本直接确认，卡文不能证明有选卡窗口。保留正确前段，不改题意或局面迁就步骤；多选项用 from/seq/desc 区分。",
+    ...(failures.some((failure) => typeof failure?.rebuild_reason === "string")
+      ? ["带 rebuild_reason 的分支：引擎照上一次的局面跑过，并且已经对着引擎的实际进展一步步作答过，结论是这块局面本身走不到题目说的情况，rebuild_reason 是当时写下的原因。照它改局面（换卡、补卡、换一种发动方式），不要只改步骤。"]
+      : []),
     "required_decision_pending 是操作写完但处理未完；probe_interval_incomplete 是连锁观察未完。停在一个是/否询问上（decision 里有问句 desc_text 和被问的卡 card）时：这个询问就是题目问的那件事，就让探测对上它（yesno 探测，target 只写 card，去掉对不上的 desc），不必回答；它只是处理途中的选择，就在 setup 末尾补上回答它的步骤。错过发动窗口应调整步骤位置；题目问的动作应探测，不能删除失败探测冒充成功。按 problems 改格式。",
   ].join("\n");
 }

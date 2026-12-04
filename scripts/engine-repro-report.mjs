@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Report for an engine-reproduction batch: node scripts/engine-repro-report.mjs RUN_DIR [QUESTION_SET]
 // Metrics are reported separately and never merged into one "accuracy". Synthetic questions are reported apart.
+// A QUESTION_SET whose questions carry "baseline" (the status each had before) adds a before/after table.
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -71,19 +72,58 @@ for (const r of records) {
   const fmt = (cs) => cs.map((c) => `${((c.paid?.ms ?? c.ms) / 1000).toFixed(1)} s / ${c.output ?? "?"} tok`).join("；") || "—";
   const plan = calls("plan");
   const repair = calls("repair");
+  const step = calls("step");
   const conclusion = calls("conclusion");
-  const totalMs = sum([...plan, ...repair, ...conclusion].map((c) => c.paid?.ms ?? c.ms)) + (r.metrics.engineMs || 0);
+  const totalMs = sum([...plan, ...repair, ...step, ...conclusion].map((c) => c.paid?.ms ?? c.ms)) + (r.metrics.engineMs || 0);
   latency.push({ qid: r.qid, totalMs });
-  md.push(`| ${r.qid} | ${fmt(plan)} | ${fmt(repair)} | ${r.metrics.engineMs} ms | ${fmt(conclusion)} | ${(totalMs / 1000).toFixed(1)} s |`);
+  md.push(`| ${r.qid} | ${fmt(plan)} | ${fmt(repair)} | ${fmt(step)} | ${r.metrics.engineMs} ms | ${fmt(conclusion)} | ${(totalMs / 1000).toFixed(1)} s |`);
 }
 if (latency.length) {
   const sorted = latency.map((x) => x.totalMs).sort((a, b) => a - b);
   const pick = (q) => sorted[Math.min(sorted.length - 1, Math.round(q * (sorted.length - 1)))];
   const table = md.splice(md.length - latency.length, latency.length);
-  md.push("## 复现耗时（计划 + 修复 + 引擎 + 结论句，模型耗时取首次付费调用）", "",
+  md.push("## 复现耗时（计划 + 修复 + 逐个决定作答 + 引擎 + 结论句，模型耗时取首次付费调用）", "",
     `- 中位 ${(pick(0.5) / 1000).toFixed(1)} s，P90 ${(pick(0.9) / 1000).toFixed(1)} s，最大 ${(sorted.at(-1) / 1000).toFixed(1)} s（${latency.find((x) => x.totalMs === sorted.at(-1)).qid}）`, "",
-    "| 题 | 计划（耗时 / 输出 token） | 修复 | 引擎 | 结论句 | 合计 |", "|---|---|---|---|---|---|", ...table, "");
+    "| 题 | 计划（耗时 / 输出 token） | 修复 | 逐个决定作答 | 引擎 | 结论句 | 合计 |", "|---|---|---|---|---|---|---|", ...table, "");
   out.latency = { medianMs: pick(0.5), p90Ms: pick(0.9), maxMs: sorted.at(-1), perQuestion: latency };
+}
+// Answering single decisions (stepLoop.mjs): what the model was asked and what it replied, question by question,
+// so that its choices can be read; and the calls and cost of that stage on their own.
+const stepped = records.filter((r) => !r.error && Array.isArray(r.steps) && r.steps.length);
+if (stepped.length) {
+  const stepCalls = records.flatMap((r) => (r.metrics?.modelCalls || []).filter((c) => c.stage === "step").map((c) => paidOf(c) || c));
+  const branches = (r) => (r.subQuestions || []).flatMap((sq) => (sq.branches || []).map((b) => ({ sq: sq.id, ...b })));
+  const ended = (r) => branches(r).filter((b) => b.stepStopped || b.stepRebuild)
+    .map((b) => `${b.sq}/${b.id} ${b.stepRebuild ? "要求重写局面" : `中止：${b.stepStopped}`}`);
+  md.push("## 逐个决定作答", "",
+    `- 被追问的题 ${stepped.length} / ${records.filter((r) => !r.error).length}，共 ${sum(stepped.map((r) => r.steps.length))} 次回答；`
+      + `这一阶段付费 ${stepCalls.length} 次，输入 ${sum(stepCalls.map((c) => c.usage?.input_tokens ?? c.input))} token，`
+      + `输出 ${sum(stepCalls.map((c) => c.usage?.output_tokens ?? c.output))} token，费用 $${sum(stepCalls.map((c) => c.costUsd)).toFixed(4)}`,
+    `- 没读懂或没被采用的回答 ${sum(stepped.map((r) => r.steps.filter((s) => s.problems?.length || s.error).length))} 次；`
+      + `中止或要求重写的分支 ${sum(stepped.map((r) => ended(r).length))} 个`, "");
+  for (const r of stepped) {
+    md.push(`### ${r.qid}：${r.summary.status}（${r.steps.length} 次回答${ended(r).length ? `；${ended(r).join("；")}` : ""}）`, "",
+      `题面：${String(r.text || "").replace(/\n/g, " ").slice(0, 200)}`, "",
+      ...r.steps.map((s, i) => `${i + 1}. ${s.sub_question}/${s.branch} 第 ${s.decision} 个决定（${s.kind}）→ \`${String(s.text ?? "").replace(/\s+/g, " ").slice(0, 400)}\``
+        + `${s.problems?.length ? `  ✗ ${s.problems.join("；")}` : ""}${s.error ? `  ✗ 调用失败：${s.error}` : ""}`), "");
+  }
+  out.steps = { questions: stepped.length, answers: sum(stepped.map((r) => r.steps.length)), paidCalls: stepCalls.length,
+    costUsd: sum(stepCalls.map((c) => c.costUsd)) };
+}
+// Before and after, when the question set says what each question's status was before.
+const questionSet = process.argv[3] ? JSON.parse(readFileSync(process.argv[3], "utf8")) : null;
+const baseline = new Map((questionSet?.questions || []).filter((q) => typeof q.baseline === "string").map((q) => [q.qid, q.baseline]));
+if (baseline.size) {
+  const RANK = { "已复现": 2, "部分复现": 1 };
+  const rows = records.filter((r) => baseline.has(r.qid)).map((r) => ({ qid: r.qid, before: baseline.get(r.qid),
+    now: r.error ? "运行错误" : r.summary.status }));
+  const move = (x) => Math.sign((RANK[x.now] || 0) - (RANK[x.before] || 0));
+  const count = (n) => rows.filter((x) => move(x) === n).length;
+  md.push("## 与之前的状态对比（题目集里的 baseline）", "",
+    `- 变好 ${count(1)}，不变 ${count(0)}，变差 ${count(-1)}（共 ${rows.length} 题）`,
+    `- 变差的题：${rows.filter((x) => move(x) < 0).map((x) => `${x.qid}（${x.before}→${x.now}）`).join("、") || "（无）"}`, "",
+    "| 题 | 之前 | 现在 |", "|---|---|---|", ...rows.map((x) => `| ${x.qid} | ${x.before} | ${x.now} |`), "");
+  out.baseline = { better: count(1), same: count(0), worse: count(-1), rows };
 }
 const ledger = ledgerRows;
 const paid = ledger.filter((l) => !l.cacheHit && !l.mock);

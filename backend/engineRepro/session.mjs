@@ -16,6 +16,7 @@ import { createHttpEngineClient, warmHttpEngine } from "./engineClient.mjs";
 import { createEngineReproLimits, redisCommand } from "./limits.mjs";
 import { createOfficialModelCall } from "./modelCalls.mjs";
 import { DEFAULT_PLANNER, cardCatalog, identityFromCardResolution, runEngineReproduction } from "./reproduce.mjs";
+import { stepperFromEnv } from "./stepLoop.mjs";
 import { normalizeCardKey } from "../ragCardExtractor.mjs";
 import { STATUS, renderQuestion } from "./aggregate.mjs";
 import { CONCISE_HEADER, engineReproConciseText, engineReproDigest, engineReproShownStatus, officialQaLineApplies } from "./concise.mjs";
@@ -114,7 +115,7 @@ export function plannerFromEnv(env = {}) {
 export function createEngineReproSession({
   env, requestStartedAt = Date.now(), auditIdPromise = Promise.resolve(null),
   fetchImpl = globalThis.fetch, now = Date.now, waitUntil = defaultWaitUntil,
-  engine = null, modelCall = null, limits = null, cidMap = null, planner = null, conclusion = null, saveAudit = null,
+  engine = null, modelCall = null, limits = null, cidMap = null, planner = null, stepper = null, conclusion = null, saveAudit = null,
   command = redisCommand, warmEngine = warmHttpEngine,
 }) {
   const enabled = engineReproEnabled(env);
@@ -148,7 +149,8 @@ export function createEngineReproSession({
     await saveAudit?.(auditId, { engineRepro: { status: record.summary?.status,
       shownStatus: engineReproShownStatus(engineReproDigest(record)), reasonCodes: record.summary?.reasonCodes,
       flags: record.summary?.flags, timings: record.timings, answerDelay: record.answerDelay || null,
-      plannerCalls: (record.planRaw || []).length, rendered: String(record.rendered || "").slice(0, 12000) } });
+      plannerCalls: (record.planRaw || []).length, stepCalls: (record.steps || []).length,
+      rendered: String(record.rendered || "").slice(0, 12000) } });
   };
 
   return {
@@ -174,6 +176,8 @@ export function createEngineReproSession({
             // where a card the plan names itself is looked up: the same card list, by exact official name
             catalog: cardCatalog(cards, normalizeCardKey),
             planner: planner || plannerFromEnv(env),
+            // answering the engine one decision at a time after the plan: on unless ENGINE_REPRO_STEPS=off
+            stepper: stepper || stepperFromEnv(env),
             // the conclusion sentence: on unless ENGINE_REPRO_CONCLUSION=off, same model call and budget bucket
             conclusion: conclusion || conclusionConfigFromEnv(env),
             engine: engine || createHttpEngineClient({ baseUrl: env.ENGINE_REPRO_URL, secret: env.ENGINE_REPRO_SECRET, fetchImpl }),

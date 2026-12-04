@@ -33,6 +33,7 @@
 // not replay / log vocabulary.
 // The engine is named (ygopro, MyCard core) so readers know which program produced the result.
 import { DEFINITE_PROBE_RESULTS, STATUS, branchOutcome, probeResult, reproductionFailure } from "./aggregate.mjs";
+import { selectionHint } from "./stepLoop.mjs";
 import { ATTRIBUTE_BITS, FILLER_CARDS, RACE_BITS } from "./plannerPrompt.mjs";
 
 export const CONCISE_HEADER = "【ygopro 引擎复现（实验性）】";
@@ -60,7 +61,7 @@ const REASONS_SHOWN = 4;
 // card the plan named; "lp": life points that changed; "field": a card of the whole-field listing; "left": a
 // card that left the field; "none": the engine returned nothing to look at. The section lists the first
 // four kinds: what the plan itself pointed at. The rest is material for the conclusion call only.
-const LISTED_KINDS = new Set(["duel", "probe", "select", "chain", "state", "lp"]);
+const LISTED_KINDS = new Set(["duel", "probe", "noted", "select", "chain", "state", "lp"]);
 const FIELD_CARDS_MAX = 12;   // cards listed for a result question without result cards
 const LEFT_CARDS_MAX = 6;
 
@@ -108,6 +109,16 @@ export const REASON_PLAIN = Object.freeze({
   ruleset_version: "这题涉及其他规则版本（TCG、历史卡文或禁限表），引擎只按当前 OCG 规则运行",
   no_card_mentioned: "题目没有点名具体的卡",
   scope: "本题没有通过范围检查",
+});
+
+// How the answering of single decisions ended (stepLoop.mjs) when that is why a branch has no result.
+const STEP_END_PLAIN = Object.freeze({
+  board_rejected: "引擎照这块局面运行后，题目说的情况没有出现；复现器判断是局面摆得不对，重写局面也没有成功",
+  turn_limit: "复现器在引擎里一步步操作，在允许的回答次数内没有走完",
+  time_limit: "复现器在引擎里一步步操作，在限定的时间内没有走完",
+  unreadable_reply: "复现器在引擎里一步步操作，途中模型的一次回答格式不对、没法使用，没有走完",
+  model_error: "复现器在引擎里一步步操作，途中一次模型调用失败，没有走完",
+  engine_error: "复现器在引擎里一步步操作，途中引擎出错，没有走完",
 });
 
 // A run-time failure of the whole reproduction (session.mjs records error.code / error.name).
@@ -571,7 +582,9 @@ function branchDigest(branch, names, namedCodes, label) {
     (Array.isArray(probe?.candidates) ? probe.candidates : []).map((item) => ({ name: names.get(Number(item?.card)) || "卡",
       side: item?.side || null, from: item?.from || null })));
   const resultCards = Array.isArray(branch?.resultCards) ? branch.resultCards : [];
-  const hasChecks = probes.length > 0 || Boolean(branch?.selectProbes?.length);
+  // decisions marked for the result while the engine was answered one decision at a time (stepLoop.mjs)
+  const noted = notedDigest(branch, engine, names);
+  const hasChecks = probes.length > 0 || Boolean(branch?.selectProbes?.length) || noted.length > 0;
   return {
     label,
     assumption: typeof branch?.assumption === "string" && branch.assumption.trim() ? branch.assumption.trim() : null,
@@ -582,9 +595,13 @@ function branchDigest(branch, names, namedCodes, label) {
     probeObserved: outcome.observed === true && !outcome.ok,
     probeNotReached: ["probe_not_reached", "probe_interval_incomplete"].includes(failure?.reason),
     probes,
+    noted,
     selectProbes,
     selectCandidates,
     failure: outcome.ok ? null : failureDigest({ ...engine, failure }, names, branch?.actions?.setup),
+    // the step driver's own end (stepLoop.mjs), when it is why the branch has no result
+    stepNote: outcome.ok ? null : STEP_END_PLAIN[failure?.reason === "board_rejected" ? "board_rejected"
+      : failure?.reason === "step_unfinished" ? failure.stopped : null] || null,
     // Each requested end-state observation is independent of the decision or selection checks.
     end: outcome.ok && (!hasChecks || resultCards.length || branch?.resultLp)
       ? endStateDigest(engine, branch?.scenario, names, resultCards, branch?.resultLp === true,
@@ -718,6 +735,7 @@ function collectObservations(subQuestions) {
       const list = [...(branch.duel ? [{ body: duelEndText(branch.duel), kind: "duel" }] : []),
         ...branch.probes.map((probe) => ({ body: probeSentence(probe), kind: "probe",
         ...(probeDecided(probe) ? {} : { undecided: true }) })),
+        ...(branch.noted || []).map((item) => ({ body: notedSentence(item), kind: "noted" })),
         ...(branch.selectProbes || []).map((probe) => ({ body: selectSentence(probe), kind: "select", empty: probe.status !== "observed" })),
         ...(branch.end ? endObservationItems(branch.end) : []),
         // after the branch's own observations, so that adding them left the numbering of those unchanged
@@ -728,6 +746,47 @@ function collectObservations(subQuestions) {
     });
   });
   return items.map((item, index) => ({ id: `o${index + 1}`, text: item.label ? `${item.label}：${item.body}` : item.body, ...item }));
+}
+
+// A decision marked for the result (stepLoop.mjs "note"), from the engine's record of the final replay: who was
+// asked what and when, what the engine offered there, and what this run answered. null entries (a decision the
+// final replay no longer has, after going back to an earlier one) are left out.
+function notedDigest(branch, engine, names) {
+  const records = Array.isArray(engine?.decisions) ? engine.decisions : [];
+  const waiting = engine?.pending?.decision || engine?.failure?.decision || null;
+  return (Array.isArray(branch?.noted) ? branch.noted : []).flatMap((item) => {
+    const record = records.find((entry) => entry?.decision?.index === item?.decision && entry.choice !== "decline") || null;
+    const d = record?.decision || (waiting?.index === item?.decision ? waiting : null);
+    if (!d) return [];
+    const options = (Array.isArray(d.options) ? d.options : [])
+      .map((option) => ({ id: option.id, label: optionLabel(option, names) })).filter((option) => option.label);
+    const choice = record && record.by !== "end" ? record.choice : null;
+    const chosen = Array.isArray(choice) ? options.filter((option) => choice.includes(option.id)).map((option) => option.label)
+      : choice === "pass" ? ["不发动"] : [];
+    const time = timeLabel(d.phase, d.turn_player, d.player, d.timing?.at);
+    const chain = windowChainText(d);
+    return [{ player: d.player, kind: d.kind, offer: d.kind === "effect_yn" && d.activation_offer === true,
+      card: typeof d.card?.name === "string" ? d.card.name : null, prompt: promptText(d), hint: selectionHint(d),
+      when: time ? `${time}${chain ? `（${chain}）` : ""}` : chain || null,
+      options: options.map((option) => option.label), chosen, answered: choice !== null && choice !== undefined }];
+  });
+}
+
+const NOTED_OPTIONS_SHOWN = 8;
+function notedSentence(item) {
+  const who = SIDE[item.player] || "";
+  const at = item.when ? `在${item.when}` : "";
+  const yesNo = item.kind === "effect_yn" || item.kind === "yesno";
+  let asked;
+  if (item.offer) asked = `${who}${at}可以选择是否发动「${item.card || "卡"}」的效果`;
+  else if (item.prompt) asked = `${who}${at}被询问「${item.prompt}」`;
+  else asked = `${who}${at}要做的是${DECISION_ZH[item.kind] || "一个选择"}${item.hint ? `（引擎的提示：${item.hint}）` : ""}`;
+  // a yes/no question has nothing to list; any other choice is read by what the engine offered there
+  const offered = !yesNo && item.options.length
+    ? `，引擎给出的选项是：${item.options.slice(0, NOTED_OPTIONS_SHOWN).join("、")}${item.options.length > NOTED_OPTIONS_SHOWN ? "等" : ""}` : "";
+  const answer = !item.answered ? "；这次运行停在这里，没有作答"
+    : item.chosen.length ? `；这次运行里选了「${item.chosen.join("、")}」` : "";
+  return `${asked}${offered}${answer}`;
 }
 
 // A check point decided something when the engine said the target was or was not offered and, for a check
@@ -844,7 +903,9 @@ function endStateDigest(engine, scenario, names, resultCards = null, lpAsked = f
   const field = fieldEntries(stateOf, names);
   const context = { names, field, log };
   const entries = Array.isArray(engine.decisions) ? engine.decisions : [];
-  const last = entries.length && entries.at(-1)?.by === "end" ? entries.at(-1).decision : null;
+  // where the replay stopped: its last record, or (a replay that ended at a decision marked for the result while
+  // the engine still wanted an answer, stepLoop.mjs) the decision the engine reports as waiting
+  const last = entries.length && entries.at(-1)?.by === "end" ? entries.at(-1).decision : engine.pending?.decision || null;
   const stop = last ? { kind: last.kind, player: last.player, phase: last.phase, turnPlayer: last.turn_player,
     at: last.timing?.at || null, chain: windowChainText(last) || null,
     // an action choice with no chain to resolve: what the plan did is done. Anything else is a choice the replay
@@ -1309,7 +1370,7 @@ function notReproducedReasons(record, subQuestions, errorCode) {
 function branchFailureText(branch) {
   if (branch.planProblems?.length) return planProblemsText(branch.planProblemsPlain);
   if (branch.engineRefusal) return branch.engineRefusal;
-  return failureText(branch.failure) || REASON_PLAIN[branch.reason] || REASON_PLAIN.engine_error;
+  return failureText(branch.failure) || branch.stepNote || REASON_PLAIN[branch.reason] || REASON_PLAIN.engine_error;
 }
 
 // A plan the checker refused. The checker's words stay in the record and the full replay.

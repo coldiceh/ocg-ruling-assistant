@@ -20,6 +20,10 @@
 // A stored case replays a production record as it was: { id, question, identity (the record's own), planRaw
 // (the record's planner outputs, [{ call: "plan" | "repair", text }]) }; the planner's answers are given back
 // in the same order, so only the program and the engine are today's.
+// Answers to single decisions (backend/engineRepro/stepLoop.mjs): a case may carry `steps`, the replies given
+// in order when the replay stops at a decision and asks ([{ "answer": 0, "note": true }, ...]). When a case has
+// none (left), the reply is { "done": true }: nothing further is answered, so a case written before 2026-12-04
+// ends as it did. --show-steps prints what the model would be shown at each such stop, and the reply given.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
@@ -59,12 +63,20 @@ export function caseIdentity(item, data) {
 const completed = (value) => ({ status: "completed", outputText: typeof value === "string" ? value : JSON.stringify(value),
   usage: {} });
 
-export async function rerunCase(item, { data, engine, clock = () => 0 }) {
+// `onModelCall`: called with the options of every model call the production code makes (what the model would be sent).
+export async function rerunCase(item, { data, engine, clock = () => 0, stepper = undefined, onModelCall = null }) {
   const calls = [];
+  const asked = [];                 // every stop that asked for an answer: what was shown, what was replied
   const record = await runEngineReproduction({
     question: item.question, identity: caseIdentity(item, data), cardsById: data.byId, cidMap: data.cidMap,
-    catalog: data.catalog, engine, clock,
+    catalog: data.catalog, engine, clock, ...(stepper ? { stepper } : {}),
     modelCall: async (options) => {
+      if (onModelCall) onModelCall(options);
+      if (options.stage === "step") {
+        const reply = Array.isArray(item.steps) && asked.length < item.steps.length ? item.steps[asked.length] : { done: true };
+        asked.push({ input: options.input, reply });
+        return completed(reply);
+      }
       calls.push(options.stage);
       if (item.planRaw) {
         const stored = item.planRaw.filter((raw) => raw.call === options.stage)[calls.filter((c) => c === options.stage).length - 1];
@@ -90,6 +102,11 @@ export async function rerunCase(item, { data, engine, clock = () => 0 }) {
     flags: record.summary.flags, plannerCalls: calls, preStatus: record.preStatus || null, planFailure: record.planFailure || null,
     planProblems: record.planFailures?.flatMap((f) => f.problems || []) || [], failures,
     section: engineReproConciseText(digest),
+    // only for a case that brings its own answers, so that the outputs of earlier cases stay as they were
+    ...(Array.isArray(item.steps) ? { steps: (record.steps || []).map((step, i) => ({ ...step, reply: asked[i]?.reply ?? null })) } : {}),
+    ...(asked.length ? { asked: () => asked } : {}),
+    // the record itself, for a script that looks further (a function, so that it is not written to --out)
+    record: () => record,
   };
 }
 
@@ -105,6 +122,7 @@ async function main() {
   const { values: args } = parseArgs({ options: {
     cases: { type: "string" }, "engine-url": { type: "string" }, only: { type: "string" },
     record: { type: "string" }, out: { type: "string" }, verbose: { type: "boolean", default: false },
+    "show-steps": { type: "boolean", default: false },
   } });
   const cases = JSON.parse(readFileSync(resolve(args.cases), "utf8"));
   const only = args.only ? new Set(args.only.split(",").map((s) => s.trim())) : null;
@@ -131,6 +149,11 @@ async function main() {
       if (result.preStatus) console.log(`  ✗ pre: ${result.preStatus.detail || result.preStatus.reason}`);
     }
     if (args.verbose && result.section) console.log(result.section.split("\n").map((l) => `  | ${l}`).join("\n"));
+    if (args["show-steps"] && typeof result.asked === "function") {
+      result.asked().forEach((stop, i) => console.log(`  ── 第 ${i + 1} 次询问 ──\n${stop.input.split("\n").map((l) => `  > ${l}`).join("\n")}`
+        + `\n  < ${JSON.stringify(stop.reply)}`));
+    }
+    delete result.asked;
   }
   if (args.record) writeFileSync(args.record, JSON.stringify(store));
   if (args.out) writeFileSync(args.out, JSON.stringify(results, null, 1));

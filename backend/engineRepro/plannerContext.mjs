@@ -4,7 +4,7 @@ import { estimateTokens } from "./modelCalls.mjs";
 // This is a soft context target, separate from the hard monetary reservation.
 // Never shorten the question, its resolved cards, or a repair's failure details.
 export function preparePlannerContext({ question, cards, relatedCards = [], toolCards = [], mechanismCards = [],
-  unresolvedNames = [], includeOfficialQa = false, maxInput = 16000, repair = null }) {
+  unresolvedNames = [], includeOfficialQa = false, maxInput = 16000, repair = null, instructions = PLANNER_INSTRUCTIONS }) {
   const limit = Number.isSafeInteger(maxInput) && maxInput > 0 ? maxInput : 16000;
   let related = relatedCards, tools = toolCards, examples = mechanismCards;
   const build = () => {
@@ -12,7 +12,7 @@ export function preparePlannerContext({ question, cards, relatedCards = [], tool
       mechanismCards: examples, unresolvedNames, includeOfficialQa });
     return repair ? buildRepairInput({ ...repair, plannerInput }) : plannerInput;
   };
-  const count = (input) => estimateTokens(`${PLANNER_INSTRUCTIONS}\n${input}`);
+  const count = (input) => estimateTokens(`${instructions}\n${input}`);
   let input = build();
   const initialTokensEstimate = count(input);
   const removed = [];

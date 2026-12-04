@@ -1,12 +1,14 @@
-// One engine reproduction for one question: identity -> planner (1 call) -> engine -> at most one
-// repair call -> question-level status -> (optional) conclusion sentence (conclusion.mjs, 1 call).
+// One engine reproduction for one question: identity -> planner (1 call) -> engine -> answers to the decisions
+// the replay stopped at, one small call each (stepLoop.mjs, from 2026-12-04) -> at most one repair call (a full
+// rewrite, for a board that cannot work) -> question-level status -> (optional) conclusion sentence
+// (conclusion.mjs, 1 call).
 // Shared by the production answer path and the batch script.
 // The identity of the cards the question names comes from the main answer's own card resolution. Since
 // 2026-11-30 the planner is also called when the question names no card (it chooses example cards itself)
 // and when a name was not placed (it may name the card it is sure of); a card it refers to by name is looked
 // up by that exact name (cardCatalog / the engine's card database), never guessed here.
 // Only mechanical checks happen here: field shapes, allowed card codes, exact names, budgets.
-import { DEFAULT_DECK, DEFAULT_SEED, FILLER_CARDS, MECHANISM_CARD_CODES, PLANNER_INSTRUCTIONS, PROMPT_VERSION,
+import { DEFAULT_DECK, DEFAULT_SEED, FILLER_CARDS, MECHANISM_CARD_CODES, plannerInstructions,
   REASON_CODES, TOOL_CARD_CODES } from "./plannerPrompt.mjs";
 import { preparePlannerContext } from "./plannerContext.mjs";
 import { STATUS, aggregateQuestion, branchOutcome, renderQuestion, reproductionFailure } from "./aggregate.mjs";
@@ -14,6 +16,7 @@ import { branchHasVisibleResult, engineReproDigest } from "./concise.mjs";
 import { writeConclusion } from "./conclusion.mjs";
 import { estimateTokens } from "./modelCalls.mjs";
 import { checkSelectProbes, evaluateSelectProbes, normalizeSelectProbes, selectProbeCodes } from "./selectProbes.mjs";
+import { DEFAULT_STEPPER, STEP_INSTRUCTIONS, applyStepReply, parseStepReply, pendingOf, stepFeedback, wantsTurn } from "./stepLoop.mjs";
 
 export const DEFAULT_PLANNER = Object.freeze({ model: "gpt-6.1-sol", effort: "low", maxOutput: 1600, maxInput: 16000 });
 // Reason codes of plans written before 2026-11-30 (stored records, the batch script's old plans).
@@ -245,7 +248,9 @@ export const NO_CHECK_POINT = "这个分支没有观察点：actions.probes / se
 export function pointsAtSomething(branch) {
   return (Array.isArray(branch?.actions?.probes) && branch.actions.probes.length > 0)
     || (Array.isArray(branch?.selectProbes) && branch.selectProbes.length > 0)
-    || (Array.isArray(branch?.resultCards) && branch.resultCards.length > 0) || branch?.resultLp === true;
+    || (Array.isArray(branch?.resultCards) && branch.resultCards.length > 0) || branch?.resultLp === true
+    // a decision the step driver marked for the result (stepLoop.mjs)
+    || (Array.isArray(branch?.noted) && branch.noted.length > 0);
 }
 
 // The cards whose state at the end of the replay answers a "what happens" question (plan branch
@@ -558,16 +563,23 @@ function summarizeEngine(r) {
  *                     the same modelCall, so it is charged and timed with the reproduction
  */
 // A card the engine may run without a script: a vanilla (non-pendulum) monster or a token.
+// A branch the step driver asked to have rebuilt without saying why (stepLoop.mjs "rebuild").
+const REBUILD_NO_REASON = "逐步作答时判断：这块局面怎么选都走不到题目说的情况";
+
 function needsNoScript(fact) {
   const types = Array.isArray(fact?.types) ? fact.types : [];
   return types.includes("衍生物") || (types.includes("怪兽") && types.includes("通常") && !types.includes("灵摆"));
 }
 
 export async function runEngineReproduction({ question, identity, cardsById, cidMap, catalog = null, engine, modelCall,
-  planner = DEFAULT_PLANNER, includeOfficialQa = false, clock = () => 0, conclusion = null, record: base = {} }) {
-  const record = { ...base, text: question, promptVersion: PROMPT_VERSION, planner, includeOfficialQa,
+  planner = DEFAULT_PLANNER, stepper = DEFAULT_STEPPER, includeOfficialQa = false, clock = () => 0, conclusion = null,
+  record: base = {} }) {
+  // single decisions are answered after the plan (stepLoop.mjs) unless that is switched off; the planner is told so
+  const stepping = stepper?.enabled !== false && Number(stepper?.maxTurns ?? DEFAULT_STEPPER.maxTurns) > 0;
+  const instructions = plannerInstructions(stepping);
+  const record = { ...base, text: question, promptVersion: instructions.version, planner, includeOfficialQa,
     plannerCalled: false, identity, plannerContext: [], modelUsage: [],
-    timings: { startedAtMs: clock(), plannerMs: 0, repairMs: 0, engineMs: 0, conclusionMs: 0 } };
+    timings: { startedAtMs: clock(), plannerMs: 0, repairMs: 0, stepMs: 0, engineMs: 0, conclusionMs: 0 } };
   // The conclusion sentence (conclusion.mjs) only for a question with engine observations; it never fails
   // the reproduction. Its time and cost are the engine section's own (timings.conclusionMs, modelUsage).
   const addConclusion = async () => {
@@ -638,7 +650,7 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
     }
   };
   // the planner's calls are retried once after a transient provider error (modelCalls.mjs retryTransient)
-  const modelOpts = (stage, input) => ({ stage, model: planner.model, instructions: PLANNER_INSTRUCTIONS, input,
+  const modelOpts = (stage, input) => ({ stage, model: planner.model, instructions: instructions.text, input,
     reasoningEffort: planner.effort, maxOutputTokens: planner.maxOutput, maxInputTokens: planner.maxInput, retryTransient: true });
 
   // A question that names no card (a rule, a mechanism, a whole class of cards) goes to the planner all the
@@ -713,7 +725,7 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
   const allowed = [...codes, ...FILLER_CARDS.map((c) => c.code), ...TOOL_CARD_CODES, ...mechanismCards.map((c) => c.code),
     ...relatedCards.flatMap((e) => e.cards.map((c) => c.code))];
   const contextOptions = { question, cards, relatedCards, toolCards, mechanismCards, unresolvedNames, includeOfficialQa,
-    maxInput: planner.maxInput };
+    maxInput: planner.maxInput, instructions: instructions.text };
   // The cards plans referred to by name and the card library found (first plan and repair): allowed from then
   // on, named in the record, and given to the repair round with their engine text.
   const namedCards = new Map();          // card number -> { written, code, name, ..., text }
@@ -796,6 +808,101 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
   const unparsed = (call, response) => ({ call,
     kind: response?.incomplete?.reason === "max_output_tokens" ? "truncated" : "not_json" });
 
+  // Answers to the decisions a replay stopped at (stepLoop.mjs): for every branch whose engine result leaves a
+  // decision to answer, the model is shown that decision and answers it; the replay runs again with the answer.
+  // One budget of answers for the whole question. Whether a branch gets one is a mechanical test on the engine's
+  // result (wantsTurn); an engine without the step interface (no result.pending) never does.
+  let stepsLeft = stepper?.enabled === false ? 0 : Math.max(0, Number(stepper?.maxTurns ?? DEFAULT_STEPPER.maxTurns) || 0);
+  const stepMaxMs = Number(stepper?.maxMs ?? DEFAULT_STEPPER.maxMs) || DEFAULT_STEPPER.maxMs;
+  // The cards of a branch's duel with their texts. A card the plan took from a list by its name alone can be
+  // what decides which choices the engine offers (a monster that keeps Spell Cards from targeting, a missing
+  // activation condition), so the texts the planner was not given are read from the engine's card library:
+  // one request per branch, kept for the question. Normal Monsters and tokens are named without text.
+  const boardTexts = new Map();
+  const cardTextsOf = async (b) => {
+    const known = new Map(cards.map((c) => [c.code, { code: c.code, name: c.engineName,
+      text: [c.effectText, c.pendulumEffectText ? `灵摆效果：${c.pendulumEffectText}` : ""].filter(Boolean).join(" ") }]));
+    for (const card of namedCards.values()) if (!known.has(card.code)) known.set(card.code, { code: card.code, name: card.name, text: card.text || "" });
+    const codes = [...new Set([...collectCodes(b.scenario, b.actions), ...(b.resultCards || []).map((c) => c.card)])];
+    const missing = codes.filter((code) => !known.has(code) && !boardTexts.has(code));
+    if (missing.length) {
+      try {
+        const response = await timedEngine("cards", { codes: missing, with_text: true });
+        for (const fact of Array.isArray(response?.cards) ? response.cards : []) {
+          if (!Number.isSafeInteger(fact?.code) || fact.exists !== true || typeof fact.name !== "string") continue;
+          boardTexts.set(fact.code, { code: fact.code, name: fact.name,
+            text: needsNoScript(fact) || typeof fact.text !== "string" ? "" : fact.text.replace(/\s*\r?\n\s*/g, " ").trim() });
+        }
+      } catch {
+        // without the library the cards are still named (offeredNames)
+      }
+      for (const code of missing) if (!boardTexts.has(code)) boardTexts.set(code, null);
+    }
+    return codes.map((code) => known.get(code) || boardTexts.get(code)
+      || (offeredNames.has(code) ? { code, name: offeredNames.get(code), text: "" } : null)).filter(Boolean);
+  };
+  const stepBranch = async (sq, b) => {
+    let problems = [];
+    while (stepsLeft > 0 && wantsTurn(b, pointsAtSomething)) {
+      // the answer and the section wait for this: the calls of one question share a time allowance
+      if (record.timings.stepMs >= stepMaxMs) { b.stepStopped = "time_limit"; return; }
+      stepsLeft -= 1;
+      const pending = pendingOf(b.engine);
+      const cardTexts = await cardTextsOf(b);
+      const names = new Map([...offeredNames, ...cardTexts.map((c) => [c.code, c.name])]);
+      const input = stepFeedback({ question, branch: b, cardTexts, names, turnsLeft: stepsLeft + 1, problems });
+      const entry = { sub_question: sq.id, branch: b.id, decision: pending.decision.index, kind: pending.decision.kind };
+      (record.steps ||= []).push(entry);
+      const t0 = clock();
+      let response;
+      try {
+        response = await modelCall({ stage: "step", model: planner.model, instructions: STEP_INSTRUCTIONS, input,
+          reasoningEffort: planner.effort, maxOutputTokens: Number(stepper?.maxOutput ?? DEFAULT_STEPPER.maxOutput),
+          maxInputTokens: planner.maxInput, retryTransient: true,
+          timeoutMs: Number(stepper?.callTimeoutMs ?? DEFAULT_STEPPER.callTimeoutMs) });
+      } catch (error) {
+        // budget, rate limit or provider trouble: the replay that already ran stays as it is
+        entry.error = String(error?.code || error?.name || "step_failed").slice(0, 100);
+        b.stepStopped = "model_error";
+        return;
+      } finally {
+        record.timings.stepMs += clock() - t0;
+      }
+      record.modelUsage.push({ stage: "step", inputTokensEstimate: estimateTokens(`${STEP_INSTRUCTIONS}\n${input}`),
+        inputTokens: response.usage?.input_tokens ?? null, outputTokens: response.usage?.output_tokens ?? null,
+        costUsd: Number.isFinite(response.costUsd) ? response.costUsd : null });
+      entry.text = String(response.outputText ?? "").slice(0, 2000);
+      const parsed = parseStepReply(response.outputText);
+      if (!parsed.reply) { entry.problems = parsed.problems; b.stepStopped = "unreadable_reply"; return; }
+      const applied = applyStepReply(b, parsed.reply, { knownCodes: new Set(collectCodes(b.scenario, b.actions)),
+        maxWatch: MAX_RESULT_CARDS });
+      if (applied.problems.length) entry.problems = applied.problems;
+      problems = applied.problems;
+      if (applied.rebuild) { b.stepRebuild = true; return; }
+      if (applied.done && !applied.replay) { b.stepDone = true; return; }
+      if (!applied.replay) continue;                       // an answer that could not be used: say why, ask again
+      b.stepped = (b.stepped || 0) + 1;
+      try {
+        b.engine = (await timedEngine("reproduce", { scenario: b.scenario, actions: b.actions })).result;
+      } catch (error) {
+        b.engine = { status: "not_reproduced", reason_code: "engine_error" };
+        b.stepStopped = "engine_error";
+        return;
+      }
+      await readSelections([b]);
+      if (applied.done) { b.stepDone = true; return; }
+    }
+    if (stepsLeft <= 0 && wantsTurn(b, pointsAtSomething)) b.stepStopped = "turn_limit";
+  };
+  const stepBranches = async () => {
+    if (stepsLeft <= 0) return;
+    const jobs = (record.subQuestions || []).flatMap((sq) => (sq.branches || [])
+      .filter((b) => b.engine && !b.planProblems && wantsTurn(b, pointsAtSomething)).map((b) => stepBranch(sq, b)));
+    if (!jobs.length) return;
+    record.stepCalled = true;
+    await Promise.all(jobs);
+  };
+
   // call 1: plan
   record.plannerCalled = true;
   const r1 = await timedModel(modelOpts("plan", planned.input));
@@ -810,7 +917,10 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
     const firstCheck = await adoptPlan(plan);
     planLevelProblems = firstCheck.problems;
     if (planLevelProblems.length) record.planFailures.push({ call: "plan", kind: "check", problems: planLevelProblems, plain: firstCheck.plain });
-    if (!planLevelProblems.length && plan.applicability === "applicable") await runBranches();
+    if (!planLevelProblems.length && plan.applicability === "applicable") {
+      await runBranches();
+      await stepBranches();
+    }
   }
   if (plan?.applicability === "not_applicable" && !planLevelProblems.length) {
     await verifyArchetype(plan);
@@ -821,7 +931,8 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
   const failures = [];
   if (planLevelProblems.length) failures.push({ plan_level: true, problems: planLevelProblems });
   else for (const sq of record.subQuestions) for (const b of sq.branches) {
-    if (!branchOutcome(b).ok) failures.push(compactFailure(sq, b));
+    if (b.stepRebuild) failures.push({ ...compactFailure(sq, b), rebuild_reason: b.stepWhy || REBUILD_NO_REASON });
+    else if (!branchOutcome(b).ok) failures.push(compactFailure(sq, b));
     // ran to the end, but the plan named nothing to look at
     else if (!pointsAtSomething(b)) failures.push({ sub_question: sq.id, branch: b.id, reason_code: "no_check_point", problems: [NO_CHECK_POINT] });
   }
@@ -834,6 +945,8 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
     if (!(record.subQuestions || []).some((sq) => sq.branches.some((b) => branchOutcome(b).observed))) throw error;
     record.repairError = String(error?.code || error?.name || "repair_failed").slice(0, 100);
   }
+  // a rewritten plan may stop at a question of its own
+  if (!record.repairError) await stepBranches();
   return finish();
 
   async function repair() {
@@ -907,11 +1020,18 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
     }
     if (fix.extra_cards) record.plan.extra_cards = [...(record.plan.extra_cards || []), ...fix.extra_cards];
     await runBranches([...replacements.values()].map(({ candidate }) => candidate), true);
+    let adopted = 0;
     for (const [original, { sq, candidate }] of replacements) {
       const first = branchOutcome(original);
       const next = branchOutcome(candidate);
       if ((first.ok && (!next.ok || !branchHasVisibleResult(candidate))) || (first.observed && !next.observed)) continue;
       sq.branches[sq.branches.indexOf(original)] = candidate;
+      adopted += 1;
+    }
+    // A rewritten board can make some of the first plan's assumptions untrue (another card, another way to
+    // activate); the repair then restates the whole list (2026-12-04: the section named the replaced card).
+    if (adopted && Array.isArray(fix.assumptions) && fix.assumptions.every((a) => typeof a === "string")) {
+      record.plan.assumptions = fix.assumptions.map((a) => a.trim()).filter(Boolean);
     }
   }
 }
