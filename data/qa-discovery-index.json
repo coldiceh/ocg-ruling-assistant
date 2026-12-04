@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T21:16:06.333Z",
-  "sourceRevision": "33456",
+  "generatedAt": "2026-12-04T10:50:52.118Z",
+  "sourceRevision": "33471",
   "complete": true,
-  "cardCount": 14444,
-  "linkedCardCount": 8697,
-  "qaCount": 11427,
-  "relationCount": 36492,
+  "cardCount": 14452,
+  "linkedCardCount": 8699,
+  "qaCount": 11428,
+  "relationCount": 36497,
   "records": [
     {
       "cardId": "4007",
@@ -73350,6 +73350,7 @@
         "19352",
         "22426",
         "23114",
+        "24071",
         "24336"
       ]
     },
@@ -101317,6 +101318,7 @@
         "13693",
         "20056",
         "20948",
+        "24071",
         "24334",
         "24336",
         "24343",
@@ -102971,6 +102973,43 @@
     },
     {
       "cardId": "24071",
+      "qaIds": []
+    },
+    {
+      "cardId": "24072",
+      "qaIds": []
+    },
+    {
+      "cardId": "24073",
+      "qaIds": [
+        "13612",
+        "24440"
+      ]
+    },
+    {
+      "cardId": "24074",
+      "qaIds": []
+    },
+    {
+      "cardId": "24075",
+      "qaIds": [
+        "21722"
+      ]
+    },
+    {
+      "cardId": "24076",
+      "qaIds": []
+    },
+    {
+      "cardId": "24077",
+      "qaIds": []
+    },
+    {
+      "cardId": "24078",
+      "qaIds": []
+    },
+    {
+      "cardId": "24079",
       "qaIds": []
     }
   ]

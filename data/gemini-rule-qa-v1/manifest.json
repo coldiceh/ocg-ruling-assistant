@@ -1,15 +1,15 @@
 {
   "schemaVersion": 3,
   "kind": "gemini-rule-qa-assets",
-  "dataRevision": "7f239d962675f463df9320751b93a7c99db45d37a48f331dd88c95da72ea96a9",
-  "qaRevision": "c84b5e29555b72d3bc7c9e9e7220c6854d3f36f14bec30af7d956cfb2aaf3577",
-  "ruleRevision": "c52f978acc1ea706aad286044aeec984eb40105eb53440d62bba4cc93f76c933",
-  "qaContentRevision": "c84b5e29555b72d3bc7c9e9e7220c6854d3f36f14bec30af7d956cfb2aaf3577",
-  "ruleContentRevision": "c52f978acc1ea706aad286044aeec984eb40105eb53440d62bba4cc93f76c933",
-  "structureMappingRevision": "ac3fa647575192508d4da891b2c2038e562a33c1309ed76275f3429db31d0a17",
-  "navigationRevision": "db8bc47a638b24ac720fb962bb11c22ac294f8143c55db78013634a576be43b3",
-  "qaDenseRevision": "1d0ebeaaf5efeabcf42922bfd7bcaa7114f4c093c05d8ce0fb49b8c1939af5ed",
-  "ruleDenseRevision": "e94c57b5e2912bcde5230f1f0812c418f668f8058cd04bab659dc4b16eaec33c",
+  "dataRevision": "cc6821483efe45dec36dad9336c18d3718c2b25fa517e708adf7e1550c023a82",
+  "qaRevision": "e6aaefc7edfc342cb36f4b977ab24132a76d41aca4b8c97d1e43d8fe37593ccf",
+  "ruleRevision": "b98c20d644d1edb7dff1bacca24bd611e0252de6d6584cec03c651f510581e26",
+  "qaContentRevision": "e6aaefc7edfc342cb36f4b977ab24132a76d41aca4b8c97d1e43d8fe37593ccf",
+  "ruleContentRevision": "b98c20d644d1edb7dff1bacca24bd611e0252de6d6584cec03c651f510581e26",
+  "structureMappingRevision": "6e78319499e60025281ecdd3d2834f0989de834e1bb55ba8fcf521964621a69d",
+  "navigationRevision": "ac23961286bdbc9389cc3318a2d24dccd2a326dd3dab2f85436bf2a187efa22a",
+  "qaDenseRevision": "7a56c08a7853df388039309c015448601d267bc1e247c3bf7903471c6c790b2b",
+  "ruleDenseRevision": "12d845f23da090a70026f91b1002b67f62c8ac4e14c9c43d266f9443a0201bc3",
   "contracts": {
     "sourceAdapter": "source-structure-v1",
     "canonicalBody": "canonical-body-v1",
@@ -17,39 +17,39 @@
     "lexicalIndex": "context-navigation-v1"
   },
   "revisions": {
-    "qaContent": "c84b5e29555b72d3bc7c9e9e7220c6854d3f36f14bec30af7d956cfb2aaf3577",
-    "ruleContent": "c52f978acc1ea706aad286044aeec984eb40105eb53440d62bba4cc93f76c933",
-    "structureMapping": "ac3fa647575192508d4da891b2c2038e562a33c1309ed76275f3429db31d0a17",
-    "navigation": "db8bc47a638b24ac720fb962bb11c22ac294f8143c55db78013634a576be43b3",
-    "qaDense": "1d0ebeaaf5efeabcf42922bfd7bcaa7114f4c093c05d8ce0fb49b8c1939af5ed",
-    "ruleDense": "e94c57b5e2912bcde5230f1f0812c418f668f8058cd04bab659dc4b16eaec33c"
+    "qaContent": "e6aaefc7edfc342cb36f4b977ab24132a76d41aca4b8c97d1e43d8fe37593ccf",
+    "ruleContent": "b98c20d644d1edb7dff1bacca24bd611e0252de6d6584cec03c651f510581e26",
+    "structureMapping": "6e78319499e60025281ecdd3d2834f0989de834e1bb55ba8fcf521964621a69d",
+    "navigation": "ac23961286bdbc9389cc3318a2d24dccd2a326dd3dab2f85436bf2a187efa22a",
+    "qaDense": "7a56c08a7853df388039309c015448601d267bc1e247c3bf7903471c6c790b2b",
+    "ruleDense": "12d845f23da090a70026f91b1002b67f62c8ac4e14c9c43d266f9443a0201bc3"
   },
   "sources": {
     "rulings": {
       "file": "rulings.json",
-      "bytes": 48072655,
-      "sha256": "81ce4ad78be67b63bec370e5fe85ebe0dbc38a4bca3ac501065f4e147bae4983"
+      "bytes": 48083589,
+      "sha256": "3ea91d60f0adf4646584d3f1603a62148ad14cda97b5620dc4c2049eb48e3ad8"
     },
     "qaIndex": {
       "file": "qa-index.json",
-      "bytes": 74422615,
-      "sha256": "353aa3fbed80f341f413ce7b641f26c814ba75a76ebae681a9af14737b58d5d2"
+      "bytes": 74434180,
+      "sha256": "ec12f92f8d2f9cee7923073557723424ef65f7ee5e68fb5c35339c422e3dcf63"
     },
     "rules": {
       "file": "ocg-rule-corpus.json",
-      "bytes": 9876385,
-      "sha256": "051cd8ee9147efd868b4738dea39d46c512da0161847943c373528bca3d41c32"
+      "bytes": 9899866,
+      "sha256": "f0c6ab17e411e66a78070a2d589fb2382c2507d561bc9d9510f338432ef5142a"
     },
     "ragDataRevision": {
       "file": "rag-data-revision-manifest.json",
       "bytes": 1479,
-      "sha256": "f0d1bdbea54abc9202acffe4af77c0f2ee12ff1b10cc31be79b7aa6bdcc10f26",
-      "revision": "7f239d962675f463df9320751b93a7c99db45d37a48f331dd88c95da72ea96a9"
+      "sha256": "a01e5603339a79c799a2799c48317fcb8079518f2bdd545b381e35ede74d7cf8",
+      "revision": "cc6821483efe45dec36dad9336c18d3718c2b25fa517e708adf7e1550c023a82"
     },
     "cards": {
       "file": "cards.json",
-      "bytes": 33484578,
-      "sha256": "043527d7b935f89a98db6ab5c10bfeff401f6609e658949b171943b1e1f2bfc9"
+      "bytes": 33499136,
+      "sha256": "937a5c08d3b53f337d2b4c05d34009aa78df40a643026dd5016f453faab156e0"
     }
   },
   "ruleSourcePublication": {
@@ -232,80 +232,80 @@
     "absentSourceIds": []
   },
   "counts": {
-    "qaRecords": 37642,
+    "qaRecords": 37652,
     "ruleRecords": 28,
     "sourceAtoms": 1238,
-    "readingUnits": 418,
-    "navigationInputs": 38068,
-    "ruleDenseInputs": 7620,
-    "qaDenseInputs": 11688,
-    "navigationRecords": 38068
+    "readingUnits": 419,
+    "navigationInputs": 38080,
+    "ruleDenseInputs": 7624,
+    "qaDenseInputs": 11689,
+    "navigationRecords": 38080
   },
   "assets": {
     "qaRecords": {
       "file": "qa-records.json.gz",
       "encoding": "gzip",
-      "bytes": 6531817,
-      "sha256": "26eedc59f0aef853e9779578d31feb735935d0001e999e22826d6a559489ce97",
-      "canonicalBytes": 65716593,
-      "canonicalSha256": "42b20854d281b03c52d3655505df432893eee44550fa7db759dab7a873b6c43b"
+      "bytes": 6532424,
+      "sha256": "b01b4631f2b857009c0b2ffbfc37c1b383bb621d393a8838d31168d3306bf319",
+      "canonicalBytes": 65693046,
+      "canonicalSha256": "9a1862cb364001599455f9f55adf61f846ebdbaae80c0a48ca6b229f6c25fcff"
     },
     "ruleRecords": {
       "file": "rule-records.json.gz",
       "encoding": "gzip",
-      "bytes": 635411,
-      "sha256": "8ff9dd3e1bdb0a460f4a1d8a29af3aa28864e5fe233a5527b5bcb70d4ee88799",
-      "canonicalBytes": 7497255,
-      "canonicalSha256": "7955546d08a1da304fb62e4e9fc21ce068e0bad25f705da6f413a5bd1bbb78c7"
+      "bytes": 637178,
+      "sha256": "e3589663b0a9332f4714b6562ef63475306ede8a9e32f92c1c677b569e19f2a5",
+      "canonicalBytes": 7517280,
+      "canonicalSha256": "ec24e53f9e1d51e0af91cfbb3826d586d9671fa53d7f62bc1587a60d605a49f6"
     },
     "qaLexicalIndex": {
       "file": "qa-lexical-index.bm25.gz",
       "encoding": "gzip",
-      "bytes": 51845307,
-      "sha256": "5a55b272a0c42404e522b558b340f5aeefb27529a501dae7b537cca42a5a6b3a",
-      "canonicalBytes": 212086992,
-      "canonicalSha256": "a875680be1865208ff7c34a20db167b1b33c8a7f0d23dc9a6f98246840e667ca"
+      "bytes": 51945508,
+      "sha256": "4ae4a45bfac1225fc1c137f0bee9d2e437c90512d9ba1dc6c4a5483bcfbb2733",
+      "canonicalBytes": 212173200,
+      "canonicalSha256": "668b2032534deb6e4cc7409b1c441e108aa8a87afb5331b62fadc9d3203372ff"
     },
     "structureMapping": {
       "file": "structure-mapping.release.json.gz",
       "encoding": "gzip",
-      "bytes": 8120624,
-      "sha256": "b532ba3d7ee088478277d7d2b48a3a278e3a3ae056b9c426bda6199c0d5c094f",
-      "canonicalBytes": 50469122,
-      "canonicalSha256": "1a32b24df4341678fc2be706f0573c0a6b0bc5dfe188bc3e51bb2038532d4b49"
+      "bytes": 8127691,
+      "sha256": "b7c7314b6b5ab49223347213486d9c4655927e6d9d4fbdf14f29621d3091e684",
+      "canonicalBytes": 50525558,
+      "canonicalSha256": "e038c8f3fbb0cd4b9ac621cff35f28ff9b15d3b3c3241111d5627db88cf66c37"
     },
     "navigationInputs": {
       "file": "navigation-inputs.json.gz",
       "encoding": "gzip",
-      "bytes": 16483082,
-      "sha256": "1f7e5e4202fd0a34fc178d48c102e65ff0e8c9634e7eaeff1b9a98b959be9ae1",
-      "canonicalBytes": 113239797,
-      "canonicalSha256": "20cb132c5520e3b5e705cb9b062f06f9a9509e08e8012c84830bf8c7a6f724a0"
+      "bytes": 16489632,
+      "sha256": "40937cea1acdfd4067414e7af37855baa35225edade3cba108f3ede9e7259b2f",
+      "canonicalBytes": 113243804,
+      "canonicalSha256": "bdfb9f1edbd0b5b7868e8727750fe3f4ae573f56083b9c5f57bd94307cb95d0a"
     },
     "denseInputs": {
       "file": "dense-inputs.json.gz",
       "encoding": "gzip",
-      "bytes": 6101805,
-      "sha256": "33ebe84aab3966568891c3172d5984e11e2e39639f80576377f3467c96acefcd",
-      "canonicalBytes": 55486166,
-      "canonicalSha256": "501ae1089c4a6ee37a16c70b164daf725d251864052f5f54b725b7852ca443a5"
+      "bytes": 6103476,
+      "sha256": "a246da4eadc3ab453b4165794bd88b502ffef4117e60a71244ea9f470d06ff00",
+      "canonicalBytes": 55467000,
+      "canonicalSha256": "d7a930d3008045d4decca57445aa7fa8163263cc1e00fbc2a6a53ecc01eea42e"
     },
     "navigationRecords": {
       "file": "navigation-records.json.gz",
       "encoding": "gzip",
-      "bytes": 4337981,
-      "sha256": "acbf7c1c0cb2bcda03151396a9002adeed6482062594c2a7fa0f46c4c95f1dcc",
-      "canonicalBytes": 21662828,
-      "canonicalSha256": "d8809e8f5889e2a4c0d1792080a214a8d3687b29ed3316bca24889e1ad34a465"
+      "bytes": 4339281,
+      "sha256": "01efd3218d5cbad7fd5b1876a27dccd23a45e2d830903570450acbd053b165ec",
+      "canonicalBytes": 21673329,
+      "canonicalSha256": "9dc477a2610d4dddcd78f4b6db6458833f2d4f12e4fa6db9525e3375486e16fb"
     },
     "navigationLexicalIndex": {
       "file": "navigation-lexical-index.bm25.gz",
       "encoding": "gzip",
-      "bytes": 4266059,
-      "sha256": "a9d2f3d5a2274bb2eb1a720f3110892d81ed59d05a93500136c57fdac90706f0",
-      "canonicalBytes": 19601584,
-      "canonicalSha256": "c8c935ae449bb3f1b8208f446bb10bb43695820aac9ccde877ac69291f5607f4"
+      "bytes": 4267554,
+      "sha256": "85e3f9949f4a13792daa7b40a3bf84b3e467bc16507e3b056537100a55d64bd5",
+      "canonicalBytes": 19606912,
+      "canonicalSha256": "c8e45f47414522595fdf6aa79bb4a57a7b62792cc3b075e2f14c52b3372c70dc"
     }
   },
-  "bundleRevision": "71a367edd98860b63d99869aabd7ea94dd1ca7706412b4d3e21ef5288987b78f"
+  "bundleRevision": "4d351a92d9600a409d051082e86ff01733f99727e5b10b90ed0a129549da7e42"
 }

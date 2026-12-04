@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T21:16:06.333Z",
+  "generatedAt": "2026-12-04T10:50:52.118Z",
   "records": [
     {
       "alias": "“K9刑侦案件”",
@@ -422278,11 +422278,123 @@
       "language": "zh"
     },
     {
+      "alias": "召喚獣マギストス・ヘルヴィム",
+      "normalizedAlias": "召喚獣マギストス・ヘルヴィム",
+      "cardId": "24076",
+      "cardName": "召喚獣マギストス・ヘルヴィム",
+      "language": "ja"
+    },
+    {
+      "alias": "召唤兽 大贤者智天使",
+      "normalizedAlias": "召唤兽 大贤者智天使",
+      "cardId": "24076",
+      "cardName": "召喚獣マギストス・ヘルヴィム",
+      "language": "zh"
+    },
+    {
+      "alias": "灯火の見習い魔導士",
+      "normalizedAlias": "灯火の見習い魔導士",
+      "cardId": "24072",
+      "cardName": "灯火の見習い魔導士",
+      "language": "ja"
+    },
+    {
+      "alias": "灯火之见习魔导士",
+      "normalizedAlias": "灯火之见习魔导士",
+      "cardId": "24072",
+      "cardName": "灯火の見習い魔導士",
+      "language": "zh"
+    },
+    {
+      "alias": "絶火の祆威",
+      "normalizedAlias": "絶火の祆威",
+      "cardId": "24079",
+      "cardName": "絶火の祆威",
+      "language": "ja"
+    },
+    {
+      "alias": "绝火的祆威",
+      "normalizedAlias": "绝火的祆威",
+      "cardId": "24079",
+      "cardName": "絶火の祆威",
+      "language": "zh"
+    },
+    {
+      "alias": "賢者の書簡",
+      "normalizedAlias": "賢者の書簡",
+      "cardId": "24073",
+      "cardName": "賢者の書簡",
+      "language": "ja"
+    },
+    {
+      "alias": "贤者的书简",
+      "normalizedAlias": "贤者的书简",
+      "cardId": "24073",
+      "cardName": "賢者の書簡",
+      "language": "zh"
+    },
+    {
       "alias": "７",
       "normalizedAlias": "7",
       "cardId": "6053",
       "cardName": "7",
       "language": "unknown"
+    },
+    {
+      "alias": "神霊の来臨",
+      "normalizedAlias": "神霊の来臨",
+      "cardId": "24074",
+      "cardName": "神霊の来臨",
+      "language": "ja"
+    },
+    {
+      "alias": "神灵的来临",
+      "normalizedAlias": "神灵的来临",
+      "cardId": "24074",
+      "cardName": "神霊の来臨",
+      "language": "zh"
+    },
+    {
+      "alias": "大いなる三賢者",
+      "normalizedAlias": "大いなる三賢者",
+      "cardId": "24075",
+      "cardName": "大いなる三賢者",
+      "language": "ja"
+    },
+    {
+      "alias": "伟大的三贤者",
+      "normalizedAlias": "伟大的三贤者",
+      "cardId": "24075",
+      "cardName": "大いなる三賢者",
+      "language": "zh"
+    },
+    {
+      "alias": "結晶の魔女神アルル",
+      "normalizedAlias": "結晶の魔女神アルル",
+      "cardId": "24078",
+      "cardName": "結晶の魔女神アルル",
+      "language": "ja"
+    },
+    {
+      "alias": "结晶之魔女神 阿鲁鲁",
+      "normalizedAlias": "结晶之魔女神 阿鲁鲁",
+      "cardId": "24078",
+      "cardName": "結晶の魔女神アルル",
+      "language": "zh"
+    },
+    {
+      "alias": "聖魔の賢王エンディミオン",
+      "normalizedAlias": "聖魔の賢王エンディミオン",
+      "cardId": "24077",
+      "cardName": "聖魔の賢王エンディミオン",
+      "language": "ja"
+    },
+    {
+      "alias": "圣魔之贤王 恩底弥翁",
+      "normalizedAlias": "圣魔之贤王 恩底弥翁",
+      "cardId": "24077",
+      "cardName": "聖魔の賢王エンディミオン",
+      "language": "zh"
     }
   ]
 }
