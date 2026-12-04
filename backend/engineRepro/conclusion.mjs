@@ -1,13 +1,22 @@
-// Conclusion of the engine-reproduction section (2026-10-30; one sentence per sub-question since 2026-11-08).
+// Conclusion of the engine-reproduction section (2026-10-30; one answer per sub-question since 2026-11-08; a
+// direct answer in everyday words since 2026-12-04).
 //
-// One cheap model call per reproduced question (GPT-6 Luna, reasoning low) writes, for every sub-question of
-// the plan (the planner's own split, sub_questions), one Chinese sentence: what the engine did about the thing
-// that sub-question asks ("引擎里的结果是……", verdict "observed"), or which observation the engine record lacks
-// to tell ("引擎记录里看不出：缺少……的观察", verdict "not_observable"). It uses only the engine observations the
-// short section lists (concise.mjs digest: probe results, the cards a marked selection offered, the full state
-// of the cards at the moment the engine stopped, life points, cards that left the field). The question decides
-// what is reported; no code here picks fields. Each sentence comes with the observations it used; the section
-// lists exactly those observations, verbatim, under the sentences so readers can check them.
+// One cheap model call per reproduced question (GPT-6 Luna, reasoning low) answers every sub-question of the
+// plan (the planner's own split, sub_questions) the way a player would be answered across a table: the answer
+// first ("能。" / "不能。" / the value / where the card went), then in a sentence or two what happened in the
+// engine, in spoken Chinese (verdict "observed"); or, when the engine record has nothing that answers it, that
+// this part got no result and what is missing (verdict "not_observable"). The owner, 2026-12-04: what matters is
+// that the situation is set up right and reproduced, and that the question is answered normally, in plain
+// language ("最重要的就是摆对复现出来+正常回答，而且必须回答人话"); whether the engine agrees with the official
+// ruling is not this call's business (it never says what the ruling is). Until then the call was told to relay
+// "引擎里的结果是……" without answering, and the section read like a log.
+//
+// The answer rests only on the engine observations the short section lists (concise.mjs digest: probe results,
+// the cards a marked selection offered, the full state of the cards at the moment the engine stopped, life
+// points, cards that left the field). The question decides what is reported; no code here picks fields. Each
+// answer comes with the observations it used; the section lists exactly those under the answers so readers
+// can check them (in the reader's form of a card state, concise.mjs cardStatePlain; the model is given the
+// full form).
 //
 // Nothing here inspects a sentence. Only the response shape is checked, fail closed: a completed response, a
 // JSON object whose perQuestion has exactly one entry for every sub-question id given, each with a known
@@ -19,11 +28,12 @@
 // ENGINE_REPRO_CONCLUSION=off, a budget refusal, a timeout, an HTTP error) leaves the section on the mechanical
 // list of all observations.
 //
-// It runs inside the reproduction (reproduce.mjs, after the engine results and before the record is
-// stored) through the reproduction's own model call (production: modelCalls.mjs createOfficialModelCall,
-// the official OpenAI API and the reproduction's daily budget bucket), so its time and cost are recorded
-// with the engine section (timings.conclusionMs, modelUsage stage "conclusion"), never with the main
-// answer. It is called only for 已复现 / 部分复现 with at least one real observation.
+// It runs inside the reproduction (reproduce.mjs: started beside the model's look at the result, used when the
+// observations did not change after it, written again otherwise, all within the reproduction's time limit)
+// through the reproduction's own model call (production: modelCalls.mjs createOfficialModelCall, the official
+// OpenAI API and the reproduction's daily budget bucket), so its time and cost are recorded with the engine
+// section (timings.conclusionMs, modelUsage stage "conclusion"), never with the main answer. It is called only
+// for 已复现 / 部分复现 with at least one real observation.
 import { createHash } from "node:crypto";
 import { digestAskedNames, digestAssumptions, digestBoards } from "./concise.mjs";
 import { estimateTokens } from "./modelCalls.mjs";
@@ -44,27 +54,28 @@ export function conclusionConfigFromEnv(env = {}) {
 export const CONCLUSION_VERDICTS = Object.freeze(["observed", "not_observable"]);
 
 export const CONCLUSION_INSTRUCTIONS = [
-  "你把 ygopro 引擎（MyCard 版核心）对一道游戏王 OCG 裁定题的运行结果，按小问逐个告诉玩家：每个小问一句中文。你不回答裁定，只转述引擎的结果。",
+  "玩家问了一道游戏王 OCG 的问题，ygopro 引擎（MyCard 版核心）已经把题目里的情况实际跑了一遍。你像懂行的朋友那样直接回答他：每个小问一段话，先给答案，再说引擎里实际发生了什么。答案以引擎这次跑出来的结果为准。",
   "",
   "## 输入",
   "- 题目原文。",
   "- 计划要看的：每个子问题在题面的原话、计划写的看点、要看结果的卡、选卡时放的对照候选、分支的假设。",
-  "- 小问：计划把题目拆成的小问，每个前面有编号（如 [q1]）；每个小问都要写一句。",
+  "- 小问：计划把题目拆成的小问，每个前面有编号（如 [q1]）；每个小问都要回答。",
   "- 引擎观察值：每条前面有编号（如 [o1]），是引擎实际运行给出的结果；“未取得”表示引擎没有返回这一项。",
   "- 没能复现的部分、计划补充的假设、局面：只是背景，不是观察值。",
   "- 卡名对照：题目里对一张卡的叫法和 ygopro 卡库里的卡名不同时给出（题目的叫法→卡库的名字）。观察值用的是卡库的名字；题目问的卡就是对照里对应的那张。",
   "",
   "## 要求",
-  "1. 每个小问单独写一句，不超过 120 字，只回答这个小问问的那件事在引擎里是什么结果：题目问哪一项就说哪一项（问能不能发动就说能不能发动，问还能不能特殊召唤就说召唤出来了没有，问数值、属性、种族、等级就说那个值，问卡去了哪里就说在哪里，问能选哪些卡就说哪些可选、哪些不可选）。",
-  "2. 观察值里有能直接回答这个小问的事实，就必须用它作答：verdict 写 \"observed\"，句子写成“引擎里的结果是……”。例如问效果处理后还能不能把怪兽特殊召唤，而观察值写着处理后那只怪兽在场上，这条就是答案。选卡类的小问照观察值说可选和不可选的卡；对照候选属于条件的哪一侧是计划的说明，可以用来说明可选的卡落在哪一侧，但不是引擎结果。计划在假设或看点里写明了某张卡、某次发动机会是用来检测什么的（例如“用X检测某种限制是否适用”、对照卡），就按计划的这个说明点出结果对应哪一边，并标明是计划的说明（例如“我方还能发动X（计划用它检测……），即……”）；计划没写的用途不要自己补。",
+  "1. 每个小问单独回答，不超过 150 字。开头直接回答这个小问问的那件事：问“能不能……”就先答“能”或“不能”，问“会怎样”就直接说结果，问数值、属性、种族、等级就报那个值，问卡去了哪里就说在哪里，问能选哪些卡就说哪些能选、哪些不能选。接着用一两句说清引擎里实际发生了什么（谁在什么时候做了什么、结果怎样），让没看过过程的人也明白这个答案是怎么来的。",
+  "   说人话：像平时跟牌友解释那样写，短句，口语。不要照抄观察值的句式，不要写“引擎里的结果是”“观察值”“未取得”这类词，不要罗列这一问用不到的数值。例：小问是“X 的效果处理后还能不能把 Y 特殊召唤”，观察值写着处理后 Y 在我方场上，就写“能。X 的效果处理完之后，Y 特殊召唤到了我方场上。”",
+  "2. 观察值里有能直接回答这个小问的事实，就必须用它作答：verdict 写 \"observed\"。例如问效果处理后还能不能把怪兽特殊召唤，而观察值写着处理后那只怪兽在场上，这条就是答案。选卡类的小问照观察值说可选和不可选的卡；对照候选属于条件的哪一侧是计划的说明，可以用来说明可选的卡落在哪一侧，但不是引擎结果。计划在假设或看点里写明了某张卡、某次发动机会是用来检测什么的（例如“用X检测某种限制是否适用”、对照卡），就按计划的这个说明点出结果对应哪一边，并标明是计划的说明（例如“我方还能发动X（计划用它检测……），即……”）；计划没写的用途不要自己补。",
   "   观察值是程序按固定格式写的句子，读法：“可以选择「发动X」”就是那时能发动X，括号里写“连锁 n 处理前”就是能在连锁 n 上连锁发动；“没有出现「…」的选项 / 发动机会”就是那时不能那样做；“被询问「…」”就是引擎在那时让那位玩家选要不要那样做（例如被询问「是否使用X的效果代替破坏？」，就是那时可以选择用X的效果代替），“没有被问到…询问”就是引擎没有给这个选择；“可选：… 不可选：…”就是能选和不能选的卡；结果卡的“效果没有被无效 / 被无效”、所在区域和括号里的移动原因（解放、代价、破坏、素材等）、攻守的“（原本 n）”，以及“基本分 …（没有变化）/ a→b”“回放中的连锁：…；n 的效果被无效 / 没有哪个发动或效果被无效”“决斗在这个过程中结束：…”，都是可以直接拿来回答的结果。",
-  "3. 观察值里确实没有能回答这个小问的事实时，verdict 写 \"not_observable\"，句子写成“引擎记录里看不出：缺少……的观察”，写明缺的是哪一种观察（例如没有记录选卡时可选的卡、要看的那一项未取得、这一问没能复现）。不要写“引擎没有给出结果”这类笼统的话。",
-  "4. 只用引擎观察值里写出来的值，卡名和数值照抄；不补充、不换算、不推测观察值里没有的内容；不用游戏规则推断引擎“本该”怎样；不评价任何回答或官方裁定的对错。",
+  "3. 观察值里确实没有能回答这个小问的事实时，verdict 写 \"not_observable\"，直接说“这一问引擎这次没有跑出结果”，并说清缺的是什么（例如没有记录到选卡时能选哪些卡、要看的那一项引擎没有给出、这一问的局面没能摆出来）。不要只说一句笼统的“没有结果”。",
+  "4. 只根据引擎观察值里写出来的内容回答，卡名和数值不能改；不补充、不换算、不推测观察值里没有的内容；不用游戏规则推断引擎“本该”怎样；不说官方裁定是什么，也不评价任何回答的对错。",
   "5. 时点用玩家的说法（“我方主要阶段1”“对方回合的伤害计算前”“效果处理时”）。不要写“日志、回放、决策、窗口、探测、分支、setup”和步骤编号，也不要在句子里写观察值或小问的编号。",
   "6. used 列出句子用到的观察值编号，只能是输入里出现的编号。observed 至少引用一条在本小问实际取得的结果。not_observable 没有可引的就写空数组。",
   "",
   "## 输出",
-  "只输出一个单行 JSON 对象：{\"perQuestion\":[{\"id\":\"q1\",\"verdict\":\"observed\",\"sentence\":\"一句中文\",\"used\":[\"o1\"]}]}。每个小问恰好一项，按小问编号的顺序。不要 markdown，不要解释。",
+  "只输出一个单行 JSON 对象：{\"perQuestion\":[{\"id\":\"q1\",\"verdict\":\"observed\",\"sentence\":\"先答案、再说经过的一段中文\",\"used\":[\"o1\"]}]}。每个小问恰好一项，按小问编号的顺序。不要 markdown，不要解释。",
 ].join("\n");
 
 export const CONCLUSION_PROMPT_VERSION = createHash("sha256").update(CONCLUSION_INSTRUCTIONS).digest("hex").slice(0, 12);
@@ -102,7 +113,7 @@ export function buildConclusionInput({ question, digest }) {
       parts.push(`- ${head}${facts.length ? `：${facts.join("；")}` : ""}`);
     }
   });
-  parts.push("", "## 小问（每个小问写一句；id 用方括号里的编号）",
+  parts.push("", "## 小问（每个小问都要回答；id 用方括号里的编号）",
     ...questions.map((item) => `- [${item.id}] ${item.head}${item.unrepresentable ? "（没能复现）" : ""}`));
   const observations = (Array.isArray(digest?.observations) ? digest.observations : []).slice(0, MAX_OBSERVATIONS);
   parts.push("", "## 引擎观察值（只能引用这些；“未取得”表示引擎没有返回这一项）",

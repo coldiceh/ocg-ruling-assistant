@@ -112,7 +112,7 @@ test("not finished when the answer completes: the response waits for it; the del
   assert.equal(answer.engineRepro.status, "done");
   // the answer text carries only the short section; the full replay stays in engineRepro.rendered
   assert.equal(answer.shortAnswer, ["主回答", "【ygopro 引擎复现（实验性）】已复现", `结论：${CONCLUSION_SENTENCE}。`,
-    "依据的引擎观察值：\n- 我方在主要阶段1可以选择「发动灰流丽」", "局面：我方手卡 灰流丽。", CONCISE_DISCLAIMER].join("\n\n"));
+    "引擎里的实际情况：\n- 我方在主要阶段1可以选择「发动灰流丽」", "局面：我方手卡 灰流丽。", CONCISE_DISCLAIMER].join("\n\n"));
   assert.equal(answer.engineRepro.conclusion.status, "done");
   assert.doesNotMatch(answer.shortAnswer, /状态：|未经评测|【引擎复现】/u);
   assert.match(answer.engineRepro.rendered, /^【ygopro 引擎复现（实验性，未经评测）】\n状态：已复现/u);

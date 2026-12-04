@@ -1,9 +1,13 @@
 // User-facing short engine-reproduction section; the full step-by-step replay stays in `rendered`
 // (collapsed on the website). Layout since 2026-10-30, top to bottom:
-//   header → 结论 (a model wrote one sentence per sub-question from the observations below, conclusion.mjs;
-//   a question with one sub-question reads "结论：<sentence>", several read one "- 子问题 n「…」：<sentence>"
-//   line each, 2026-11-08) → 依据的引擎观察值 (the observations those sentences used, listed verbatim) → 局面 →
-//   假设 → why a part was not reproduced → official-Q&A line → disclaimer.
+//   header → 结论 (a model answered each sub-question from the observations below, conclusion.mjs; a question
+//   with one sub-question reads "结论：<answer>", several read one "- 子问题 n「…」：<answer>" line each,
+//   2026-11-08) → 引擎里的实际情况 (the observations those answers used; "依据的引擎观察值" until 2026-12-04) →
+//   局面 → 假设 → why a part was not reproduced → official-Q&A line → disclaimer.
+// What is printed for a reader and what a model is given are two wordings of the same engine data since
+// 2026-12-04 (the owner: the section "必须回答人话"): a card state is printed in the reader's form
+// (cardStatePlain: "表侧攻击表示（效果怪兽，暗属性·魔法师族·4 星），攻 1900 / 守 1200，效果没有被无效"); the model
+// that writes the answer, and whatever a stored answer cites, keep the full form (cardStateText).
 // Without a conclusion sentence (switch off, the call failed, an older record) the direct results are listed
 // instead: check points, selections, the plan's result cards and life points. 未复现 shows the reasons only;
 // 不适用 one plain reason.
@@ -39,7 +43,7 @@ import { ATTRIBUTE_BITS, FILLER_CARDS, RACE_BITS } from "./plannerPrompt.mjs";
 export const CONCISE_HEADER = "【ygopro 引擎复现（实验性）】";
 export const CONCISE_RESULTS_LEAD = "ygopro（MyCard 版核心）的运行结果：";
 export const CONCISE_CONCLUSION_LEAD = "结论：";
-export const CONCISE_EVIDENCE_LEAD = "依据的引擎观察值：";
+export const CONCISE_EVIDENCE_LEAD = "引擎里的实际情况：";
 // What the engine did record for the sub-questions the conclusion found no result for.
 export const CONCISE_RECORDED_LEAD = "这个局面里引擎记录到的：";
 // No conclusion sentence: the parts (sub-questions, assumptions) the replay ran for without anything to list.
@@ -394,7 +398,9 @@ export function engineReproConciseText(digest, { officialQaMatches = [] } = {}) 
   if (conclusion) {
     lines.push(conclusionText);
     const evidence = cleanTexts(conclusion.evidence);
-    if (evidence.length) lines.push([CONCISE_EVIDENCE_LEAD, ...evidence.map((text) => `- ${text}`)].join("\n"));
+    // printed in the reader's form (the stored answer cites the observation by the text the model was given)
+    const shownAs = new Map(observations.filter((item) => item.show).map((item) => [item.text, item.show]));
+    if (evidence.length) lines.push([CONCISE_EVIDENCE_LEAD, ...evidence.map((text) => `- ${shownAs.get(text) || text}`)].join("\n"));
     // A sentence that says "the engine's result is …" on observations that decided nothing (a record from
     // before the response check refused such a sentence): the part counts as having no result, and says so.
     if (cover.unsupported.length) {
@@ -531,8 +537,8 @@ function listItems(items, cap) {
   const shown = picked.map((item) => {
     const first = !seen.has(item.branch);
     seen.add(item.branch);
-    if (!(first && item.observe)) return `- ${item.text}`;
-    return `- ${item.label ? `${item.label}：` : ""}${trimEndPunctuation(item.observe)}——${item.body}`;
+    if (!(first && item.observe)) return `- ${item.show || item.text}`;
+    return `- ${item.label ? `${item.label}：` : ""}${trimEndPunctuation(item.observe)}——${item.plainBody || item.body}`;
   });
   if (items.length > picked.length) shown.push(`- 另有 ${items.length - picked.length} 条没有列出`);
   return shown;
@@ -780,7 +786,10 @@ function collectObservations(subQuestions) {
         question: sqIndex, first: index === 0, observe: branch.observe || null }));
     });
   });
-  return items.map((item, index) => ({ id: `o${index + 1}`, text: item.label ? `${item.label}：${item.body}` : item.body, ...item }));
+  // `text` is what the model that writes the answer is given, and what a stored answer cites; `show` is the same
+  // observation as the section prints it for the reader (cardStatePlain), where that differs
+  return items.map(({ plain, ...item }, index) => ({ id: `o${index + 1}`, text: item.label ? `${item.label}：${item.body}` : item.body,
+    ...(plain && plain !== item.body ? { show: item.label ? `${item.label}：${plain}` : plain, plainBody: plain } : {}), ...item }));
 }
 
 // A decision marked for the result (stepLoop.mjs "note"), from the engine's record of the final replay: who was
@@ -907,11 +916,11 @@ function endObservationItems(end) {
   // the plan's result cards, then life points that changed (a question about damage has no result card)
   // a result card that was not found while the engine left out some of the zones: nothing is decided about it
   if (Array.isArray(end.focus)) {
-    return [...end.focus.map((state) => ({ body: `${when}${cardStateText(state)}`, kind: "state",
+    return [...end.focus.map((state) => ({ body: `${when}${cardStateText(state)}`, plain: `${when}${cardStatePlain(state)}`, kind: "state",
       ...(state.unreported?.length === SEARCHED_ZONES.length ? { empty: true } : {}),
       ...(!state.location && state.unreported?.length ? { undecided: true } : {}) })), ...lpItems];
   }
-  const items = (end.field || []).map((state) => ({ body: `${when}${cardStateText(state)}`, kind: "field" }));
+  const items = (end.field || []).map((state) => ({ body: `${when}${cardStateText(state)}`, plain: `${when}${cardStatePlain(state)}`, kind: "field" }));
   if (end.fieldOmitted) items.push({ body: `${when}场上另有 ${end.fieldOmitted} 张卡没有列出`, kind: "field" });
   if (!items.length) {
     items.push(end.fieldReported ? { body: `${when}双方场上都没有卡`, kind: "field" }
@@ -1343,6 +1352,73 @@ export function cardStateText(state) {
   const detail = [shown, missing.length ? `${missing.join("、")}${NOT_OBTAINED}` : ""].filter(Boolean).join("；");
   const tail = `${detail ? `：${detail}` : ""}${cardNotesText(state)}`;
   if (state.location === "overlay") return `${who}场上「${state.host || "卡"}」的超量素材「${state.name}」${tail}`;
+  if (ON_FIELD.has(state.location)) {
+    const where = state.location === "fzone" ? "场地区" : state.location === "pzone" ? "灵摆区" : "场上";
+    return `${who}${where}的「${state.name}」${tail}`;
+  }
+  const note = [state.facing, state.moved].filter(Boolean).join("，");
+  return `${who}的「${state.name}」${LOCATION_ZH[state.location] || "不在场上"}${note ? `（${note}）` : ""}${tail}`;
+}
+
+/**
+ * The same card state for the reader (the model that writes the answer is given cardStateText, with everything):
+ * where the card is and how it stands, then its numbers the way players say them ("通常怪兽，炎属性·炎族·1 星，
+ * 攻 100 / 守 2100"). The owner, 2026-12-04: the section has to read as people talk. An original value is repeated
+ * only where the current one differs from it; what the card does not have (no counters, no equip cards, no lasting
+ * targets) is not listed; copies of the same card that sit in a Deck are not mentioned; "效果没有被无效" is not said
+ * of a monster that has no effect. Everything else the engine reported about the card as it stands is printed,
+ * and so is what it did not return ("……未取得").
+ */
+export function cardStatePlain(state) {
+  if (!state || !state.location || state.location === "overlay") return cardStateText(state);
+  const v = state.values && typeof state.values === "object" ? state.values : {};
+  const who = SIDE[state.side] || "";
+  const number = (value) => (Number.isFinite(value) ? (value < 0 ? "?" : String(value)) : null);
+  const pair = (label, now, base) => {
+    const current = number(now);
+    const original = number(base);
+    if (current !== null) return `${label} ${current}${original !== null && original !== current ? `（原本 ${original}）` : ""}`;
+    return original !== null ? `原本${label} ${original}` : null;
+  };
+  // "通常怪兽" / "效果·连接怪兽" / "永续魔法" / "反击陷阱"
+  const kinds = Array.isArray(v.type) ? v.type : [];
+  const base = ["怪兽", "魔法", "陷阱"].find((name) => kinds.includes(name));
+  const kind = kinds.length ? (base ? `${kinds.filter((name) => name !== base).join("·")}${base}` : kinds.join("/")) : null;
+  const effectless = base === "怪兽" && !kinds.includes("效果");
+  const size = v.link !== undefined ? `连接 ${v.link}${v.linkMarkers?.length ? `（标记 ${v.linkMarkers.join("、")}）` : ""}`
+    : v.rank !== undefined ? `${v.rank} 阶` : v.level !== undefined ? `${v.level} 星` : null;
+  const build = [v.attribute?.length ? `${v.attribute.join("、")}属性` : null, v.race?.length ? `${v.race.join("、")}族` : null, size]
+    .filter(Boolean).join("·");
+  const power = [pair("攻", v.attack, v.baseAttack), pair("守", v.defense, v.baseDefense)].filter(Boolean).join(" / ");
+  const scales = v.scales ? (v.scales.left === v.scales.right ? `灵摆刻度 ${v.scales.left}`
+    : v.scales.left === null ? `灵摆刻度 右 ${v.scales.right}` : v.scales.right === null ? `灵摆刻度 左 ${v.scales.left}`
+      : `灵摆刻度 左 ${v.scales.left} 右 ${v.scales.right}`) : null;
+  // what the card is goes in brackets after its position; its numbers follow, so that a changed value
+  // ("攻 3450（原本 2700）") is not bracketed twice
+  const identity = [kind, build].filter(Boolean).join("，");
+  const position = ON_FIELD.has(state.location) && v.position ? positionText(v.position, state.location) : null;
+  const facts = [
+    position ? `${position}${identity ? `（${identity}）` : ""}` : identity || null,
+    power || null,
+    scales,
+    v.nameNow ? `卡名现在当作「${v.nameNow}」` : null,
+    // "效果没有被无效" says nothing about a monster that has no effect (a Normal Monster, a non-Effect Fusion…):
+    // left out for those; a negated card always says so
+    typeof v.disabled === "boolean" ? (v.disabled ? "效果被无效" : (effectless ? null : "效果没有被无效")) : null,
+    v.counters?.length ? v.counters.join("、") : null,
+    v.overlay?.length ? `超量素材${v.overlay.join("、")}` : null,
+    v.equippedBy?.length ? `装备着${v.equippedBy.join("、")}` : null,
+    v.equipTarget ? `装备给${v.equipTarget}` : null,
+    v.targets?.length ? `以${v.targets.join("、")}为持续对象` : null,
+    (v.owner === 0 || v.owner === 1) && v.owner !== state.side ? `持有者是${SIDE[v.owner]}` : null,
+  ].filter(Boolean);
+  const missing = Array.isArray(state.missing) ? state.missing : [];
+  const detail = [facts.join("，"), missing.length ? `${missing.join("、")}${NOT_OBTAINED}` : ""].filter(Boolean).join("；");
+  const notes = [];
+  if (state.shownToOpponent) notes.push(`回放中给${SIDE[1 - state.side] || "对方"}确认过这张卡`);
+  const copies = (Array.isArray(state.otherCopies) ? state.otherCopies : []).filter(({ location }) => location !== "deck" && location !== "extra");
+  if (copies.length) notes.push(`另有同名卡：${copies.map(({ side, location, count }) => `${SIDE[side] || ""}${COPY_ZONE_ZH[location] || location} ${count} 张`).join("、")}`);
+  const tail = `${detail ? `：${detail}` : ""}${notes.length ? `；${notes.join("；")}` : ""}`;
   if (ON_FIELD.has(state.location)) {
     const where = state.location === "fzone" ? "场地区" : state.location === "pzone" ? "灵摆区" : "场上";
     return `${who}${where}的「${state.name}」${tail}`;
