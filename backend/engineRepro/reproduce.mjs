@@ -16,9 +16,13 @@ import { branchHasVisibleResult, engineReproDigest } from "./concise.mjs";
 import { writeConclusion } from "./conclusion.mjs";
 import { estimateTokens } from "./modelCalls.mjs";
 import { checkSelectProbes, evaluateSelectProbes, normalizeSelectProbes, selectProbeCodes } from "./selectProbes.mjs";
-import { DEFAULT_STEPPER, STEP_INSTRUCTIONS, applyStepReply, parseStepReply, pendingOf, stepFeedback, wantsTurn } from "./stepLoop.mjs";
+import { DEFAULT_STEPPER, STEP_INSTRUCTIONS, applyStepReply, parseStepReply, pendingOf, stepFeedback, unwatchedChances,
+  wantsTurn } from "./stepLoop.mjs";
 
-export const DEFAULT_PLANNER = Object.freeze({ model: "gpt-6.1-sol", effort: "low", maxOutput: 1600, maxInput: 16000 });
+// maxInput: the soft target for one planner input (plannerContext.mjs trims optional context above it). 16000
+// until 2026-12-04; the instructions have grown by about 1000 tokens since it was set (a question whose
+// context had just fit lost its related cards to that growth), so the target went up by as much.
+export const DEFAULT_PLANNER = Object.freeze({ model: "gpt-6.1-sol", effort: "low", maxOutput: 1600, maxInput: 17000 });
 // Reason codes of plans written before 2026-11-30 (stored records, the batch script's old plans).
 const LEGACY_REASON_CODES = ["archetype_level"];
 
@@ -563,6 +567,22 @@ function summarizeEngine(r) {
  *                     the same modelCall, so it is charged and timed with the reproduction
  */
 // A card the engine may run without a script: a vanilla (non-pendulum) monster or a token.
+// The cards a scenario places face-up on the field (monsters, Spells and Traps, the Field Zone, the Pendulum Zones).
+export function faceUpFieldCodes(scenario) {
+  const codes = [];
+  for (const player of Array.isArray(scenario?.players) ? scenario.players : []) {
+    if (!player || typeof player !== "object") continue;
+    for (const zone of ["mzone", "szone"]) {
+      for (const slot of Array.isArray(player[zone]) ? player[zone] : []) {
+        if (slot && typeof slot.position === "string" && slot.position.startsWith("faceup")) codes.push(slot.code);
+      }
+    }
+    if (player.fzone && player.fzone.position === "faceup") codes.push(player.fzone.code);
+    for (const slot of Array.isArray(player.pzone) ? player.pzone : []) if (slot) codes.push(slot.code);
+  }
+  return codes.filter(Number.isSafeInteger);
+}
+
 // A branch the step driver asked to have rebuilt without saying why (stepLoop.mjs "rebuild").
 const REBUILD_NO_REASON = "逐步作答时判断：这块局面怎么选都走不到题目说的情况";
 
@@ -719,13 +739,30 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
     ...(twins[i] !== null ? { twinOf: mapped[i] } : {}) }));
   const relatedCards = relatedResponse.related;
   record.relatedRefs = relatedCards.map((e) => ({ ref: e.ref, kind: e.kind, total: e.total ?? e.cards.length, shown: e.cards.length }));
+  // The related cards' texts, for the planner to choose among them with (2026-12-04: a card it took from such a
+  // list by name alone kept the question's effect from being activated). One card-data request; when it fails
+  // the cards are listed without text, as they were.
+  const relatedTexts = new Map();
+  const relatedCodes = [...new Set(relatedCards.flatMap((e) => e.cards.map((c) => c.code)))].filter(Number.isSafeInteger);
+  if (relatedCodes.length) {
+    try {
+      const response = await timedEngine("cards", { codes: relatedCodes, with_text: true });
+      for (const fact of Array.isArray(response?.cards) ? response.cards : []) {
+        if (fact?.exists !== true || typeof fact.text !== "string" || needsNoScript(fact)) continue;
+        const text = fact.text.replace(/\s*\r?\n\s*/g, " ").trim();
+        if (text) relatedTexts.set(fact.code, text);
+      }
+    } catch {
+      relatedTexts.clear();
+    }
+  }
   offeredNames = new Map([...toolCards, ...mechanismCards, ...relatedCards.flatMap((e) => e.cards)]
     .filter((card) => Number.isSafeInteger(card?.code) && typeof card.name === "string" && card.name)
     .map((card) => [card.code, card.name]));
   const allowed = [...codes, ...FILLER_CARDS.map((c) => c.code), ...TOOL_CARD_CODES, ...mechanismCards.map((c) => c.code),
     ...relatedCards.flatMap((e) => e.cards.map((c) => c.code))];
   const contextOptions = { question, cards, relatedCards, toolCards, mechanismCards, unresolvedNames, includeOfficialQa,
-    maxInput: planner.maxInput, instructions: instructions.text };
+    maxInput: planner.maxInput, instructions: instructions.text, relatedTexts };
   // The cards plans referred to by name and the card library found (first plan and repair): allowed from then
   // on, named in the record, and given to the repair round with their engine text.
   const namedCards = new Map();          // card number -> { written, code, name, ..., text }
@@ -741,6 +778,14 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
   };
   const planned = preparePlannerContext(contextOptions);
   record.plannerContext.push(planned.context);
+  // Which cards' texts a planner call was sent: the question's own cards always, and what stayed in its context
+  // (related cards with text, example and tool cards). A branch remembers the set of the call that wrote it;
+  // a card with effects that it put into its duel without that text is confirmed with the model before the
+  // branch's result is used (stepLoop.mjs stepConfirm).
+  const seenTexts = new WeakMap();
+  const shownOf = (context, more = []) => new Set([...cards.map((c) => c.code), ...(context.relatedTextCodes || []),
+    ...(context.textCodes || []), ...more]);
+  let currentShown = shownOf(planned.context);
 
   // All branches in parallel (each is an independent duel on the engine service).
   const runBranches = async (branches = record.subQuestions.flatMap((sq) => sq.branches), repairing = false) => {
@@ -794,6 +839,7 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
           planProblems: check.branchProblems.get(`${sq.id}/${b.id}`) || null,
           ...(check.branchPlain.get(`${sq.id}/${b.id}`) ? { planProblemsPlain: check.branchPlain.get(`${sq.id}/${b.id}`) } : {}) };
       }) }));
+    for (const sq of record.subQuestions) for (const b of sq.branches) seenTexts.set(b, currentShown);
     return check;
   };
   const verifyArchetype = async (plan) => {
@@ -823,6 +869,10 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
     const known = new Map(cards.map((c) => [c.code, { code: c.code, name: c.engineName,
       text: [c.effectText, c.pendulumEffectText ? `灵摆效果：${c.pendulumEffectText}` : ""].filter(Boolean).join(" ") }]));
     for (const card of namedCards.values()) if (!known.has(card.code)) known.set(card.code, { code: card.code, name: card.name, text: card.text || "" });
+    // the related cards' texts were read for the planner already
+    for (const code of relatedCodes) {
+      if (!known.has(code) && offeredNames.has(code)) known.set(code, { code, name: offeredNames.get(code), text: relatedTexts.get(code) || "" });
+    }
     const codes = [...new Set([...collectCodes(b.scenario, b.actions), ...(b.resultCards || []).map((c) => c.card)])];
     const missing = codes.filter((code) => !known.has(code) && !boardTexts.has(code));
     if (missing.length) {
@@ -841,6 +891,32 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
     return codes.map((code) => known.get(code) || boardTexts.get(code)
       || (offeredNames.has(code) ? { code, name: offeredNames.get(code), text: "" } : null)).filter(Boolean);
   };
+  // What the model is asked to confirm once before a branch's own run is used. Both are read off the records;
+  // whether they matter to the question is the model's call.
+  //  - an activation the replay passed after the plan's last step, in a window no check point of the plan was
+  //    looking at (the plan may have left out a step the question needs: nothing stops for a window nobody
+  //    has to answer);
+  //  - a card with effects that the scenario puts face-up on the field, that no step, check point or result card
+  //    of the plan refers to, and whose text the planner was not sent (it named the card itself, or took it from
+  //    a list whose texts did not fit). Such a bystander acts only through what it does while it stands there,
+  //    which applies without any step and shows in no line about it: nothing else would bring it up (2026-12-04:
+  //    a monster put there to meet a condition kept Spell Cards from targeting, and the question's effect was
+  //    never offered).
+  // The other cards whose text the planner had not been sent (the ones a step uses or a result reports, and the
+  // ones in the hand, the Deck, the Graveyard or set) are pointed out, with their texts, in whatever prompt the
+  // branch gets; of the stored plans, asking about every such card would have meant a question for over half.
+  const prepareConfirm = async (b) => {
+    if (b.stepConfirm !== undefined || b.stepped || pendingOf(b.engine) === undefined) return;
+    const seen = seenTexts.get(b);
+    const unseen = seen ? (await cardTextsOf(b)).filter((card) => card.text && !seen.has(card.code)).map((card) => card.code) : [];
+    if (unseen.length) b.stepUnseen = unseen;
+    const standing = new Set(faceUpFieldCodes(b.scenario));
+    const referred = new Set([...collectCodes(null, b.actions), ...(b.resultCards || []).map((c) => c.card),
+      ...(b.selectProbes || []).flatMap((probe) => (probe.candidates || []).map((c) => c.card))]);
+    const field = unseen.filter((code) => standing.has(code) && !referred.has(code));
+    const skipped = unwatchedChances(b.engine).length > 0;
+    b.stepConfirm = field.length || skipped ? { ...(field.length ? { unseen: field } : {}), ...(skipped ? { skipped: true } : {}) } : null;
+  };
   const stepBranch = async (sq, b) => {
     let problems = [];
     while (stepsLeft > 0 && wantsTurn(b, pointsAtSomething)) {
@@ -850,8 +926,14 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
       const pending = pendingOf(b.engine);
       const cardTexts = await cardTextsOf(b);
       const names = new Map([...offeredNames, ...cardTexts.map((c) => [c.code, c.name])]);
-      const input = stepFeedback({ question, branch: b, cardTexts, names, turnsLeft: stepsLeft + 1, problems });
-      const entry = { sub_question: sq.id, branch: b.id, decision: pending.decision.index, kind: pending.decision.kind };
+      // the plan's assumptions as they stand (another branch's answer may have dropped one): the reply names them by number
+      const assumptions = (Array.isArray(record.plan?.assumptions) ? record.plan.assumptions : [])
+        .filter((text) => typeof text === "string" && text.trim());
+      const input = stepFeedback({ question, branch: b, cardTexts, names, turnsLeft: stepsLeft + 1, problems, assumptions });
+      const entry = { sub_question: sq.id, branch: b.id, decision: pending.decision.index, kind: pending.decision.kind,
+        ...(b.stepConfirm && !b.stepConfirm.asked ? { confirm: { ...b.stepConfirm } } : {}) };
+      if (b.stepConfirm) b.stepConfirm.asked = true;
+      if (b.stepUnseen) b.stepUnseenShown = true;
       (record.steps ||= []).push(entry);
       const t0 = clock();
       let response;
@@ -875,8 +957,17 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
       const parsed = parseStepReply(response.outputText);
       if (!parsed.reply) { entry.problems = parsed.problems; b.stepStopped = "unreadable_reply"; return; }
       const applied = applyStepReply(b, parsed.reply, { knownCodes: new Set(collectCodes(b.scenario, b.actions)),
-        maxWatch: MAX_RESULT_CARDS });
+        maxWatch: MAX_RESULT_CARDS, assumptions });
       if (applied.problems.length) entry.problems = applied.problems;
+      // the model changed what the plan had assumed: the section shows the assumptions as they now are
+      if (applied.unassumed?.length && Array.isArray(record.plan?.assumptions)) {
+        record.plan.assumptions = record.plan.assumptions.filter((text) => !applied.unassumed.includes(text));
+        entry.unassumed = applied.unassumed;
+      }
+      if (applied.assumed) {
+        b.assumption = [b.assumption, applied.assumed].filter(Boolean).join("；");
+        entry.assumed = applied.assumed;
+      }
       problems = applied.problems;
       if (applied.rebuild) { b.stepRebuild = true; return; }
       if (applied.done && !applied.replay) { b.stepDone = true; return; }
@@ -896,6 +987,8 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
   };
   const stepBranches = async () => {
     if (stepsLeft <= 0) return;
+    await Promise.all((record.subQuestions || []).flatMap((sq) => (sq.branches || [])
+      .filter((b) => b.engine && !b.planProblems).map(prepareConfirm)));
     const jobs = (record.subQuestions || []).flatMap((sq) => (sq.branches || [])
       .filter((b) => b.engine && !b.planProblems && wantsTurn(b, pointsAtSomething)).map((b) => stepBranch(sq, b)));
     if (!jobs.length) return;
@@ -954,6 +1047,8 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
       repair: { previousPlan: plan || String(r1.outputText || "").slice(0, 4000), failures, planLevel: planLevelProblems.length > 0,
         namedCards: [...namedCards.values()] } });
     record.plannerContext.push(repaired.context);
+    // the rewrite is also sent the texts of the cards the first plan named itself
+    currentShown = shownOf(repaired.context, [...namedCards.keys()]);
     const r2 = await timedModel(modelOpts("repair", repaired.input));
     record.planRaw.push({ call: "repair", status: r2.status, incomplete: r2.incomplete, text: r2.outputText });
     let fix = null;
@@ -1015,6 +1110,7 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
           firstPlanProblems: b.planProblems, planProblems: extraCheck.branchProblems.get(`${sq.id}/${b.id}`) || null,
           ...(extraCheck.branchPlain.get(`${sq.id}/${b.id}`) ? { planProblemsPlain: extraCheck.branchPlain.get(`${sq.id}/${b.id}`) } : {}) };
         if (branchOutcome(b).ok && (!pointsAtSomething(candidate) || candidate.planProblems)) continue;
+        seenTexts.set(candidate, currentShown);
         replacements.set(b, { sq, candidate });
       }
     }

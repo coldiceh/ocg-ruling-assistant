@@ -13,7 +13,8 @@ import { branchOutcome, probeResult } from "./aggregate.mjs";
 
 // maxTurns: answers per question (all its branches together). maxMs: the time those calls may take in all;
 // callTimeoutMs: one call. maxOutput covers the reply and the model's reasoning before it.
-export const DEFAULT_STEPPER = Object.freeze({ enabled: true, maxTurns: 8, maxOutput: 1000, maxMs: 90_000, callTimeoutMs: 45_000 });
+// (1600, the planner's own allowance: a reply cut off by its reasoning cannot be read, and ends the answering.)
+export const DEFAULT_STEPPER = Object.freeze({ enabled: true, maxTurns: 8, maxOutput: 1600, maxMs: 90_000, callTimeoutMs: 45_000 });
 
 /** ENGINE_REPRO_STEPS=off switches the answering off (the planner is then sent its instructions as they were);
  *  ENGINE_REPRO_STEP_MAX_TURNS (1–20) and ENGINE_REPRO_STEP_MAX_MS (5000–240000) bound it. */
@@ -71,6 +72,8 @@ export const STEP_INSTRUCTIONS = [
   "- \"done\": true：不用再往下走了，就按现在看到的出结果（这时不写 answer）。",
   "- \"rebuild\": true：局面本身摆错了、怎么选都走不到题目的情况，需要重写整个计划（这时不写 answer）。",
   "  同时用 \"why\" 写一句原因：是哪张卡、哪个条件让题目的情况出不来，该换成什么。重写时会照这句改。",
+  "- \"unassume\": [编号, …]、\"assume\": \"一句话\"（可省）：你改了做法（回到前面重选、去掉计划的步骤自己操作），使“计划写的假设”里",
+  "  某一条不再成立时，用 unassume 去掉那一条，用 assume 补一句现在的做法（不超过 40 字）。假设会原样显示给读者，不能留着不成立的话。",
   "",
   "怎么用：",
   "- 引擎问到的正是题目关心的那一句：写 note。想让读者看到选了之后的实际结果，就回答它，并用 watch 点名要看的卡。",
@@ -78,6 +81,8 @@ export const STEP_INSTRUCTIONS = [
   "- 和题目无关的询问，按不影响题目的方式回答（通常是不发动、取默认的位置或表示形式）。",
   "- 要看的东西已经看到、之后的处理题目不关心：写 done。",
   "- 题目需要的发动机会始终没有出现：先看“涉及的卡”里场上各卡的卡文，是不是其中一张挡住了它、或缺了发动条件。是，就写 rebuild 和 why。",
+  "- 计划已经跑完、这次是请你确认（列出了“被跳过的发动机会”，或“写计划时没看过卡文的卡”）：题目设想的情况里本来就不发动它们、",
+  "  这些卡也不妨碍题目要看的处理，就写 done；题目需要其中一个发动，用 at 回到那里发动它；卡不合适，写 rebuild 和 why。",
 ].join("\n");
 
 // The decision a replay stopped at without an answer: { required, decision } | null (the duel is over),
@@ -112,6 +117,8 @@ export function wantsTurn(branch, pointsAtSomething = () => true) {
   // the model is driving (it answered a decision without saying that was the last one, or went back to a
   // decision to see its options): what comes next is its to choose
   if (branch.stepAsk) return true;
+  // the plan's own run has something for the model to confirm, and it has not been shown it yet
+  if (branch.stepConfirm && !branch.stepConfirm.asked) return true;
   // otherwise only while something is open: a decision nobody answered, a step that did not fit, a check point
   // not reached, nothing named to look at
   if (!branchOutcome(branch).ok || !pointsAtSomething(branch)) return true;
@@ -200,6 +207,14 @@ export function skippedChances(engine) {
     && (r.decision?.kind === "effect_yn" || (r.decision?.options || []).length > 0)).map((r) => r.decision);
 }
 
+// Of those, the ones no check point of the plan was looking at. A window in which a check point found its
+// target is one the plan knew of and chose to leave (it asks whether that activation is possible there).
+export function unwatchedChances(engine) {
+  const watched = new Set((Array.isArray(engine?.probes) ? engine.probes : [])
+    .flatMap((probe) => (Array.isArray(probe?.windows) ? probe.windows : []).filter((w) => w?.contains_target === true).map((w) => w.decision)));
+  return skippedChances(engine).filter((decision) => !watched.has(decision.index));
+}
+
 function chanceWords(decision, names) {
   if (decision.kind === "effect_yn") return `${who(decision.player)} 可以发动「${decision.card?.name || "?"}」的效果`;
   return `${who(decision.player)} 可以发动：${(decision.options || []).map((o) => optionWords(o, names)).join("、")}`;
@@ -279,14 +294,16 @@ function probeWords(probe, index, result, names) {
 /**
  * What the model is shown for one answer: the question, the cards, the duel so far, the decision that waits.
  * `cardTexts`: [{ code, name, text }] of the cards of this branch (text only where the card data has one);
- * `problems`: why the previous answer was not used, if it was not.
+ * `problems`: why the previous answer was not used, if it was not. `assumptions`: the plan's own (shown to the
+ * reader; the reply may drop one by its number here).
  */
-export function stepFeedback({ question, branch, cardTexts = [], names = new Map(), turnsLeft = 0, problems = [] }) {
+export function stepFeedback({ question, branch, cardTexts = [], names = new Map(), turnsLeft = 0, problems = [], assumptions = [] }) {
   const engine = branch.engine;
   const pending = pendingOf(engine);
   const out = [`题目：${String(question || "").trim()}`];
   const looking = [branch.observe, branch.assumption ? `假设：${branch.assumption}` : null].filter(Boolean).join("；");
   if (looking) out.push(`这一支要看的：${looking}`);
+  if (assumptions.length) out.push(`计划写的假设（会显示给读者）：${assumptions.map((text, i) => `${i + 1}. ${text}`).join("；")}`);
   if (cardTexts.length) {
     out.push("", "涉及的卡：");
     for (const card of cardTexts) if (card.text) out.push(`- ${card.name}（卡号 ${card.code}）：${card.text.replace(/\s*\r?\n\s*/g, " ").trim()}`);
@@ -300,6 +317,14 @@ export function stepFeedback({ question, branch, cardTexts = [], names = new Map
   if (skipped.length) {
     out.push("", "计划的步骤用完之后，下面这些可以发动的机会被跳过了（要回到其中一个，就在回答里用 at 写它的编号）：");
     for (const d of skipped.slice(-6)) out.push(`  第 ${d.index} 个决定：${chanceWords(d, names)}`);
+  }
+  // cards with effects that the plan put into the duel without the planner having been shown their text
+  // (pointed out once; reproduce.mjs prepareConfirm)
+  const unseen = (!branch.stepUnseenShown && Array.isArray(branch.stepUnseen) ? branch.stepUnseen : [])
+    .map((code) => names.get(code)).filter(Boolean);
+  if (unseen.length) {
+    out.push("", `写计划时没有给你看过卡文的卡：${unseen.join("、")}（卡文在上面“涉及的卡”里）。`
+      + "对照卡文确认：它们在这局里起的作用和计划设想的一样，自身的效果也没有妨碍题目要看的处理。不是这样就写 rebuild 和 why。");
   }
   const failure = engine.failure || null;
   if (failure?.step_spec && ["not_found", "not_unique", "bad_step"].includes(failure.reason) && stepBegun(engine, failure.step)) {
@@ -343,7 +368,8 @@ export function stepFeedback({ question, branch, cardTexts = [], names = new Map
 // ---------------------------------------------------------------------------------------------------
 
 const REPLY_KEYS = new Set(["answer", "at", "note", "watch", "lp", "drop", "skip_step", "skip_rest", "skip_optional", "last", "done",
-  "rebuild", "why"]);
+  "rebuild", "why", "unassume", "assume"]);
+const ASSUME_CHARS = 60;
 const ANSWER_FORMS = ["value", "finish", "cancel", "order", "counts"];
 const isIndex = (value) => Number.isSafeInteger(value) && value >= 0;
 
@@ -423,11 +449,30 @@ function rewindTo(branch, records, at) {
  * Returns { problems, done, rebuild, replay }: `replay` is true when the engine has to run again (with `done`:
  * once more for the result, then no further answer is asked).
  * `knownCodes`: the card numbers this branch's duel contains (watch only reports cards of the duel).
+ * `assumptions`: the plan's assumptions as the model was shown them; `unassume` names them by that numbering and
+ * the result carries the texts to drop (`unassumed`) and the sentence to add (`assumed`) for the caller to apply.
  */
-export function applyStepReply(branch, reply, { knownCodes = new Set(), maxWatch = 3 } = {}) {
+export function applyStepReply(branch, reply, { knownCodes = new Set(), maxWatch = 3, assumptions = [] } = {}) {
   const engine = branch.engine;
   const pending = pendingOf(engine);
   const problems = [];
+  const changed = {};
+  if (reply.unassume !== undefined) {
+    const numbers = Array.isArray(reply.unassume) ? reply.unassume : null;
+    if (!numbers || !numbers.every((n) => Number.isSafeInteger(n) && n >= 1 && n <= assumptions.length)) {
+      problems.push(assumptions.length ? `unassume 应是“计划写的假设”的编号数组（1 到 ${assumptions.length}）` : "计划没有写假设，unassume 用不上");
+    } else if (numbers.length) changed.unassumed = [...new Set(numbers)].map((n) => assumptions[n - 1]);
+  }
+  if (reply.assume !== undefined) {
+    const text = typeof reply.assume === "string" ? reply.assume.replace(/\s+/g, " ").trim() : "";
+    if (!text) problems.push("assume 应是一句话");
+    else changed.assumed = text.slice(0, ASSUME_CHARS);
+  }
+  const result = applyReply(branch, reply, { knownCodes, maxWatch, engine, pending, problems });
+  return { ...result, ...changed };
+}
+
+function applyReply(branch, reply, { knownCodes, maxWatch, engine, pending, problems }) {
   const actions = branch.actions = { ...branch.actions, setup: [...branch.actions.setup], probes: [...branch.actions.probes] };
   let dropped = false;
 

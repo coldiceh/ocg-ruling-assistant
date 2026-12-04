@@ -2,12 +2,13 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { aggregateQuestion, branchOutcome, reproductionFailure } from "../backend/engineRepro/aggregate.mjs";
 import { engineReproConciseText, engineReproDigest } from "../backend/engineRepro/concise.mjs";
-import { runEngineReproduction } from "../backend/engineRepro/reproduce.mjs";
+import { faceUpFieldCodes, runEngineReproduction } from "../backend/engineRepro/reproduce.mjs";
+import { RELATED_TEXT_TOKENS, preparePlannerContext } from "../backend/engineRepro/plannerContext.mjs";
 import { PLANNER_INSTRUCTIONS, PLANNER_STEP_NOTE, PROMPT_VERSION, buildRepairInput, plannerInstructions } from "../backend/engineRepro/plannerPrompt.mjs";
 import { createEngineReproSession, plannerFromEnv } from "../backend/engineRepro/session.mjs";
 import { safeQueryAuditEngineRepro } from "../backend/queryAuditStore.mjs";
 import { DEFAULT_STEPPER, STEP_INSTRUCTIONS, applyStepReply, atRest, decisionWords, madeDecisions, parseStepReply, pendingOf,
-  selectionHint, skippedChances, stepBegun, stepFeedback, stepperFromEnv, wantsTurn } from "../backend/engineRepro/stepLoop.mjs";
+  selectionHint, skippedChances, stepBegun, stepFeedback, stepperFromEnv, unwatchedChances, wantsTurn } from "../backend/engineRepro/stepLoop.mjs";
 
 // 2026-12-04: the engine is answered one decision at a time. A plan written in one go had to predict every
 // question the engine would ask; a replay that stopped at a question the plan had not foreseen got one blind
@@ -508,7 +509,7 @@ test("a plan step that listed too few cards is continued by the answer, not drop
 
 test("the answering is on unless switched off, and bounded; the planner is told about it only while it is on", async () => {
   assert.deepEqual(stepperFromEnv({}), { ...DEFAULT_STEPPER });
-  assert.deepEqual({ ...DEFAULT_STEPPER }, { enabled: true, maxTurns: 8, maxOutput: 1000, maxMs: 90000, callTimeoutMs: 45000 });
+  assert.deepEqual({ ...DEFAULT_STEPPER }, { enabled: true, maxTurns: 8, maxOutput: 1600, maxMs: 90000, callTimeoutMs: 45000 });
   for (const off of ["off", "0", "false", "no", "OFF", " off "]) assert.equal(stepperFromEnv({ ENGINE_REPRO_STEPS: off }).enabled, false, off);
   for (const on of ["on", "1", "", "anything"]) assert.equal(stepperFromEnv({ ENGINE_REPRO_STEPS: on }).enabled, true, on);
   assert.equal(stepperFromEnv({ ENGINE_REPRO_STEP_MAX_TURNS: "3" }).maxTurns, 3);
@@ -527,7 +528,7 @@ test("the answering is on unless switched off, and bounded; the planner is told 
   assert.notEqual(plannerInstructions(true).version, PROMPT_VERSION);
   const step = on.modelCalls[1];
   assert.deepEqual([step.stage, step.model, step.reasoningEffort, step.maxOutputTokens, step.timeoutMs, step.retryTransient],
-    ["step", "gpt-6.1-sol", "low", 1000, 45000, true]);
+    ["step", "gpt-6.1-sol", "low", 1600, 45000, true]);
   // off: the planner's instructions are the text they were before, under the version they had
   const off = await run({ stepper: { enabled: false } });
   assert.equal(off.modelCalls[0].instructions, PLANNER_INSTRUCTIONS);
@@ -669,4 +670,188 @@ test("the production session answers single decisions unless ENGINE_REPRO_STEPS=
   assert.equal(safeQueryAuditEngineRepro(on.audit).engineRepro.timings.stepMs, 0);
   assert.ok(!Object.hasOwn(safeQueryAuditEngineRepro(off.audit).engineRepro, "stepCalls"));
   assert.ok(!Object.hasOwn(safeQueryAuditEngineRepro({ ...on.audit, stepCalls: "3" }).engineRepro, "stepCalls"));
+});
+
+// 2026-12-04 (later): what had been written down as known shortcomings.
+
+// A replay that ran through its plan and, after the last step, passed a window in which a player could have activated.
+const chanceEngine = (actions) => {
+  const answers = new Map((actions.answers || []).map((a) => [a.decision, a.choice]));
+  const setup = { decision: decision(1, "idle", 1), by: "setup", step: 0, choice: [0], log_pos: 0 };
+  const taken = answers.has(8);
+  return { status: "replayed", reason_code: null, failure: null, setup_consumed: 1, completion: { kind: "action_window", decision_index: 14 },
+    pending: { required: true, decision: IDLE }, log: [], state: stateOf(taken), probes: [],
+    decisions: [setup, taken ? { decision: OFFER, by: "answer", choice: answers.get(8), log_pos: 1 } : { decision: OFFER, by: "pass", choice: "pass", log_pos: 1 },
+      { decision: IDLE, by: "end", choice: null, log_pos: 2 }],
+    rendered_zh: "【引擎复现】\n局面：\n过程：\n  ▶ 步骤1：P1 行动选择 → 通常召唤\n结束时基本分：P0 8000，P1 8000" };
+};
+const planOf = (branch, more = {}) => ({ ...PLAN, ...more, sub_questions: [{ ...PLAN.sub_questions[0],
+  branches: [{ ...PLAN.sub_questions[0].branches[0], actions: { setup: [STEP], probes: [] }, result_cards: [{ card: SET, controller: 0 }], ...branch }] }] });
+
+test("a plan that ran through but passed an activation after its last step is put to the model once", async () => {
+  const left = await run({ engineOf: chanceEngine, plan: planOf({}), replies: [{ done: true }] });
+  assert.deepEqual(left.modelCalls.map((c) => c.stage), ["plan", "step"], "one question, no rewrite");
+  assert.match(left.modelCalls[1].input, /计划的步骤用完之后，下面这些可以发动的机会被跳过了.*\n {2}第 8 个决定：P1（对方） 可以发动「测试全破怪兽」的效果/u);
+  assert.match(STEP_INSTRUCTIONS, /计划已经跑完、这次是请你确认.*就写 done；题目需要其中一个发动，用 at 回到那里发动它；卡不合适，写 rebuild 和 why。/su);
+  assert.deepEqual(left.record.steps[0].confirm, { skipped: true });
+  assert.equal(left.replays.length, 1);
+  assert.equal(left.record.summary.status, "已复现");
+  assert.match(engineReproConciseText(engineReproDigest(left.record)), /我方场上的「测试盖放怪兽」：里侧守备表示/u);
+  // the question needed that activation: the model goes back to it, and the result is the one with it
+  const used = await run({ engineOf: chanceEngine, plan: planOf({}), replies: [{ at: 8, answer: 0, last: true }] });
+  assert.deepEqual(used.replays[1].answers, [{ decision: 8, choice: [0] }]);
+  assert.equal(used.record.summary.status, "已复现");
+  assert.equal(used.record.steps.length, 1, "asked once");
+  // nothing was passed: nothing to confirm, no call
+  const clean = await run({ engineOf: (actions) => ({ ...chanceEngine(actions), decisions: chanceEngine(actions).decisions.filter((r) => r.by !== "pass") }),
+    plan: planOf({}) });
+  assert.deepEqual(clean.modelCalls.map((c) => c.stage), ["plan"]);
+  // an engine without the step interface is never asked
+  const old = await run({ plan: planOf({}), engineOf: (actions) => { const { pending, ...rest } = chanceEngine(actions); return rest; } });
+  assert.deepEqual(old.modelCalls.map((c) => c.stage), ["plan"]);
+  // a window passed before a later plan step is the plan's own choice, as it always was
+  assert.equal(wantsTurn({ actions: { setup: [], probes: [] }, engine: chanceEngine({ setup: [], probes: [] }), stepConfirm: null }), false);
+  // the passed window is the one a check point of the plan was looking at ("can it be activated here?"): the
+  // plan knew of it, nothing to confirm
+  const probe = { after: 1, player: 1, decision_kind: "chain", target: { card: WIPE } };
+  const watchedEngine = (actions) => ({ ...chanceEngine(actions), probes: actions.probes.map((x, i) => ({ ...x, index: i, result: "present",
+    ambiguous: false, windows: [{ decision: 8, kind: "effect_yn", contains_target: true }] })) });
+  const watched = await run({ engineOf: watchedEngine, plan: planOf({ actions: { setup: [STEP], probes: [probe] }, result_cards: [] }) });
+  assert.deepEqual(watched.modelCalls.map((c) => c.stage), ["plan"]);
+  assert.equal(watched.record.summary.status, "已复现");
+  assert.deepEqual(unwatchedChances(watchedEngine({ setup: [STEP], probes: [probe] })), []);
+  assert.equal(unwatchedChances(chanceEngine({ setup: [STEP], probes: [] })).length, 1);
+});
+
+test("a card with effects that went into the duel without the planner having seen its text is confirmed before the result is used", async () => {
+  const OTHER = 9700004;
+  const plan = planOf({});
+  plan.sub_questions[0].branches[0].scenario = structuredClone(plan.sub_questions[0].branches[0].scenario);
+  plan.sub_questions[0].branches[0].scenario.players[1].mzone.push({ seq: 1, code: "测试另一张卡", position: "faceup_attack" });
+  const quiet = (actions) => ({ ...chanceEngine(actions), decisions: chanceEngine(actions).decisions.filter((r) => r.by !== "pass") });
+  const drive = async ({ replies = [], related = [], fix = "", change = null, engineOf = quiet }) => {
+    const calls = [];
+    const pending = [...replies];
+    const written = structuredClone(plan);
+    if (change) change(written.sub_questions[0].branches[0]);
+    const record = await runEngineReproduction({ question: "能代替破坏吗",
+      identity: { resolved: [{ cid: "1", mentionedAs: ["测试代替怪兽"] }, { cid: "2", mentionedAs: ["测试盖放怪兽"] }, { cid: "3", mentionedAs: ["测试全破怪兽"] }],
+        unresolved: [], groupMentions: [] },
+      cardsById: new Map([["1", { effectText: "可以代替破坏。" }], ["2", { effectText: "" }], ["3", { effectText: "全部破坏。" }]]),
+      cidMap: { 1: SHIELD, 2: SET, 3: WIPE },
+      engine: async (op, body) => {
+        if (op === "cards") return { cards: body.codes.map((code) => ({ code, exists: true, name: NAMES.get(code) || "测试另一张卡", types: ["怪兽", "效果"],
+          text: code === OTHER ? "①：双方不能把场上的其他怪兽作为效果的对象。" : "", script: "stable" })) };
+        if (op === "related") return { related };
+        if (op === "names") return { names: Object.fromEntries(body.names.map((name) => [name, name === "测试另一张卡" ? [OTHER] : []])) };
+        return { result: engineOf(body.actions) };
+      },
+      modelCall: async (opts) => {
+        calls.push(opts);
+        return { status: "completed", usage: {}, outputText: opts.stage === "plan" ? JSON.stringify(written) : opts.stage === "repair" ? fix
+          : JSON.stringify(pending.shift() ?? { done: true }) };
+      } });
+    return { calls, record, branch: record.subQuestions[0].branches[0] };
+  };
+  // named by the plan itself: its text reached the model only now
+  const named = await drive({ replies: [{ done: true }] });
+  assert.deepEqual(named.calls.map((c) => c.stage), ["plan", "step"]);
+  assert.match(named.calls[1].input, /- 测试另一张卡（卡号 9700004）：①：双方不能把场上的其他怪兽作为效果的对象。/u);
+  assert.match(named.calls[1].input, /写计划时没有给你看过卡文的卡：测试另一张卡（卡文在上面“涉及的卡”里）。对照卡文确认：.*不是这样就写 rebuild 和 why。/u);
+  assert.deepEqual(named.record.steps[0].confirm, { unseen: [OTHER] });
+  assert.equal(named.record.summary.status, "已复现", "the model saw the text and let the result stand");
+  // the model finds the card in the way: the rewrite gets its reason
+  const rejected = await drive({ replies: [{ rebuild: true, why: "测试另一张卡让效果不能取对象，换一张" }] });
+  assert.deepEqual(rejected.calls.map((c) => c.stage), ["plan", "step", "repair"]);
+  assert.match(rejected.calls[2].input, /"rebuild_reason":"测试另一张卡让效果不能取对象，换一张"/u);
+  assert.equal(rejected.record.summary.status, "未复现");
+  // Only a bystander is asked about on its own. The same card in the hand, or one a step of the plan uses, acts
+  // when the plan makes it act: no question of its own ...
+  const inHand = await drive({ change: (b) => { b.scenario.players[1].mzone.pop(); b.scenario.players[1].hand = ["测试另一张卡"]; } });
+  assert.deepEqual(inHand.calls.map((c) => c.stage), ["plan"]);
+  assert.deepEqual(inHand.branch.stepUnseen, [OTHER]);
+  assert.equal(inHand.branch.stepConfirm, null);
+  const usedByStep = await drive({ change: (b) => { b.actions.setup.push({ player: 1, decision: "select_card", choose: { cards: [{ card: "测试另一张卡", from: "mzone" }] } }); } });
+  assert.deepEqual(usedByStep.calls.map((c) => c.stage), ["plan"]);
+  // ... but it is pointed out, with its text, in whatever prompt the branch gets (here: a question nobody answered)
+  const asked = await drive({ engineOf: engineResult, replies: [{ note: true, answer: 0, last: true }],
+    change: (b) => { b.scenario.players[1].mzone.pop(); b.scenario.players[1].hand = ["测试另一张卡"]; } });
+  assert.deepEqual(asked.calls.map((c) => c.stage), ["plan", "step"]);
+  assert.match(asked.calls[1].input, /写计划时没有给你看过卡文的卡：测试另一张卡/u);
+  assert.equal(asked.record.steps[0].confirm, undefined, "asked for the unanswered question, not for the card");
+  assert.deepEqual(faceUpFieldCodes({ players: [{ mzone: [{ seq: 0, code: 1, position: "faceup_attack" }, { seq: 1, code: 2, position: "facedown_defense" }],
+    szone: [{ seq: 0, code: 3, position: "facedown" }, { seq: 1, code: 4, position: "faceup" }], fzone: { code: 5, position: "faceup" }, pzone: [{ code: 6 }, null],
+    hand: [7], grave: [8] }, { fzone: { code: 9, position: "facedown" } }] }), [1, 4, 5, 6]);
+  // the same card taken from the related cards, whose texts the planner was sent: nothing to confirm
+  const listed = structuredClone(plan);
+  listed.sub_questions[0].branches[0].scenario.players[1].mzone[1].code = OTHER;
+  const seen = await (async () => {
+    const calls = [];
+    const record = await runEngineReproduction({ question: "能代替破坏吗",
+      identity: { resolved: [{ cid: "1", mentionedAs: ["测试代替怪兽"] }, { cid: "2", mentionedAs: ["测试盖放怪兽"] }, { cid: "3", mentionedAs: ["测试全破怪兽"] }],
+        unresolved: [], groupMentions: [] },
+      cardsById: new Map([["1", { effectText: "可以代替破坏。" }], ["2", { effectText: "" }], ["3", { effectText: "全部破坏。" }]]),
+      cidMap: { 1: SHIELD, 2: SET, 3: WIPE },
+      engine: async (op, body) => {
+        if (op === "cards") return { cards: body.codes.map((code) => ({ code, exists: true, name: NAMES.get(code) || "测试另一张卡", types: ["怪兽", "效果"],
+          text: code === OTHER ? "①：这张卡没有妨碍别人的效果。" : "", script: "stable" })) };
+        if (op === "related") return { related: [{ ref: "测试字段", kind: "archetype", total: 1, cards: [{ code: OTHER, name: "测试另一张卡", types: "怪兽/效果" }] }] };
+        if (op === "names") return { names: {} };
+        return { result: { ...chanceEngine(body.actions), decisions: chanceEngine(body.actions).decisions.filter((r) => r.by !== "pass") } };
+      },
+      modelCall: async (opts) => { calls.push(opts); return { status: "completed", usage: {}, outputText: opts.stage === "plan" ? JSON.stringify(listed) : "{\"done\":true}" }; } });
+    return { calls, record };
+  })();
+  assert.deepEqual(seen.calls.map((c) => c.stage), ["plan"]);
+  assert.match(seen.calls[0].input, /"code":9700004,"name":"测试另一张卡","types":"怪兽\/效果","text":"①：这张卡没有妨碍别人的效果。"/u);
+  assert.deepEqual(seen.record.plannerContext[0].relatedTextCodes, [OTHER]);
+});
+
+test("the related cards go to the planner with their texts while an allowance lasts; over the target the texts go before the cards", () => {
+  const text = (n) => "效".repeat(n);
+  const base = { question: "q", cards: [{ code: 1, engineName: "题目卡", engine: {}, effectText: "卡文", mentionedAs: [] }], toolCards: [], mechanismCards: [] };
+  const relatedCards = [
+    { ref: "大字段", kind: "archetype", total: 2, cards: [{ code: 11, name: "大一" }, { code: 12, name: "大二" }] },
+    { ref: "点名的卡", kind: "card", cards: [{ code: 21, name: "点名卡" }] },
+    { ref: "小字段", kind: "archetype", total: 2, cards: [{ code: 31, name: "小一" }, { code: 32, name: "通常怪兽" }] }];
+  const relatedTexts = new Map([[11, text(1500)], [12, text(1500)], [21, text(300)], [31, text(900)]]);
+  assert.equal(RELATED_TEXT_TOKENS, 4000);
+  const all = preparePlannerContext({ ...base, relatedCards, relatedTexts });
+  assert.deepEqual(all.context.relatedTextCodes.sort(), [21, 31], "the named card and the short list fit; the long list (3000) does not");
+  assert.match(all.input, /"ref":"大字段".*"no_text":true/u);
+  assert.match(all.input, new RegExp(`"code":21,"name":"点名卡","text":"${text(300)}"`, "u"));
+  assert.ok(all.input.includes("\"code\":32,\"name\":\"通常怪兽\"}"), "a card without text is listed as it was");
+  assert.equal(all.context.trimmed, false, "leaving texts out is not trimming");
+  const roomy = preparePlannerContext({ ...base, relatedCards, relatedTexts, relatedTextTokens: 10000 });
+  assert.deepEqual(roomy.context.relatedTextCodes.sort(), [11, 12, 21, 31]);
+  // over the input target: the largest group's texts first, the cards stay
+  const tight = preparePlannerContext({ ...base, relatedCards, relatedTexts, relatedTextTokens: 10000, maxInput: roomy.context.inputTokensEstimate - 100 });
+  assert.deepEqual(tight.context.relatedTextCodes.sort(), [21, 31]);
+  assert.equal(tight.context.trimmed, false);
+  assert.ok(tight.input.includes("\"name\":\"大一\""), "the cards are still listed");
+  // no texts at all (the library request failed): as before
+  const none = preparePlannerContext({ ...base, relatedCards });
+  assert.equal(none.context.relatedTextCodes, undefined);
+  assert.ok(!none.input.includes("no_text"));
+  assert.match(PLANNER_INSTRUCTIONS, /“相关卡”里每张卡的卡文在 text 里.*一组卡太多时这一组不附卡文，标 no_text.*先读卡文，选一张自身效果不会妨碍题目这次处理的/u);
+});
+
+test("a change of approach can take back an assumption of the plan and state the new one", async () => {
+  const plan = { ...PLAN, assumptions: ["用测试全破怪兽召唤成功时的效果", "对方为回合玩家"] };
+  const { record, modelCalls, branch } = await run({ plan,
+    replies: [{ note: true, drop: [1], answer: 0, last: true, unassume: [1], assume: "改为从手卡发动测试全破怪兽" }] });
+  assert.match(modelCalls[1].input, /计划写的假设（会显示给读者）：1\. 用测试全破怪兽召唤成功时的效果；2\. 对方为回合玩家/u);
+  assert.deepEqual(record.plan.assumptions, ["对方为回合玩家"]);
+  assert.equal(branch.assumption, "改为从手卡发动测试全破怪兽");
+  assert.deepEqual([record.steps[0].unassumed, record.steps[0].assumed], [["用测试全破怪兽召唤成功时的效果"], "改为从手卡发动测试全破怪兽"]);
+  const section = engineReproConciseText(engineReproDigest(record));
+  assert.match(section, /假设：对方为回合玩家；改为从手卡发动测试全破怪兽。/u);
+  assert.ok(!section.includes("召唤成功时的效果"));
+  // a number that is not in the list changes nothing and is said back
+  const actions = { schema: "ocg-repro-actions/v1", setup: [STEP], probes: [] };
+  const b = { actions, engine: engineResult(actions) };
+  const bad = applyStepReply(b, { answer: 0, unassume: [3] }, { assumptions: ["一", "二"] });
+  assert.match(bad.problems[0], /unassume 应是“计划写的假设”的编号数组（1 到 2）/u);
+  assert.equal(bad.unassumed, undefined);
+  assert.equal(applyStepReply({ actions, engine: engineResult(actions) }, { answer: 0, assume: "  新的做法  " }).assumed, "新的做法");
 });
