@@ -1003,14 +1003,15 @@ test("a run in which the duel ended is shown to the model too, although no decis
 
 const SETTLED = (actions) => ({ ...engineResult({ ...actions, answers: [{ decision: 11, choice: [0] }] }),
   probes: actions.probes.map((p) => ({ ...probeResult(p, "absent"), interval: { end: "chain_end", completed: true } })) });
-// One reproduction on a clock the calls move: `durations` says how long each kind of call takes (ms).
+// One reproduction on a clock the calls move: `durations` says how long each kind of call takes (ms). Calls that
+// are started at the same moment run side by side (each ends at its own start + duration), as on a real clock.
 async function timed({ durations = {}, replies = [], engineOf = SETTLED, plan = PLAN, fix = "", timeLimitMs, conclusion = null,
-  failPlan = null, hang = null } = {}) {
+  failPlan = null, hang = null, stepper = null } = {}) {
   let t = 1000;                                      // the reproduction starts one second into the request
   const calls = [];
   const pending = [...replies];
   const run = runEngineReproduction({ question: "对方全破时，能用测试代替怪兽给盖放的怪兽代替破坏吗", clock: () => t, conclusion,
-    ...(timeLimitMs === undefined ? {} : { timeLimitMs }),
+    ...(timeLimitMs === undefined ? {} : { timeLimitMs }), ...(stepper ? { stepper } : {}),
     identity: { resolved: [{ cid: "1", mentionedAs: ["测试代替怪兽"] }, { cid: "2", mentionedAs: ["测试盖放怪兽"] }, { cid: "3", mentionedAs: ["测试全破怪兽"] }],
       unresolved: [], groupMentions: [] },
     cardsById: new Map([["1", { effectText: "可以代替破坏。" }], ["2", { effectText: "" }], ["3", { effectText: "全部破坏。" }]]),
@@ -1024,9 +1025,11 @@ async function timed({ durations = {}, replies = [], engineOf = SETTLED, plan = 
       return { result: engineOf(body.actions) };
     },
     modelCall: async (opts) => {
+      const started = t;
       calls.push({ stage: opts.stage, timeoutMs: opts.timeoutMs, at: t - 1000 });
       if (opts.stage === "plan" && failPlan) throw failPlan;
-      t += durations[opts.stage] ?? 0;
+      await new Promise((resolve) => setImmediate(resolve));          // let the calls of the same moment start
+      t = Math.max(t, started + (durations[opts.stage] ?? 0));
       const text = opts.stage === "plan" ? JSON.stringify(plan) : opts.stage === "repair" ? fix
         : opts.stage === "step" ? JSON.stringify(pending.shift() ?? { done: true }) : "{}";
       return { status: "completed", outputText: text, usage: { input_tokens: 10, output_tokens: 5 }, costUsd: 0.001 };
@@ -1037,26 +1040,39 @@ async function timed({ durations = {}, replies = [], engineOf = SETTLED, plan = 
 }
 const CLOSING = { enabled: true, model: "closing-model", effort: "low", maxOutput: 100, timeoutMs: 20_000 };
 
-test("within the time limit: the plan, its replay, the model's look, the closing sentence — each call given what is left", async () => {
+test("within the time limit: the plan, its replay, then the model's look and the closing sentence side by side", async () => {
   const usual = await timed({ durations: { plan: 20_000, engine: 1500, step: 6000, conclusion: 5000 }, conclusion: CLOSING });
-  assert.deepEqual(usual.calls.map((c) => c.stage), ["plan", "step", "conclusion"]);
-  assert.equal(usual.elapsed, 32_500);
+  // the sentence is started with the look (both need only the replay); the look changed nothing, so it is the one used
+  assert.deepEqual(usual.calls.map((c) => [c.stage, c.at]), [["plan", 0], ["conclusion", 21_500], ["step", 21_500]]);
+  assert.equal(usual.elapsed, 27_500, "20 + 1.5 + the longer of the two (6), not 20 + 1.5 + 6 + 5");
+  assert.equal(usual.record.conclusionEarly, true);
   assert.equal(usual.record.timeLimit, undefined, "nothing was cut");
-  // a planning call leaves three seconds for its replay; a look leaves four for the closing sentence
-  assert.deepEqual(usual.calls.map((c) => c.timeoutMs), [57_000, 34_500, 20_000]);
+  // a planning call leaves three seconds for its replay; the others get their own timeout, or what is left
+  assert.deepEqual(usual.calls.map((c) => c.timeoutMs), [57_000, 20_000, 38_500]);
   // late in the minute the timeouts are what is left
   const late = await timed({ durations: { plan: 44_000, engine: 1500, step: 6000, conclusion: 5000 }, conclusion: CLOSING });
-  assert.deepEqual(late.calls.map((c) => [c.stage, c.timeoutMs]), [["plan", 57_000], ["step", 10_500], ["conclusion", 8200]]);
-  assert.equal(late.elapsed, 56_500);
+  assert.deepEqual(late.calls.map((c) => [c.stage, c.timeoutMs]), [["plan", 57_000], ["conclusion", 14_200], ["step", 14_500]]);
+  assert.equal(late.elapsed, 51_500);
+  // a look that changed what is reported (here: a card to watch) changes the sentence's input: it is written again
+  const changed = await timed({ durations: { plan: 20_000, engine: 1500, step: 6000, conclusion: 5000 }, conclusion: CLOSING,
+    replies: [{ answer: 0, last: true, watch: [SET] }] });
+  assert.deepEqual(changed.calls.map((c) => [c.stage, c.at]), [["plan", 0], ["conclusion", 21_500], ["step", 21_500], ["conclusion", 29_000]]);
+  assert.equal(changed.record.conclusionEarly, undefined);
+  assert.equal(changed.record.modelUsage.filter((u) => u.stage === "conclusion").length, 2, "the dropped call's cost is on the record too");
+  // without the step loop nothing overlaps: the sentence is written at the end, as before
+  const plain = await timed({ durations: { plan: 20_000, engine: 1500, conclusion: 5000 }, conclusion: CLOSING, stepper: { enabled: false } });
+  assert.deepEqual(plain.calls.map((c) => [c.stage, c.at]), [["plan", 0], ["conclusion", 21_500]]);
+  assert.equal(plain.record.conclusionEarly, undefined);
   // the default is one minute; 0 switches it off (a call then keeps its own timeout)
   const free = await timed({ durations: { plan: 200_000, step: 6000 }, timeLimitMs: 0 });
   assert.deepEqual(free.calls.map((c) => [c.stage, c.timeoutMs]), [["plan", undefined], ["step", 45_000]]);
 });
 
 test("a look that could not be back before the limit is not started; the run stands and the section says nobody looked", async () => {
-  const { calls, record, branch, section, elapsed } = await timed({ durations: { plan: 48_000, engine: 2500, step: 6000, conclusion: 5000 }, conclusion: CLOSING });
-  // 50.5 s gone: 9.5 s are left, 4 of them the closing sentence's: less than a look takes
+  const { calls, record, branch, section, elapsed } = await timed({ durations: { plan: 52_000, engine: 2500, step: 6000, conclusion: 5000 }, conclusion: CLOSING });
+  // 54.5 s gone: 5.5 s are left, less than a look takes; the sentence (written from the plan's own run) still fits
   assert.deepEqual(calls.map((c) => c.stage), ["plan", "conclusion"]);
+  assert.equal(elapsed, 59_500);
   assert.equal(branch.stepStopped, "time_limit");
   assert.equal(branch.stepSeen, undefined);
   assert.equal(record.summary.status, "已复现");
@@ -1143,14 +1159,16 @@ test("a rewrite that could not be back before the limit is not started, and the 
 });
 
 test("the closing sentence is left out when there is no time for it; nothing is waited for past the limit", async () => {
-  const { calls, record, section, elapsed } = await timed({ durations: { plan: 47_000, engine: 1500, step: 8500 }, conclusion: CLOSING });
-  // the look came back at 57 s: three seconds are not enough for the sentence
-  assert.deepEqual(calls.map((c) => c.stage), ["plan", "step"]);
+  const { calls, record, section, elapsed } = await timed({ durations: { plan: 47_000, engine: 1500, step: 8500, conclusion: 3000 }, conclusion: CLOSING,
+    replies: [{ answer: 0, last: true, watch: [SET] }] });
+  // the look changed what is reported, so the sentence written beside it no longer fits; the answer's replay ended
+  // at 58.5 s, and 1.5 s are not enough for another one
+  assert.deepEqual(calls.map((c) => c.stage), ["plan", "conclusion", "step"]);
   assert.deepEqual(record.conclusion, { status: "skipped", reason: "time_limit" });
   assert.deepEqual(record.timeLimit, { ms: 60_000, cut: ["closing_sentence"] });
   assert.equal(record.summary.status, "已复现");
   assert.match(section, /注意：这次复现有 60 秒的时间限制，没有来得及写出结论句。/u);
-  assert.equal(elapsed, 57_000);
+  assert.equal(elapsed, 58_500);
   // a planning call that ran into the limit ends the reproduction with that as its reason
   const timeout = Object.assign(new Error("The operation was aborted due to timeout"), { name: "TimeoutError" });
   await assert.rejects(timed({ failPlan: timeout }), (error) => error.code === "engine_repro_time_limit" && error.cause === timeout

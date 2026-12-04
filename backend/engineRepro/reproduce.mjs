@@ -13,7 +13,7 @@ import { DEFAULT_DECK, DEFAULT_SEED, FILLER_CARDS, MECHANISM_CARD_CODES, planner
 import { preparePlannerContext } from "./plannerContext.mjs";
 import { STATUS, aggregateQuestion, branchOutcome, renderQuestion, reproductionFailure } from "./aggregate.mjs";
 import { branchHasVisibleResult, engineReproDigest } from "./concise.mjs";
-import { writeConclusion } from "./conclusion.mjs";
+import { buildConclusionInput, writeConclusion } from "./conclusion.mjs";
 import { estimateTokens } from "./modelCalls.mjs";
 import { checkSelectProbes, evaluateSelectProbes, normalizeSelectProbes, selectProbeCodes } from "./selectProbes.mjs";
 import { DEFAULT_STEPPER, STEP_INSTRUCTIONS, applyStepReply, parseStepReply, pendingOf, stepFeedback, unwatchedChances,
@@ -647,16 +647,36 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
       record.conclusion = { status: "skipped", reason: "not_reproduced" };
       return;
     }
+    let digest;
+    let input;
+    try {
+      digest = engineReproDigest(record);
+      input = early ? buildConclusionInput({ question, digest }) : null;
+    } catch (error) {
+      // a fault while building the sentence's input never fails the reproduction
+      record.conclusion = { status: "failed", error: `conclusion_internal_error:${String(error?.message || error).slice(0, 80)}` };
+      return;
+    }
+    // written while the model was looking at the runs (startEarlyConclusion), from an input the looks left as it was
+    if (early && early.input === input) {
+      record.conclusion = await early.promise;
+      record.conclusionEarly = true;
+      return;
+    }
     // the sentence is the last thing written: without the time for it, the section lists the engine's observations
     if (closing && left() < CONCLUSION_MIN_MS) {
       record.conclusion = { status: "skipped", reason: "time_limit" };
       cut.add("closing_sentence");
       return;
     }
+    record.conclusion = await runConclusion(digest);
+  };
+  // One call for the sentence; never rejects. Its time and cost are recorded whether or not its result is used.
+  const runConclusion = async (digest) => {
     const t0 = clock();
     let result;
     try {
-      result = await writeConclusion({ question, digest: engineReproDigest(record), modelCall,
+      result = await writeConclusion({ question, digest, modelCall,
         config: limitMs ? { ...conclusion, timeoutMs: callTimeout(Number(conclusion.timeoutMs) || 20_000, 300) } : conclusion });
     } catch (error) {
       // writeConclusion records every call outcome itself; this only catches a fault while building its input
@@ -669,7 +689,27 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
         inputTokens: result.usage?.inputTokens ?? null, outputTokens: result.usage?.outputTokens ?? null,
         costUsd: Number.isFinite(result.costUsd) ? result.costUsd : null });
     }
-    record.conclusion = result;
+    return result;
+  };
+  // The sentence and the model's look at the runs need the same thing, the replay; one after the other they cost
+  // their seconds twice (the owner, 2026-12-04: one minute for everything). So the sentence is started when the
+  // looks are, from the record as it stands. A look that changes nothing (`done`) leaves the sentence's input as
+  // it was, and the sentence is ready when the looks end. A look that changed something (an answer, a mark, a
+  // rewrite) changes that input: the early sentence is dropped and one is written from what stands then.
+  let early = null;                     // { input, promise }
+  const startEarlyConclusion = () => {
+    if (!closing || left() < CONCLUSION_MIN_MS) return;
+    try {
+      nameUsedCards();
+      record.summary = aggregateQuestion(record);
+      if (record.summary.status !== STATUS.OK && record.summary.status !== STATUS.PARTIAL) return;
+      const digest = engineReproDigest(record);
+      const input = buildConclusionInput({ question, digest });
+      if (early?.input === input) return;
+      early = { input, promise: runConclusion(digest) };
+    } catch {
+      // nothing is started early; the sentence is written at the end, where a fault is recorded
+    }
   };
   // Names of the cards the planner was offered besides the question's own (tool cards, related cards). The
   // record keeps the ones its plan uses, so a check point for a card the engine never listed still has a name.
@@ -910,8 +950,10 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
   // result (wantsTurn); an engine without the step interface (no result.pending) never does.
   let stepsLeft = stepper?.enabled === false ? 0 : Math.max(0, Number(stepper?.maxTurns ?? DEFAULT_STEPPER.maxTurns) || 0);
   const stepMaxMs = Number(stepper?.maxMs ?? DEFAULT_STEPPER.maxMs) || DEFAULT_STEPPER.maxMs;
-  // what the time limit leaves for looks and answers: the closing sentence keeps its share
-  const stepTimeLeft = () => left() - (closing ? CONCLUSION_MIN_MS : 0);
+  // What the time limit leaves for looks and answers. The closing sentence keeps its share, unless it is already
+  // being written beside them (startEarlyConclusion): then a look comes before a sentence that may have to be
+  // written again.
+  const stepTimeLeft = () => left() - (closing && !early ? CONCLUSION_MIN_MS : 0);
   // The cards of a branch's duel with their texts. A card the plan took from a list by its name alone can be
   // what decides which choices the engine offers (a monster that keeps Spell Cards from targeting, a missing
   // activation condition), so the texts the planner was not given are read from the engine's card library:
@@ -999,7 +1041,7 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
         response = await beforeLimit(modelCall({ stage: "step", model: planner.model, instructions: STEP_INSTRUCTIONS, input,
           reasoningEffort: planner.effort, maxOutputTokens: Number(stepper?.maxOutput ?? DEFAULT_STEPPER.maxOutput),
           maxInputTokens: planner.maxInput, retryTransient: true,
-          timeoutMs: callTimeout(Number(stepper?.callTimeoutMs ?? DEFAULT_STEPPER.callTimeoutMs), closing ? CONCLUSION_MIN_MS : 0) }));
+          timeoutMs: callTimeout(Number(stepper?.callTimeoutMs ?? DEFAULT_STEPPER.callTimeoutMs), closing && !early ? CONCLUSION_MIN_MS : 0) }));
       } catch (raised) {
         // budget, rate limit, provider trouble or the time limit: the replay that already ran stays as it is
         const error = limitFailure(raised);
@@ -1056,6 +1098,7 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
       .filter((b) => b.engine && !b.planProblems && wantsTurn(b, pointsAtSomething)).map((b) => stepBranch(sq, b)));
     if (!jobs.length) return;
     record.stepCalled = true;
+    startEarlyConclusion();
     await Promise.all(jobs);
   };
 
