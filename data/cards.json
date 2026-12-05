@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T10:50:52.118Z",
+  "generatedAt": "2026-12-05T03:04:48.081Z",
   "records": [
     {
       "id": "21385",
@@ -42412,6 +42412,63 @@
           "sourceField": "cnocg_n",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "5650"
+        }
+      ]
+    },
+    {
+      "id": "24072",
+      "type": "monster",
+      "cardType": "monster",
+      "race": "Spellcaster",
+      "monsterPropertyIds": [
+        "8",
+        "4"
+      ],
+      "monsterProperties": [
+        "Spellcaster",
+        "Effect"
+      ],
+      "propertyIds": [
+        "8",
+        "4"
+      ],
+      "properties": [
+        "Spellcaster",
+        "Effect"
+      ],
+      "attack": 200,
+      "atk": 200,
+      "defense": 200,
+      "def": 200,
+      "level": 4,
+      "attribute": "fire",
+      "name": "灯火の見習い魔導士",
+      "cnName": "灯火之见习魔导士",
+      "jaName": "灯火の見習い魔導士",
+      "enName": "Apprentice Magician of the Lamp",
+      "effectText": "このカード名はルール上「マギストス」カードとしても扱う。\nこのカード名の、①の方法による特殊召喚は１ターンに１度しかできず、②の効果は１ターンに１度しか使用できない。\n①：自分の除外状態の魔法使い族モンスターか融合モンスターが存在する場合、このカードは手札から特殊召喚できる。\n②：自分フィールドの他の魔法使い族モンスターか融合モンスターが戦闘・効果で破壊される場合、代わりに自分の手札・フィールド（表側表示）の魔法カード１枚を墓地へ送る事ができる。",
+      "released": true,
+      "aliases": [
+        "灯火の見習い魔導士",
+        "Apprentice Magician of the Lamp",
+        "灯火之见习魔导士"
+      ],
+      "sourceUrl": "https://db.ygoresources.com/data/card/24072",
+      "updatedAt": "2026-12-05T03:03:31.475Z",
+      "chineseNameSources": [
+        {
+          "name": "灯火之见习魔导士",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24072"
+        },
+        {
+          "name": "灯火之见习魔导士",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24072"
         }
       ]
     },
@@ -136732,10 +136789,11 @@
       "aliases": [
         "Cerynemesia, Mystical Beast of the Forest",
         "森之圣兽 龙面花牝鹿",
-        "森之圣兽 龙面花刻律涅牝鹿"
+        "森之圣兽 龙面花刻律涅牝鹿",
+        "森之圣兽 龙面花鹿"
       ],
       "sourceUrl": "https://db.ygoresources.com/data/card/23302",
-      "updatedAt": "2026-11-19T02:46:06.488Z",
+      "updatedAt": "2026-12-05T03:03:37.140Z",
       "chineseNameSources": [
         {
           "name": "森之圣兽 龙面花牝鹿",
@@ -136753,6 +136811,13 @@
         },
         {
           "name": "Cerynemesia, Mystical Beast of the Forest",
+          "source": "baige",
+          "sourceField": "md_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "23302"
+        },
+        {
+          "name": "森之圣兽 龙面花鹿",
           "source": "baige",
           "sourceField": "md_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
@@ -275096,6 +275161,44 @@
       ]
     },
     {
+      "id": "24074",
+      "type": "spell",
+      "cardType": "spell",
+      "property": "quickplay",
+      "properties": [
+        "quickplay"
+      ],
+      "name": "神霊の来臨",
+      "cnName": "神灵的来临",
+      "jaName": "神霊の来臨",
+      "enName": "Dunamis Magistus",
+      "effectText": "このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。\n①：自分フィールドの融合・S・X・Lモンスターカード１枚を対象として発動できる。そのカードをEXデッキに戻す。その後、戻したカードと同じ種類（融合・S・X・L）の「マギストス」モンスター１体をEXデッキから特殊召喚できる。\n②：自分メインフェイズに墓地のこのカードを除外し、自分フィールドのXモンスター１体を対象として発動できる。デッキから「マギストス」モンスター１体を対象のモンスターのX素材にする。",
+      "released": true,
+      "aliases": [
+        "神霊の来臨",
+        "Dunamis Magistus",
+        "神灵的来临"
+      ],
+      "sourceUrl": "https://db.ygoresources.com/data/card/24074",
+      "updatedAt": "2026-12-05T03:03:45.424Z",
+      "chineseNameSources": [
+        {
+          "name": "神灵的来临",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24074"
+        },
+        {
+          "name": "神灵的来临",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24074"
+        }
+      ]
+    },
+    {
       "id": "4381",
       "type": "monster",
       "cardType": "monster",
@@ -298246,6 +298349,73 @@
       ]
     },
     {
+      "id": "24077",
+      "type": "monster",
+      "cardType": "monster",
+      "race": "Spellcaster",
+      "monsterPropertyIds": [
+        "8",
+        "2",
+        "16",
+        "4"
+      ],
+      "monsterProperties": [
+        "Spellcaster",
+        "Special Summon Monster",
+        "Pendulum",
+        "Effect"
+      ],
+      "propertyIds": [
+        "8",
+        "2",
+        "16",
+        "4"
+      ],
+      "properties": [
+        "Spellcaster",
+        "Special Summon Monster",
+        "Pendulum",
+        "Effect"
+      ],
+      "attack": 2700,
+      "atk": 2700,
+      "defense": 1700,
+      "def": 1700,
+      "level": 7,
+      "attribute": "dark",
+      "name": "聖魔の賢王エンディミオン",
+      "cnName": "圣魔之贤王 恩底弥翁",
+      "jaName": "聖魔の賢王エンディミオン",
+      "enName": "Endymion, the Lord of Magistus",
+      "effectText": "このカードは通常召喚できない。\n「聖魔の賢王エンディミオン」は１ターンに１度、自分フィールドの表側表示の魔法カード１枚を除外した場合のみ手札・EXデッキから特殊召喚できる。\n①：装備カードを装備しているこのカードは戦闘・効果では破壊されない。\n②：このカードが攻撃したダメージステップ終了時、自分フィールドの表側表示の魔法カード１枚を除外するか、自分フィールドの魔力カウンターを３つ取り除いて発動できる。このカードの攻撃力は５００アップし、続けて攻撃できる。",
+      "pendulumEffectText": "このカード名の②のP効果は１ターンに１度しか使用できない。\n①：自分か相手が魔法カードを発動する度に、このカードに魔力カウンターを１つ置く。\n②：自分メインフェイズに発動できる。このカードを破壊し、デッキからレベル７以外の、「マギストス」モンスターか「エンディミオン」モンスター１体を手札に加える。",
+      "pendulumScale": 9,
+      "released": true,
+      "aliases": [
+        "聖魔の賢王エンディミオン",
+        "Endymion, the Lord of Magistus",
+        "圣魔之贤王 恩底弥翁"
+      ],
+      "sourceUrl": "https://db.ygoresources.com/data/card/24077",
+      "updatedAt": "2026-12-05T03:03:46.773Z",
+      "chineseNameSources": [
+        {
+          "name": "圣魔之贤王 恩底弥翁",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24077"
+        },
+        {
+          "name": "圣魔之贤王 恩底弥翁",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24077"
+        }
+      ]
+    },
+    {
       "id": "15615",
       "type": "monster",
       "cardType": "monster",
@@ -300647,6 +300817,40 @@
           "sourceField": "cnocg_n",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "16831"
+        }
+      ]
+    },
+    {
+      "id": "24073",
+      "type": "spell",
+      "cardType": "spell",
+      "name": "賢者の書簡",
+      "cnName": "贤者的书简",
+      "jaName": "賢者の書簡",
+      "enName": "Epistle Magistus",
+      "effectText": "このカード名のカードは１ターンに１枚しか発動できず、このカードを発動するターン、自分は魔法使い族モンスターしか手札・デッキ・墓地から特殊召喚できない。\n①：以下の効果から１つを選択して発動できる。\n●デッキから「賢者の書簡」以外の「マギストス」、「エンディミオン」、「ウィッチクラフト」魔法・罠カード１枚を手札に加える。\n●フィールドの表側表示の魔法カードが４枚以上の場合に発動できる。デッキから魔法使い族モンスター１体を特殊召喚する。",
+      "released": true,
+      "aliases": [
+        "賢者の書簡",
+        "Epistle Magistus",
+        "贤者的书简"
+      ],
+      "sourceUrl": "https://db.ygoresources.com/data/card/24073",
+      "updatedAt": "2026-12-05T03:03:46.919Z",
+      "chineseNameSources": [
+        {
+          "name": "贤者的书简",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24073"
+        },
+        {
+          "name": "贤者的书简",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24073"
         }
       ]
     },
@@ -471775,6 +471979,67 @@
       ]
     },
     {
+      "id": "24076",
+      "type": "monster",
+      "cardType": "monster",
+      "race": "Spellcaster",
+      "monsterPropertyIds": [
+        "8",
+        "11",
+        "4"
+      ],
+      "monsterProperties": [
+        "Spellcaster",
+        "Fusion",
+        "Effect"
+      ],
+      "propertyIds": [
+        "8",
+        "11",
+        "4"
+      ],
+      "properties": [
+        "Spellcaster",
+        "Fusion",
+        "Effect"
+      ],
+      "attack": 2500,
+      "atk": 2500,
+      "defense": 2100,
+      "def": 2100,
+      "level": 9,
+      "attribute": "light",
+      "name": "召喚獣マギストス・ヘルヴィム",
+      "cnName": "召唤兽 大贤者智天使",
+      "jaName": "召喚獣マギストス・ヘルヴィム",
+      "enName": "Invoked Magistus Heruvim",
+      "effectText": "「マギストス」モンスター＋魔法使い族モンスター\nこのカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。\n①：このカードがEXデッキから特殊召喚した場合、相手フィールドのカード１枚を対象として発動できる。そのカードを破壊する。\n②：相手がモンスターの効果を発動した時、または相手モンスターの攻撃宣言時、このターンに特殊召喚されていないこのカードを除外して発動できる。「召喚獣マギストス・ヘルヴィム」を除く、「マギストス」モンスターか「召喚獣」モンスター１体をEXデッキから特殊召喚する。",
+      "released": true,
+      "aliases": [
+        "召喚獣マギストス・ヘルヴィム",
+        "Invoked Magistus Heruvim",
+        "召唤兽 大贤者智天使"
+      ],
+      "sourceUrl": "https://db.ygoresources.com/data/card/24076",
+      "updatedAt": "2026-12-05T03:03:57.071Z",
+      "chineseNameSources": [
+        {
+          "name": "召唤兽 大贤者智天使",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24076"
+        },
+        {
+          "name": "召唤兽 大贤者智天使",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24076"
+        }
+      ]
+    },
+    {
       "id": "21577",
       "type": "monster",
       "cardType": "monster",
@@ -549951,6 +550216,63 @@
       ]
     },
     {
+      "id": "24078",
+      "type": "monster",
+      "cardType": "monster",
+      "race": "Spellcaster",
+      "monsterPropertyIds": [
+        "8",
+        "4"
+      ],
+      "monsterProperties": [
+        "Spellcaster",
+        "Effect"
+      ],
+      "propertyIds": [
+        "8",
+        "4"
+      ],
+      "properties": [
+        "Spellcaster",
+        "Effect"
+      ],
+      "attack": 2800,
+      "atk": 2800,
+      "defense": 1000,
+      "def": 1000,
+      "level": 8,
+      "attribute": "light",
+      "name": "結晶の魔女神アルル",
+      "cnName": "结晶之魔女神 阿鲁鲁",
+      "jaName": "結晶の魔女神アルル",
+      "enName": "Magistus Witchcrafter Aruru",
+      "effectText": "このカード名の①②③の効果はそれぞれ１ターンに１度しか使用できない。\n①：このカードが手札に存在し、フィールドに「マギストス」モンスターが存在する場合に発動できる。このカードを特殊召喚する。\n②：相手フィールドの表側表示モンスター１体を対象として発動できる。そのモンスターの効果をターン終了時まで無効にする。\n③：このカードが墓地へ送られた場合、このカードを除外し、自分の墓地の「マギストス」モンスターか「ウィッチクラフト」モンスター１体を対象として発動できる。そのモンスターを特殊召喚する。",
+      "released": true,
+      "aliases": [
+        "結晶の魔女神アルル",
+        "Magistus Witchcrafter Aruru",
+        "结晶之魔女神 阿鲁鲁"
+      ],
+      "sourceUrl": "https://db.ygoresources.com/data/card/24078",
+      "updatedAt": "2026-12-05T03:04:01.734Z",
+      "chineseNameSources": [
+        {
+          "name": "结晶之魔女神 阿鲁鲁",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24078"
+        },
+        {
+          "name": "结晶之魔女神 阿鲁鲁",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24078"
+        }
+      ]
+    },
+    {
       "id": "11709",
       "type": "monster",
       "cardType": "monster",
@@ -586919,6 +587241,7 @@
       "level": 8,
       "attribute": "dark",
       "name": "メタル・デビルゾア",
+      "cnName": "钢铁恶魔兽灵",
       "jaName": "メタル・デビルゾア",
       "enName": "Metalzoa",
       "effectText": "このカードは通常召喚できない。\n「メタル化・魔法反射装甲」を装備している自分フィールドの「デビルゾア」１体をリリースした場合にデッキから特殊召喚できる。",
@@ -586928,11 +587251,11 @@
         "Metalzoa",
         "钢铁恶魔兽灵",
         "钢铁・魔鬼佐亚",
-        "钢魔佐亚"
+        "钢魔佐亚",
+        "钢铁・戴比鲁佐亚"
       ],
       "sourceUrl": "https://db.ygoresources.com/data/card/4398",
-      "updatedAt": "2026-09-12T21:06:57.689Z",
-      "cnName": "钢铁恶魔兽灵",
+      "updatedAt": "2026-12-05T03:04:03.874Z",
       "chineseNameSources": [
         {
           "name": "钢铁恶魔兽灵",
@@ -586959,6 +587282,13 @@
           "name": "钢魔佐亚",
           "source": "baige",
           "sourceField": "cnocg_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "4398"
+        },
+        {
+          "name": "钢铁・戴比鲁佐亚",
+          "source": "baige",
+          "sourceField": "md_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "4398"
         }
@@ -925710,6 +926040,68 @@
       ]
     },
     {
+      "id": "24075",
+      "type": "monster",
+      "cardType": "monster",
+      "race": "Spellcaster",
+      "monsterPropertyIds": [
+        "8",
+        "23",
+        "4"
+      ],
+      "monsterProperties": [
+        "Spellcaster",
+        "Link",
+        "Effect"
+      ],
+      "propertyIds": [
+        "8",
+        "23",
+        "4"
+      ],
+      "properties": [
+        "Spellcaster",
+        "Link",
+        "Effect"
+      ],
+      "attack": 2500,
+      "atk": 2500,
+      "link": 3,
+      "linkRating": 3,
+      "linkArrows": "813",
+      "attribute": "light",
+      "name": "大いなる三賢者",
+      "cnName": "伟大的三贤者",
+      "jaName": "大いなる三賢者",
+      "enName": "Trinitas Magistus",
+      "effectText": "魔法使い族モンスター２体以上\nこのカード名の①②③の効果は１ターンに１度、いずれか１つしか使用できない。\n①：このカードがEXデッキから特殊召喚した場合に発動できる。EXデッキから「マギストス」モンスターか魔法使い族モンスター１体を装備魔法カード扱いでこのカードに装備する。\n②：手札を１枚捨てて発動できる。相手のフィールド・墓地の融合・S・X・Lモンスターを全てEXデッキに戻す。\n③：相手メインフェイズに発動できる。自分の墓地・除外状態の「マギストス」カード１枚を手札に加える。",
+      "released": true,
+      "aliases": [
+        "大いなる三賢者",
+        "Trinitas Magistus",
+        "伟大的三贤者",
+        "伟大三贤者"
+      ],
+      "sourceUrl": "https://db.ygoresources.com/data/card/24075",
+      "updatedAt": "2026-12-05T03:04:24.354Z",
+      "chineseNameSources": [
+        {
+          "name": "伟大的三贤者",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24075"
+        },
+        {
+          "name": "伟大三贤者",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24075"
+        }
+      ]
+    },
+    {
       "id": "22733",
       "type": "spell",
       "cardType": "spell",
@@ -980624,6 +981016,44 @@
       ]
     },
     {
+      "id": "24079",
+      "type": "spell",
+      "cardType": "spell",
+      "property": "quickplay",
+      "properties": [
+        "quickplay"
+      ],
+      "name": "絶火の祆威",
+      "cnName": "绝火的祆威",
+      "jaName": "絶火の祆威",
+      "enName": "Wisprath Magistus",
+      "effectText": "このカード名の①②の効果は１ターンに１度、いずれか１つしか使用できない。\n①：自分フィールドの「マギストス」モンスターか魔法使い族モンスター１体と、相手フィールドの表側表示モンスター１体を対象として発動できる。その相手の表側表示モンスターを攻撃力５００アップの装備魔法カード扱いで対象の自分のモンスターに装備する。\n②：自分メインフェイズにこのカードが墓地に存在する場合、自分の墓地の融合・S・X・Lモンスター１体を対象として発動できる。そのモンスターとこのカードをデッキに戻す。",
+      "released": true,
+      "aliases": [
+        "絶火の祆威",
+        "Wisprath Magistus",
+        "绝火的祆威"
+      ],
+      "sourceUrl": "https://db.ygoresources.com/data/card/24079",
+      "updatedAt": "2026-12-05T03:04:27.641Z",
+      "chineseNameSources": [
+        {
+          "name": "绝火的祆威",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24079"
+        },
+        {
+          "name": "绝火的祆威",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24079"
+        }
+      ]
+    },
+    {
       "id": "5826",
       "type": "monster",
       "cardType": "monster",
@@ -1009668,160 +1010098,6 @@
       ]
     },
     {
-      "id": "24076",
-      "type": "monster",
-      "cardType": "monster",
-      "race": "Spellcaster",
-      "monsterPropertyIds": [
-        "8",
-        "11",
-        "4"
-      ],
-      "monsterProperties": [
-        "Spellcaster",
-        "Fusion",
-        "Effect"
-      ],
-      "propertyIds": [
-        "8",
-        "11",
-        "4"
-      ],
-      "properties": [
-        "Spellcaster",
-        "Fusion",
-        "Effect"
-      ],
-      "attack": 2500,
-      "atk": 2500,
-      "defense": 2100,
-      "def": 2100,
-      "level": 9,
-      "attribute": "light",
-      "name": "召喚獣マギストス・ヘルヴィム",
-      "cnName": "召唤兽 大贤者智天使",
-      "jaName": "召喚獣マギストス・ヘルヴィム",
-      "effectText": "「マギストス」モンスター＋魔法使い族モンスター\nこのカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。\n①：このカードがEXデッキから特殊召喚した場合、相手フィールドのカード１枚を対象として発動できる。そのカードを破壊する。\n②：相手がモンスターの効果を発動した時、または相手モンスターの攻撃宣言時、このターンに特殊召喚されていないこのカードを除外して発動できる。「召喚獣マギストス・ヘルヴィム」を除く、「マギストス」モンスターか「召喚獣」モンスター１体をEXデッキから特殊召喚する。",
-      "released": true,
-      "aliases": [
-        "召喚獣マギストス・ヘルヴィム",
-        "召唤兽 大贤者智天使"
-      ],
-      "sourceUrl": "https://db.ygoresources.com/data/card/24076",
-      "updatedAt": "2026-12-04T10:50:36.446Z",
-      "chineseNameSources": [
-        {
-          "name": "召唤兽 大贤者智天使",
-          "source": "baige",
-          "sourceField": "cn_name",
-          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
-          "sourceRecordId": "24076"
-        }
-      ]
-    },
-    {
-      "id": "24072",
-      "type": "monster",
-      "cardType": "monster",
-      "race": "Spellcaster",
-      "monsterPropertyIds": [
-        "8",
-        "4"
-      ],
-      "monsterProperties": [
-        "Spellcaster",
-        "Effect"
-      ],
-      "propertyIds": [
-        "8",
-        "4"
-      ],
-      "properties": [
-        "Spellcaster",
-        "Effect"
-      ],
-      "attack": 200,
-      "atk": 200,
-      "defense": 200,
-      "def": 200,
-      "level": 4,
-      "attribute": "fire",
-      "name": "灯火の見習い魔導士",
-      "cnName": "灯火之见习魔导士",
-      "jaName": "灯火の見習い魔導士",
-      "effectText": "このカード名はルール上「マギストス」カードとしても扱う。\nこのカード名の、①の方法による特殊召喚は１ターンに１度しかできず、②の効果は１ターンに１度しか使用できない。\n①：自分の除外状態の魔法使い族モンスターか融合モンスターが存在する場合、このカードは手札から特殊召喚できる。\n②：自分フィールドの他の魔法使い族モンスターか融合モンスターが戦闘・効果で破壊される場合、代わりに自分の手札・フィールド（表側表示）の魔法カード１枚を墓地へ送る事ができる。",
-      "released": true,
-      "aliases": [
-        "灯火の見習い魔導士",
-        "灯火之见习魔导士"
-      ],
-      "sourceUrl": "https://db.ygoresources.com/data/card/24072",
-      "updatedAt": "2026-12-04T10:50:36.446Z",
-      "chineseNameSources": [
-        {
-          "name": "灯火之见习魔导士",
-          "source": "baige",
-          "sourceField": "cn_name",
-          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
-          "sourceRecordId": "24072"
-        }
-      ]
-    },
-    {
-      "id": "24079",
-      "type": "spell",
-      "cardType": "spell",
-      "property": "quickplay",
-      "properties": [
-        "quickplay"
-      ],
-      "name": "絶火の祆威",
-      "cnName": "绝火的祆威",
-      "jaName": "絶火の祆威",
-      "effectText": "このカード名の①②の効果は１ターンに１度、いずれか１つしか使用できない。\n①：自分フィールドの「マギストス」モンスターか魔法使い族モンスター１体と、相手フィールドの表側表示モンスター１体を対象として発動できる。その相手の表側表示モンスターを攻撃力５００アップの装備魔法カード扱いで対象の自分のモンスターに装備する。\n②：自分メインフェイズにこのカードが墓地に存在する場合、自分の墓地の融合・S・X・Lモンスター１体を対象として発動できる。そのモンスターとこのカードをデッキに戻す。",
-      "released": true,
-      "aliases": [
-        "絶火の祆威",
-        "绝火的祆威"
-      ],
-      "sourceUrl": "https://db.ygoresources.com/data/card/24079",
-      "updatedAt": "2026-12-04T10:50:36.463Z",
-      "chineseNameSources": [
-        {
-          "name": "绝火的祆威",
-          "source": "baige",
-          "sourceField": "cn_name",
-          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
-          "sourceRecordId": "24079"
-        }
-      ]
-    },
-    {
-      "id": "24073",
-      "type": "spell",
-      "cardType": "spell",
-      "name": "賢者の書簡",
-      "cnName": "贤者的书简",
-      "jaName": "賢者の書簡",
-      "effectText": "このカード名のカードは１ターンに１枚しか発動できず、このカードを発動するターン、自分は魔法使い族モンスターしか手札・デッキ・墓地から特殊召喚できない。\n①：以下の効果から１つを選択して発動できる。\n●デッキから「賢者の書簡」以外の「マギストス」、「エンディミオン」、「ウィッチクラフト」魔法・罠カード１枚を手札に加える。\n●フィールドの表側表示の魔法カードが４枚以上の場合に発動できる。デッキから魔法使い族モンスター１体を特殊召喚する。",
-      "released": true,
-      "aliases": [
-        "賢者の書簡",
-        "贤者的书简"
-      ],
-      "sourceUrl": "https://db.ygoresources.com/data/card/24073",
-      "updatedAt": "2026-12-04T10:50:36.462Z",
-      "chineseNameSources": [
-        {
-          "name": "贤者的书简",
-          "source": "baige",
-          "sourceField": "cn_name",
-          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
-          "sourceRecordId": "24073"
-        }
-      ]
-    },
-    {
       "id": "6053",
       "type": "spell",
       "cardType": "spell",
@@ -1009869,193 +1010145,6 @@
           "sourceField": "cnocg_n",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "6053"
-        }
-      ]
-    },
-    {
-      "id": "24074",
-      "type": "spell",
-      "cardType": "spell",
-      "property": "quickplay",
-      "properties": [
-        "quickplay"
-      ],
-      "name": "神霊の来臨",
-      "cnName": "神灵的来临",
-      "jaName": "神霊の来臨",
-      "effectText": "このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。\n①：自分フィールドの融合・S・X・Lモンスターカード１枚を対象として発動できる。そのカードをEXデッキに戻す。その後、戻したカードと同じ種類（融合・S・X・L）の「マギストス」モンスター１体をEXデッキから特殊召喚できる。\n②：自分メインフェイズに墓地のこのカードを除外し、自分フィールドのXモンスター１体を対象として発動できる。デッキから「マギストス」モンスター１体を対象のモンスターのX素材にする。",
-      "released": true,
-      "aliases": [
-        "神霊の来臨",
-        "神灵的来临"
-      ],
-      "sourceUrl": "https://db.ygoresources.com/data/card/24074",
-      "updatedAt": "2026-12-04T10:50:36.483Z",
-      "chineseNameSources": [
-        {
-          "name": "神灵的来临",
-          "source": "baige",
-          "sourceField": "cn_name",
-          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
-          "sourceRecordId": "24074"
-        }
-      ]
-    },
-    {
-      "id": "24075",
-      "type": "monster",
-      "cardType": "monster",
-      "race": "Spellcaster",
-      "monsterPropertyIds": [
-        "8",
-        "23",
-        "4"
-      ],
-      "monsterProperties": [
-        "Spellcaster",
-        "Link",
-        "Effect"
-      ],
-      "propertyIds": [
-        "8",
-        "23",
-        "4"
-      ],
-      "properties": [
-        "Spellcaster",
-        "Link",
-        "Effect"
-      ],
-      "attack": 2500,
-      "atk": 2500,
-      "link": 3,
-      "linkRating": 3,
-      "linkArrows": "813",
-      "attribute": "light",
-      "name": "大いなる三賢者",
-      "cnName": "伟大的三贤者",
-      "jaName": "大いなる三賢者",
-      "effectText": "魔法使い族モンスター２体以上\nこのカード名の①②③の効果は１ターンに１度、いずれか１つしか使用できない。\n①：このカードがEXデッキから特殊召喚した場合に発動できる。EXデッキから「マギストス」モンスターか魔法使い族モンスター１体を装備魔法カード扱いでこのカードに装備する。\n②：手札を１枚捨てて発動できる。相手のフィールド・墓地の融合・S・X・Lモンスターを全てEXデッキに戻す。\n③：相手メインフェイズに発動できる。自分の墓地・除外状態の「マギストス」カード１枚を手札に加える。",
-      "released": true,
-      "aliases": [
-        "大いなる三賢者",
-        "伟大的三贤者"
-      ],
-      "sourceUrl": "https://db.ygoresources.com/data/card/24075",
-      "updatedAt": "2026-12-04T10:50:36.482Z",
-      "chineseNameSources": [
-        {
-          "name": "伟大的三贤者",
-          "source": "baige",
-          "sourceField": "cn_name",
-          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
-          "sourceRecordId": "24075"
-        }
-      ]
-    },
-    {
-      "id": "24078",
-      "type": "monster",
-      "cardType": "monster",
-      "race": "Spellcaster",
-      "monsterPropertyIds": [
-        "8",
-        "4"
-      ],
-      "monsterProperties": [
-        "Spellcaster",
-        "Effect"
-      ],
-      "propertyIds": [
-        "8",
-        "4"
-      ],
-      "properties": [
-        "Spellcaster",
-        "Effect"
-      ],
-      "attack": 2800,
-      "atk": 2800,
-      "defense": 1000,
-      "def": 1000,
-      "level": 8,
-      "attribute": "light",
-      "name": "結晶の魔女神アルル",
-      "cnName": "结晶之魔女神 阿鲁鲁",
-      "jaName": "結晶の魔女神アルル",
-      "effectText": "このカード名の①②③の効果はそれぞれ１ターンに１度しか使用できない。\n①：このカードが手札に存在し、フィールドに「マギストス」モンスターが存在する場合に発動できる。このカードを特殊召喚する。\n②：相手フィールドの表側表示モンスター１体を対象として発動できる。そのモンスターの効果をターン終了時まで無効にする。\n③：このカードが墓地へ送られた場合、このカードを除外し、自分の墓地の「マギストス」モンスターか「ウィッチクラフト」モンスター１体を対象として発動できる。そのモンスターを特殊召喚する。",
-      "released": true,
-      "aliases": [
-        "結晶の魔女神アルル",
-        "结晶之魔女神 阿鲁鲁"
-      ],
-      "sourceUrl": "https://db.ygoresources.com/data/card/24078",
-      "updatedAt": "2026-12-04T10:50:36.488Z",
-      "chineseNameSources": [
-        {
-          "name": "结晶之魔女神 阿鲁鲁",
-          "source": "baige",
-          "sourceField": "cn_name",
-          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
-          "sourceRecordId": "24078"
-        }
-      ]
-    },
-    {
-      "id": "24077",
-      "type": "monster",
-      "cardType": "monster",
-      "race": "Spellcaster",
-      "monsterPropertyIds": [
-        "8",
-        "2",
-        "16",
-        "4"
-      ],
-      "monsterProperties": [
-        "Spellcaster",
-        "Special Summon Monster",
-        "Pendulum",
-        "Effect"
-      ],
-      "propertyIds": [
-        "8",
-        "2",
-        "16",
-        "4"
-      ],
-      "properties": [
-        "Spellcaster",
-        "Special Summon Monster",
-        "Pendulum",
-        "Effect"
-      ],
-      "attack": 2700,
-      "atk": 2700,
-      "defense": 1700,
-      "def": 1700,
-      "level": 7,
-      "attribute": "dark",
-      "name": "聖魔の賢王エンディミオン",
-      "cnName": "圣魔之贤王 恩底弥翁",
-      "jaName": "聖魔の賢王エンディミオン",
-      "effectText": "このカードは通常召喚できない。\n「聖魔の賢王エンディミオン」は１ターンに１度、自分フィールドの表側表示の魔法カード１枚を除外した場合のみ手札・EXデッキから特殊召喚できる。\n①：装備カードを装備しているこのカードは戦闘・効果では破壊されない。\n②：このカードが攻撃したダメージステップ終了時、自分フィールドの表側表示の魔法カード１枚を除外するか、自分フィールドの魔力カウンターを３つ取り除いて発動できる。このカードの攻撃力は５００アップし、続けて攻撃できる。",
-      "pendulumEffectText": "このカード名の②のP効果は１ターンに１度しか使用できない。\n①：自分か相手が魔法カードを発動する度に、このカードに魔力カウンターを１つ置く。\n②：自分メインフェイズに発動できる。このカードを破壊し、デッキからレベル７以外の、「マギストス」モンスターか「エンディミオン」モンスター１体を手札に加える。",
-      "pendulumScale": 9,
-      "released": true,
-      "aliases": [
-        "聖魔の賢王エンディミオン",
-        "圣魔之贤王 恩底弥翁"
-      ],
-      "sourceUrl": "https://db.ygoresources.com/data/card/24077",
-      "updatedAt": "2026-12-04T10:50:36.485Z",
-      "chineseNameSources": [
-        {
-          "name": "圣魔之贤王 恩底弥翁",
-          "source": "baige",
-          "sourceField": "cn_name",
-          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
-          "sourceRecordId": "24077"
         }
       ]
     }

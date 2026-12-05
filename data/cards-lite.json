@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T10:50:52.118Z",
+  "generatedAt": "2026-12-05T03:04:48.081Z",
   "records": [
     {
       "id": "21385",
@@ -40374,6 +40374,60 @@
       "atk": 400,
       "def": 800,
       "level": 2,
+      "propertyIds": [
+        "8",
+        "4"
+      ],
+      "properties": [
+        "Spellcaster",
+        "Effect"
+      ],
+      "monsterPropertyIds": [
+        "8",
+        "4"
+      ],
+      "monsterProperties": [
+        "Spellcaster",
+        "Effect"
+      ]
+    },
+    {
+      "id": "24072",
+      "name": "灯火の見習い魔導士",
+      "cnName": "灯火之见习魔导士",
+      "jaName": "灯火の見習い魔導士",
+      "enName": "Apprentice Magician of the Lamp",
+      "aliases": [
+        "灯火の見習い魔導士",
+        "Apprentice Magician of the Lamp",
+        "灯火之见习魔导士"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "灯火之见习魔导士",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24072"
+        },
+        {
+          "name": "灯火之见习魔导士",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24072"
+        }
+      ],
+      "released": true,
+      "type": "monster",
+      "cardType": "monster",
+      "race": "Spellcaster",
+      "attribute": "fire",
+      "attack": 200,
+      "defense": 200,
+      "atk": 200,
+      "def": 200,
+      "level": 4,
       "propertyIds": [
         "8",
         "4"
@@ -130339,7 +130393,8 @@
       "aliases": [
         "Cerynemesia, Mystical Beast of the Forest",
         "森之圣兽 龙面花牝鹿",
-        "森之圣兽 龙面花刻律涅牝鹿"
+        "森之圣兽 龙面花刻律涅牝鹿",
+        "森之圣兽 龙面花鹿"
       ],
       "chineseNameSources": [
         {
@@ -130358,6 +130413,13 @@
         },
         {
           "name": "Cerynemesia, Mystical Beast of the Forest",
+          "source": "baige",
+          "sourceField": "md_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "23302"
+        },
+        {
+          "name": "森之圣兽 龙面花鹿",
           "source": "baige",
           "sourceField": "md_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
@@ -262244,6 +262306,40 @@
       ]
     },
     {
+      "id": "24074",
+      "name": "神霊の来臨",
+      "cnName": "神灵的来临",
+      "jaName": "神霊の来臨",
+      "enName": "Dunamis Magistus",
+      "aliases": [
+        "神霊の来臨",
+        "Dunamis Magistus",
+        "神灵的来临"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "神灵的来临",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24074"
+        },
+        {
+          "name": "神灵的来临",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24074"
+        }
+      ],
+      "released": true,
+      "type": "spell",
+      "cardType": "spell",
+      "properties": [
+        "quickplay"
+      ]
+    },
+    {
       "id": "4381",
       "name": "ダンジョン・ワーム",
       "cnName": "迷宫的蠕虫",
@@ -284355,6 +284451,68 @@
       ]
     },
     {
+      "id": "24077",
+      "name": "聖魔の賢王エンディミオン",
+      "cnName": "圣魔之贤王 恩底弥翁",
+      "jaName": "聖魔の賢王エンディミオン",
+      "enName": "Endymion, the Lord of Magistus",
+      "aliases": [
+        "聖魔の賢王エンディミオン",
+        "Endymion, the Lord of Magistus",
+        "圣魔之贤王 恩底弥翁"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "圣魔之贤王 恩底弥翁",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24077"
+        },
+        {
+          "name": "圣魔之贤王 恩底弥翁",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24077"
+        }
+      ],
+      "released": true,
+      "type": "monster",
+      "cardType": "monster",
+      "race": "Spellcaster",
+      "attribute": "dark",
+      "attack": 2700,
+      "defense": 1700,
+      "atk": 2700,
+      "def": 1700,
+      "level": 7,
+      "propertyIds": [
+        "8",
+        "2",
+        "16",
+        "4"
+      ],
+      "properties": [
+        "Spellcaster",
+        "Special Summon Monster",
+        "Pendulum",
+        "Effect"
+      ],
+      "monsterPropertyIds": [
+        "8",
+        "2",
+        "16",
+        "4"
+      ],
+      "monsterProperties": [
+        "Spellcaster",
+        "Special Summon Monster",
+        "Pendulum",
+        "Effect"
+      ]
+    },
+    {
       "id": "15615",
       "name": "伟魔贤者 圣魔之恩底弥翁",
       "cnName": "伟魔贤者 圣魔之恩底弥翁",
@@ -286638,6 +286796,37 @@
         "Rock",
         "Effect"
       ]
+    },
+    {
+      "id": "24073",
+      "name": "賢者の書簡",
+      "cnName": "贤者的书简",
+      "jaName": "賢者の書簡",
+      "enName": "Epistle Magistus",
+      "aliases": [
+        "賢者の書簡",
+        "Epistle Magistus",
+        "贤者的书简"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "贤者的书简",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24073"
+        },
+        {
+          "name": "贤者的书简",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24073"
+        }
+      ],
+      "released": true,
+      "type": "spell",
+      "cardType": "spell"
     },
     {
       "id": "16825",
@@ -449971,6 +450160,64 @@
       ]
     },
     {
+      "id": "24076",
+      "name": "召喚獣マギストス・ヘルヴィム",
+      "cnName": "召唤兽 大贤者智天使",
+      "jaName": "召喚獣マギストス・ヘルヴィム",
+      "enName": "Invoked Magistus Heruvim",
+      "aliases": [
+        "召喚獣マギストス・ヘルヴィム",
+        "Invoked Magistus Heruvim",
+        "召唤兽 大贤者智天使"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "召唤兽 大贤者智天使",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24076"
+        },
+        {
+          "name": "召唤兽 大贤者智天使",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24076"
+        }
+      ],
+      "released": true,
+      "type": "monster",
+      "cardType": "monster",
+      "race": "Spellcaster",
+      "attribute": "light",
+      "attack": 2500,
+      "defense": 2100,
+      "atk": 2500,
+      "def": 2100,
+      "level": 9,
+      "propertyIds": [
+        "8",
+        "11",
+        "4"
+      ],
+      "properties": [
+        "Spellcaster",
+        "Fusion",
+        "Effect"
+      ],
+      "monsterPropertyIds": [
+        "8",
+        "11",
+        "4"
+      ],
+      "monsterProperties": [
+        "Spellcaster",
+        "Fusion",
+        "Effect"
+      ]
+    },
+    {
       "id": "21577",
       "name": "召唤兽 伟魔・瑟利昂",
       "cnName": "召唤兽 伟魔・瑟利昂",
@@ -524584,6 +524831,60 @@
       "cardType": "spell"
     },
     {
+      "id": "24078",
+      "name": "結晶の魔女神アルル",
+      "cnName": "结晶之魔女神 阿鲁鲁",
+      "jaName": "結晶の魔女神アルル",
+      "enName": "Magistus Witchcrafter Aruru",
+      "aliases": [
+        "結晶の魔女神アルル",
+        "Magistus Witchcrafter Aruru",
+        "结晶之魔女神 阿鲁鲁"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "结晶之魔女神 阿鲁鲁",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24078"
+        },
+        {
+          "name": "结晶之魔女神 阿鲁鲁",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24078"
+        }
+      ],
+      "released": true,
+      "type": "monster",
+      "cardType": "monster",
+      "race": "Spellcaster",
+      "attribute": "light",
+      "attack": 2800,
+      "defense": 1000,
+      "atk": 2800,
+      "def": 1000,
+      "level": 8,
+      "propertyIds": [
+        "8",
+        "4"
+      ],
+      "properties": [
+        "Spellcaster",
+        "Effect"
+      ],
+      "monsterPropertyIds": [
+        "8",
+        "4"
+      ],
+      "monsterProperties": [
+        "Spellcaster",
+        "Effect"
+      ]
+    },
+    {
       "id": "11709",
       "name": "マグマ・ドラゴン",
       "cnName": "岩浆龙",
@@ -559881,7 +560182,8 @@
         "Metalzoa",
         "钢铁恶魔兽灵",
         "钢铁・魔鬼佐亚",
-        "钢魔佐亚"
+        "钢魔佐亚",
+        "钢铁・戴比鲁佐亚"
       ],
       "chineseNameSources": [
         {
@@ -559909,6 +560211,13 @@
           "name": "钢魔佐亚",
           "source": "baige",
           "sourceField": "cnocg_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "4398"
+        },
+        {
+          "name": "钢铁・戴比鲁佐亚",
+          "source": "baige",
+          "sourceField": "md_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "4398"
         }
@@ -882601,6 +882910,65 @@
       ]
     },
     {
+      "id": "24075",
+      "name": "大いなる三賢者",
+      "cnName": "伟大的三贤者",
+      "jaName": "大いなる三賢者",
+      "enName": "Trinitas Magistus",
+      "aliases": [
+        "大いなる三賢者",
+        "Trinitas Magistus",
+        "伟大的三贤者",
+        "伟大三贤者"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "伟大的三贤者",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24075"
+        },
+        {
+          "name": "伟大三贤者",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24075"
+        }
+      ],
+      "released": true,
+      "type": "monster",
+      "cardType": "monster",
+      "race": "Spellcaster",
+      "attribute": "light",
+      "attack": 2500,
+      "atk": 2500,
+      "link": 3,
+      "linkRating": 3,
+      "linkArrows": "813",
+      "propertyIds": [
+        "8",
+        "23",
+        "4"
+      ],
+      "properties": [
+        "Spellcaster",
+        "Link",
+        "Effect"
+      ],
+      "monsterPropertyIds": [
+        "8",
+        "23",
+        "4"
+      ],
+      "monsterProperties": [
+        "Spellcaster",
+        "Link",
+        "Effect"
+      ]
+    },
+    {
       "id": "22733",
       "name": "トリプル・ヴァレル・リボルブ",
       "cnName": "三重枪管旋转",
@@ -934951,6 +935319,40 @@
       ]
     },
     {
+      "id": "24079",
+      "name": "絶火の祆威",
+      "cnName": "绝火的祆威",
+      "jaName": "絶火の祆威",
+      "enName": "Wisprath Magistus",
+      "aliases": [
+        "絶火の祆威",
+        "Wisprath Magistus",
+        "绝火的祆威"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "绝火的祆威",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24079"
+        },
+        {
+          "name": "绝火的祆威",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24079"
+        }
+      ],
+      "released": true,
+      "type": "spell",
+      "cardType": "spell",
+      "properties": [
+        "quickplay"
+      ]
+    },
+    {
       "id": "5826",
       "name": "混沌の呪術師",
       "cnName": "混沌咒术师",
@@ -962662,147 +963064,6 @@
       ]
     },
     {
-      "id": "24076",
-      "name": "召喚獣マギストス・ヘルヴィム",
-      "cnName": "召唤兽 大贤者智天使",
-      "jaName": "召喚獣マギストス・ヘルヴィム",
-      "aliases": [
-        "召喚獣マギストス・ヘルヴィム",
-        "召唤兽 大贤者智天使"
-      ],
-      "chineseNameSources": [
-        {
-          "name": "召唤兽 大贤者智天使",
-          "source": "baige",
-          "sourceField": "cn_name",
-          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
-          "sourceRecordId": "24076"
-        }
-      ],
-      "released": true,
-      "type": "monster",
-      "cardType": "monster",
-      "race": "Spellcaster",
-      "attribute": "light",
-      "attack": 2500,
-      "defense": 2100,
-      "atk": 2500,
-      "def": 2100,
-      "level": 9,
-      "propertyIds": [
-        "8",
-        "11",
-        "4"
-      ],
-      "properties": [
-        "Spellcaster",
-        "Fusion",
-        "Effect"
-      ],
-      "monsterPropertyIds": [
-        "8",
-        "11",
-        "4"
-      ],
-      "monsterProperties": [
-        "Spellcaster",
-        "Fusion",
-        "Effect"
-      ]
-    },
-    {
-      "id": "24072",
-      "name": "灯火の見習い魔導士",
-      "cnName": "灯火之见习魔导士",
-      "jaName": "灯火の見習い魔導士",
-      "aliases": [
-        "灯火の見習い魔導士",
-        "灯火之见习魔导士"
-      ],
-      "chineseNameSources": [
-        {
-          "name": "灯火之见习魔导士",
-          "source": "baige",
-          "sourceField": "cn_name",
-          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
-          "sourceRecordId": "24072"
-        }
-      ],
-      "released": true,
-      "type": "monster",
-      "cardType": "monster",
-      "race": "Spellcaster",
-      "attribute": "fire",
-      "attack": 200,
-      "defense": 200,
-      "atk": 200,
-      "def": 200,
-      "level": 4,
-      "propertyIds": [
-        "8",
-        "4"
-      ],
-      "properties": [
-        "Spellcaster",
-        "Effect"
-      ],
-      "monsterPropertyIds": [
-        "8",
-        "4"
-      ],
-      "monsterProperties": [
-        "Spellcaster",
-        "Effect"
-      ]
-    },
-    {
-      "id": "24079",
-      "name": "絶火の祆威",
-      "cnName": "绝火的祆威",
-      "jaName": "絶火の祆威",
-      "aliases": [
-        "絶火の祆威",
-        "绝火的祆威"
-      ],
-      "chineseNameSources": [
-        {
-          "name": "绝火的祆威",
-          "source": "baige",
-          "sourceField": "cn_name",
-          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
-          "sourceRecordId": "24079"
-        }
-      ],
-      "released": true,
-      "type": "spell",
-      "cardType": "spell",
-      "properties": [
-        "quickplay"
-      ]
-    },
-    {
-      "id": "24073",
-      "name": "賢者の書簡",
-      "cnName": "贤者的书简",
-      "jaName": "賢者の書簡",
-      "aliases": [
-        "賢者の書簡",
-        "贤者的书简"
-      ],
-      "chineseNameSources": [
-        {
-          "name": "贤者的书简",
-          "source": "baige",
-          "sourceField": "cn_name",
-          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
-          "sourceRecordId": "24073"
-        }
-      ],
-      "released": true,
-      "type": "spell",
-      "cardType": "spell"
-    },
-    {
       "id": "6053",
       "name": "7",
       "cnName": "7",
@@ -962847,178 +963108,6 @@
       "cardType": "spell",
       "properties": [
         "continuous"
-      ]
-    },
-    {
-      "id": "24074",
-      "name": "神霊の来臨",
-      "cnName": "神灵的来临",
-      "jaName": "神霊の来臨",
-      "aliases": [
-        "神霊の来臨",
-        "神灵的来临"
-      ],
-      "chineseNameSources": [
-        {
-          "name": "神灵的来临",
-          "source": "baige",
-          "sourceField": "cn_name",
-          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
-          "sourceRecordId": "24074"
-        }
-      ],
-      "released": true,
-      "type": "spell",
-      "cardType": "spell",
-      "properties": [
-        "quickplay"
-      ]
-    },
-    {
-      "id": "24075",
-      "name": "大いなる三賢者",
-      "cnName": "伟大的三贤者",
-      "jaName": "大いなる三賢者",
-      "aliases": [
-        "大いなる三賢者",
-        "伟大的三贤者"
-      ],
-      "chineseNameSources": [
-        {
-          "name": "伟大的三贤者",
-          "source": "baige",
-          "sourceField": "cn_name",
-          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
-          "sourceRecordId": "24075"
-        }
-      ],
-      "released": true,
-      "type": "monster",
-      "cardType": "monster",
-      "race": "Spellcaster",
-      "attribute": "light",
-      "attack": 2500,
-      "atk": 2500,
-      "link": 3,
-      "linkRating": 3,
-      "linkArrows": "813",
-      "propertyIds": [
-        "8",
-        "23",
-        "4"
-      ],
-      "properties": [
-        "Spellcaster",
-        "Link",
-        "Effect"
-      ],
-      "monsterPropertyIds": [
-        "8",
-        "23",
-        "4"
-      ],
-      "monsterProperties": [
-        "Spellcaster",
-        "Link",
-        "Effect"
-      ]
-    },
-    {
-      "id": "24078",
-      "name": "結晶の魔女神アルル",
-      "cnName": "结晶之魔女神 阿鲁鲁",
-      "jaName": "結晶の魔女神アルル",
-      "aliases": [
-        "結晶の魔女神アルル",
-        "结晶之魔女神 阿鲁鲁"
-      ],
-      "chineseNameSources": [
-        {
-          "name": "结晶之魔女神 阿鲁鲁",
-          "source": "baige",
-          "sourceField": "cn_name",
-          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
-          "sourceRecordId": "24078"
-        }
-      ],
-      "released": true,
-      "type": "monster",
-      "cardType": "monster",
-      "race": "Spellcaster",
-      "attribute": "light",
-      "attack": 2800,
-      "defense": 1000,
-      "atk": 2800,
-      "def": 1000,
-      "level": 8,
-      "propertyIds": [
-        "8",
-        "4"
-      ],
-      "properties": [
-        "Spellcaster",
-        "Effect"
-      ],
-      "monsterPropertyIds": [
-        "8",
-        "4"
-      ],
-      "monsterProperties": [
-        "Spellcaster",
-        "Effect"
-      ]
-    },
-    {
-      "id": "24077",
-      "name": "聖魔の賢王エンディミオン",
-      "cnName": "圣魔之贤王 恩底弥翁",
-      "jaName": "聖魔の賢王エンディミオン",
-      "aliases": [
-        "聖魔の賢王エンディミオン",
-        "圣魔之贤王 恩底弥翁"
-      ],
-      "chineseNameSources": [
-        {
-          "name": "圣魔之贤王 恩底弥翁",
-          "source": "baige",
-          "sourceField": "cn_name",
-          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
-          "sourceRecordId": "24077"
-        }
-      ],
-      "released": true,
-      "type": "monster",
-      "cardType": "monster",
-      "race": "Spellcaster",
-      "attribute": "dark",
-      "attack": 2700,
-      "defense": 1700,
-      "atk": 2700,
-      "def": 1700,
-      "level": 7,
-      "propertyIds": [
-        "8",
-        "2",
-        "16",
-        "4"
-      ],
-      "properties": [
-        "Spellcaster",
-        "Special Summon Monster",
-        "Pendulum",
-        "Effect"
-      ],
-      "monsterPropertyIds": [
-        "8",
-        "2",
-        "16",
-        "4"
-      ],
-      "monsterProperties": [
-        "Spellcaster",
-        "Special Summon Monster",
-        "Pendulum",
-        "Effect"
       ]
     }
   ]

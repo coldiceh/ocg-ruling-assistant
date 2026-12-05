@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T10:50:52.118Z",
+  "generatedAt": "2026-12-05T03:04:48.081Z",
   "records": [
     {
       "id": "ygoresources-qa-24345",
@@ -23033,7 +23033,7 @@
       "questionLocales": {
         "en": {
           "title": "Can I Tribute <<13357>> to activate <<5907>>?",
-          "question": "Can I Tribute <<13357>> to activate <<5907>>?"
+          "question": "Can I Tribute <<13357>> to activate the『Tribute 1 \"<<4041>>\"; Special Summon 1 \"<<5880>>\" from your hand, Deck, or Graveyard』effect of <<5907>>?"
         },
         "ja": {
           "title": "「<<5907>>」を発動する際にコストとして「<<13357>>」をリリースできますか?",
@@ -62739,7 +62739,7 @@
       "answerLocale": "ja",
       "questionLocales": {
         "en": {
-          "title": "If <<5000>> and a monster with an effect when it is sent to the Graveyard are both sent to the Graveyard, how can that monster's effect, and the effect of <<12234>>, be activated?",
+          "title": "If <<5000>> and a monster with an effect that is activated when it is sent to the Graveyard are both sent to the Graveyard, how can that monster's effect, and the effect of <<12234>>, be activated?",
           "question": "A: If <<5000>> and <<11664>> are used as materials for a Link Summon, how can <<12234>>'s『if \"<<5000>>\" is sent from the field to your Graveyard while this card is in your Graveyard』and <<11664>>'s『if this card is sent to the Graveyard』effect be activated?\n\nB: If <<5000>> and <<4054>> are used as materials for a Link Summon, how can <<12234>>'s『if \"<<5000>>\" is sent from the field to your Graveyard while this card is in your Graveyard』and <<4054>>'s『if this card is sent from the field to the Graveyard』effect be activated?"
         },
         "ja": {
@@ -126118,7 +126118,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/295",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "What happens if <<15286>> is activated while the effect of <<6682>> applies?",
+          "question": "I have <<6682>> face-up in my Spell & Trap Zone. Can I activate <<15286>>?"
+        },
+        "ja": {
+          "title": "「<<6682>>」の『2』の効果の適用中に、「<<15286>>」が発動した場合、処理はどうなりますか?",
+          "question": "自分の魔法&罠ゾーンに「<<6682>>」が表側表示で存在しています。\n\nこの状況で、自分は「<<15286>>」を発動する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-4261",
@@ -129619,7 +129629,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/6265",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If a non-Effect Wyrm Monster was Tributed to activate <<15300>>, can a Wyrm Normal Monster be Special Summoned?",
+          "question": "I activate <<15300>> tributing a Tenyi Spirit Token. When resolving the effect, can I Special Summon a Wyrm Normal Monster from my Deck instead of adding it to my hand?"
+        },
+        "ja": {
+          "title": "幻竜族の通常モンスターをリリースして「<<15300>>」の『1』の効果を発動した場合、デッキから幻竜族の通常モンスターを特殊召喚できますか?",
+          "question": "「天威龍トークン」をリリースして、「<<15300>>」の『1』の効果を発動しました。\n\nこの効果処理の際に、デッキから幻竜族の通常モンスターを選ぶ場合、手札に加えず特殊召喚する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-6266",
@@ -140418,7 +140438,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/7626",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "What happens if either player has 1 or less card(s) in their Extra Deck when resolving the effect of <<15243>> that sends cards from both player's Extra Deck to the Graveyard?",
+          "question": "When resolving the effect of <<15243>> that sends cards from both player's Extra Deck to the Graveyard that I activated, what happens if either player has 1 or less card(s) in their Extra Deck?"
+        },
+        "ja": {
+          "title": "「<<15243>>」の『2』のモンスター効果の処理時に、自分または相手のエクストラデッキが1枚以下となった場合、処理はどうなりますか?",
+          "question": "自分が発動した「<<15243>>」の『2』のモンスター効果の処理時に、自分または相手のエクストラデッキが1枚以下となっている場合、処理はどうなりますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-7628",
@@ -161119,7 +161149,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/9536",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "What happens if you chain <<15297>> to the activation of your opponent's <<4842>>?",
+          "question": "When the opponent activates <<4842>>, what happens if I chain <<15297>> targeting that <<4842>>?"
+        },
+        "ja": {
+          "title": "相手の「<<4842>>」の発動にチェーンして、「<<15297>>」を発動した場合、処理はどうなりますか?",
+          "question": "相手が「<<4842>>」を発動した時、その「<<4842>>」を対象として、自分が「<<15297>>」を発動した場合、処理はどうなりますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-9539",
@@ -179056,7 +179096,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/11537",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If I apply the effect of <<15385>> with the effect of <<15384>>, can I Special Summon more than once for the rest of that turn?",
+          "question": "I activate the effect of <<15384>> by sending <<15385>> to the Graveyard and Special Summon 4 \"Numeron Gate\" Xyz Monsters from my Extra Deck with different names.\n\nAfterwards, can I Special Summon more than once for the rest of that turn?"
+        },
+        "ja": {
+          "title": "「<<15384>>」の『1』の効果で、「<<15385>>」の効果を適用した場合、自分はその処理後に、2回以上モンスターを特殊召喚できますか?",
+          "question": "「<<15384>>」の『1』の効果を発動する際に、「<<15385>>」を墓地へ送り、『EXデッキから「ゲート・オブ・ヌメロン」Xモンスターを4体まで特殊召喚する(同名カードは1枚まで)』処理が行われました。\n\nこの処理後、このターン中に自分は2回以上モンスターを特殊召喚する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-11540",
@@ -193181,7 +193231,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/12781",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "Can I activate <<4826>> in response to <<15296>>?",
+          "question": "Can I activate <<4826>> in response to my opponent's <<15296>>?"
+        },
+        "ja": {
+          "title": "「<<15296>>」の発動にチェーンして、「<<4826>>」を発動できますか?",
+          "question": "相手の「<<15296>>」の発動にチェーンして、自分は「<<4826>>」を発動する事ができますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-12782",
@@ -226738,7 +226798,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/14759",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "Can I activate <<15304>> while <<6682>>' effect is applying?",
+          "question": "The effect of <<6682>> that causes any card sent to the Graveyard to be banished instead is applying. In this situation, can I activate <<15304>>?\n\nIf I can activate it, how will it resolve?"
+        },
+        "ja": {
+          "title": "「<<6682>>」の効果の適用中に、「<<15304>>」を発動できますか?",
+          "question": "「<<6682>>」の『2:このカードが魔法&罠ゾーンに存在する限り、墓地へ送られるカードは墓地へは行かず除外される』効果の適用中に、「<<15304>>」を発動できますか?\n\n発動できる場合、どのような効果処理を行いますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-14760",
@@ -268489,8 +268559,8 @@
       "answerLocale": "ja",
       "questionLocales": {
         "en": {
-          "title": "Can <<12208>> be activated while the effect of an opponent's <<7770>> is being applied?  Also, if the opponent activates <<4989>> in a chain to the activation of <<12208>>, Special Summoning <<7770>>, how does this resolve?",
-          "question": "Can <<12208>> be activated while the effect of an opponent's <<7770>> is being applied?\n\nAlso, if the opponent activates <<4989>> in a chain to the activation of <<12208>>, Special Summoning <<7770>>, how does this resolve?"
+          "title": "What happens if the effect of <<7770>> is being applied when the effect of <<12208>> resolves?",
+          "question": "Can I activate <<12208>> while the『Your opponent cannot Set cards] effect of the opponent's <<7770>> is being applied?\n\nAlso, what happens on resolution if the opponent activates <<4989>> in response to the activation of <<12208>> and Special Summons <<7770>>?"
         },
         "ja": {
           "title": "「<<12208>>」の効果処理時に、「ダーク・シムルグ」の効果が適用されている場合、どうなりますか?",
@@ -271445,8 +271515,8 @@
       "answerLocale": "ja",
       "questionLocales": {
         "en": {
-          "title": "Can I activate an effect adds an excavated card to my hand if I cannot currently add cards from my Deck to my hand?",
-          "question": "If <<7397>>'s『neither player can add cards from their Deck to their hand except by drawing them』effect is applying, can each of the following be activated?\nA: <<8993>>\nB: <<13680>>'s 1st effect"
+          "title": "Can I activate an effect that adds an excavated card to my hand if I cannot currently add cards from my Deck to my hand?",
+          "question": "If <<7397>>'s『neither player can add cards from their Deck to their hand except by drawing them』effect is applying, can each of the following be activated?\n\nA: <<8993>>\n\nB: <<13680>>'s 1st effect"
         },
         "ja": {
           "title": "”デッキからカードを手札に加えることはできない”効果が適用されている時に、”デッキの上からカードをめくって手札に加える”効果を発動できますか?",
@@ -392815,6 +392885,43 @@
       }
     },
     {
+      "id": "ygoresources-qa-24440",
+      "recordType": "qa",
+      "title": "フィールドの表側表示の魔法カードが3枚の状況で、「<<24073>>」の2つ目の『●』の効果を発動できますか?",
+      "question": "フィールドの表側表示の魔法カードが3枚の状況で、「<<24073>>」の2つ目の『●』の効果を発動できますか?",
+      "rawQuestion": "フィールドの表側表示の魔法カードが3枚の状況で、「<<24073>>」の2つ目の『●』の効果を発動できますか?",
+      "rawDetailedQuestion": "フィールドに表側表示の魔法カードが3枚存在する状況で、自分は「<<24073>>」の『●フィールドの表側表示の魔法カードが4枚以上の場合に発動できる』効果を発動できますか?",
+      "answer": "発動できません。\n「<<24073>>」を発動する前から、『フィールドの表側表示の魔法カードが4枚以上』という条件を満たしている必要があるためです。\n\nなお、1つ目の『●デッキから「<<24073>>」以外の「マギストス」、「エンディミオン」、「ウィッチクラフト」魔法・罠カード1枚を手札に加える』の効果を発動できるかどうかは影響しません。(1つ目の『●』の効果を発動できる状況でも、2つ目の『●』の効果を発動するためには「<<24073>>」を発動する前から『フィールドの表側表示の魔法カードが4枚以上』の条件を満たしている必要があります。)",
+      "cards": [
+        "7"
+      ],
+      "cardIds": [
+        "24073",
+        "6053"
+      ],
+      "questionCardIds": [],
+      "keywords": [
+        "魔法"
+      ],
+      "text": "フィールドの表側表示の魔法カードが3枚の状況で、「<<24073>>」の2つ目の『●』の効果を発動できますか?\nフィールドに表側表示の魔法カードが3枚存在する状況で、自分は「<<24073>>」の『●フィールドの表側表示の魔法カードが4枚以上の場合に発動できる』効果を発動できますか?\nフィールドの表側表示の魔法カードが3枚の状況で、「<<24073>>」の2つ目の『●』の効果を発動できますか?\n発動できません。\n「<<24073>>」を発動する前から、『フィールドの表側表示の魔法カードが4枚以上』という条件を満たしている必要があるためです。\n\nなお、1つ目の『●デッキから「<<24073>>」以外の「マギストス」、「エンディミオン」、「ウィッチクラフト」魔法・罠カード1枚を手札に加える』の効果を発動できるかどうかは影響しません。(1つ目の『●』の効果を発動できる状況でも、2つ目の『●』の効果を発動するためには「<<24073>>」を発動する前から『フィールドの表側表示の魔法カードが4枚以上』の条件を満たしている必要があります。)",
+      "sourceId": "24440",
+      "sourceName": "YGOResources DB",
+      "sourceUrl": "https://db.ygoresources.com/data/qa/24440",
+      "questionLocale": "ja",
+      "detailedQuestionLocale": "ja",
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If there are three face-up Spells on the field, can I activate <<24073>>'s second bulleted effect?",
+          "question": "If there are three face-up Spells on the field, can I activate <<24073>>'s『● If there are 4 or more face-up Spells on the field:』effect?"
+        },
+        "ja": {
+          "title": "フィールドの表側表示の魔法カードが3枚の状況で、「<<24073>>」の2つ目の『●』の効果を発動できますか?",
+          "question": "フィールドに表側表示の魔法カードが3枚存在する状況で、自分は「<<24073>>」の『●フィールドの表側表示の魔法カードが4枚以上の場合に発動できる』効果を発動できますか?"
+        }
+      }
+    },
+    {
       "id": "card-faq-21385-1",
       "recordType": "card-faq",
       "title": "“K9刑侦案件” FAQ 1",
@@ -412962,6 +413069,59 @@
       "text": "见习魔术师 FAQ 2\n『2』は戦闘で破壊されたこのカードが発動できる誘発効果です。(ダメージステップ終了時に発動できます。)\n裏側守備表示で特殊召喚するモンスターは、相手に確認させたうえで特殊召喚します。"
     },
     {
+      "id": "card-faq-24072-1",
+      "recordType": "card-faq",
+      "title": "灯火の見習い魔導士 FAQ 1",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "灯火の見習い魔導士"
+      ],
+      "cardIds": [
+        "24072"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "灯火の見習い魔導士 FAQ 1\n【1の効果について】\n起動効果・誘発効果・誘発即時効果・永続効果のいずれにも分類されない効果です。\nこの効果によって特殊召喚を行う際に、チェーンブロックは作られません。\nこの方法による特殊召喚が無効になった場合、このターンもう一度この方法で特殊召喚できます。"
+    },
+    {
+      "id": "card-faq-24072-2",
+      "recordType": "card-faq",
+      "title": "灯火の見習い魔導士 FAQ 2",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "灯火の見習い魔導士"
+      ],
+      "cardIds": [
+        "24072"
+      ],
+      "questionCardIds": [],
+      "keywords": [
+        "魔法"
+      ],
+      "text": "灯火の見習い魔導士 FAQ 2\n【2の効果について】\nモンスターゾーンで適用する永続効果です。\n自分のモンスターゾーンの他の魔法使い族モンスターか融合モンスターが戦闘・効果で破壊される際に適用できます。ただし、自分のモンスターゾーンの他の魔法使い族モンスターか融合モンスターと同時に自分フィールドの表側表示の魔法カードが破壊されようとしている場合、代わりに墓地へ送る魔法カードとして、同時に破壊されようとしているその魔法カードを選ぶことはできません。\n該当のモンスターが複数体同時に効果で破壊される場合でも、その複数体が破壊される代わりに魔法カード1枚を墓地へ送ることができます。"
+    },
+    {
+      "id": "card-faq-24072-0.5",
+      "recordType": "card-faq",
+      "title": "灯火の見習い魔導士 FAQ 0.5",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "灯火の見習い魔導士"
+      ],
+      "cardIds": [
+        "24072"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "灯火の見習い魔導士 FAQ 0.5\n【『このカード名はルール上「マギストス」カードとしても扱う』について】\n効果として扱いません。(このカードの効果が無効化された場合でも、「マギストス」カードとして扱います。)"
+    },
+    {
       "id": "card-faq-12764-1",
       "recordType": "card-faq",
       "title": "见习魔笛使 FAQ 1",
@@ -420312,7 +420472,7 @@
       "keywords": [
         "魔法"
       ],
-      "text": "伟魔少女 圣魔之阿耳忒弥斯 FAQ 2\n【2の効果について】\n装備カード扱いとしてモンスターに装備されているこのカードが発動できるチェーンブロックの作られる効果です。(装備魔法カードの効果として扱われます)。\n処理時に、このカードが魔法&罠ゾーンから離れている場合、処理は行われません。"
+      "text": "伟魔少女 圣魔之阿耳忒弥斯 FAQ 2\n【2の効果について】\n装備カード扱いとしてモンスターに装備されているこのカードが発動できるチェーンブロックの作られる効果です(装備魔法カードの効果として扱われます)。"
     },
     {
       "id": "card-faq-11044-0",
@@ -469729,10 +469889,8 @@
         "15612"
       ],
       "questionCardIds": [],
-      "keywords": [
-        "魔法"
-      ],
-      "text": "伟魔贤者 法典之克劳利 FAQ 1\n『1』のモンスター効果は、手札で発動できる起動効果です。(この効果の発動時にコストとして、自身以外の魔法使い族モンスター1体、または自分フィールドの表側表示の魔法使い族モンスター1体を墓地へ送ります。)"
+      "keywords": [],
+      "text": "伟魔贤者 法典之克劳利 FAQ 1\n【1の効果について】\n手札で発動できる起動効果です。"
     },
     {
       "id": "card-faq-15612-2",
@@ -469749,7 +469907,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "伟魔贤者 法典之克劳利 FAQ 2\n『2』のモンスター効果は、フィールドで発動できる起動効果です。(対象を取る効果ではありません。この効果の発動時に、属性を1つ宣言します。)"
+      "text": "伟魔贤者 法典之克劳利 FAQ 2\n【2の効果について】\nモンスターゾーンで発動できる起動効果です。"
     },
     {
       "id": "card-faq-15612-3",
@@ -469766,7 +469924,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "伟魔贤者 法典之克劳利 FAQ 3\n『3』のモンスター効果は、墓地で発動できる起動効果です。(自分フィールドに存在する、「マギストス」と名の付いたモンスター1体を対象に取る効果です。この効果の発動時にコストとして、墓地のこのカードを除外します。)"
+      "text": "伟魔贤者 法典之克劳利 FAQ 3\n【3の効果について】\n墓地で発動できる起動効果です。"
     },
     {
       "id": "card-faq-23367-2",
@@ -487037,23 +487195,6 @@
       "questionCardIds": [],
       "keywords": [],
       "text": "天刑王 ブラック・ハイランダー FAQ 0\n『このカードがフィールド上に表側表示で存在する限り、お互いにシンクロ召喚をする事ができない』効果は永続効果です。\n『1ターンに1度、装備カードを装備した相手モンスター1体を選択して発動する事ができる。選択したモンスターに装備された装備カードを全て破壊し、破壊した数×400ポイントダメージを相手ライフに与える』効果は起動効果です。(装備カードを装備した相手のモンスターゾーンのモンスター1体を対象に取る効果です。)\n『選択したモンスターに装備された装備カードを全て破壊し』の処理と、『破壊した数×400ポイントダメージを相手ライフに与える』処理は同時に行われる扱いとなります。"
-    },
-    {
-      "id": "card-faq-4342-1",
-      "recordType": "card-faq",
-      "title": "黑洞 FAQ 1",
-      "question": "",
-      "rawQuestion": "",
-      "rawDetailedQuestion": "",
-      "cards": [
-        "黑洞"
-      ],
-      "cardIds": [
-        "4342"
-      ],
-      "questionCardIds": [],
-      "keywords": [],
-      "text": "黑洞 FAQ 1\n【1の効果について】\n自分・相手のいずれかまたは両方のモンスターゾーンにモンスターが存在する状況で発動できます。\n処理時に、モンスターゾーンのモンスターを表示形式を問わず全て破壊します。"
     },
     {
       "id": "card-faq-19162-1",
@@ -517668,6 +517809,42 @@
       "text": "ダミー・ゴーレム FAQ 0\n「<<6325>>」のモンスター効果は、フィールドで発動する誘発効果です。(対象を取る効果ではありません。「<<6325>>」自身がリバースした場合に、必ず発動する効果です。ダメージステップでも発動します。)\n「<<6325>>」自身が戦闘によってリバースし、その戦闘によって破壊されている場合でも、「<<6325>>」のモンスター効果は発動しますが、『コントロールを入れ替える』処理は適用されません。\n「<<6325>>」自身と相手のモンスターのコントロールを入れ替える処理は同時に行われる扱いとなります。\nコントロールを入れ替えたモンスターは、そのモンスターがモンスターゾーンに存在する限り、コントロールを入れ替えたままとなります。"
     },
     {
+      "id": "card-faq-24074-1",
+      "recordType": "card-faq",
+      "title": "神霊の来臨 FAQ 1",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "神霊の来臨"
+      ],
+      "cardIds": [
+        "24074"
+      ],
+      "questionCardIds": [],
+      "keywords": [
+        "魔法"
+      ],
+      "text": "神霊の来臨 FAQ 1\n【1の効果について】\nこのカードの発動時の効果です。\n自分のモンスターゾーンまたは魔法&罠ゾーンに表側表示で存在する融合・シンクロ・エクシーズ・リンクモンスターカード1枚を対象として発動します。\n処理時に、『そのカードをEXデッキに戻す』処理を行います。エクストラデッキに戻すことに成功した場合、その後、『戻したカードと同じ種類(融合・S・X・L)の「マギストス」モンスター1体をEXデッキから特殊召喚』する処理を行うことができます。\nエクストラデッキに戻す処理と特殊召喚する処理を両方行う場合、それらは同時に行われません。\n処理時に、融合/ペンデュラムモンスターカード、シンクロ/ペンデュラムモンスターカード、エクシーズ/ペンデュラムモンスターカードをエクストラデッキに戻した場合でも、『戻したカードと同じ種類(融合・S・X・L)の「マギストス」モンスター1体をEXデッキから特殊召喚』できます。\n処理時に、融合/ペンデュラムモンスターカード、シンクロ/ペンデュラムモンスターカード、エクシーズ/ペンデュラムモンスターカードをエクストラデッキに戻した場合でも、『戻したカードと同じ種類(融合・S・X・L)の「マギストス」モンスター1体をEXデッキから特殊召喚』できます。"
+    },
+    {
+      "id": "card-faq-24074-2",
+      "recordType": "card-faq",
+      "title": "神霊の来臨 FAQ 2",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "神霊の来臨"
+      ],
+      "cardIds": [
+        "24074"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "神霊の来臨 FAQ 2\n【2の効果について】\n墓地で発動できるチェーンブロックの作られる効果です。\nスペルスピード1の効果です。"
+    },
+    {
       "id": "card-faq-16753-1",
       "recordType": "card-faq",
       "title": "光之圣剑 宕奈尔 FAQ 1",
@@ -528375,7 +528552,7 @@
       "keywords": [
         "魔法"
       ],
-      "text": "恩底弥翁的实验设施 FAQ 1\n『1:このカードは魔法&罠ゾーンに存在する限り、カード名を「<<8135>>」として扱う』効果はチェーンブロックの作られない効果です。"
+      "text": "恩底弥翁的实验设施 FAQ 1\n【1の効果について】\n魔法&罠ゾーンで適用するチェーンブロックの作られない効果です。\nThis card's effect that treats its name as <<8135>> does not start a Chain."
     },
     {
       "id": "card-faq-14444-2",
@@ -528394,7 +528571,7 @@
       "keywords": [
         "魔法"
       ],
-      "text": "恩底弥翁的实验设施 FAQ 2\n『2:自分または相手が魔法カードを発動する度に、このカードに魔力カウンターを1つ置く』効果はチェーンブロックの作られない効果です。(魔力カウンターを置く処理にチェーンブロックは作られません。ダメージステップでも適用されます。)"
+      "text": "恩底弥翁的实验设施 FAQ 2\n【2の効果について】\n魔法&罠ゾーンで適用するチェーンブロックの作られない効果です。(魔力カウンターを置く処理にチェーンブロックは作られません。)\nダメージステップでも適用されます。\nThis card's effect that places a Spell Counter on it each time a Spell Card is activated does not start a Chain. (This effect can be applied during the Damage Step.)"
     },
     {
       "id": "card-faq-14444-3",
@@ -528413,7 +528590,7 @@
       "keywords": [
         "魔法"
       ],
-      "text": "恩底弥翁的实验设施 FAQ 3\n『3:1ターンに1度、自分の魔法使い族モンスターが戦闘で破壊されたダメージ計算後に、自分フィールドの魔力カウンターを6つ取り除いて発動できる。手札・デッキからレベル7以上の魔法使い族モンスター1体を特殊召喚する』効果はチェーンブロックの作られる効果です。(対象を取る効果ではありません。この効果を発動する際に、コストとして、自分フィールドに存在する魔力カウンターを6つ取り除きます。)\n『手札・デッキからレベル7以上の魔法使い族モンスター1体を特殊召喚する』効果は、自分のモンスターゾーンに存在する魔法使い族モンスターが戦闘で破壊されたダメージ計算後に、任意に発動する事ができる効果です。"
+      "text": "恩底弥翁的实验设施 FAQ 3\n【3の効果について】\n魔法&罠ゾーンで発動できるチェーンブロックの作られる効果です。\n自分のモンスターゾーンに存在する魔法使い族モンスターが戦闘で破壊されたダメージ計算後に発動できます。\nYou can activate this effect optionally after damage calculation when a Spellcaster monster on your field is destroyed by battle.\nThis card's effect that Special Summons a Level 7 or higher Spellcaster monster from your Deck starts a Chain. (It does not target. Removing 6 Spell Counters from your field is the cost to activate this effect.)"
     },
     {
       "id": "card-faq-21220-1",
@@ -528452,6 +528629,93 @@
       "text": "圣月之伟魔导士 恩底弥翁 FAQ 2\n【2の効果について】\nモンスターゾーンで発動できる誘発即時効果です。\n自分の魔法&罠ゾーンに表側表示で装備魔法カード扱いになっている魔法使い族モンスターカード1枚を対象として発動できる効果です。"
     },
     {
+      "id": "card-faq-24077-0.5",
+      "recordType": "card-faq",
+      "title": "聖魔の賢王エンディミオン FAQ 0.5",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "聖魔の賢王エンディミオン"
+      ],
+      "cardIds": [
+        "24077"
+      ],
+      "questionCardIds": [],
+      "keywords": [
+        "魔法"
+      ],
+      "text": "聖魔の賢王エンディミオン FAQ 0.5\n【『このカードは通常召喚できない。「<<24077>>」は1ターンに1度、自分フィールドの表側表示の魔法カード1枚を除外した場合のみ手札・EXデッキから特殊召喚できる』について】\n効果として扱いません。手札またはエクストラデッキのこのモンスターの特殊召喚の手順です。\nこの方法による特殊召喚を行う際にチェーンブロックは作られません。\n自分フィールドの表側表示の魔法カード1枚を除外したのち特殊召喚を行います。(これらは同時に行われません。)\nこの特殊召喚のために除外したカードは、効果によって除外されたカードとして扱われません。\n原則としてこの方法によってのみ特殊召喚できます。この方法で特殊召喚された後にモンスターゾーンを離れている場合でも、他のカードの効果で特殊召喚することはできません。\nこの方法による特殊召喚が無効になった場合、このターンもう一度この方法で特殊召喚できます。"
+    },
+    {
+      "id": "card-faq-24077-0.75",
+      "recordType": "card-faq",
+      "title": "聖魔の賢王エンディミオン FAQ 0.75",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "聖魔の賢王エンディミオン"
+      ],
+      "cardIds": [
+        "24077"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "聖魔の賢王エンディミオン FAQ 0.75\n【1のモンスター効果について】\nモンスターゾーンで適用する永続効果です。"
+    },
+    {
+      "id": "card-faq-24077-0.875",
+      "recordType": "card-faq",
+      "title": "聖魔の賢王エンディミオン FAQ 0.875",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "聖魔の賢王エンディミオン"
+      ],
+      "cardIds": [
+        "24077"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "聖魔の賢王エンディミオン FAQ 0.875\n【2のモンスター効果について】\nモンスターゾーンで発動できる誘発効果です。"
+    },
+    {
+      "id": "card-faq-24077-pendulum-1",
+      "recordType": "card-faq",
+      "title": "聖魔の賢王エンディミオン Pendulum FAQ 1",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "聖魔の賢王エンディミオン"
+      ],
+      "cardIds": [
+        "24077"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "聖魔の賢王エンディミオン Pendulum FAQ 1\n【1のペンデュラム効果について】\nペンデュラムゾーンで適用するチェーンブロックの作られない効果です。"
+    },
+    {
+      "id": "card-faq-24077-pendulum-2",
+      "recordType": "card-faq",
+      "title": "聖魔の賢王エンディミオン Pendulum FAQ 2",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "聖魔の賢王エンディミオン"
+      ],
+      "cardIds": [
+        "24077"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "聖魔の賢王エンディミオン Pendulum FAQ 2\n【2のペンデュラム効果について】\nペンデュラムゾーンで発動できるチェーンブロックの作られる効果です。\n処理時に、『このカードを破壊し』の処理を行い、破壊に成功した場合、『デッキからレベル7以外の、「マギストス」モンスターか「エンディミオン」モンスター1体を手札に加える』処理を行います。\n破壊する処理と手札に加える処理は同時に行われる扱いです。"
+    },
+    {
       "id": "card-faq-15615-1",
       "recordType": "card-faq",
       "title": "伟魔贤者 圣魔之恩底弥翁 FAQ 1",
@@ -528466,7 +528730,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "伟魔贤者 圣魔之恩底弥翁 FAQ 1\n『1』のモンスター効果は、フィールドで発動できる起動効果です。(自分フィールドに存在する「マギストス」と名の付いたモンスター1体を対象に取る効果です。)"
+      "text": "伟魔贤者 圣魔之恩底弥翁 FAQ 1\n【1の効果について】\nモンスターゾーンで発動できる起動効果です。"
     },
     {
       "id": "card-faq-15615-2",
@@ -528482,10 +528746,25 @@
         "15615"
       ],
       "questionCardIds": [],
-      "keywords": [
-        "魔法"
+      "keywords": [],
+      "text": "伟魔贤者 圣魔之恩底弥翁 FAQ 2\n【2の効果について】\nモンスターゾーンで発動できる起動効果です。"
+    },
+    {
+      "id": "card-faq-8132-0",
+      "recordType": "card-faq",
+      "title": "神圣魔导王 恩底弥翁 FAQ 0",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "神圣魔导王 恩底弥翁"
       ],
-      "text": "伟魔贤者 圣魔之恩底弥翁 FAQ 2\n『2』のモンスター効果は、フィールドで発動できる起動効果です。(自分フィールドに存在する、表側表示の魔法カード1枚を対象に取る効果です。)"
+      "cardIds": [
+        "8132"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "神圣魔导王 恩底弥翁 FAQ 0\n特殊召喚モンスターではありません。(手札やデッキから直接墓地へ送られているような場合でも、他のカードの効果で特殊召喚できます。)"
     },
     {
       "id": "card-faq-8132-1",
@@ -528502,7 +528781,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "神圣魔导王 恩底弥翁 FAQ 1\n『1:このカードは自分フィールドの「<<8135>>」に置かれている魔力カウンターを6つ取り除き、手札・墓地から特殊召喚できる』モンスター効果は、起動効果・誘発効果・誘発即時効果・永続効果のいずれにも分類されない効果です。(この方法によって特殊召喚を行う際にチェーンブロックは作られません。)\n「<<8132>>」の特殊召喚を行う際に、「<<8135>>」に置かれている魔力カウンターを取り除く事と、「<<8132>>」の特殊召喚は同時に行われる扱いではありません。\n「<<8132>>」は通常召喚モンスターです。(手札やデッキから墓地へ送られているような場合でも、「<<4842>>」の効果で特殊召喚する事はできます。)"
+      "text": "神圣魔导王 恩底弥翁 FAQ 1\n【1の効果について】\n起動効果・誘発効果・誘発即時効果・永続効果のいずれにも分類されない効果です。\nこの方法によって特殊召喚を行う際にチェーンブロックは作られません。\n魔力カウンターを取り除くことと、このカードの特殊召喚は同時に行われません。"
     },
     {
       "id": "card-faq-8132-2",
@@ -528518,10 +528797,8 @@
         "8132"
       ],
       "questionCardIds": [],
-      "keywords": [
-        "魔法"
-      ],
-      "text": "神圣魔导王 恩底弥翁 FAQ 2\n『2:このカードの1の方法で特殊召喚に成功した場合、自分の墓地の魔法カード1枚を対象として発動する。そのカードを手札に加える』モンスター効果は誘発効果です。(「<<8132>>」が自身のモンスター効果によって特殊召喚に成功した場合に必ず発動する効果です。自分の墓地に存在する魔法カード1枚を対象に取る効果です。)"
+      "keywords": [],
+      "text": "神圣魔导王 恩底弥翁 FAQ 2\n【2の効果について】\nモンスターゾーンで発動できる誘発効果です。\n必ず発動する効果です。"
     },
     {
       "id": "card-faq-8132-3",
@@ -528537,10 +528814,8 @@
         "8132"
       ],
       "questionCardIds": [],
-      "keywords": [
-        "魔法"
-      ],
-      "text": "神圣魔导王 恩底弥翁 FAQ 3\n『3:1ターンに1度、手札から魔法カード1枚を捨て、フィールドのカード1枚を対象として発動できる。そのカードを破壊する』モンスター効果は起動効果です。(自分または相手フィールドに存在するカード1枚を対象に取る効果です。この効果を発動する際に、コストとして、手札の魔法カード1枚を捨てます。)"
+      "keywords": [],
+      "text": "神圣魔导王 恩底弥翁 FAQ 3\n【3の効果について】\nモンスターゾーンで発動できる起動効果です。"
     },
     {
       "id": "card-faq-14439-1",
@@ -528556,10 +528831,8 @@
         "14439"
       ],
       "questionCardIds": [],
-      "keywords": [
-        "魔法"
-      ],
-      "text": "创圣魔导王 恩底弥翁 FAQ 1\n『1:1ターンに1度、魔法・罠カードの効果が発動した時に発動できる。自分フィールドの魔力カウンターが置かれているカード1枚を選んで持ち主の手札に戻し、その発動を無効にし破壊する。その後、手札に戻したそのカードに置かれていた数だけ魔力カウンターをこのカードに置く事ができる』モンスター効果は誘発即時効果です。(対象を取る効果ではありません。魔法・罠カードのカードの発動、魔法・罠カードの効果の発動のいずれかに直接チェーンして発動する効果です。ダメージステップでも発動する事ができます。\n『自分フィールドの魔力カウンターが置かれているカード1枚を選んで持ち主の手札に戻し、その発動を無効にし破壊する』処理と、『その後、手札に戻したそのカードに置かれていた数だけ魔力カウンターをこのカードに置く事ができる』処理は同時に行われる扱いではありません。\n『自分フィールドの魔力カウンターが置かれているカード1枚を選んで持ち主の手札に戻し、その発動を無効にし破壊する』処理は必ず行いますが、『その後、手札に戻したそのカードに置かれていた数だけ魔力カウンターをこのカードに置く事ができる』処理は行わないとする事もできます。"
+      "keywords": [],
+      "text": "创圣魔导王 恩底弥翁 FAQ 1\nYou must apply the part of the effect that returns a card on your field with Spell Counters on it to the hand and negates the activation of a Spell/Trap Card or Spell/Trap effect, but you can choose not to apply the part of the effect that places Spell Counters on this card.\nThis card's monster effect that negates the activation of a Spell/Trap Card or Spell/Trap effect is a Quick Effect. (It does not target. It must be activated by chaining directly to a Spell/Trap Card activation or a Spell/Trap effect's activation, and can be activated during the Damage Step.)\nReturning the card on your field with Spell Counters on it to the hand and negating the activation of a Spell/Trap Card or Spell/Trap effect does not happen simultaneously with placing Spell Counters on this card."
     },
     {
       "id": "card-faq-14439-2",
@@ -528576,7 +528849,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "创圣魔导王 恩底弥翁 FAQ 2\n『2:魔力カウンターが置かれているこのカードは相手の効果の対象にならず、相手の効果では破壊されない』モンスター効果は永続効果です。"
+      "text": "创圣魔导王 恩底弥翁 FAQ 2\nThis card's monster effect that prevents it from being destroyed or targeted by your opponent's card effects while it has Spell Counters on it is a Continuous Effect."
     },
     {
       "id": "card-faq-14439-3",
@@ -528592,10 +528865,78 @@
         "14439"
       ],
       "questionCardIds": [],
+      "keywords": [],
+      "text": "创圣魔导王 恩底弥翁 FAQ 3\nThis card's effect that adds a Normal Spell Card from your Deck to your hand is a Trigger Effect. (It does not target. You can activate this effect optionally at the end of the Damage Step when this card is destroyed by battle.)"
+    },
+    {
+      "id": "card-faq-14439-0.5",
+      "recordType": "card-faq",
+      "title": "创圣魔导王 恩底弥翁 FAQ 0.5",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "创圣魔导王 恩底弥翁"
+      ],
+      "cardIds": [
+        "14439"
+      ],
+      "questionCardIds": [],
       "keywords": [
         "魔法"
       ],
-      "text": "创圣魔导王 恩底弥翁 FAQ 3\n『3:魔力カウンターが置かれたこのカードが戦闘で破壊された時に発動できる。デッキから通常魔法カード1枚を手札に加える』モンスター効果は誘発効果です。(対象を取る効果ではありません。「<<14439>>」自身が戦闘で破壊されたダメージステップ終了時に、任意に発動する事ができる効果です。)"
+      "text": "创圣魔导王 恩底弥翁 FAQ 0.5\n【1のモンスター効果について】\nモンスターゾーンで発動できる誘発即時効果です。\n魔法・罠カードのカードの発動、魔法・罠カードの効果の発動のいずれかに直接チェーンして発動できます。\nダメージステップでも発動できます。\n処理時に、『自分フィールドの魔力カウンターが置かれているカード1枚を手札に戻し』の処理を行い、手札に戻すことに成功した場合、『その発動を無効にし破壊する』処理を行います。破壊する処理に成功した場合、その後、『手札に戻したそのカードに置かれていた数だけ魔力カウンターをこのカードに置く』処理を行うことができます。\n手札に戻す処理と無効にし破壊する処理は同時に行われる扱いです。\n無効にし破壊する処理と魔力カウンターを置く処理を両方行う場合、それらは同時に行われません。"
+    },
+    {
+      "id": "card-faq-14439-0.75",
+      "recordType": "card-faq",
+      "title": "创圣魔导王 恩底弥翁 FAQ 0.75",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "创圣魔导王 恩底弥翁"
+      ],
+      "cardIds": [
+        "14439"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "创圣魔导王 恩底弥翁 FAQ 0.75\n【2のモンスター効果について】\nモンスターゾーンで適用する永続効果です。"
+    },
+    {
+      "id": "card-faq-14439-0.875",
+      "recordType": "card-faq",
+      "title": "创圣魔导王 恩底弥翁 FAQ 0.875",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "创圣魔导王 恩底弥翁"
+      ],
+      "cardIds": [
+        "14439"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "创圣魔导王 恩底弥翁 FAQ 0.875\n【3のモンスター効果について】\n誘発効果です。\nこのカードが戦闘で破壊されたダメージステップ終了時に発動できます。\nこのカードが戦闘で破壊され、エクストラデッキに表側で加わった場合はエクストラデッキで、墓地へ送られた場合には墓地で、表側表示で除外された場合には除外状態で発動できます。(破壊され、最初に送られたところで発動できます。)"
+    },
+    {
+      "id": "card-faq-14439-pendulum-0",
+      "recordType": "card-faq",
+      "title": "创圣魔导王 恩底弥翁 Pendulum FAQ 0",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "创圣魔导王 恩底弥翁"
+      ],
+      "cardIds": [
+        "14439"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "创圣魔导王 恩底弥翁 Pendulum FAQ 0\nペンデュラムゾーンのこのカードは魔力カウンターを置くことができるカードとしては扱われません。"
     },
     {
       "id": "card-faq-14439-pendulum-1",
@@ -528612,7 +528953,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "创圣魔导王 恩底弥翁 Pendulum FAQ 1\n『1:自分フィールドの魔力カウンターを6つ取り除いて発動できる。Pゾーンのこのカードを特殊召喚する。その後、自分フィールドの魔力カウンターを置く事ができるカードの数まで、フィールドのカードを選んで破壊し、破壊した数だけこのカードに魔力カウンターを置く』ペンデュラム効果はチェーンブロックの作られる効果です。(対象を取る効果ではありません。自分のメインフェイズにのみ発動する事ができる効果です。この効果を発動する際に、コストとして、自分フィールドに存在する魔力カウンターを6つ取り除きます。)\n『Pゾーンのこのカードを特殊召喚する』処理と、『その後、自分フィールドの魔力カウンターを置く事ができるカードの数まで、フィールドのカードを選んで破壊し、破壊した数だけこのカードに魔力カウンターを置く』処理は同時に行われる扱いではありません。\n『自分フィールドの魔力カウンターを置く事ができるカードの数まで、フィールドのカードを選んで破壊し、』処理と、『破壊した数だけこのカードに魔力カウンターを置く』処理は同時に行われる扱いとなります。\nペンデュラムゾーンの「<<14439>>」は魔力カウンターを置く事ができるカードとしては扱われません。"
+      "text": "创圣魔导王 恩底弥翁 Pendulum FAQ 1\n【1のペンデュラム効果について】\nペンデュラムゾーンで発動できるチェーンブロックの作られる効果です。\n自分のメインフェイズに発動できます。\n処理時に、『Pゾーンのこのカードを特殊召喚する』処理を行い、特殊召喚に成功した場合、その後、『自分フィールドの魔力カウンターを置く事ができるカードの数まで、フィールドのカードを破壊』する処理を行い、1枚以上破壊することに成功した場合、『破壊した数だけこのカードに魔力カウンターを置く』処理を行います。\n特殊召喚する処理と破壊する処理は同時に行われません。\n破壊する処理と魔力カウンターを置く処理は同時に行われる扱いです。\nSpecial Summoning this card from your Pendulum Zone does not happen simultaneously with destroying cards on the field and placing Spell Counters on this card.\nDestroying cards on the field and placing Spell Counters on this card happen simultaneously.\nThis card's Pendulum Effect starts a Chain. (It does not target, and can only be activated during your Main Phase. Removing 6 Spell Counters from your field is the cost to activate this effect.)\nAn <<14439>> in the Pendulum Zone is not a card that you can place Spell Counters on."
     },
     {
       "id": "card-faq-5505-1",
@@ -529927,6 +530268,80 @@
       "questionCardIds": [],
       "keywords": [],
       "text": "模拘撮星人 エピゴネン FAQ 0\n手札で発動できる起動効果です。\nこの効果を発動する際にコストとして、自分フィールドの表側表示の効果モンスター1体をリリースします。\n効果の処理時に、『このカードを手札から特殊召喚する』処理を行います。その後、『リリースしたモンスターの元々の種族・属性と同じ種族・属性を持つ「エピゴノストークン」(星1・攻/守0)1体を自分フィールドに特殊召喚する』処理を行います。(これらの処理は同時に行われません。)"
+    },
+    {
+      "id": "card-faq-24073-1",
+      "recordType": "card-faq",
+      "title": "賢者の書簡 FAQ 1",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "賢者の書簡"
+      ],
+      "cardIds": [
+        "24073"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "賢者の書簡 FAQ 1\n【1の効果について】\nこのカードを発動する際に『●』を1つ選択し、その『●』の効果として発動します。"
+    },
+    {
+      "id": "card-faq-24073-0.5",
+      "recordType": "card-faq",
+      "title": "賢者の書簡 FAQ 0.5",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "賢者の書簡"
+      ],
+      "cardIds": [
+        "24073"
+      ],
+      "questionCardIds": [],
+      "keywords": [
+        "魔法"
+      ],
+      "text": "賢者の書簡 FAQ 0.5\n【『このカード名のカードは1ターンに1枚しか発動できず、このカードを発動するターン、自分は魔法使い族モンスターしか手札・デッキ・墓地から特殊召喚できない』について】\n既に自分が魔法使い族モンスター以外のモンスターを手札・デッキ・墓地から特殊召喚したターンには、このカードを発動できません。また、このカードを発動したターン、魔法使い族モンスター以外のモンスターを手札・デッキ・墓地から特殊召喚できません。\nこのカードを発動した時点で、(実際に処理が行われたかどうかにかかわらず、)ターン終了時まで、自分は魔法使い族モンスターしか手札・デッキ・墓地から特殊召喚できなくなります。ただし、このカードの発動が無効になった場合、魔法使い族モンスター以外のモンスターを手札・デッキ・墓地から特殊召喚できる状態に戻ります。\n手札・デッキ・墓地からの特殊召喚を制限します。(エクストラデッキ・除外状態・魔法&罠ゾーンからの特殊召喚は制限しません。)"
+    },
+    {
+      "id": "card-faq-24073-1.5",
+      "recordType": "card-faq",
+      "title": "賢者の書簡 FAQ 1.5",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "賢者の書簡"
+      ],
+      "cardIds": [
+        "24073"
+      ],
+      "questionCardIds": [],
+      "keywords": [
+        "魔法"
+      ],
+      "text": "賢者の書簡 FAQ 1.5\n【1つ目の『●』の効果について】\n処理時に、以下のいずれかに該当する自分のカードをデッキから手札に加えます。\n・「マギストス」魔法・罠カード\n・「エンディミオン」魔法・罠カード\n・「ウィッチクラフト」魔法・罠カード"
+    },
+    {
+      "id": "card-faq-24073-1.75",
+      "recordType": "card-faq",
+      "title": "賢者の書簡 FAQ 1.75",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "賢者の書簡"
+      ],
+      "cardIds": [
+        "24073"
+      ],
+      "questionCardIds": [],
+      "keywords": [
+        "魔法"
+      ],
+      "text": "賢者の書簡 FAQ 1.75\n【2つ目の『●』の効果について】\n魔法カードとして扱われている、魔法&罠ゾーンに表側表示で存在するモンスターカードも『フィールドの表側表示の魔法カードが4枚以上』の内の1枚に含まれます。(ペンデュラムゾーンのモンスターカードもその内の1枚に含まれます。)"
     },
     {
       "id": "card-faq-16825-0",
@@ -547163,7 +547578,7 @@
       "keywords": [
         "魔法"
       ],
-      "text": "焰圣骑士导－罗兰 FAQ 1\n【1の効果について】\nモンスターゾーンで発動できる誘発効果です。\n『このターンのエンドフェイズに、デッキから装備魔法カード1枚を墓地へ送る。その後、デッキから戦士族モンスター1体を手札に加える』処理にチェーンブロックは作られません。\nエンドフェイズに『デッキから装備魔法カード1枚を墓地へ送る』処理を行い、この処理に成功した場合、『デッキから戦士族モンスター1体を手札に加える』処理を行います。これらは同時に行われません。\nデッキに装備魔法カードや戦士族モンスターが1枚も存在しない状況でも発動できます。\n処理を行う時点で、デッキからカードを手札に加えることができない場合でも、『デッキから装備魔法カード1枚を墓地へ送る』処理を行います。\nダメージステップには発動できません。\nDuring the End Phase of that turn, sending 1 Equip Spell from your Deck to the Graveyard, and adding 1 Warrior monster from your Deck to your hand, are not treated as happening simultaneously."
+      "text": "焰圣骑士导－罗兰 FAQ 1\n【1の効果について】\nモンスターゾーンで発動できる誘発効果です。\n『このターンのエンドフェイズに、デッキから装備魔法カード1枚を墓地へ送る。その後、デッキから戦士族モンスター1体を手札に加える』処理にチェーンブロックは作られません。\nエンドフェイズに『デッキから装備魔法カード1枚を墓地へ送る』処理を行い、この処理に成功した場合、『デッキから戦士族モンスター1体を手札に加える』処理を行います。これらは同時に行われません。\nデッキに装備魔法カードや戦士族モンスターが1枚も存在しない状況でも発動できます。\n処理を行う時点で、デッキからカードを手札に加えることができない場合でも、『デッキから装備魔法カード1枚を墓地へ送る』処理を行います。\nDuring the End Phase of that turn, sending 1 Equip Spell from your Deck to the Graveyard, and adding 1 Warrior monster from your Deck to your hand, are not treated as happening simultaneously."
     },
     {
       "id": "card-faq-15275-2",
@@ -550181,23 +550596,6 @@
       "questionCardIds": [],
       "keywords": [],
       "text": "空牙团之大义 风吼雷 FAQ 0.5\n【『このカードはリンク素材にできない』について】\n効果として扱いません。"
-    },
-    {
-      "id": "card-faq-4333-0",
-      "recordType": "card-faq",
-      "title": "フォロー・ウィンド FAQ 0",
-      "question": "",
-      "rawQuestion": "",
-      "rawDetailedQuestion": "",
-      "cards": [
-        "フォロー・ウィンド"
-      ],
-      "cardIds": [
-        "4333"
-      ],
-      "questionCardIds": [],
-      "keywords": [],
-      "text": "フォロー・ウィンド FAQ 0\n鳥獣族モンスターにのみ、装備させる事ができます。"
     },
     {
       "id": "card-faq-10394-0",
@@ -601615,9 +602013,9 @@
       "text": "进入VRAINS！ FAQ 2\n『2』は墓地で発動できるチェーンブロックの作られる効果です。(ダメージステップでも発動できます。)\n『2』の効果で手札に加えるモンスターの元々の種族は、破壊されたモンスターの元々の種族と同じである必要があります。"
     },
     {
-      "id": "card-faq-8824-0",
+      "id": "card-faq-8824-1",
       "recordType": "card-faq",
-      "title": "无之炼狱 FAQ 0",
+      "title": "无之炼狱 FAQ 1",
       "question": "",
       "rawQuestion": "",
       "rawDetailedQuestion": "",
@@ -601629,7 +602027,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "无之炼狱 FAQ 0\nこのカードを含めて手札が3枚の場合でも、手札からこのカードを発動する事ができます。\n効果処理を行う際に手札が2枚以下になる場合でも、カードをドローし、エンドフェイズ時に手札を捨てる効果が適用されます。\nエンドフェイズ時に、自分の手札を全て捨てる効果には、チェーンブロックは作られません。"
+      "text": "无之炼狱 FAQ 1\n【1の効果について】\nこのカードを含めて手札が3枚の場合でも、手札からこのカードを発動することができます。\n効果処理を行う際に手札が2枚以下になる場合でも、カードをドローし、エンドフェイズ時に手札を捨てる効果が適用されます。\nエンドフェイズに自分の手札を全て捨てる処理を行う際に、チェーンブロックは作られません。"
     },
     {
       "id": "card-faq-10803-0",
@@ -602239,6 +602637,40 @@
       "questionCardIds": [],
       "keywords": [],
       "text": "召唤兽 墨瓦腊泥加 FAQ 0\nモンスター効果を持たない融合モンスターです。(通常モンスター・効果モンスターのどちらとしても扱いません。)\n融合召喚によって特殊召喚されたのち、墓地へ送られている場合または表側表示で除外されている場合に限り、このカードを他のカードの効果で特殊召喚できます。"
+    },
+    {
+      "id": "card-faq-24076-1",
+      "recordType": "card-faq",
+      "title": "召喚獣マギストス・ヘルヴィム FAQ 1",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "召喚獣マギストス・ヘルヴィム"
+      ],
+      "cardIds": [
+        "24076"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "召喚獣マギストス・ヘルヴィム FAQ 1\n【1の効果について】\nモンスターゾーンで発動できる誘発効果です。\nダメージステップでも発動できます。"
+    },
+    {
+      "id": "card-faq-24076-2",
+      "recordType": "card-faq",
+      "title": "召喚獣マギストス・ヘルヴィム FAQ 2",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "召喚獣マギストス・ヘルヴィム"
+      ],
+      "cardIds": [
+        "24076"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "召喚獣マギストス・ヘルヴィム FAQ 2\n【2の効果について】\nモンスターゾーンで発動できる誘発即時効果です。\nダメージステップには発動できません。"
     },
     {
       "id": "card-faq-21577-1",
@@ -631618,10 +632050,8 @@
         "8135"
       ],
       "questionCardIds": [],
-      "keywords": [
-        "魔法"
-      ],
-      "text": "魔法都市 恩底弥翁 FAQ 1\n『1:このカードがフィールドゾーンに存在する限り、自分または相手が魔法カードを発動する度に、このカードに魔力カウンターを1つ置く』効果はチェーンブロックの作られない効果です。(魔力カウンターを置く処理にチェーンブロックは作られません。ダメージステップでも適用されます。)"
+      "keywords": [],
+      "text": "魔法都市 恩底弥翁 FAQ 1\n【1の効果について】\nフィールドゾーンで適用するチェーンブロックの作られない効果です。(魔力カウンターを置く処理にチェーンブロックは作られません。)\nダメージステップでも適用されます。"
     },
     {
       "id": "card-faq-8135-2",
@@ -631638,7 +632068,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "魔法都市 恩底弥翁 FAQ 2\n『2:魔力カウンターが置かれているカードが破壊された場合にそのカードに置かれていた魔力カウンターの数だけ、このカードに魔力カウンターを置く』効果はチェーンブロックの作られない効果です。(ダメージステップでも適用されます。)"
+      "text": "魔法都市 恩底弥翁 FAQ 2\n【2の効果について】\nフィールドゾーンで適用するチェーンブロックの作られない効果です。\nダメージステップでも適用されます。"
     },
     {
       "id": "card-faq-8135-3",
@@ -631655,7 +632085,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "魔法都市 恩底弥翁 FAQ 3\n『3:1ターンに1度、自分がカードの効果を発動するために自分フィールドの魔力カウンターを取り除く場合、代わりにこのカードから取り除く事ができる』効果はチェーンブロックの作られない効果です。(ダメージステップでも適用する事ができます。)"
+      "text": "魔法都市 恩底弥翁 FAQ 3\n【3の効果について】\nフィールドゾーンで適用できるチェーンブロックの作られない効果です。\nダメージステップでも適用できます。"
     },
     {
       "id": "card-faq-8135-4",
@@ -631672,7 +632102,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "魔法都市 恩底弥翁 FAQ 4\n『4:このカードが破壊される場合、代わりにこのカードの魔力カウンターを1つ取り除く事ができる』効果はチェーンブロックの作られない効果です。(ダメージステップでも適用する事ができます。)"
+      "text": "魔法都市 恩底弥翁 FAQ 4\n【4の効果について】\nフィールドゾーンで適用できるチェーンブロックの作られない効果です。\nダメージステップでも適用できます。"
     },
     {
       "id": "card-faq-16556-1",
@@ -634205,7 +634635,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "恩底弥翁之导师 FAQ 1\n『1:このカードの攻撃宣言時に発動できる。このカードに魔力カウンターを1つ置く』モンスター効果は誘発効果です。(対象を取る効果ではありません。)"
+      "text": "恩底弥翁之导师 FAQ 1\nThis card's monster effect that places a Spell Counter on it when it declares an attack is a Trigger Effect. (It does not target.)"
     },
     {
       "id": "card-faq-14441-2",
@@ -634222,7 +634652,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "恩底弥翁之导师 FAQ 2\n『2:相手ターンに1度、自分フィールドの魔力カウンターを3つ取り除いて発動できる。魔力カウンターを置く事ができるモンスター1体をデッキから特殊召喚する』モンスター効果は誘発即時効果です。(対象を取る効果ではありません。この効果を発動する際に、コストとして、自分フィールドに存在する魔力カウンターを3つ取り除きます。ダメージステップに発動する事はできません。)"
+      "text": "恩底弥翁之导师 FAQ 2\nThis card's monster effect that Special Summons a monster from your Deck that you can place Spell Counters on is a Quick Effect. (It does not target, and cannot be activated during the Damage Step. Removing 3 Spell Counters from your field is the cost to activate this effect.)"
     },
     {
       "id": "card-faq-14441-3",
@@ -634239,7 +634669,75 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "恩底弥翁之导师 FAQ 3\n『3:モンスターゾーンのこのカードが破壊された場合に発動できる。このカードを自分のPゾーンに置く。その後、このカードに置かれていた数だけ魔力カウンターをこのカードに置く』モンスター効果は誘発効果です。(対象を取る効果ではありません。ダメージステップでも発動する事ができます。)\n『このカードを自分のPゾーンに置く』処理と、『その後、このカードに置かれていた数だけ魔力カウンターをこのカードに置く』処理は同時に行われる扱いではありません。"
+      "text": "恩底弥翁之导师 FAQ 3\nPlacing this card in your Pendulum Zone and placing Spell Counters on this card do not happen simultaneously.\nThis card's monster effect that places it in your Pendulum Zone and places Spell Counters on it is a Trigger Effect. (It does not target, and can be activated during the Damage Step.)"
+    },
+    {
+      "id": "card-faq-14441-0.5",
+      "recordType": "card-faq",
+      "title": "恩底弥翁之导师 FAQ 0.5",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "恩底弥翁之导师"
+      ],
+      "cardIds": [
+        "14441"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "恩底弥翁之导师 FAQ 0.5\n【『自分は「<<14441>>」を1ターンに1度しか特殊召喚できない』について】\n効果として扱いません。"
+    },
+    {
+      "id": "card-faq-14441-0.75",
+      "recordType": "card-faq",
+      "title": "恩底弥翁之导师 FAQ 0.75",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "恩底弥翁之导师"
+      ],
+      "cardIds": [
+        "14441"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "恩底弥翁之导师 FAQ 0.75\n【1のモンスター効果について】\nモンスターゾーンで発動できる誘発効果です。"
+    },
+    {
+      "id": "card-faq-14441-0.875",
+      "recordType": "card-faq",
+      "title": "恩底弥翁之导师 FAQ 0.875",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "恩底弥翁之导师"
+      ],
+      "cardIds": [
+        "14441"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "恩底弥翁之导师 FAQ 0.875\n【2のモンスター効果について】\nモンスターゾーンで発動できる誘発即時効果です。\nダメージステップには発動できません。"
+    },
+    {
+      "id": "card-faq-14441-0.9375",
+      "recordType": "card-faq",
+      "title": "恩底弥翁之导师 FAQ 0.9375",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "恩底弥翁之导师"
+      ],
+      "cardIds": [
+        "14441"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "恩底弥翁之导师 FAQ 0.9375\n【3のモンスター効果について】\n誘発効果です。\nモンスターゾーンのこのカードが破壊され、エクストラデッキに表側で加わった場合はエクストラデッキで、墓地へ送られた場合には墓地で、表側表示で除外された場合には除外状態で発動できます。(破壊され、最初に送られたところで発動できます。)\nダメージステップでも発動できます。\n処理時に、『このカードを自分のPゾーンに置く』処理を行い、置く処理に成功した場合、その後、『このカードに置かれていた数だけ魔力カウンターをこのカードに置く』処理を行います。\nPゾーンに置く処理と魔力カウンターを置く処理は同時に行われません。"
     },
     {
       "id": "card-faq-14441-pendulum-1",
@@ -634255,10 +634753,8 @@
         "14441"
       ],
       "questionCardIds": [],
-      "keywords": [
-        "魔法"
-      ],
-      "text": "恩底弥翁之导师 Pendulum FAQ 1\n『1:自分または相手が魔法カードを発動する度に、このカードに魔力カウンターを1つ置く』ペンデュラム効果はチェーンブロックの作られない効果です。(魔力カウンターを置く処理にチェーンブロックは作られません。ダメージステップでも適用されます。)"
+      "keywords": [],
+      "text": "恩底弥翁之导师 Pendulum FAQ 1\n【1のペンデュラム効果について】\nチェーンブロックの作られない効果です。(魔力カウンターを置く処理にチェーンブロックは作られません。)\nダメージステップでも適用されます。\nThis card's Pendulum Effect that places a Spell Counter on it each time a Spell Card is activated does not start a Chain. (This effect can be applied during the Damage Step.)"
     },
     {
       "id": "card-faq-14441-pendulum-2",
@@ -634275,7 +634771,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "恩底弥翁之导师 Pendulum FAQ 2\n『2:このカードの魔力カウンターを3つ取り除いて発動できる。自分のEXデッキの表側表示の魔力カウンターを置く事ができるモンスター1体とPゾーンのこのカードを特殊召喚し、その2体に魔力カウンターを1つずつ置く』ペンデュラム効果はチェーンブロックの作られる効果です。(対象を取る効果ではありません。自分のメインフェイズにのみ発動する事ができる効果です。この効果を発動する際に、コストとして、このカードに置かれている魔力カウンターを3つ取り除きます。)\n『自分のEXデッキの表側表示の魔力カウンターを置く事ができるモンスター1体とPゾーンのこのカードを特殊召喚し』の処理と、『その2体に魔力カウンターを1つずつ置く』処理は同時に行われる扱いとなります。"
+      "text": "恩底弥翁之导师 Pendulum FAQ 2\n【2のペンデュラム効果について】\nチェーンブロックの作られる効果です。\n自分メインフェイズに発動できます。\n『このカードの魔力カウンターを3つ取り除いて発動できる。このカードと自分のEXデッキ(表側)の魔力カウンターを置く事ができるモンスター1体を特殊召喚し』の処理と、『その2体に魔力カウンターを1つずつ置く』処理は同時に行われる扱いです。\nSpecial Summoning the 2 monsters and placing a Spell Counter on each happen simultaneously.\nThis card's Pendulum Effect that Special Summons it from the Pendulum Zone and 1 monster that you can place Spell Counters on from your face-up Extra Deck starts a Chain. (It does not target, and can only be activated during your Main Phase. Removing 3 Spell Counters from this card is the cost to activate this effect.)"
     },
     {
       "id": "card-faq-14914-0",
@@ -634345,7 +634841,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "伟魔龙神 绝火之瓦尔弗兰 FAQ 1\n『1』のモンスター効果は、墓地で発動できる誘発効果です。(対象を取る効果ではありません。ダメージステップでも発動できます。)"
+      "text": "伟魔龙神 绝火之瓦尔弗兰 FAQ 1\n【1の効果について】\n誘発効果です。\nシンクロ召喚したこのカードが破壊され、墓地へ送られた場合は墓地で、表側で除外された場合は除外状態で発動できます。(破壊され、最初に送られたところで発動できます。)\nダメージステップでも発動できます。"
     },
     {
       "id": "card-faq-15617-2",
@@ -634361,8 +634857,10 @@
         "15617"
       ],
       "questionCardIds": [],
-      "keywords": [],
-      "text": "伟魔龙神 绝火之瓦尔弗兰 FAQ 2\n『2』の効果は、このカードが装備カード扱いとして装備されている場合に適用される、チェーンブロックの作られない効果です。"
+      "keywords": [
+        "魔法"
+      ],
+      "text": "伟魔龙神 绝火之瓦尔弗兰 FAQ 2\n【2の効果について】\nこのカードが装備カード扱いとして装備されている場合に適用される、チェーンブロックの作られない効果です。\n魔法カードの効果として扱います。"
     },
     {
       "id": "card-faq-15617-3",
@@ -634378,8 +634876,10 @@
         "15617"
       ],
       "questionCardIds": [],
-      "keywords": [],
-      "text": "伟魔龙神 绝火之瓦尔弗兰 FAQ 3\n『3』の効果は、このカードが装備カード扱いとして装備されている場合に発動できる、チェーンブロックの作られる効果です。(対象を取る効果ではありません。)"
+      "keywords": [
+        "魔法"
+      ],
+      "text": "伟魔龙神 绝火之瓦尔弗兰 FAQ 3\n【3の効果について】\nこのカードが装備カード扱いとして装備されている場合に発動できる、チェーンブロックの作られる効果です。\n魔法カードの効果として扱います。"
     },
     {
       "id": "card-faq-15613-1",
@@ -634471,9 +634971,9 @@
       "text": "伟魔女神 结晶之宁阿鲁鲁 FAQ 3\n【3の効果について】\nこのカードが装備カード扱いとして装備されている場合に適用される、チェーンブロックの作られる効果です。\nモンスター効果ではなく、装備魔法カードとしての効果です。\n自分の魔法&罠ゾーンに表側表示で存在する「マギストス」と名の付いたカード1枚と、相手フィールドに存在する魔法・罠カード1枚をそれぞれ対象に取る効果です。\n処理時に、このカードが魔法&罠ゾーンから離れている場合、処理は行われません。\n処理時に、対象のカードの一部が対象から外れていた場合でも、残りの対象のカードを破壊します。"
     },
     {
-      "id": "card-faq-15622-0",
+      "id": "card-faq-15622-1",
       "recordType": "card-faq",
-      "title": "伟魔降灵 FAQ 0",
+      "title": "伟魔降灵 FAQ 1",
       "question": "",
       "rawQuestion": "",
       "rawDetailedQuestion": "",
@@ -634487,12 +634987,12 @@
       "keywords": [
         "魔法"
       ],
-      "text": "伟魔降灵 FAQ 0\n対象を取る効果ではありません。\n融合素材として、必ず魔法使い族モンスターカードを1枚以上含める必要があります。(他の融合素材モンスターは魔法使い族モンスターでなくても構いません。)\n魔法使い族以外の融合モンスターを融合召喚することもできます。\n融合素材モンスターを墓地へ送る処理と、融合モンスターを特殊召喚する処理は同時に行われる扱いではありません。"
+      "text": "伟魔降灵 FAQ 1\n【1の効果について】\n融合素材として、必ず魔法使い族モンスターカードを1枚以上含める必要があります。(他の融合素材モンスターは魔法使い族モンスターでなくても構いません。)\n魔法使い族以外の融合モンスターを融合召喚することもできます。\n融合素材とする処理と、融合モンスターを特殊召喚する処理は同時に行われる扱いではありません。\n融合素材モンスターは、他の効果が適用されていない限り墓地へ送られますが、他の効果の適用により融合素材が墓地以外のところへ送られることがあります。その場合でも融合素材モンスターが手札・フィールド・デッキから離れたのであれば、融合モンスターの特殊召喚は行われます。"
     },
     {
-      "id": "card-faq-15621-0",
+      "id": "card-faq-15621-1",
       "recordType": "card-faq",
-      "title": "伟魔神通 FAQ 0",
+      "title": "伟魔神通 FAQ 1",
       "question": "",
       "rawQuestion": "",
       "rawDetailedQuestion": "",
@@ -634504,7 +635004,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "伟魔神通 FAQ 0\n自分フィールドに存在する「マギストス」と名の付いたモンスター1体を対象に取る効果です。\nダメージステップには発動できません。\nこの効果の処理時に、自分の墓地に「マギストス」と名の付いた融合・シンクロ・エクシーズ・リンクモンスターがそれぞれ1体以上存在する場合には、「マギストス」と名の付いたモンスター以外のエクストラデッキの融合・シンクロ・エクシーズ・リンクモンスターを装備することもできます。(その際、「マギストス」モンスター以外の、レベル4の融合・シンクロモンスターも装備できます。)"
+      "text": "伟魔神通 FAQ 1\n【1の効果について】\nダメージステップには発動できません。\nこの効果の処理時に、自分の墓地に「マギストス」と名の付いた融合・シンクロ・エクシーズ・リンクモンスターがそれぞれ1体以上存在する場合には、「マギストス」と名の付いたモンスター以外のエクストラデッキの融合・シンクロ・エクシーズ・リンクモンスターを装備することもできます。(その際、「マギストス」モンスター以外の、レベル4の融合・シンクロモンスターも装備できます。)"
     },
     {
       "id": "card-faq-15614-1",
@@ -634521,7 +635021,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "伟魔贤者 结晶之桑德里永 FAQ 1\n『1』はモンスターゾーンで発動できる誘発効果です。(ダメージステップでも発動できます。この効果を発動する際に『●』を1つ選択し、その『●』の効果として発動します。)"
+      "text": "伟魔贤者 结晶之桑德里永 FAQ 1\n【1の効果について】\nモンスターゾーンで発動できる誘発効果です。\nダメージステップでも発動できます。\nこの効果を発動する際に『●』を1つ選択し、その『●』の効果として発動します。"
     },
     {
       "id": "card-faq-15614-2",
@@ -634537,10 +635037,8 @@
         "15614"
       ],
       "questionCardIds": [],
-      "keywords": [
-        "魔法"
-      ],
-      "text": "伟魔贤者 结晶之桑德里永 FAQ 2\n『2』は墓地で発動できる起動効果です。(処理時に自分の墓地から選んだ「マギストス」モンスターは、装備魔法カードとして対象のモンスターに装備されます。)"
+      "keywords": [],
+      "text": "伟魔贤者 结晶之桑德里永 FAQ 2\n【2の効果について】\n墓地で発動できる起動効果です。"
     },
     {
       "id": "card-faq-15623-1",
@@ -634557,7 +635055,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "伟魔祆现 FAQ 1\n『1』はカードの発動時の効果です。(自分の墓地に存在する、レベル4以下の「マギストス」と名の付いたモンスター1体を対象に取る効果です。)"
+      "text": "伟魔祆现 FAQ 1\n【1の効果について】\nこのカードの発動時の効果です。"
     },
     {
       "id": "card-faq-15623-2",
@@ -634576,7 +635074,58 @@
       "keywords": [
         "魔法"
       ],
-      "text": "伟魔祆现 FAQ 2\n『2』は墓地で適用できる、チェーンブロックの作られない効果です。(ダメージステップでも適用できます。)\n自分の魔法&罠ゾーンに表側表示で存在する、複数の「マギストス」カードが同時に効果で破壊される場合でも、代わりに自分の墓地のこのカード1枚を除外できます。そうした場合、それらのカードはその効果では破壊されません。"
+      "text": "伟魔祆现 FAQ 2\n【2の効果について】\n墓地で適用できるチェーンブロックの作られない効果です。\nダメージステップでも適用できます。\n自分の魔法&罠ゾーンに表側表示で存在する、複数の「マギストス」カードが同時に効果で破壊される場合でも、代わりに自分の墓地のこのカード1枚を除外できます。そうした場合、それらのカードはその効果では破壊されません。"
+    },
+    {
+      "id": "card-faq-24078-1",
+      "recordType": "card-faq",
+      "title": "結晶の魔女神アルル FAQ 1",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "結晶の魔女神アルル"
+      ],
+      "cardIds": [
+        "24078"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "結晶の魔女神アルル FAQ 1\n【1の効果について】\n手札で発動できる起動効果です。\n自分または相手のモンスターゾーンに「マギストス」モンスターが表側表示で存在する場合に発動できます。"
+    },
+    {
+      "id": "card-faq-24078-2",
+      "recordType": "card-faq",
+      "title": "結晶の魔女神アルル FAQ 2",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "結晶の魔女神アルル"
+      ],
+      "cardIds": [
+        "24078"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "結晶の魔女神アルル FAQ 2\n【2の効果について】\nモンスターゾーンで発動できる起動効果です。"
+    },
+    {
+      "id": "card-faq-24078-3",
+      "recordType": "card-faq",
+      "title": "結晶の魔女神アルル FAQ 3",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "結晶の魔女神アルル"
+      ],
+      "cardIds": [
+        "24078"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "結晶の魔女神アルル FAQ 3\n【3の効果について】\n墓地で発動できる誘発効果です。\nダメージステップでも発動できます。"
     },
     {
       "id": "card-faq-11709-0",
@@ -662542,28 +663091,9 @@
       "text": "魔导兽 迦楼罗 Pendulum FAQ 1\n【1のペンデュラム効果について】\nチェーンブロックの作られる効果です。\n自分メインフェイズに発動できます。\nこのカードと対象の魔法・罠カードは同時に破壊される扱いです。"
     },
     {
-      "id": "card-faq-13392-1",
+      "id": "card-faq-13392-0.5",
       "recordType": "card-faq",
-      "title": "魔导兽 胡狼 FAQ 1",
-      "question": "",
-      "rawQuestion": "",
-      "rawDetailedQuestion": "",
-      "cards": [
-        "魔导兽 胡狼"
-      ],
-      "cardIds": [
-        "13392"
-      ],
-      "questionCardIds": [],
-      "keywords": [
-        "魔法"
-      ],
-      "text": "魔导兽 胡狼 FAQ 1\n『1:このカードがモンスターゾーンに存在する限り、自分または相手が魔法カードを発動する度に、このカードに魔力カウンターを1つ置く』モンスター効果は永続効果です。(魔力カウンターを置く処理にチェーンブロックは作られません。)"
-    },
-    {
-      "id": "card-faq-13392-2",
-      "recordType": "card-faq",
-      "title": "魔导兽 胡狼 FAQ 2",
+      "title": "魔导兽 胡狼 FAQ 0.5",
       "question": "",
       "rawQuestion": "",
       "rawDetailedQuestion": "",
@@ -662575,7 +663105,41 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "魔导兽 胡狼 FAQ 2\n『2:自分フィールドの魔力カウンターを3つ取り除き、このカードをリリースして発動できる。デッキから「<<13392>>」以外の「魔導獣」効果モンスター1体を特殊召喚する』モンスター効果は起動効果です。(対象を取る効果ではありません。)\n『デッキから「<<13392>>」以外の「魔導獣」効果モンスター1体を特殊召喚する』モンスター効果を発動する際に、コストとして、自分フィールドに存在する魔力カウンターを3つ取り除き、「<<13392>>」自身をリリースします。\n効果を発動する際に取り除く魔力カウンターは「<<13392>>」自身に置かれている魔力カウンターだけでなく、自分フィールドの他のカードに置かれている魔力カウンターも使用する事ができます。"
+      "text": "魔导兽 胡狼 FAQ 0.5\n【1のモンスター効果について】\nモンスターゾーンで適用する永続効果です。(魔力カウンターを置く処理にチェーンブロックは作られません。)"
+    },
+    {
+      "id": "card-faq-13392-0.75",
+      "recordType": "card-faq",
+      "title": "魔导兽 胡狼 FAQ 0.75",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "魔导兽 胡狼"
+      ],
+      "cardIds": [
+        "13392"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "魔导兽 胡狼 FAQ 0.75\n【2のモンスター効果について】\nモンスターゾーンで発動できる起動効果です。\n効果を発動する際に取り除く魔力カウンターはこのカード自身に置かれている魔力カウンターだけでなく、自分フィールドの他のカードに置かれている魔力カウンターも使用できます。"
+    },
+    {
+      "id": "card-faq-13392-pendulum-0",
+      "recordType": "card-faq",
+      "title": "魔导兽 胡狼 Pendulum FAQ 0",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "魔导兽 胡狼"
+      ],
+      "cardIds": [
+        "13392"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "魔导兽 胡狼 Pendulum FAQ 0\nペンデュラムゾーンのこのカードは魔力カウンターを置くことができるカードしては扱われません。"
     },
     {
       "id": "card-faq-13392-pendulum-1",
@@ -662592,7 +663156,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "魔导兽 胡狼 Pendulum FAQ 1\n『1:もう片方の自分のPゾーンにカードが存在しない場合、自分フィールドの魔力カウンターを置く事ができるカード1枚を対象として発動できる。このカードを破壊し、そのカードに魔力カウンターを1つ置く』ペンデュラム効果は、チェーンブロックの作られる効果です。(自分のメインフェイズにのみ発動する事ができる効果です。)\n自分フィールドに表側表示で存在する魔力カウンターを置く事ができるカード1枚を対象に取る効果です。\n『このカードを破壊し』の処理と、『そのカードに魔力カウンターを1つ置く』処理は同時に行われる扱いとなります。\nペンデュラムゾーンの「<<13392>>」は魔力カウンターを置く事ができるカードしては扱われません。"
+      "text": "魔导兽 胡狼 Pendulum FAQ 1\n【1のペンデュラム効果について】\nチェーンブロックの作られる効果です。\n自分メインフェイズに発動できます。\n処理時に、『このカードを破壊し』の処理を行い、破壊に成功した場合、『そのカードに魔力カウンターを1つ置く』処理を行います。\n破壊する処理と魔力カウンターを置く処理は同時に行われる扱いです。"
     },
     {
       "id": "card-faq-13396-0.5",
@@ -662903,8 +663467,10 @@
         "13778"
       ],
       "questionCardIds": [],
-      "keywords": [],
-      "text": "魔导研究所 FAQ 1\n『1:自分フィールドの表側表示の「魔導獣」Pモンスターカードが戦闘・効果で破壊される度にこのカードに魔力カウンターを2つ置く』効果はチェーンブロックの作られない効果です。(ダメージステップでも適用されます。)"
+      "keywords": [
+        "魔法"
+      ],
+      "text": "魔导研究所 FAQ 1\n【1の効果について】\n魔法&罠ゾーンで適用するチェーンブロックの作られない効果です。\nダメージステップでも適用されます。"
     },
     {
       "id": "card-faq-13778-2",
@@ -662920,8 +663486,10 @@
         "13778"
       ],
       "questionCardIds": [],
-      "keywords": [],
-      "text": "魔导研究所 FAQ 2\n『2:1ターンに1度、自分フィールドの魔力カウンターを任意の数だけ取り除いて発動できる。取り除いた数と同じレベルを持つ、魔力カウンターを置く事ができるモンスター1体を、デッキのモンスター及び自分のEXデッキの表側表示のPモンスターの中から選んで手札に加える』効果はチェーンブロックの作られる効果です。(対象を取る効果ではありません。自分のメインフェイズにのみ発動する事ができる効果です。)\n『取り除いた数と同じレベルを持つ、魔力カウンターを置く事ができるモンスター1体を、デッキのモンスター及び自分のEXデッキの表側表示のPモンスターの中から選んで手札に加える』効果を発動する際に、コストとして、自分フィールドの魔力カウンターを1つ以上の任意の数だけ取り除いて発動します。(取り除く魔力カウンターの数は、手札に加える魔力カウンターを置くことができるモンスターのレベルと同じでなければなりません。"
+      "keywords": [
+        "魔法"
+      ],
+      "text": "魔导研究所 FAQ 2\n【2の効果について】\n魔法&罠ゾーンで発動できるチェーンブロックの作られる効果です。\n自分メインフェイズに発動できます。"
     },
     {
       "id": "card-faq-13778-3",
@@ -662937,8 +663505,10 @@
         "13778"
       ],
       "questionCardIds": [],
-      "keywords": [],
-      "text": "魔导研究所 FAQ 3\n『3:フィールドのこのカードが効果で破壊される場合、代わりにこのカードの魔力カウンターを1つ取り除く事ができる』効果はチェーンブロックの作られない効果です。(ダメージステップでも適用されます。)"
+      "keywords": [
+        "魔法"
+      ],
+      "text": "魔导研究所 FAQ 3\n【3の効果について】\n魔法&罠ゾーンで適用できるチェーンブロックの作られない効果です。\nダメージステップでも適用できます。"
     },
     {
       "id": "card-faq-15572-0",
@@ -665084,9 +665654,9 @@
       "text": "死之花 FAQ 0\n墓地で発動できる誘発効果です。\nダメージステップでも発動できます。\nフィールド以外で破壊された場合でも発動できます。"
     },
     {
-      "id": "card-faq-13962-0",
+      "id": "card-faq-13962-1",
       "recordType": "card-faq",
-      "title": "死魂结合 FAQ 0",
+      "title": "死魂结合 FAQ 1",
       "question": "",
       "rawQuestion": "",
       "rawDetailedQuestion": "",
@@ -665098,7 +665668,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "死魂结合 FAQ 0\nダメージステップには発動できません。\nこの効果の処理時に、自分の墓地の融合素材モンスターを裏側表示で除外する処理を行います。その後、融合モンスターを融合召喚する処理を行います。(これらの処理は同時に行われません。)\nこの効果の処理は融合召喚で完了です。(『この効果で特殊召喚したモンスターはこのターン攻撃できない』効果もただちに適用されます。)"
+      "text": "死魂结合 FAQ 1\n【1の効果について】\nダメージステップには発動できません。\nこの効果の処理時に、自分の墓地の融合素材モンスターを裏側表示で除外する処理を行います。その後、融合モンスターを融合召喚する処理を行います。(これらの処理は同時に行われません。)\nこの効果の処理は融合召喚で完了です。(『この効果で特殊召喚したモンスターはこのターン攻撃できない』効果もただちに適用されます。)"
     },
     {
       "id": "card-faq-7178-1",
@@ -690746,7 +691316,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "娱乐巫师・戏法小丑 FAQ 1\n【1の効果について】\n墓地で発動できる誘発効果です。\nダメージステップでも発動できます。\n処理時に、『そのモンスターを特殊召喚する』処理を行います。特殊召喚に成功した場合、そのモンスターはただちに『攻撃力・守備力は0になる』効果が適用され、その後、『自分は1000ダメージを受ける』処理を行います。\n特殊召喚の処理とダメージの処理は同時に行われません。\nこの効果で特殊召喚したモンスターがモンスターゾーンに表側表示で存在しなくなった場合に、『攻撃力・守備力は0になる』効果の適用はなくなります。"
+      "text": "娱乐巫师・戏法小丑 FAQ 1\n【1の効果について】\n墓地で発動できる誘発効果です。\nダメージステップでも発動できます。\n処理時に、『そのモンスターを特殊召喚する』処理を行います。特殊召喚に成功した場合、その後、『自分は1000ダメージを受ける』処理を行います。\n特殊召喚の処理とダメージの処理は同時に行われません。\nこの効果で特殊召喚したモンスターがモンスターゾーンに表側表示で存在しなくなった場合に、『攻撃力・守備力は0になる』効果の適用はなくなります。"
     },
     {
       "id": "card-faq-20406-0.5",
@@ -720487,7 +721057,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "恩底弥翁之女皇 FAQ 1\n【1の効果について】\nモンスターゾーンで発動できる誘発効果です。\nダメージステップでも発動できます。)\n処理時に、対象としたカードを手札に戻します。その処理によって、自分フィールドのカードを手札に戻すことに成功し、このカードがモンスターゾーンに表側表示で存在する場合、『その後、自分フィールドから手札に戻したカードに置かれていた数だけ魔力カウンターをこのカードに置く』処理が行われます。これらは同時に行われません。\n処理時に、対象のカードの一部が対象から外れていた場合でも、残りの対象のカードは持ち主の手札に戻ります。\nThis card's monster effect that returns cards to the hand and places Spell Counters on this card is a Trigger Effect. (It can be activated optionally when this card is Special Summoned face-up, and can be activated during the Damage Step.)\nThis effect targets 1 other face-up card on your field with a Spell Counter on it, and 1 card on your opponent's field.\nReturning the targeted cards to the hand and placing Spell Counters on this card do not happen simultaneously."
+      "text": "恩底弥翁之女皇 FAQ 1\nThis card's monster effect that returns cards to the hand and places Spell Counters on this card is a Trigger Effect. (It can be activated optionally when this card is Special Summoned face-up, and can be activated during the Damage Step.)\nThis effect targets 1 other face-up card on your field with a Spell Counter on it, and 1 card on your opponent's field.\nReturning the targeted cards to the hand and placing Spell Counters on this card do not happen simultaneously."
     },
     {
       "id": "card-faq-14440-2",
@@ -720504,7 +721074,58 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "恩底弥翁之女皇 FAQ 2\n【2の効果について】\n誘発効果です。\nこのカードが戦闘で破壊されたダメージステップ終了時に発動できます。\nこのカードが戦闘で破壊され、エクストラデッキに表側表示で加わった場合はエクストラデッキで、墓地へ送られた場合には墓地で、表側表示で除外された場合には除外状態で発動できます。(破壊され、最初に送られたところで発動できます。)\nThis card's effect that adds an \"Endymion\" card from your Deck to your hand is a Trigger Effect. (It does not target. You can activate this effect optionally at the end of the Damage Step when this card is destroyed by battle.)"
+      "text": "恩底弥翁之女皇 FAQ 2\nThis card's effect that adds an \"Endymion\" card from your Deck to your hand is a Trigger Effect. (It does not target. You can activate this effect optionally at the end of the Damage Step when this card is destroyed by battle.)"
+    },
+    {
+      "id": "card-faq-14440-0.5",
+      "recordType": "card-faq",
+      "title": "恩底弥翁之女皇 FAQ 0.5",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "恩底弥翁之女皇"
+      ],
+      "cardIds": [
+        "14440"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "恩底弥翁之女皇 FAQ 0.5\n【『自分は「<<14440>>」を1ターンに1度しか特殊召喚できない』について】\n効果として扱いません。"
+    },
+    {
+      "id": "card-faq-14440-0.75",
+      "recordType": "card-faq",
+      "title": "恩底弥翁之女皇 FAQ 0.75",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "恩底弥翁之女皇"
+      ],
+      "cardIds": [
+        "14440"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "恩底弥翁之女皇 FAQ 0.75\n【1のモンスター効果について】\nモンスターゾーンで発動できる誘発効果です。\nダメージステップでも発動できます。\n処理時に、対象としたカードを手札に戻します。その処理によって、自分フィールドのカードを手札に戻すことに成功し、このカードがモンスターゾーンに表側表示で存在する場合、『その後、自分フィールドから手札に戻したカードに置かれていた数だけ魔力カウンターをこのカードに置く』処理が行われます。これらは同時に行われません。\n処理時に、対象のカードの一部が対象から外れていた場合でも、残りの対象のカードは持ち主の手札に戻ります。"
+    },
+    {
+      "id": "card-faq-14440-0.875",
+      "recordType": "card-faq",
+      "title": "恩底弥翁之女皇 FAQ 0.875",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "恩底弥翁之女皇"
+      ],
+      "cardIds": [
+        "14440"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "恩底弥翁之女皇 FAQ 0.875\n【2のモンスター効果について】\n誘発効果です。\nこのカードが戦闘で破壊されたダメージステップ終了時に発動できます。\nこのカードが戦闘で破壊され、エクストラデッキに表側で加わった場合はエクストラデッキで、墓地へ送られた場合には墓地で、表側表示で除外された場合には除外状態で発動できます。(破壊され、最初に送られたところで発動できます。)"
     },
     {
       "id": "card-faq-14440-pendulum-1",
@@ -720538,7 +721159,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "恩底弥翁之女皇 Pendulum FAQ 2\n【2のペンデュラム効果について】\nチェーンブロックの作られる効果です。\n対象を取る効果ではありません。\n自分のメインフェイズにのみ発動できる効果です。\nこの効果を発動する際にコストとして、このカードに置かれている魔力カウンターを3つ取り除きます。\n『手札の魔力カウンターを置く事ができるモンスター1体とPゾーンのこのカードを特殊召喚し』の処理と『その2体に魔力カウンターを1つずつ置く』処理は同時に行われた扱いになります。\nSpecial Summoning the 2 monsters and placing a Spell Counter on each happen simultaneously.\nThis card's Pendulum Effect that Special Summons it from the Pendulum Zone and one monster that you can place Spell Counters on from your hand starts a Chain. (It does not target, and can only be activated during your Main Phase. Removing 3 Spell Counters from this card is the cost to activate this effect.)"
+      "text": "恩底弥翁之女皇 Pendulum FAQ 2\n【2のペンデュラム効果について】\nチェーンブロックの作られる効果です。\n自分メインフェイズに発動できます。\n『このカードと手札の魔力カウンターを置く事ができるモンスター1体を特殊召喚し』の処理と『その2体に魔力カウンターを1つずつ置く』処理は同時に行われる扱いです。\nSpecial Summoning the 2 monsters and placing a Spell Counter on each happen simultaneously.\nThis card's Pendulum Effect that Special Summons it from the Pendulum Zone and one monster that you can place Spell Counters on from your hand starts a Chain. (It does not target, and can only be activated during your Main Phase. Removing 3 Spell Counters from this card is the cost to activate this effect.)"
     },
     {
       "id": "card-faq-19850-0.5",
@@ -726093,10 +726714,8 @@
         "16003"
       ],
       "questionCardIds": [],
-      "keywords": [
-        "魔法"
-      ],
-      "text": "伟魔女巫 结晶之桑德里永 FAQ 2\n【2の効果について】\n装備されているこのカードが発動できるチェーンブロックの作られる効果です。\n処理時に、このカードが魔法&罠ゾーンから離れている場合、処理は行われません。\nThe effect that negates the effects of an opponent's Effect Monster is treated as the effect of an Equip Spell Card and starts a Chain. (This effect targets 1 face-up Effect Monster your opponent controls.)"
+      "keywords": [],
+      "text": "伟魔女巫 结晶之桑德里永 FAQ 2\n【2の効果について】\n装備されているこのカードが発動できるチェーンブロックの作られる効果です。\nThe effect that negates the effects of an opponent's Effect Monster is treated as the effect of an Equip Spell Card and starts a Chain. (This effect targets 1 face-up Effect Monster your opponent controls.)"
     },
     {
       "id": "card-faq-19037-1",
@@ -742429,7 +743048,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "恩底弥翁之侍从 FAQ 0.875\n【2のモンスター効果について】\nモンスターゾーンで発動できる誘発即時効果です。\n対象を取る効果ではありません。\nこの効果を発動する際にコストとして、自分の手札を1枚捨てます。\nダメージステップには発動できません。"
+      "text": "恩底弥翁之侍从 FAQ 0.875\n【2のモンスター効果について】\nモンスターゾーンで発動できる誘発即時効果です。\nダメージステップには発動できません。"
     },
     {
       "id": "card-faq-14442-0.9375",
@@ -742482,7 +743101,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "恩底弥翁之侍从 Pendulum FAQ 2\n【2のペンデュラム効果について】\nチェーンブロックの作られる効果です。\n自分のメインフェイズにのみ発動できます。\nこの効果を発動する際にコストとして、このカードに置かれている魔力カウンターを3つ取り除きます。\nモンスターを特殊召喚する処理と、その2体に魔力カウンターを置く処理は同時に行われる扱いです。\nこの効果によってこのカードを特殊召喚した場合、それまでこのカードに置かれていた魔力カウンターは全て取り除かれます。(特殊召喚したこのカードに置かれている魔力カウンターは1つになります。)\nこの効果の発動や効果が無効化されたターンでも、まだこのターンに「<<14442>>」を特殊召喚していなければ、再びこの効果を発動できます。\nSpecial Summoning the 2 monsters and placing a Spell Counter on each happen simultaneously.\nThis card's Pendulum Effect that Special Summons it from the Pendulum Zone and 1 monster with 1000 or more ATK that you can place Spell Counters on from your Deck starts a Chain. (It does not target, and can only be activated during your Main Phase. Removing 3 Spell Counters from this card is the cost to activate this effect.)"
+      "text": "恩底弥翁之侍从 Pendulum FAQ 2\n【2のペンデュラム効果について】\nチェーンブロックの作られる効果です。\n自分メインフェイズに発動できます。\nモンスターを特殊召喚する処理と、その2体に魔力カウンターを置く処理は同時に行われる扱いです。\nこの効果によってこのカードを特殊召喚した場合、それまでこのカードに置かれていた魔力カウンターは全て取り除かれます。(特殊召喚したこのカードに置かれている魔力カウンターは1つになります。)\nこの効果の発動や効果が無効化されたターンでも、まだこのターンに「<<14442>>」を特殊召喚していなければ、再びこの効果を発動できます。\nSpecial Summoning the 2 monsters and placing a Spell Counter on each happen simultaneously.\nThis card's Pendulum Effect that Special Summons it from the Pendulum Zone and 1 monster with 1000 or more ATK that you can place Spell Counters on from your Deck starts a Chain. (It does not target, and can only be activated during your Main Phase. Removing 3 Spell Counters from this card is the cost to activate this effect.)"
     },
     {
       "id": "card-faq-20249-1",
@@ -757165,9 +757784,9 @@
       "text": "魔力到達 FAQ 1.5\n【『●』の効果について】\n処理時に、『自分フィールドの魔力カウンターを任意の数だけ取り除き』の処理を行い、取り除くことに成功した場合、『その数だけ相手フィールドの表側表示カードの効果を無効にし』の処理を行います。無効にすることに成功した場合、そのカードを破壊します。\nカウンターを取り除く処理と無効にし破壊する処理は同時に行われる扱いです。\n既に効果が無効化されているカードやモンスタートークン、効果を持たないモンスターを『無効にし破壊する』処理を行うカードとして選ぶことはできません。"
     },
     {
-      "id": "card-faq-8136-0",
+      "id": "card-faq-8136-1",
       "recordType": "card-faq",
-      "title": "魔力掌握 FAQ 0",
+      "title": "魔力掌握 FAQ 1",
       "question": "",
       "rawQuestion": "",
       "rawDetailedQuestion": "",
@@ -757179,7 +757798,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "魔力掌握 FAQ 0\n自分または相手フィールドに表側表示で存在する魔力カウンターを置く事ができるカード1枚を対象に取る効果です。\n『そのカードに魔力カウンターを1つ置く』処理と、『その後、デッキから「<<8136>>」1枚を手札に加える事ができる』処理は同時に行われる扱いではありません。\n『そのカードに魔力カウンターを1つ置く』処理は必ず行いますが、『その後、デッキから「<<8136>>」1枚を手札に加える事ができる』処理は行わないとする事もできます。\n自分のデッキに「<<8136>>」が1枚も存在しない場合でも、「<<8136>>」を発動する事はできます。(その場合、『そのカードに魔力カウンターを1つ置く』処理のみで完了する事になります。)"
+      "text": "魔力掌握 FAQ 1\n【1の効果について】\n処理時に、『そのカードに魔力カウンターを1つ置く』処理を行い、魔力カウンターを置くことに成功した場合、その後、『デッキから「<<8136>>」1枚を手札に加える』処理を行うことができます。\n魔力カウンターを置く処理と手札に加える処理は同時に行われる扱いではありません。"
     },
     {
       "id": "card-faq-14443-0",
@@ -762719,9 +763338,9 @@
       "text": "スターフィッシュ FAQ 0\n「<<10490>>」の効果は起動効果です。\n対象を取る効果ではありません。(効果を発動した自身を含む、自分フィールドの「<<10490>>」のレベルが全て1つ上がります。\nこの効果によって上がったレベルは、そのモンスターがモンスターゾーンに表側表示で存在する限り適用されたままとなります。(複数体の「スターフィッシュの効果が適用される場合、それぞれの効果によって上がるレベルは累積する事になります。)\n「<<10490>>」の効果が適用された後に、「<<5740>>」が発動した場合でも、「<<10490>>」の効果によって既に上がっているレベルは適用されたままです。"
     },
     {
-      "id": "card-faq-11134-1",
+      "id": "card-faq-11134-0.5",
       "recordType": "card-faq",
-      "title": "星读的魔术师 FAQ 1",
+      "title": "星读的魔术师 FAQ 0.5",
       "question": "",
       "rawQuestion": "",
       "rawDetailedQuestion": "",
@@ -762733,7 +763352,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "星读的魔术师 FAQ 1\n『1:1ターンに1度、自分フィールドのPモンスター1体のみが相手の効果で自分の手札に戻った時に発動できる。その同名モンスター1体を手札から特殊召喚する』モンスター効果は誘発効果です。(対象を取る効果ではありません。)\n「<<11134>>」のモンスター効果はダメージステップに発動する事はできません。\n「<<11134>>」のモンスター効果は、「<<11134>>」自身が相手の効果で自分の手札に戻った時に発動する事はできません。"
+      "text": "星读的魔术师 FAQ 0.5\n【1のモンスター効果について】\nモンスターゾーンで発動できる誘発効果です。\nダメージステップには発動できません。\n自分フィールドの表側表示のPモンスター1体のみが相手の効果で自分の手札に戻った直後にのみ発動できる効果です。チェーン2以降で発動した効果によって手札に戻った場合など、手札に戻った後に別の処理が続いた場合には、この効果を発動できません。\nこのカード自身が相手の効果で自分の手札に戻った時には発動できません。"
     },
     {
       "id": "card-faq-11134-pendulum-1",
@@ -762749,10 +763368,8 @@
         "11134"
       ],
       "questionCardIds": [],
-      "keywords": [
-        "魔法"
-      ],
-      "text": "星读的魔术师 Pendulum FAQ 1\n『1:自分のPモンスターが戦闘を行う場合、相手はダメージステップ終了時まで魔法カードを発動できない』ペンデュラム効果は、チェーンブロックの作られる効果ではありません。"
+      "keywords": [],
+      "text": "星读的魔术师 Pendulum FAQ 1\n【1のペンデュラム効果について】\nチェーンブロックの作られない効果です。"
     },
     {
       "id": "card-faq-11134-pendulum-2",
@@ -762769,7 +763386,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "星读的魔术师 Pendulum FAQ 2\n『2:もう片方の自分のPゾーンに「魔術師」カードまたは「オッドアイズ」カードが存在しない場合、このカードのPスケールは4になる』ペンデュラム効果は、チェーンブロックの作られる効果ではありません。"
+      "text": "星读的魔术师 Pendulum FAQ 2\n【2のペンデュラム効果について】\nチェーンブロックの作られない効果です。"
     },
     {
       "id": "card-faq-13618-1",
@@ -782796,6 +783413,23 @@
       "questionCardIds": [],
       "keywords": [],
       "text": "アース・グラビティ FAQ 0\n自分のモンスターゾーンに「<<6731>>」が表側表示で存在する場合のみ発動できます。\n対象を取る効果ではありません。\nダメージステップには発動できません。\n相手のモンスターゾーンに表側表示で存在する攻撃可能なモンスターに適用する効果です。(裏側守備表示モンスターや、罠カードの効果を受けないモンスターには適用されません。)\n『自分フィールド上に表側表示で存在する「<<6731>>」を攻撃しなければならない』は、ターン中適用される効果です。(この効果の処理時だけでなくこの効果の適用後に相手のモンスターゾーンに表側表示で存在するようになったレベル4以下のモンスターについても、相手のモンスターゾーンに表側表示で存在する限り適用されます。)\n自分フィールド上に「<<6731>>」が2体以上存在する場合、その攻撃対象は相手が「<<6731>>」の中から選びます。\nこの効果の適用後、自分のモンスターゾーンに「<<6731>>」が表側表示で存在しなくなった場合、相手モンスターは攻撃できなくなります。"
+    },
+    {
+      "id": "card-faq-5537-0.5",
+      "recordType": "card-faq",
+      "title": "星球改造 FAQ 0.5",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "星球改造"
+      ],
+      "cardIds": [
+        "5537"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "星球改造 FAQ 0.5\n※記載なし"
     },
     {
       "id": "card-faq-11139-1",
@@ -804123,6 +804757,40 @@
       "text": "トライゴン FAQ 0\n『1ターンに1度、自分のメインフェイズ時に装備カード扱いとして自分フィールド上の機械族モンスターに装備、または装備を解除して表側攻撃表示で特殊召喚する事ができる』効果は、モンスターに装備する効果、特殊召喚する効果のうち、どちらかのみを1ターンに1度だけ発動する事ができます。\n『装備カード扱いとして自分フィールド上の機械族モンスターに装備』するモンスター効果は起動効果です。自分のモンスターゾーンに表側表示で存在する機械族モンスター1体を対象に取る効果です。(『装備モンスターが破壊される場合、代わりにこのカードを破壊する』効果は、「<<8807>>」自身が装備魔法カード扱いになっている際に適用される効果です。この効果を適用する際にチェーンブロックは作られません。)\n『装備を解除して表側攻撃表示で特殊召喚する』効果は、「<<8807>>」自身が装備魔法カード扱いになっている際に発動する事ができる効果です。(チェーンブロックの作られる効果です。自分のメインフェイズにのみ発動する事ができます。対象を取る効果ではありません。)\n『装備モンスターが戦闘によって相手モンスターを破壊した場合、自分の墓地から機械族・光属性・レベル4以下のモンスター1体を選択して特殊召喚する』効果は、「<<8807>>」自身が装備魔法カード扱いになっている際に発動する効果です。(チェーンブロックの作られる効果です。「<<8807>>」を装備した機械族モンスターが戦闘で相手モンスターを破壊したダメージステップ終了時に発動する効果です。また、自分の墓地の機械族・光属性でレベル4以下のモンスター1体を対象に取る効果です。)\n『1体のモンスターが装備できるユニオンは1枚まで』は効果の扱いではありません。"
     },
     {
+      "id": "card-faq-24075-1",
+      "recordType": "card-faq",
+      "title": "大いなる三賢者 FAQ 1",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "大いなる三賢者"
+      ],
+      "cardIds": [
+        "24075"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "大いなる三賢者 FAQ 1\n【1の効果について】\nモンスターゾーンで発動できる誘発効果です。\nダメージステップでも発動できます。"
+    },
+    {
+      "id": "card-faq-24075-2",
+      "recordType": "card-faq",
+      "title": "大いなる三賢者 FAQ 2",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "大いなる三賢者"
+      ],
+      "cardIds": [
+        "24075"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "大いなる三賢者 FAQ 2\n【2の効果について】\nモンスターゾーンで発動できる起動効果です。\n【2の効果について】\nモンスターゾーンで発動できる誘発即時効果です。"
+    },
+    {
       "id": "card-faq-22733-1",
       "recordType": "card-faq",
       "title": "トリプル・ヴァレル・リボルブ FAQ 1",
@@ -804679,8 +805347,10 @@
         "15620"
       ],
       "questionCardIds": [],
-      "keywords": [],
-      "text": "伟魔三贤之书 FAQ 1\n『1』の効果は、フィールドで適用される、チェーンブロックの作られない効果です。"
+      "keywords": [
+        "魔法"
+      ],
+      "text": "伟魔三贤之书 FAQ 1\n【1の効果について】\n魔法&罠ゾーンで適用するチェーンブロックの作られない効果です。"
     },
     {
       "id": "card-faq-15620-2",
@@ -804696,8 +805366,10 @@
         "15620"
       ],
       "questionCardIds": [],
-      "keywords": [],
-      "text": "伟魔三贤之书 FAQ 2\n『2』の効果は、フィールドで発動できる、チェーンブロックの作られる効果です。(対象を取る効果ではありません。)"
+      "keywords": [
+        "魔法"
+      ],
+      "text": "伟魔三贤之书 FAQ 2\n【2の効果について】\n魔法&罠ゾーンで発動できるチェーンブロックの作られる効果です。"
     },
     {
       "id": "card-faq-15620-3",
@@ -804716,7 +805388,7 @@
       "keywords": [
         "魔法"
       ],
-      "text": "伟魔三贤之书 FAQ 3\n『3』の効果は、フィールドで発動できる、チェーンブロックの作られる効果です。(この効果の発動時にコストとして、魔法&罠ゾーンに表側表示で存在するこのカードを墓地へ送ります。)"
+      "text": "伟魔三贤之书 FAQ 3\n【3の効果について】\n魔法&罠ゾーンで発動できるチェーンブロックの作られる効果です。"
     },
     {
       "id": "card-faq-22151-1",
@@ -823254,23 +823926,6 @@
       "text": "战场的死装束 FAQ 0\n「<<4624>>」はモンスター効果を持たない融合モンスターです。(通常モンスター・効果モンスターのどちらとしても扱われません。)\n融合召喚によって特殊召喚されているのであれば、その後に墓地へ送られた場合でも「<<4842>>」の効果で特殊召喚する事はできます。"
     },
     {
-      "id": "card-faq-4337-0",
-      "recordType": "card-faq",
-      "title": "荒野 FAQ 0",
-      "question": "",
-      "rawQuestion": "",
-      "rawDetailedQuestion": "",
-      "cards": [
-        "荒野"
-      ],
-      "cardIds": [
-        "4337"
-      ],
-      "questionCardIds": [],
-      "keywords": [],
-      "text": "荒野 FAQ 0\n『全ての恐竜・アンデット・岩石族モンスターの攻撃力と守備力は、200ポイントアップする』効果はチェーンブロックの作られない効果です。\n自分のモンスターゾーンに表側表示で存在する恐竜族モンスター・アンデット族モンスター・岩石族モンスターだけでなく、相手のモンスターゾーンに表側表示で存在する恐竜族モンスター・アンデット族モンスター・岩石族モンスターにも適用される効果です。\nお互いのフィールドゾーンに「<<4337>>」が表側表示で存在している場合、それぞれの効果が適用されます。(お互いのモンスターゾーンに表側表示で存在する恐竜族・アンデット族・岩石族のモンスターは攻撃力・守備力が400アップします。)"
-    },
-    {
       "id": "card-faq-6092-0",
       "recordType": "card-faq",
       "title": "ワタポン FAQ 0",
@@ -827899,6 +828554,40 @@
       "questionCardIds": [],
       "keywords": [],
       "text": "ウィッシュ・ドラゴン FAQ 1\n【1の効果について】\nモンスターゾーンで発動できる起動効果です。"
+    },
+    {
+      "id": "card-faq-24079-1",
+      "recordType": "card-faq",
+      "title": "絶火の祆威 FAQ 1",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "絶火の祆威"
+      ],
+      "cardIds": [
+        "24079"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "絶火の祆威 FAQ 1\n【1の効果について】\nこのカードの発動時の効果です。\n処理時に、対象の自分のモンスターが自分のモンスターゾーンに表側表示で存在しない場合、対象の相手モンスターは墓地へ送られます。(効果で墓地へ送られる扱いではありません。)\n処理時に、対象の相手モンスターが相手のモンスターゾーンに表側表示で存在しない場合、処理は何も行いません。"
+    },
+    {
+      "id": "card-faq-24079-2",
+      "recordType": "card-faq",
+      "title": "絶火の祆威 FAQ 2",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "絶火の祆威"
+      ],
+      "cardIds": [
+        "24079"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "絶火の祆威 FAQ 2\n【2の効果について】\n墓地で発動できるチェーンブロックの作られる効果です。\n処理時に、対象のモンスターまたはこのカードのいずれかが墓地に存在しない場合、処理は何も行いません。\nスペルスピード1の効果です。"
     },
     {
       "id": "card-faq-5826-0",
@@ -841945,80 +842634,6 @@
       "text": "青之眼少女 FAQ 2\n【2の効果について】\nモンスターゾーンで発動できる誘発効果です。\n表側表示のこのカードが攻撃対象に選択された時に発動できます。\n自分の手札・デッキ・墓地に「<<4007>>」が1枚も存在しない状況でも発動できます。\n処理時に、『その攻撃を無効にし』の処理を行い、攻撃を無効にすることに成功した場合、『このカードの表示形式を変更する』処理を行います。表示形式を変更することに成功した場合、その後、『自分の手札・デッキ・墓地から「<<4007>>」1体を選んで特殊召喚』の処理を行うことができます。\n攻撃を無効にする処理と、表示形式を変更する処理は、同時に行われる扱いです。特殊召喚の処理を行う場合、表示形式を変更する処理と特殊召喚の処理は同時に行われません。\n表示形式を変更する処理を行う際、このカードが攻撃表示なのであれば、表側守備表示に変更します。このカードが表側守備表示や裏側守備表示なのであれば、攻撃表示に変更します。\n処理時に、すでにその攻撃が無効になっている場合や、攻撃宣言を行った相手モンスターが相手のモンスターゾーンに表側表示で存在しなくなっている場合、処理は何も行われません。\n処理時に、このカードがモンスターゾーンに表側表示で存在しない場合、攻撃を無効にする処理のみ行います。"
     },
     {
-      "id": "card-faq-24073-1",
-      "recordType": "card-faq",
-      "title": "賢者の書簡 FAQ 1",
-      "question": "",
-      "rawQuestion": "",
-      "rawDetailedQuestion": "",
-      "cards": [
-        "賢者の書簡"
-      ],
-      "cardIds": [
-        "24073"
-      ],
-      "questionCardIds": [],
-      "keywords": [],
-      "text": "賢者の書簡 FAQ 1\n【1の効果について】\nこのカードを発動する際に『●』を1つ選択し、その『●』の効果として発動します。"
-    },
-    {
-      "id": "card-faq-24073-0.5",
-      "recordType": "card-faq",
-      "title": "賢者の書簡 FAQ 0.5",
-      "question": "",
-      "rawQuestion": "",
-      "rawDetailedQuestion": "",
-      "cards": [
-        "賢者の書簡"
-      ],
-      "cardIds": [
-        "24073"
-      ],
-      "questionCardIds": [],
-      "keywords": [
-        "魔法"
-      ],
-      "text": "賢者の書簡 FAQ 0.5\n【『このカード名のカードは1ターンに1枚しか発動できず、このカードを発動するターン、自分は魔法使い族モンスターしか手札・デッキ・墓地から特殊召喚できない』について】\n既に自分が魔法使い族モンスター以外のモンスターを手札・デッキ・墓地から特殊召喚したターンには、このカードを発動できません。また、このカードを発動したターン、魔法使い族モンスター以外のモンスターを手札・デッキ・墓地から特殊召喚できません。\nこのカードを発動した時点で、(実際に処理が行われたかどうかにかかわらず、)ターン終了時まで、自分は魔法使い族モンスターしか手札・デッキ・墓地から特殊召喚できなくなります。ただし、このカードの発動が無効になった場合、魔法使い族モンスター以外のモンスターを手札・デッキ・墓地から特殊召喚できる状態に戻ります。\n手札・デッキ・墓地からの特殊召喚を制限します。(エクストラデッキ・除外状態・魔法&罠ゾーンからの特殊召喚は制限しません。)"
-    },
-    {
-      "id": "card-faq-24073-1.5",
-      "recordType": "card-faq",
-      "title": "賢者の書簡 FAQ 1.5",
-      "question": "",
-      "rawQuestion": "",
-      "rawDetailedQuestion": "",
-      "cards": [
-        "賢者の書簡"
-      ],
-      "cardIds": [
-        "24073"
-      ],
-      "questionCardIds": [],
-      "keywords": [
-        "魔法"
-      ],
-      "text": "賢者の書簡 FAQ 1.5\n【1つ目の『●』の効果について】\n処理時に、以下のいずれかに該当する自分のカードをデッキから手札に加えます。\n・「マギストス」魔法・罠カード\n・「エンディミオン」魔法・罠カード\n・「ウィッチクラフト」魔法・罠カード"
-    },
-    {
-      "id": "card-faq-24073-1.75",
-      "recordType": "card-faq",
-      "title": "賢者の書簡 FAQ 1.75",
-      "question": "",
-      "rawQuestion": "",
-      "rawDetailedQuestion": "",
-      "cards": [
-        "賢者の書簡"
-      ],
-      "cardIds": [
-        "24073"
-      ],
-      "questionCardIds": [],
-      "keywords": [
-        "魔法"
-      ],
-      "text": "賢者の書簡 FAQ 1.75\n【2つ目の『●』の効果について】\n魔法カードとして扱われている、魔法&罠ゾーンに表側表示で存在するモンスターカードも『フィールドの表側表示の魔法カードが4枚以上』の内の1枚に含まれます。(ペンデュラムゾーンのモンスターカードもその内の1枚に含まれます。)"
-    },
-    {
       "id": "card-faq-6053-0",
       "recordType": "card-faq",
       "title": "7 FAQ 0",
@@ -842034,73 +842649,6 @@
       "questionCardIds": [],
       "keywords": [],
       "text": "7 FAQ 0\n3枚ドローする効果は、「<<6053>>」が3枚揃った時に適用され、ドローを行う事ができます。\nドローできる枚数は3枚のみで、それぞれの効果によって合計9枚ドローする事はありません。"
-    },
-    {
-      "id": "card-faq-24075-1",
-      "recordType": "card-faq",
-      "title": "大いなる三賢者 FAQ 1",
-      "question": "",
-      "rawQuestion": "",
-      "rawDetailedQuestion": "",
-      "cards": [
-        "大いなる三賢者"
-      ],
-      "cardIds": [
-        "24075"
-      ],
-      "questionCardIds": [],
-      "keywords": [],
-      "text": "大いなる三賢者 FAQ 1\n【1の効果について】\nモンスターゾーンで発動できる誘発効果です。\nダメージステップでも発動できます。"
-    },
-    {
-      "id": "card-faq-24075-2",
-      "recordType": "card-faq",
-      "title": "大いなる三賢者 FAQ 2",
-      "question": "",
-      "rawQuestion": "",
-      "rawDetailedQuestion": "",
-      "cards": [
-        "大いなる三賢者"
-      ],
-      "cardIds": [
-        "24075"
-      ],
-      "questionCardIds": [],
-      "keywords": [],
-      "text": "大いなる三賢者 FAQ 2\n【2の効果について】\nモンスターゾーンで発動できる起動効果です。\n【2の効果について】\nモンスターゾーンで発動できる誘発即時効果です。"
-    },
-    {
-      "id": "ygoresources-qa-24440",
-      "recordType": "qa",
-      "title": "フィールドの表側表示の魔法カードが3枚の状況で、「<<24073>>」の2つ目の『●』の効果を発動できますか?",
-      "question": "フィールドの表側表示の魔法カードが3枚の状況で、「<<24073>>」の2つ目の『●』の効果を発動できますか?",
-      "rawQuestion": "フィールドの表側表示の魔法カードが3枚の状況で、「<<24073>>」の2つ目の『●』の効果を発動できますか?",
-      "rawDetailedQuestion": "フィールドに表側表示の魔法カードが3枚存在する状況で、自分は「<<24073>>」の『●フィールドの表側表示の魔法カードが4枚以上の場合に発動できる』効果を発動できますか?",
-      "answer": "発動できません。\n「<<24073>>」を発動する前から、『フィールドの表側表示の魔法カードが4枚以上』という条件を満たしている必要があるためです。\n\nなお、1つ目の『●デッキから「<<24073>>」以外の「マギストス」、「エンディミオン」、「ウィッチクラフト」魔法・罠カード1枚を手札に加える』の効果を発動できるかどうかは影響しません。(1つ目の『●』の効果を発動できる状況でも、2つ目の『●』の効果を発動するためには「<<24073>>」を発動する前から『フィールドの表側表示の魔法カードが4枚以上』の条件を満たしている必要があります。)",
-      "cards": [
-        "7"
-      ],
-      "cardIds": [
-        "24073",
-        "6053"
-      ],
-      "questionCardIds": [],
-      "keywords": [
-        "魔法"
-      ],
-      "text": "フィールドの表側表示の魔法カードが3枚の状況で、「<<24073>>」の2つ目の『●』の効果を発動できますか?\nフィールドに表側表示の魔法カードが3枚存在する状況で、自分は「<<24073>>」の『●フィールドの表側表示の魔法カードが4枚以上の場合に発動できる』効果を発動できますか?\nフィールドの表側表示の魔法カードが3枚の状況で、「<<24073>>」の2つ目の『●』の効果を発動できますか?\n発動できません。\n「<<24073>>」を発動する前から、『フィールドの表側表示の魔法カードが4枚以上』という条件を満たしている必要があるためです。\n\nなお、1つ目の『●デッキから「<<24073>>」以外の「マギストス」、「エンディミオン」、「ウィッチクラフト」魔法・罠カード1枚を手札に加える』の効果を発動できるかどうかは影響しません。(1つ目の『●』の効果を発動できる状況でも、2つ目の『●』の効果を発動するためには「<<24073>>」を発動する前から『フィールドの表側表示の魔法カードが4枚以上』の条件を満たしている必要があります。)",
-      "sourceId": "24440",
-      "sourceName": "YGOResources DB",
-      "sourceUrl": "https://db.ygoresources.com/data/qa/24440",
-      "questionLocale": "ja",
-      "detailedQuestionLocale": "ja",
-      "answerLocale": "ja",
-      "questionLocales": {
-        "ja": {
-          "title": "フィールドの表側表示の魔法カードが3枚の状況で、「<<24073>>」の2つ目の『●』の効果を発動できますか?",
-          "question": "フィールドに表側表示の魔法カードが3枚存在する状況で、自分は「<<24073>>」の『●フィールドの表側表示の魔法カードが4枚以上の場合に発動できる』効果を発動できますか?"
-        }
-      }
     }
   ]
 }

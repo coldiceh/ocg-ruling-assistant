@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-04T10:50:52.118Z",
+  "generatedAt": "2026-12-05T03:04:48.081Z",
   "records": [
     {
       "alias": "“K9刑侦案件”",
@@ -17857,6 +17857,27 @@
       "normalizedAlias": "apprentice magician",
       "cardId": "5650",
       "cardName": "见习魔术师",
+      "language": "en"
+    },
+    {
+      "alias": "灯火の見習い魔導士",
+      "normalizedAlias": "灯火の見習い魔導士",
+      "cardId": "24072",
+      "cardName": "灯火の見習い魔導士",
+      "language": "ja"
+    },
+    {
+      "alias": "灯火之见习魔导士",
+      "normalizedAlias": "灯火之见习魔导士",
+      "cardId": "24072",
+      "cardName": "灯火の見習い魔導士",
+      "language": "zh"
+    },
+    {
+      "alias": "Apprentice Magician of the Lamp",
+      "normalizedAlias": "apprentice magician of the lamp",
+      "cardId": "24072",
+      "cardName": "灯火の見習い魔導士",
       "language": "en"
     },
     {
@@ -57524,6 +57545,13 @@
     {
       "alias": "森之圣兽 龙面花刻律涅牝鹿",
       "normalizedAlias": "森之圣兽 龙面花刻律涅牝鹿",
+      "cardId": "23302",
+      "cardName": "Cerynemesia, Mystical Beast of the Forest",
+      "language": "zh"
+    },
+    {
+      "alias": "森之圣兽 龙面花鹿",
+      "normalizedAlias": "森之圣兽 龙面花鹿",
       "cardId": "23302",
       "cardName": "Cerynemesia, Mystical Beast of the Forest",
       "language": "zh"
@@ -115398,6 +115426,27 @@
       "language": "zh"
     },
     {
+      "alias": "神霊の来臨",
+      "normalizedAlias": "神霊の来臨",
+      "cardId": "24074",
+      "cardName": "神霊の来臨",
+      "language": "ja"
+    },
+    {
+      "alias": "神灵的来临",
+      "normalizedAlias": "神灵的来临",
+      "cardId": "24074",
+      "cardName": "神霊の来臨",
+      "language": "zh"
+    },
+    {
+      "alias": "Dunamis Magistus",
+      "normalizedAlias": "dunamis magistus",
+      "cardId": "24074",
+      "cardName": "神霊の来臨",
+      "language": "en"
+    },
+    {
       "alias": "ダンジョン・ワーム",
       "normalizedAlias": "ダンジョン・ワ-ム",
       "cardId": "4381",
@@ -125254,6 +125303,27 @@
       "language": "zh"
     },
     {
+      "alias": "聖魔の賢王エンディミオン",
+      "normalizedAlias": "聖魔の賢王エンディミオン",
+      "cardId": "24077",
+      "cardName": "聖魔の賢王エンディミオン",
+      "language": "ja"
+    },
+    {
+      "alias": "圣魔之贤王 恩底弥翁",
+      "normalizedAlias": "圣魔之贤王 恩底弥翁",
+      "cardId": "24077",
+      "cardName": "聖魔の賢王エンディミオン",
+      "language": "zh"
+    },
+    {
+      "alias": "Endymion, the Lord of Magistus",
+      "normalizedAlias": "endymion, the lord of magistus",
+      "cardId": "24077",
+      "cardName": "聖魔の賢王エンディミオン",
+      "language": "en"
+    },
+    {
       "alias": "伟魔贤者 圣魔之恩底弥翁",
       "normalizedAlias": "伟魔贤者 圣魔之恩底弥翁",
       "cardId": "15615",
@@ -126196,6 +126266,27 @@
       "normalizedAlias": "epigonen, the impersonation invader",
       "cardId": "16831",
       "cardName": "模拘撮星人 エピゴネン",
+      "language": "en"
+    },
+    {
+      "alias": "賢者の書簡",
+      "normalizedAlias": "賢者の書簡",
+      "cardId": "24073",
+      "cardName": "賢者の書簡",
+      "language": "ja"
+    },
+    {
+      "alias": "贤者的书简",
+      "normalizedAlias": "贤者的书简",
+      "cardId": "24073",
+      "cardName": "賢者の書簡",
+      "language": "zh"
+    },
+    {
+      "alias": "Epistle Magistus",
+      "normalizedAlias": "epistle magistus",
+      "cardId": "24073",
+      "cardName": "賢者の書簡",
       "language": "en"
     },
     {
@@ -198187,6 +198278,27 @@
       "language": "en"
     },
     {
+      "alias": "召喚獣マギストス・ヘルヴィム",
+      "normalizedAlias": "召喚獣マギストス・ヘルヴィム",
+      "cardId": "24076",
+      "cardName": "召喚獣マギストス・ヘルヴィム",
+      "language": "ja"
+    },
+    {
+      "alias": "召唤兽 大贤者智天使",
+      "normalizedAlias": "召唤兽 大贤者智天使",
+      "cardId": "24076",
+      "cardName": "召喚獣マギストス・ヘルヴィム",
+      "language": "zh"
+    },
+    {
+      "alias": "Invoked Magistus Heruvim",
+      "normalizedAlias": "invoked magistus heruvim",
+      "cardId": "24076",
+      "cardName": "召喚獣マギストス・ヘルヴィム",
+      "language": "en"
+    },
+    {
       "alias": "召唤兽 伟魔・瑟利昂",
       "normalizedAlias": "召唤兽 伟魔・瑟利昂",
       "cardId": "21577",
@@ -230317,6 +230429,27 @@
       "language": "zh"
     },
     {
+      "alias": "結晶の魔女神アルル",
+      "normalizedAlias": "結晶の魔女神アルル",
+      "cardId": "24078",
+      "cardName": "結晶の魔女神アルル",
+      "language": "ja"
+    },
+    {
+      "alias": "结晶之魔女神 阿鲁鲁",
+      "normalizedAlias": "结晶之魔女神 阿鲁鲁",
+      "cardId": "24078",
+      "cardName": "結晶の魔女神アルル",
+      "language": "zh"
+    },
+    {
+      "alias": "Magistus Witchcrafter Aruru",
+      "normalizedAlias": "magistus witchcrafter aruru",
+      "cardId": "24078",
+      "cardName": "結晶の魔女神アルル",
+      "language": "en"
+    },
+    {
       "alias": "マグマ・ドラゴン",
       "normalizedAlias": "マグマ・ドラゴン",
       "cardId": "11709",
@@ -245610,6 +245743,13 @@
       "cardId": "4398",
       "cardName": "メタル・デビルゾア",
       "language": "zh"
+    },
+    {
+      "alias": "钢铁・戴比鲁佐亚",
+      "normalizedAlias": "钢铁・戴比鲁佐亚",
+      "cardId": "4398",
+      "cardName": "メタル・デビルゾア",
+      "language": "ja"
     },
     {
       "alias": "钢铁戴比鲁佐亚X",
@@ -386382,6 +386522,34 @@
       "language": "zh"
     },
     {
+      "alias": "大いなる三賢者",
+      "normalizedAlias": "大いなる三賢者",
+      "cardId": "24075",
+      "cardName": "大いなる三賢者",
+      "language": "ja"
+    },
+    {
+      "alias": "伟大的三贤者",
+      "normalizedAlias": "伟大的三贤者",
+      "cardId": "24075",
+      "cardName": "大いなる三賢者",
+      "language": "zh"
+    },
+    {
+      "alias": "Trinitas Magistus",
+      "normalizedAlias": "trinitas magistus",
+      "cardId": "24075",
+      "cardName": "大いなる三賢者",
+      "language": "en"
+    },
+    {
+      "alias": "伟大三贤者",
+      "normalizedAlias": "伟大三贤者",
+      "cardId": "24075",
+      "cardName": "大いなる三賢者",
+      "language": "zh"
+    },
+    {
       "alias": "トリプル・ヴァレル・リボルブ",
       "normalizedAlias": "トリプル・ヴァレル・リボルブ",
       "cardId": "22733",
@@ -409370,6 +409538,27 @@
       "language": "en"
     },
     {
+      "alias": "絶火の祆威",
+      "normalizedAlias": "絶火の祆威",
+      "cardId": "24079",
+      "cardName": "絶火の祆威",
+      "language": "ja"
+    },
+    {
+      "alias": "绝火的祆威",
+      "normalizedAlias": "绝火的祆威",
+      "cardId": "24079",
+      "cardName": "絶火の祆威",
+      "language": "zh"
+    },
+    {
+      "alias": "Wisprath Magistus",
+      "normalizedAlias": "wisprath magistus",
+      "cardId": "24079",
+      "cardName": "絶火の祆威",
+      "language": "en"
+    },
+    {
       "alias": "混沌の呪術師",
       "normalizedAlias": "混沌の呪術師",
       "cardId": "5826",
@@ -422278,123 +422467,11 @@
       "language": "zh"
     },
     {
-      "alias": "召喚獣マギストス・ヘルヴィム",
-      "normalizedAlias": "召喚獣マギストス・ヘルヴィム",
-      "cardId": "24076",
-      "cardName": "召喚獣マギストス・ヘルヴィム",
-      "language": "ja"
-    },
-    {
-      "alias": "召唤兽 大贤者智天使",
-      "normalizedAlias": "召唤兽 大贤者智天使",
-      "cardId": "24076",
-      "cardName": "召喚獣マギストス・ヘルヴィム",
-      "language": "zh"
-    },
-    {
-      "alias": "灯火の見習い魔導士",
-      "normalizedAlias": "灯火の見習い魔導士",
-      "cardId": "24072",
-      "cardName": "灯火の見習い魔導士",
-      "language": "ja"
-    },
-    {
-      "alias": "灯火之见习魔导士",
-      "normalizedAlias": "灯火之见习魔导士",
-      "cardId": "24072",
-      "cardName": "灯火の見習い魔導士",
-      "language": "zh"
-    },
-    {
-      "alias": "絶火の祆威",
-      "normalizedAlias": "絶火の祆威",
-      "cardId": "24079",
-      "cardName": "絶火の祆威",
-      "language": "ja"
-    },
-    {
-      "alias": "绝火的祆威",
-      "normalizedAlias": "绝火的祆威",
-      "cardId": "24079",
-      "cardName": "絶火の祆威",
-      "language": "zh"
-    },
-    {
-      "alias": "賢者の書簡",
-      "normalizedAlias": "賢者の書簡",
-      "cardId": "24073",
-      "cardName": "賢者の書簡",
-      "language": "ja"
-    },
-    {
-      "alias": "贤者的书简",
-      "normalizedAlias": "贤者的书简",
-      "cardId": "24073",
-      "cardName": "賢者の書簡",
-      "language": "zh"
-    },
-    {
       "alias": "７",
       "normalizedAlias": "7",
       "cardId": "6053",
       "cardName": "7",
       "language": "unknown"
-    },
-    {
-      "alias": "神霊の来臨",
-      "normalizedAlias": "神霊の来臨",
-      "cardId": "24074",
-      "cardName": "神霊の来臨",
-      "language": "ja"
-    },
-    {
-      "alias": "神灵的来临",
-      "normalizedAlias": "神灵的来临",
-      "cardId": "24074",
-      "cardName": "神霊の来臨",
-      "language": "zh"
-    },
-    {
-      "alias": "大いなる三賢者",
-      "normalizedAlias": "大いなる三賢者",
-      "cardId": "24075",
-      "cardName": "大いなる三賢者",
-      "language": "ja"
-    },
-    {
-      "alias": "伟大的三贤者",
-      "normalizedAlias": "伟大的三贤者",
-      "cardId": "24075",
-      "cardName": "大いなる三賢者",
-      "language": "zh"
-    },
-    {
-      "alias": "結晶の魔女神アルル",
-      "normalizedAlias": "結晶の魔女神アルル",
-      "cardId": "24078",
-      "cardName": "結晶の魔女神アルル",
-      "language": "ja"
-    },
-    {
-      "alias": "结晶之魔女神 阿鲁鲁",
-      "normalizedAlias": "结晶之魔女神 阿鲁鲁",
-      "cardId": "24078",
-      "cardName": "結晶の魔女神アルル",
-      "language": "zh"
-    },
-    {
-      "alias": "聖魔の賢王エンディミオン",
-      "normalizedAlias": "聖魔の賢王エンディミオン",
-      "cardId": "24077",
-      "cardName": "聖魔の賢王エンディミオン",
-      "language": "ja"
-    },
-    {
-      "alias": "圣魔之贤王 恩底弥翁",
-      "normalizedAlias": "圣魔之贤王 恩底弥翁",
-      "cardId": "24077",
-      "cardName": "聖魔の賢王エンディミオン",
-      "language": "zh"
     }
   ]
 }
