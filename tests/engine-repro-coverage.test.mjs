@@ -184,7 +184,7 @@ test("two assumptions under one sub-question, with a sentence: an assumption the
   const shown = render(conclude(two(branch(replayed([absent()]))), [["observed", sentence, ["o1"]]]));
   assert.equal(shown.status, "已复现");
   assert.deepEqual(shown.body.slice(0, 3), [`结论：${sentence}`,
-    "依据的引擎观察值：\n- 假设「条件甲」：我方在主要阶段1可以选择「发动测试骑士」（引擎给出的是这张卡的效果：“送墓”）",
+    "引擎里的实际情况：\n- 假设「条件甲」：我方在主要阶段1可以选择「发动测试骑士」（引擎给出的是这张卡的效果：“送墓”）",
     `${CONCISE_RECORDED_LEAD}\n- 假设「条件乙」：我方在主要阶段1没有出现「测试骑士」的发动机会`]);
   // cited by the sentence: nothing more to print
   const cited = render(conclude(two(branch(replayed([absent()]))), [["observed", sentence, ["o1", "o2"]]]));
@@ -243,7 +243,7 @@ test("a stored conclusion is read by what it cited, whatever the wording of that
   const stored = render(record);
   assert.equal(stored.status, "部分复现", "the cited observation is a result; the other check point was not reached");
   assert.doesNotMatch(stored.text, new RegExp(UNSUPPORTED_NOTE, "u"));
-  assert.equal(stored.body[1], "依据的引擎观察值：\n- 我方在主要阶段1可以选择「发动测试骑士」", "the evidence is printed as it was stored");
+  assert.equal(stored.body[1], "引擎里的实际情况：\n- 我方在主要阶段1可以选择「发动测试骑士」", "the evidence is printed as it was stored");
   // the check point that decided nothing is printed too, as what the engine recorded
   assert.equal(stored.body[2], `${CONCISE_RECORDED_LEAD}\n- 要看的这段过程里我方一次也没有得到发动或连锁的机会，所以看不出「测试术士」能否发动`);
 
@@ -453,8 +453,9 @@ function expectedStatus(record, digest, text) {
   const decided = (item) => !item.empty && !item.undecided;
   // printed as a line of its own part: "- <label>：<what the engine recorded>", or, for the first line of a part
   // whose plan said what it looks at, "- <label>：<the plan's words>——<what the engine recorded>"
-  const printed = (item) => text.includes(`- ${item.text}`)
-    || (item.observe && text.includes(`- ${item.label ? `${item.label}：` : ""}${item.observe}——${item.body}`))
+  // (a card state is printed in the reader's form, `show` / `plainBody`: concise.mjs cardStatePlain)
+  const printed = (item) => text.includes(`- ${item.show || item.text}`)
+    || (item.observe && text.includes(`- ${item.label ? `${item.label}：` : ""}${item.observe}——${item.plainBody || item.body}`))
     // evidence is printed as it was stored, which may be an older wording of the same observation
     || (record.conclusion?.used || []).some((used) => used.id === item.id && text.includes(`- ${used.text}`));
   if (record.conclusion?.status === "done" && !Array.isArray(record.conclusion.perQuestion)) {

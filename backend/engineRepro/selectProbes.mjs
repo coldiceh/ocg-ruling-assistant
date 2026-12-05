@@ -28,7 +28,11 @@ export const MAX_SELECT_CANDIDATES = 8;
 // ygopro HINT_SELECTMSG (ocg-sim-core messages.py): the hint the core sends right before a selection.
 const HINT_SELECTMSG = 3;
 // Zones whose membership the engine's move / draw log tells exactly (MSG_MOVE locations, MSG_DRAW).
-const TRACKED_ZONES = new Set(["hand", "deck", "grave", "removed", "extra", "mzone", "szone"]);
+const TRACKED_ZONES = new Set(["hand", "deck", "grave", "removed", "extra", "mzone", "szone", "fzone", "pzone"]);
+// The engine's log names the field zone and the pendulum zones as spell & trap zones (sequence 5, and 0 / 4).
+const LOG_PLACE = Object.freeze({ fzone: { location: "szone", seqs: [5] }, pzone: { location: "szone", seqs: [0, 4] } });
+const inZone = (place, zone) => (LOG_PLACE[zone]
+  ? place?.location === LOG_PLACE[zone].location && LOG_PLACE[zone].seqs.includes(place?.seq) : place?.location === zone);
 
 const isPlayer = (value) => value === 0 || value === 1;
 // MSG_DRAW sets 0x80000000 on a card drawn face-up; the passcode is the low 31 bits.
@@ -98,8 +102,7 @@ export function selectProbeCodes(branches = []) {
   for (const branch of branches) {
     for (const probe of branch?.selectProbes || []) {
       for (const item of probe.candidates || []) codes.add(item.card);
-      const record = selectionRecord(branch?.engine, probe.after);
-      for (const option of cardOptions(record?.decision)) codes.add(option.card);
+      for (const option of offeredCards(branch?.engine, probe.after)) codes.add(option.card);
     }
   }
   return [...codes].filter(Boolean).sort((a, b) => a - b);
@@ -127,7 +130,7 @@ export function evaluateSelectProbes(branch, { facts = new Map(), factsUnavailab
     if (!record) return plain("not_reached");
     if (!CARD_SELECTION_KINDS.includes(record.decision?.kind)) return plain("not_card_selection");
     if (!Array.isArray(record.decision.options)) return plain("no_options");
-    const offered = cardOptions(record.decision);
+    const offered = offeredCards(engine, probe.after);
     const selectable = offered.map((option) => ({ card: option.card, name: cardName(option.card, facts, option.name),
       controller: option.controller, from: option.from, facts: compactFacts(facts.get(option.card)) }));
     const candidates = probe.candidates.map((item) => {
@@ -141,11 +144,38 @@ export function evaluateSelectProbes(branch, { facts = new Map(), factsUnavailab
   });
 }
 
-// The first decision the replay answered with setup step `after` (0-based; a selection made one card per
-// prompt has several records for that step, the first lists every card).
+// The first decision the replay answered with setup step `after` (0-based): the moment the selection was asked.
 function selectionRecord(engine, after) {
   const records = Array.isArray(engine?.decisions) ? engine.decisions : [];
   return records.find((entry) => entry?.by === "setup" && entry.step === after && entry.decision && typeof entry.decision === "object") || null;
+}
+
+// Every card the engine offered for the selection setup step `after` answered. One step can answer several
+// prompts. One card per prompt (select_unselect): the first prompt lists every card and the following ones what
+// is still left of the same list, so only the first is read. Prompts of different kinds one after the other
+// (ocg-sim-core, 2026-12-04: a Synchro Summon asks for the Tuner in one prompt and for the other materials in the
+// next, and one step lists them all): each of them offers cards of its own, and a card offered at any of them
+// could be chosen for this selection. The same physical card listed again is counted once.
+function offeredCards(engine, after) {
+  const records = (Array.isArray(engine?.decisions) ? engine.decisions : []).filter((entry) => entry?.by === "setup"
+    && entry.step === after && CARD_SELECTION_KINDS.includes(entry.decision?.kind) && Array.isArray(entry.decision.options));
+  const seen = new Set();
+  const offered = [];
+  let previousKind = null;
+  for (const entry of records) {
+    const continued = entry.decision.kind === "select_unselect" && previousKind === "select_unselect";
+    previousKind = entry.decision.kind;
+    if (continued) continue;
+    const options = entry.decision.options.filter((option) => option && typeof option === "object" && passcode(option.card) && option.selected !== true);
+    const listed = cardOptions(entry.decision);
+    options.forEach((option, index) => {
+      const key = [passcode(option.card), option.controller, option.from, option.seq, option.overlay_seq].join("|");
+      if (seen.has(key)) return;
+      seen.add(key);
+      offered.push(listed[index]);
+    });
+  }
+  return offered;
 }
 
 // The cards a selection offers: options naming a card that are not already chosen (select_unselect lists
@@ -198,24 +228,29 @@ function compactFacts(card) {
   return Object.keys(out).length ? out : null;
 }
 
-// Whether the candidate was still in its declared zone when the selection was asked: the copies the planned
-// board put there, minus those the engine's log moved out (MSG_MOVE / MSG_DRAW) before that decision, plus
-// those it moved in.
+// Whether the candidate was in its declared zone when the selection was asked: the copies the planned board
+// put there, minus those the engine's log moved out (MSG_MOVE / MSG_DRAW) before that decision, plus those it
+// moved in. A candidate the replay itself brought there (a monster special summoned earlier in the replay) is
+// counted from the log as well (until 2026-12-02 it was reported as never placed by the plan).
 function presenceAt(engine, scenario, { card, from, controller }, logPos) {
   const placed = placedCount(scenario, controller, from, card);
-  if (!placed) return "not_placed";
-  if (!TRACKED_ZONES.has(from) || !Array.isArray(engine?.log) || !Number.isSafeInteger(logPos)) return "presence_unknown";
+  if (!TRACKED_ZONES.has(from) || !Array.isArray(engine?.log) || !Number.isSafeInteger(logPos)) {
+    return placed ? "presence_unknown" : "not_placed";
+  }
   let count = placed;
+  let arrived = false;
   for (const event of engine.log.slice(0, logPos)) {
     if (event?.type === "move" && passcode(event.card) === card) {
-      if (event.from?.player === controller && event.from?.location === from) count -= 1;
-      if (event.to?.player === controller && event.to?.location === from) count += 1;
+      if (event.from?.player === controller && inZone(event.from, from)) count -= 1;
+      if (event.to?.player === controller && inZone(event.to, from)) { count += 1; arrived = true; }
     } else if (event?.type === "draw" && event.player === controller && (from === "deck" || from === "hand")) {
       const drawn = (Array.isArray(event.cards) ? event.cards : []).filter((item) => passcode(item?.card ?? item) === card).length;
       count += from === "deck" ? -drawn : drawn;
+      if (from === "hand" && drawn) arrived = true;
     }
   }
-  return count > 0 ? "not_selectable" : "left_zone";
+  if (count > 0) return "not_selectable";
+  return placed || arrived ? "left_zone" : "not_placed";
 }
 
 // Copies of a card the planned board (ocg-repro-scenario/v1) puts in one zone of one player.

@@ -10,6 +10,9 @@
 //        [--budget-usd 2] [--planner-model gpt-6.1-sol] [--planner-effort low] [--planner-max-output 1600] \
 //        [--skip-conclusion]   (the conclusion sentence, conclusion.mjs, runs by default like in production;
 //                               with --mock it reads DIR/<qid>/conclusion.json)
+//        [--no-steps] [--step-max-turns 20] [--time-limit-ms 60000]   (answering single decisions after the plan, stepLoop.mjs: on by
+//                               default like in production; with --mock the n-th answer of a question is
+//                               DIR/<qid>/step.json for the first and step-<n>.json after it)
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
@@ -17,7 +20,8 @@ import { classifyPublicQueryScope } from "../backend/publicQueryScopeClassifier.
 import { startCardNameExtraction } from "../backend/ragRulingPipeline.mjs";
 import { createModelRunner, engineReproApiKey } from "../backend/engineRepro/modelCalls.mjs";
 import { createHttpEngineClient, createLocalEngineClient } from "../backend/engineRepro/engineClient.mjs";
-import { DEFAULT_PLANNER, cardCatalog, identityFromCardResolution, runEngineReproduction } from "../backend/engineRepro/reproduce.mjs";
+import { DEFAULT_PLANNER, DEFAULT_TIME_LIMIT_MS, cardCatalog, identityFromCardResolution, runEngineReproduction } from "../backend/engineRepro/reproduce.mjs";
+import { DEFAULT_STEPPER } from "../backend/engineRepro/stepLoop.mjs";
 import { normalizeCardKey } from "../backend/ragCardExtractor.mjs";
 import { STATUS } from "../backend/engineRepro/aggregate.mjs";
 import { CONCLUSION_MODEL } from "../backend/engineRepro/conclusion.mjs";
@@ -33,6 +37,9 @@ const { values: args } = parseArgs({ options: {
   "planner-max-input": { type: "string", default: String(DEFAULT_PLANNER.maxInput) },
   "include-official-qa": { type: "boolean", default: false },
   "skip-conclusion": { type: "boolean", default: false },
+  "no-steps": { type: "boolean", default: false },
+  "step-max-turns": { type: "string", default: String(DEFAULT_STEPPER.maxTurns) },
+  "time-limit-ms": { type: "string", default: String(DEFAULT_TIME_LIMIT_MS) },
 } });
 
 const outDir = resolve(args.out);
@@ -43,6 +50,9 @@ const cidMap = JSON.parse(readFileSync(join(HERE, "data", "engine-repro", "cid-p
 const allCards = JSON.parse(readFileSync(join(HERE, "data", "cards.json"), "utf8")).records;
 const planner = { model: args["planner-model"], effort: args["planner-effort"],
   maxOutput: Number(args["planner-max-output"]), maxInput: Number(args["planner-max-input"]) };
+const stepper = { ...DEFAULT_STEPPER, enabled: !args["no-steps"], maxTurns: Number(args["step-max-turns"]) };
+// from its start to its result, as in production (reproduce.mjs DEFAULT_TIME_LIMIT_MS); 0 switches the limit off
+const timeLimitMs = Number(args["time-limit-ms"]);
 const LUNA = "gpt-6-luna";
 const engine = args["engine-url"]
   ? createHttpEngineClient({ baseUrl: args["engine-url"], secret: process.env.ENGINE_REPRO_SECRET })
@@ -50,11 +60,14 @@ const engine = args["engine-url"]
     root: resolve(args["engine-root"] || join(resolve(args["engine-repo"]), "build", "out")) });
 
 let mock = null;
+const mockSteps = new Map();
 if (args.mock) {
   const dir = resolve(args.mock);
   mock = async ({ qid, stage }) => {
     let text;
-    try { text = readFileSync(join(dir, qid, `${stage}.json`), "utf8"); } catch {
+    // a question may be asked for several answers: step.json, step-2.json, ...
+    const nth = stage === "step" ? (mockSteps.set(qid, (mockSteps.get(qid) || 0) + 1), mockSteps.get(qid)) : 1;
+    try { text = readFileSync(join(dir, qid, `${stage}${nth > 1 ? `-${nth}` : ""}.json`), "utf8"); } catch {
       if (stage === "scope") text = JSON.stringify({ scope: "in_scope", confidence: "high", reasonCode: "mock" });
       else if (stage === "identity_select") text = "{}";
       else throw new Error(`mock missing: ${qid}/${stage}.json`);
@@ -121,7 +134,7 @@ async function processQuestion(q) {
   const wanted = new Set(identity.resolved.map((c) => c.cid));
   const cardsById = new Map(allCards.filter((c) => wanted.has(String(c.id))).map((c) => [String(c.id), c]));
   // 3. the reproduction itself: the shared module
-  const record = await runEngineReproduction({ question: q.text, identity, cardsById, cidMap, engine, clock, planner,
+  const record = await runEngineReproduction({ question: q.text, identity, cardsById, cidMap, engine, clock, planner, stepper, timeLimitMs,
     catalog: cardCatalog(allCards, normalizeCardKey),
     includeOfficialQa: args["include-official-qa"], record: { ...base, scope },
     conclusion: args["skip-conclusion"] ? null : { ...CONCLUSION_MODEL, enabled: true },
@@ -138,6 +151,7 @@ function finish(record, t0) {
       output: c.usage?.output_tokens ?? null, reasoning: c.usage?.output_tokens_details?.reasoning_tokens ?? null,
       costUsd: c.costUsd, ms: c.ms })),
     plannerCalls: mine.filter((c) => c.stage === "plan" || c.stage === "repair").length,
+    stepCalls: mine.filter((c) => c.stage === "step").length,
     engineMs: record.timings?.engineMs ?? 0,
   };
   writeFileSync(join(outDir, "results", `${record.qid}.json`), JSON.stringify(record, null, 1));

@@ -80,6 +80,8 @@ export function safeQueryAuditEngineRepro(source) {
     timings: numbers(source.timings),
     answerDelay: source.answerDelay ? numbers(source.answerDelay) : null,
     plannerCalls: Number.isSafeInteger(source.plannerCalls) && source.plannerCalls >= 0 && source.plannerCalls <= 4 ? source.plannerCalls : null,
+    // how many single decisions the model was asked to answer (2026-12-04; absent when none, and on earlier entries)
+    ...(Number.isSafeInteger(source.stepCalls) && source.stepCalls > 0 && source.stepCalls <= 40 ? { stepCalls: source.stepCalls } : {}),
     rendered: typeof source.rendered === 'string' ? source.rendered.slice(0, 12000) : null,
   };
   return { engineRepro: out };

@@ -129,7 +129,22 @@ test("planner prompt: the asked action is probed, not a step; responses come bef
   // of a trigger that did not trigger is never reached (赐炎之咎姬 ③, checked on the pinned engine)
   assert.match(PLANNER_INSTRUCTIONS, /问一个效果（包括诱发效果）能不能发动时，decision_kind 用 chain/u);
   assert.match(PLANNER_INSTRUCTIONS, /"until":"chain_end"/u);
-  assert.match(PLANNER_INSTRUCTIONS, /连锁已结束且未出现询问是有效结果，没走完则未完成/u);
+  // 2026-12-04: the question such a check point asks about needs no answer step (whether it comes is what the
+  // question asks; ocg-sim-core ends the replay at it). "Never asked" still needs the chain to end.
+  assert.match(PLANNER_INSTRUCTIONS, /探测要找的那个询问不用写回答步骤：它一出现，探测就有结果，回放停在那里/u);
+  assert.match(PLANNER_INSTRUCTIONS, /它没有出现时，要等连锁处理完才算“未出现”.+没走完则未完成/u);
+  assert.doesNotMatch(PLANNER_INSTRUCTIONS, /setup 必须包含处理所需选择/u);
+  // a yes/no check point names the card only: the engine's generic questions (代替破坏, 96) carry no number of the
+  // card's own, and a number taken from effect_descs made the check point miss the question it was about
+  assert.match(PLANNER_INSTRUCTIONS, /用 yesno 探测（引擎用两种问法里的哪一种发都看得到；写 effect_yn 还会把“是否发动”的询问也算进来），target 只写 card。这种探测不要写 desc/u);
+  assert.doesNotMatch(PLANNER_INSTRUCTIONS, /按 effect_descs 指定 desc/u);
+  // checked on the pinned engine (ocg-sim-core frozen probes P22 / P22b / P22c): a replacement effect is a yes/no
+  // question while the destroying effect resolves, never an option of a chain window
+  assert.match(PLANNER_INSTRUCTIONS, /“可以作为代替”的效果.+不发动、不进连锁：处理到那一步时，引擎用是\/否询问那张卡的控制者/u);
+  // checked on the pinned engine (R26): the Tuner is asked for on its own, then the other materials; one step lists them all
+  assert.match(PLANNER_INSTRUCTIONS, /都在一个 select_card 步骤里列全：引擎分几次询问时（同调先单独问调整、再问其余素材；连接、融合逐张问）程序按你列出的顺序依次作答/u);
+  // checked on the pinned engine (R27 / R28): a yes/no step of either kind answers the question in either form
+  assert.match(PLANNER_INSTRUCTIONS, /- effect_yn \/ yesno：\{"answer":true或false\}（两种写法回答同一类是\/否询问，写哪种都行/u);
   // a question about the processing result: the short section shows the board when the replay ends
   assert.match(PLANNER_INSTRUCTIONS, /题目问“处理结果如何”时用 result_cards/u);
   assert.doesNotMatch(PLANNER_INSTRUCTIONS, /setup 用完则回放正常结束/u);

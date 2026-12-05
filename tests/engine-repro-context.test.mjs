@@ -15,11 +15,11 @@ const tools = [{ code: 456, name: "通用工具", types: "怪兽", text: "工".r
 const base = { question: "不能裁剪的题目。", cards: [card], relatedCards: related, toolCards: tools };
 const naPlan = { applicability: "not_applicable", reason_code: "pure_rule", quoted_span: "q", sub_questions: [] };
 
-test("default 16000 and a positive integer environment override; invalid overrides keep the default", () => {
-  assert.equal(DEFAULT_PLANNER.maxInput, 16000);
+test("default 17000 and a positive integer environment override; invalid overrides keep the default", () => {
+  assert.equal(DEFAULT_PLANNER.maxInput, 17000);
   assert.equal(plannerFromEnv({ ENGINE_REPRO_PLANNER_MAX_INPUT: "24000" }).maxInput, 24000);
   for (const value of ["", "0", "-1", "1.5", "NaN", "Infinity", "9007199254740992"]) {
-    assert.equal(plannerFromEnv({ ENGINE_REPRO_PLANNER_MAX_INPUT: value }).maxInput, 16000);
+    assert.equal(plannerFromEnv({ ENGINE_REPRO_PLANNER_MAX_INPUT: value }).maxInput, 17000);
   }
 });
 

@@ -1,21 +1,44 @@
-// One engine reproduction for one question: identity -> planner (1 call) -> engine -> at most one
-// repair call -> question-level status -> (optional) conclusion sentence (conclusion.mjs, 1 call).
+// One engine reproduction for one question: identity -> planner (1 call) -> engine -> answers to the decisions
+// the replay stopped at, one small call each (stepLoop.mjs, from 2026-12-04) -> at most one repair call (a full
+// rewrite, for a board that cannot work) -> question-level status -> (optional) conclusion sentence
+// (conclusion.mjs, 1 call).
 // Shared by the production answer path and the batch script.
 // The identity of the cards the question names comes from the main answer's own card resolution. Since
 // 2026-11-30 the planner is also called when the question names no card (it chooses example cards itself)
 // and when a name was not placed (it may name the card it is sure of); a card it refers to by name is looked
 // up by that exact name (cardCatalog / the engine's card database), never guessed here.
 // Only mechanical checks happen here: field shapes, allowed card codes, exact names, budgets.
-import { DEFAULT_DECK, DEFAULT_SEED, FILLER_CARDS, MECHANISM_CARD_CODES, PLANNER_INSTRUCTIONS, PROMPT_VERSION,
+import { DEFAULT_DECK, DEFAULT_SEED, FILLER_CARDS, MECHANISM_CARD_CODES, plannerInstructions,
   REASON_CODES, TOOL_CARD_CODES } from "./plannerPrompt.mjs";
 import { preparePlannerContext } from "./plannerContext.mjs";
 import { STATUS, aggregateQuestion, branchOutcome, renderQuestion, reproductionFailure } from "./aggregate.mjs";
 import { branchHasVisibleResult, engineReproDigest } from "./concise.mjs";
-import { writeConclusion } from "./conclusion.mjs";
+import { buildConclusionInput, writeConclusion } from "./conclusion.mjs";
 import { estimateTokens } from "./modelCalls.mjs";
 import { checkSelectProbes, evaluateSelectProbes, normalizeSelectProbes, selectProbeCodes } from "./selectProbes.mjs";
+import { DEFAULT_STEPPER, STEP_INSTRUCTIONS, applyStepReply, parseStepReply, pendingOf, stepFeedback, unwatchedChances,
+  wantsTurn } from "./stepLoop.mjs";
 
-export const DEFAULT_PLANNER = Object.freeze({ model: "gpt-6.1-sol", effort: "low", maxOutput: 1600, maxInput: 16000 });
+// maxInput: the soft target for one planner input (plannerContext.mjs trims optional context above it). 16000
+// until 2026-12-04; the instructions have grown by about 1000 tokens since it was set (a question whose
+// context had just fit lost its related cards to that growth), so the target went up by as much.
+export const DEFAULT_PLANNER = Object.freeze({ model: "gpt-6.1-sol", effort: "low", maxOutput: 1600, maxInput: 17000 });
+/**
+ * How long one reproduction may take from its start to its result (the owner, 2026-12-04: "时间限制1分钟，不然我要做这个
+ * 干嘛，比找证据模拟跑一遍都慢" — the main answer itself took 79 s at the median when it was measured). Everything is
+ * scheduled back from it: a call that could not be back in time is not started, a call that runs is given what is
+ * left as its timeout, and nothing is waited for past the limit; the section is written from what the engine has
+ * given by then, and says what was not done. 0: no limit.
+ */
+export const DEFAULT_TIME_LIMIT_MS = 60_000;
+// What is kept back, and what a call needs at least to be worth starting. Measured 2026-10-16: a planning call
+// takes about 2 s + 16 ms per output token (6–23 s), a rewrite 10–21 s, an engine phase 0.7–2.2 s. The calls of
+// the step loop and the closing sentence have not been measured; these are estimates from the same rate.
+const REPLAY_RESERVE_MS = 3000;       // after a plan or its rewrite: the replay
+const STEP_MIN_MS = 6000;             // a look at a run, or an answer to one decision
+const REPAIR_MIN_MS = 15000;          // a rewrite of the plan
+const CONCLUSION_MIN_MS = 4000;       // the closing sentence; kept for it while single decisions are answered
+const isTimeLimit = (error) => error?.code === "engine_repro_time_limit";
 // Reason codes of plans written before 2026-11-30 (stored records, the batch script's old plans).
 const LEGACY_REASON_CODES = ["archetype_level"];
 
@@ -245,7 +268,9 @@ export const NO_CHECK_POINT = "这个分支没有观察点：actions.probes / se
 export function pointsAtSomething(branch) {
   return (Array.isArray(branch?.actions?.probes) && branch.actions.probes.length > 0)
     || (Array.isArray(branch?.selectProbes) && branch.selectProbes.length > 0)
-    || (Array.isArray(branch?.resultCards) && branch.resultCards.length > 0) || branch?.resultLp === true;
+    || (Array.isArray(branch?.resultCards) && branch.resultCards.length > 0) || branch?.resultLp === true
+    // a decision the step driver marked for the result (stepLoop.mjs)
+    || (Array.isArray(branch?.noted) && branch.noted.length > 0);
 }
 
 // The cards whose state at the end of the replay answers a "what happens" question (plan branch
@@ -412,7 +437,8 @@ function decisionContext(d) {
   for (const key of ["in_activation", "in_resolution"]) {
     if (typeof d[key] === "boolean") context[key] = d[key];
   }
-  for (const key of ["chain_links", "count", "min", "max"]) {
+  // desc: the number of a yes/no question (96: 是否使用[卡名]的效果代替破坏？), so that a repaired check point can name it
+  for (const key of ["chain_links", "count", "min", "max", "desc"]) {
     if (Number.isSafeInteger(d[key]) && d[key] >= 0) context[key] = d[key];
   }
   if (d.hint && typeof d.hint === "object") {
@@ -557,16 +583,62 @@ function summarizeEngine(r) {
  *                     the same modelCall, so it is charged and timed with the reproduction
  */
 // A card the engine may run without a script: a vanilla (non-pendulum) monster or a token.
+// The cards a scenario places face-up on the field (monsters, Spells and Traps, the Field Zone, the Pendulum Zones).
+export function faceUpFieldCodes(scenario) {
+  const codes = [];
+  for (const player of Array.isArray(scenario?.players) ? scenario.players : []) {
+    if (!player || typeof player !== "object") continue;
+    for (const zone of ["mzone", "szone"]) {
+      for (const slot of Array.isArray(player[zone]) ? player[zone] : []) {
+        if (slot && typeof slot.position === "string" && slot.position.startsWith("faceup")) codes.push(slot.code);
+      }
+    }
+    if (player.fzone && player.fzone.position === "faceup") codes.push(player.fzone.code);
+    for (const slot of Array.isArray(player.pzone) ? player.pzone : []) if (slot) codes.push(slot.code);
+  }
+  return codes.filter(Number.isSafeInteger);
+}
+
+// A branch the step driver asked to have rebuilt without saying why (stepLoop.mjs "rebuild").
+const REBUILD_NO_REASON = "逐步作答时判断：这块局面怎么选都走不到题目说的情况";
+
 function needsNoScript(fact) {
   const types = Array.isArray(fact?.types) ? fact.types : [];
   return types.includes("衍生物") || (types.includes("怪兽") && types.includes("通常") && !types.includes("灵摆"));
 }
 
 export async function runEngineReproduction({ question, identity, cardsById, cidMap, catalog = null, engine, modelCall,
-  planner = DEFAULT_PLANNER, includeOfficialQa = false, clock = () => 0, conclusion = null, record: base = {} }) {
-  const record = { ...base, text: question, promptVersion: PROMPT_VERSION, planner, includeOfficialQa,
+  planner = DEFAULT_PLANNER, stepper = DEFAULT_STEPPER, includeOfficialQa = false, clock = () => 0, conclusion = null,
+  timeLimitMs = DEFAULT_TIME_LIMIT_MS, record: base = {} }) {
+  // single decisions are answered after the plan (stepLoop.mjs) unless that is switched off; the planner is told so
+  const stepping = stepper?.enabled !== false && Number(stepper?.maxTurns ?? DEFAULT_STEPPER.maxTurns) > 0;
+  const instructions = plannerInstructions(stepping);
+  const record = { ...base, text: question, promptVersion: instructions.version, planner, includeOfficialQa,
     plannerCalled: false, identity, plannerContext: [], modelUsage: [],
-    timings: { startedAtMs: clock(), plannerMs: 0, repairMs: 0, engineMs: 0, conclusionMs: 0 } };
+    timings: { startedAtMs: clock(), plannerMs: 0, repairMs: 0, stepMs: 0, engineMs: 0, conclusionMs: 0 } };
+  // The time limit (DEFAULT_TIME_LIMIT_MS), on the caller's clock from the start of this reproduction.
+  const limitMs = Number(timeLimitMs) > 0 ? Number(timeLimitMs) : 0;
+  const left = () => (limitMs ? limitMs - (clock() - record.timings.startedAtMs) : Infinity);
+  const cut = new Set();                // what the limit kept from being done (record.timeLimit.cut)
+  const timeLimitError = (cause) => Object.assign(new Error("engine_repro_time_limit"),
+    { code: "engine_repro_time_limit", ...(cause ? { cause } : {}) });
+  // Wait for a call no longer than the limit allows. The call is not cancelled here (its own timeout ends it);
+  // whatever it brings after the limit is dropped.
+  const beforeLimit = (promise) => {
+    const ms = left();
+    if (ms === Infinity) return promise;
+    promise.catch(() => null);
+    if (ms <= 0) return Promise.reject(timeLimitError());
+    let timer;
+    const limit = new Promise((_, reject) => { timer = setTimeout(() => reject(timeLimitError()), ms); timer.unref?.(); });
+    return Promise.race([promise, limit]).finally(() => clearTimeout(timer));
+  };
+  // the timeout a call is given: its own, or what the limit leaves after `reserve`
+  const callTimeout = (own, reserve = 0) => (limitMs ? Math.max(1000, Math.min(own, left() - reserve)) : own);
+  // with a limit, a call that timed out ran into it (its timeout was what the limit left)
+  const limitFailure = (error) => (limitMs && (isTimeLimit(error) || error?.name === "TimeoutError" || error?.name === "AbortError")
+    ? (isTimeLimit(error) ? error : timeLimitError(error)) : error);
+  const closing = Boolean(conclusion) && conclusion.enabled !== false;
   // The conclusion sentence (conclusion.mjs) only for a question with engine observations; it never fails
   // the reproduction. Its time and cost are the engine section's own (timings.conclusionMs, modelUsage).
   const addConclusion = async () => {
@@ -575,10 +647,37 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
       record.conclusion = { status: "skipped", reason: "not_reproduced" };
       return;
     }
+    let digest;
+    let input;
+    try {
+      digest = engineReproDigest(record);
+      input = early ? buildConclusionInput({ question, digest }) : null;
+    } catch (error) {
+      // a fault while building the sentence's input never fails the reproduction
+      record.conclusion = { status: "failed", error: `conclusion_internal_error:${String(error?.message || error).slice(0, 80)}` };
+      return;
+    }
+    // written while the model was looking at the runs (startEarlyConclusion), from an input the looks left as it was
+    if (early && early.input === input) {
+      record.conclusion = await early.promise;
+      record.conclusionEarly = true;
+      return;
+    }
+    // the sentence is the last thing written: without the time for it, the section lists the engine's observations
+    if (closing && left() < CONCLUSION_MIN_MS) {
+      record.conclusion = { status: "skipped", reason: "time_limit" };
+      cut.add("closing_sentence");
+      return;
+    }
+    record.conclusion = await runConclusion(digest);
+  };
+  // One call for the sentence; never rejects. Its time and cost are recorded whether or not its result is used.
+  const runConclusion = async (digest) => {
     const t0 = clock();
     let result;
     try {
-      result = await writeConclusion({ question, digest: engineReproDigest(record), modelCall, config: conclusion });
+      result = await writeConclusion({ question, digest, modelCall,
+        config: limitMs ? { ...conclusion, timeoutMs: callTimeout(Number(conclusion.timeoutMs) || 20_000, 300) } : conclusion });
     } catch (error) {
       // writeConclusion records every call outcome itself; this only catches a fault while building its input
       result = { status: "failed", error: `conclusion_internal_error:${String(error?.message || error).slice(0, 80)}` };
@@ -590,7 +689,27 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
         inputTokens: result.usage?.inputTokens ?? null, outputTokens: result.usage?.outputTokens ?? null,
         costUsd: Number.isFinite(result.costUsd) ? result.costUsd : null });
     }
-    record.conclusion = result;
+    return result;
+  };
+  // The sentence and the model's look at the runs need the same thing, the replay; one after the other they cost
+  // their seconds twice (the owner, 2026-12-04: one minute for everything). So the sentence is started when the
+  // looks are, from the record as it stands. A look that changes nothing (`done`) leaves the sentence's input as
+  // it was, and the sentence is ready when the looks end. A look that changed something (an answer, a mark, a
+  // rewrite) changes that input: the early sentence is dropped and one is written from what stands then.
+  let early = null;                     // { input, promise }
+  const startEarlyConclusion = () => {
+    if (!closing || left() < CONCLUSION_MIN_MS) return;
+    try {
+      nameUsedCards();
+      record.summary = aggregateQuestion(record);
+      if (record.summary.status !== STATUS.OK && record.summary.status !== STATUS.PARTIAL) return;
+      const digest = engineReproDigest(record);
+      const input = buildConclusionInput({ question, digest });
+      if (early?.input === input) return;
+      early = { input, promise: runConclusion(digest) };
+    } catch {
+      // nothing is started early; the sentence is written at the end, where a fault is recorded
+    }
   };
   // Names of the cards the planner was offered besides the question's own (tool cards, related cards). The
   // record keeps the ones its plan uses, so a check point for a card the engine never listed still has a name.
@@ -611,6 +730,7 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
     nameUsedCards();
     record.summary = aggregateQuestion(record);
     if (conclusion) await addConclusion();
+    if (cut.size) record.timeLimit = { ms: limitMs, cut: [...cut] };
     record.rendered = renderQuestion(record, record.summary);
     record.timings.finishedAtMs = clock();
     return record;
@@ -620,24 +740,28 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
     const t0 = clock();
     try { return await fn(); } finally { record.timings.engineMs += clock() - t0; }
   };
-  const timedEngine = (op, body) => enginePhase(() => engine(op, body));
+  const timedEngine = (op, body) => enginePhase(() => beforeLimit(engine(op, body)));
+  // A planning call (the plan, or its rewrite): it has to leave the time for its replay.
   const timedModel = async (opts) => {
     const t0 = clock();
     try {
-      const result = await modelCall(opts);
+      if (left() <= REPLAY_RESERVE_MS + 1000) throw timeLimitError();
+      const result = await beforeLimit(modelCall(limitMs ? { ...opts, timeoutMs: callTimeout(opts.timeoutMs ?? 120_000, REPLAY_RESERVE_MS) } : opts));
       record.modelUsage.push({ stage: opts.stage, inputTokensEstimate: record.plannerContext.at(-1).inputTokensEstimate,
         inputTokens: result.usage?.input_tokens ?? null, outputTokens: result.usage?.output_tokens ?? null,
         costUsd: Number.isFinite(result.costUsd) ? result.costUsd : null });
       return result;
-    } catch (error) {
+    } catch (raised) {
+      const error = limitFailure(raised);
       if (error && typeof error === "object") error.engineReproRecord = record;
       throw error;
     } finally {
       record.timings[opts.stage === "repair" ? "repairMs" : "plannerMs"] += clock() - t0;
     }
   };
-  const modelOpts = (stage, input) => ({ stage, model: planner.model, instructions: PLANNER_INSTRUCTIONS, input,
-    reasoningEffort: planner.effort, maxOutputTokens: planner.maxOutput, maxInputTokens: planner.maxInput });
+  // the planner's calls are retried once after a transient provider error (modelCalls.mjs retryTransient)
+  const modelOpts = (stage, input) => ({ stage, model: planner.model, instructions: instructions.text, input,
+    reasoningEffort: planner.effort, maxOutputTokens: planner.maxOutput, maxInputTokens: planner.maxInput, retryTransient: true });
 
   // A question that names no card (a rule, a mechanism, a whole class of cards) goes to the planner all the
   // same: it chooses example cards itself and says which (2026-11-30; until then such a question ended here as
@@ -705,13 +829,30 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
     ...(twins[i] !== null ? { twinOf: mapped[i] } : {}) }));
   const relatedCards = relatedResponse.related;
   record.relatedRefs = relatedCards.map((e) => ({ ref: e.ref, kind: e.kind, total: e.total ?? e.cards.length, shown: e.cards.length }));
+  // The related cards' texts, for the planner to choose among them with (2026-12-04: a card it took from such a
+  // list by name alone kept the question's effect from being activated). One card-data request; when it fails
+  // the cards are listed without text, as they were.
+  const relatedTexts = new Map();
+  const relatedCodes = [...new Set(relatedCards.flatMap((e) => e.cards.map((c) => c.code)))].filter(Number.isSafeInteger);
+  if (relatedCodes.length) {
+    try {
+      const response = await timedEngine("cards", { codes: relatedCodes, with_text: true });
+      for (const fact of Array.isArray(response?.cards) ? response.cards : []) {
+        if (fact?.exists !== true || typeof fact.text !== "string" || needsNoScript(fact)) continue;
+        const text = fact.text.replace(/\s*\r?\n\s*/g, " ").trim();
+        if (text) relatedTexts.set(fact.code, text);
+      }
+    } catch {
+      relatedTexts.clear();
+    }
+  }
   offeredNames = new Map([...toolCards, ...mechanismCards, ...relatedCards.flatMap((e) => e.cards)]
     .filter((card) => Number.isSafeInteger(card?.code) && typeof card.name === "string" && card.name)
     .map((card) => [card.code, card.name]));
   const allowed = [...codes, ...FILLER_CARDS.map((c) => c.code), ...TOOL_CARD_CODES, ...mechanismCards.map((c) => c.code),
     ...relatedCards.flatMap((e) => e.cards.map((c) => c.code))];
   const contextOptions = { question, cards, relatedCards, toolCards, mechanismCards, unresolvedNames, includeOfficialQa,
-    maxInput: planner.maxInput };
+    maxInput: planner.maxInput, instructions: instructions.text, relatedTexts };
   // The cards plans referred to by name and the card library found (first plan and repair): allowed from then
   // on, named in the record, and given to the repair round with their engine text.
   const namedCards = new Map();          // card number -> { written, code, name, ..., text }
@@ -727,6 +868,14 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
   };
   const planned = preparePlannerContext(contextOptions);
   record.plannerContext.push(planned.context);
+  // Which cards' texts a planner call was sent: the question's own cards always, and what stayed in its context
+  // (related cards with text, example and tool cards). A branch remembers the set of the call that wrote it;
+  // a card with effects that it put into its duel without that text is confirmed with the model before the
+  // branch's result is used (stepLoop.mjs stepConfirm).
+  const seenTexts = new WeakMap();
+  const shownOf = (context, more = []) => new Set([...cards.map((c) => c.code), ...(context.relatedTextCodes || []),
+    ...(context.textCodes || []), ...more]);
+  let currentShown = shownOf(planned.context);
 
   // All branches in parallel (each is an independent duel on the engine service).
   const runBranches = async (branches = record.subQuestions.flatMap((sq) => sq.branches), repairing = false) => {
@@ -734,7 +883,7 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
     for (const b of branches) if (b.planProblems) b.engine = null;
     if (!jobs.length) return;
     const results = await enginePhase(() => Promise.allSettled(jobs.map((b) =>
-      engine("reproduce", { scenario: b.scenario, actions: b.actions }))));
+      beforeLimit(engine("reproduce", { scenario: b.scenario, actions: b.actions })))));
     jobs.forEach((b, i) => {
       const reply = results[i];
       if (reply.status === "fulfilled") b.engine = reply.value.result;
@@ -780,6 +929,7 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
           planProblems: check.branchProblems.get(`${sq.id}/${b.id}`) || null,
           ...(check.branchPlain.get(`${sq.id}/${b.id}`) ? { planProblemsPlain: check.branchPlain.get(`${sq.id}/${b.id}`) } : {}) };
       }) }));
+    for (const sq of record.subQuestions) for (const b of sq.branches) seenTexts.set(b, currentShown);
     return check;
   };
   const verifyArchetype = async (plan) => {
@@ -793,6 +943,164 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
   record.planFailures = [];
   const unparsed = (call, response) => ({ call,
     kind: response?.incomplete?.reason === "max_output_tokens" ? "truncated" : "not_json" });
+
+  // Answers to the decisions a replay stopped at (stepLoop.mjs): for every branch whose engine result leaves a
+  // decision to answer, the model is shown that decision and answers it; the replay runs again with the answer.
+  // One budget of answers for the whole question. Whether a branch gets one is a mechanical test on the engine's
+  // result (wantsTurn); an engine without the step interface (no result.pending) never does.
+  let stepsLeft = stepper?.enabled === false ? 0 : Math.max(0, Number(stepper?.maxTurns ?? DEFAULT_STEPPER.maxTurns) || 0);
+  const stepMaxMs = Number(stepper?.maxMs ?? DEFAULT_STEPPER.maxMs) || DEFAULT_STEPPER.maxMs;
+  // What the time limit leaves for looks and answers. The closing sentence keeps its share, unless it is already
+  // being written beside them (startEarlyConclusion): then a look comes before a sentence that may have to be
+  // written again.
+  const stepTimeLeft = () => left() - (closing && !early ? CONCLUSION_MIN_MS : 0);
+  // The cards of a branch's duel with their texts. A card the plan took from a list by its name alone can be
+  // what decides which choices the engine offers (a monster that keeps Spell Cards from targeting, a missing
+  // activation condition), so the texts the planner was not given are read from the engine's card library:
+  // one request per branch, kept for the question. Normal Monsters and tokens are named without text.
+  const boardTexts = new Map();
+  const cardTextsOf = async (b) => {
+    const known = new Map(cards.map((c) => [c.code, { code: c.code, name: c.engineName,
+      text: [c.effectText, c.pendulumEffectText ? `灵摆效果：${c.pendulumEffectText}` : ""].filter(Boolean).join(" ") }]));
+    for (const card of namedCards.values()) if (!known.has(card.code)) known.set(card.code, { code: card.code, name: card.name, text: card.text || "" });
+    // the related cards' texts were read for the planner already
+    for (const code of relatedCodes) {
+      if (!known.has(code) && offeredNames.has(code)) known.set(code, { code, name: offeredNames.get(code), text: relatedTexts.get(code) || "" });
+    }
+    const codes = [...new Set([...collectCodes(b.scenario, b.actions), ...(b.resultCards || []).map((c) => c.card)])];
+    const missing = codes.filter((code) => !known.has(code) && !boardTexts.has(code));
+    if (missing.length) {
+      try {
+        const response = await timedEngine("cards", { codes: missing, with_text: true });
+        for (const fact of Array.isArray(response?.cards) ? response.cards : []) {
+          if (!Number.isSafeInteger(fact?.code) || fact.exists !== true || typeof fact.name !== "string") continue;
+          boardTexts.set(fact.code, { code: fact.code, name: fact.name,
+            text: needsNoScript(fact) || typeof fact.text !== "string" ? "" : fact.text.replace(/\s*\r?\n\s*/g, " ").trim() });
+        }
+      } catch {
+        // without the library the cards are still named (offeredNames)
+      }
+      for (const code of missing) if (!boardTexts.has(code)) boardTexts.set(code, null);
+    }
+    return codes.map((code) => known.get(code) || boardTexts.get(code)
+      || (offeredNames.has(code) ? { code, name: offeredNames.get(code), text: "" } : null)).filter(Boolean);
+  };
+  // Every branch's own run is shown to the model once before its result is used (2026-12-04 evening: the model
+  // that controls the engine sees what the engine did, always; until then only when one of the two findings
+  // below turned up, which left 123 of 170 stored plans unseen). It is shown the engine's account, the board as
+  // it stands, the texts of all the cards, and everything the replay settled without asking (stepLoop.mjs
+  // stepFeedback), and says that this is what the question asks about, goes on, or goes back.
+  // What is noted for the record beside that (read off the records; whether it matters is the model's call):
+  //  - `skipped`: an activation the replay passed after the plan's last step, in a window no check point of the
+  //    plan was looking at;
+  //  - `unseen`: a card with effects that the scenario puts face-up on the field, that no step, check point or
+  //    result card of the plan refers to, and whose text the planner was not sent (2026-12-04: a monster put
+  //    there to meet a condition kept Spell Cards from targeting, and the question's effect was never offered).
+  // The cards whose text the planner had not been sent are pointed out, with their texts, in that first prompt.
+  const prepareConfirm = async (b) => {
+    if (b.stepConfirm !== undefined || b.stepped || pendingOf(b.engine) === undefined) return;
+    const seen = seenTexts.get(b);
+    const unseen = seen ? (await cardTextsOf(b)).filter((card) => card.text && !seen.has(card.code)).map((card) => card.code) : [];
+    if (unseen.length) b.stepUnseen = unseen;
+    const standing = new Set(faceUpFieldCodes(b.scenario));
+    const referred = new Set([...collectCodes(null, b.actions), ...(b.resultCards || []).map((c) => c.card),
+      ...(b.selectProbes || []).flatMap((probe) => (probe.candidates || []).map((c) => c.card))]);
+    const field = unseen.filter((code) => standing.has(code) && !referred.has(code));
+    const skipped = unwatchedChances(b.engine).length > 0;
+    b.stepConfirm = { look: true, ...(field.length ? { unseen: field } : {}), ...(skipped ? { skipped: true } : {}) };
+  };
+  const stepBranch = async (sq, b) => {
+    let problems = [];
+    while (stepsLeft > 0 && wantsTurn(b, pointsAtSomething)) {
+      // the answer and the section wait for this: the calls of one question share a time allowance, and a look
+      // or an answer that could not be back before the time limit is not started
+      if (record.timings.stepMs >= stepMaxMs || stepTimeLeft() < STEP_MIN_MS) {
+        b.stepStopped = "time_limit";
+        cut.add(b.stepSeen || b.stepped ? "answers" : "look");
+        return;
+      }
+      stepsLeft -= 1;
+      const pending = pendingOf(b.engine);
+      const cardTexts = await cardTextsOf(b);
+      const names = new Map([...offeredNames, ...cardTexts.map((c) => [c.code, c.name])]);
+      // the plan's assumptions as they stand (another branch's answer may have dropped one): the reply names them by number
+      const assumptions = (Array.isArray(record.plan?.assumptions) ? record.plan.assumptions : [])
+        .filter((text) => typeof text === "string" && text.trim());
+      // how many more answers there can be: by the count, and by the time (the model is told, and says `last` in time)
+      const turnsLeft = Math.max(1, Math.min(stepsLeft + 1, limitMs ? Math.floor(stepTimeLeft() / STEP_MIN_MS) : Infinity));
+      const input = stepFeedback({ question, branch: b, cardTexts, names, turnsLeft, problems, assumptions });
+      // (a duel that ended during the replay has no decision waiting: the run is shown all the same)
+      const entry = { sub_question: sq.id, branch: b.id, decision: pending?.decision?.index ?? null, kind: pending?.decision?.kind ?? "duel_over",
+        ...(b.stepConfirm && !b.stepConfirm.asked ? { confirm: { ...b.stepConfirm } } : {}) };
+      if (b.stepConfirm) b.stepConfirm.asked = true;
+      if (b.stepUnseen) b.stepUnseenShown = true;
+      (record.steps ||= []).push(entry);
+      const t0 = clock();
+      let response;
+      try {
+        response = await beforeLimit(modelCall({ stage: "step", model: planner.model, instructions: STEP_INSTRUCTIONS, input,
+          reasoningEffort: planner.effort, maxOutputTokens: Number(stepper?.maxOutput ?? DEFAULT_STEPPER.maxOutput),
+          maxInputTokens: planner.maxInput, retryTransient: true,
+          timeoutMs: callTimeout(Number(stepper?.callTimeoutMs ?? DEFAULT_STEPPER.callTimeoutMs), closing && !early ? CONCLUSION_MIN_MS : 0) }));
+      } catch (raised) {
+        // budget, rate limit, provider trouble or the time limit: the replay that already ran stays as it is
+        const error = limitFailure(raised);
+        entry.error = String(error?.code || error?.name || "step_failed").slice(0, 100);
+        b.stepStopped = isTimeLimit(error) ? "time_limit" : "model_error";
+        if (isTimeLimit(error)) cut.add(b.stepSeen || b.stepped ? "answers" : "look");
+        return;
+      } finally {
+        record.timings.stepMs += clock() - t0;
+      }
+      record.modelUsage.push({ stage: "step", inputTokensEstimate: estimateTokens(`${STEP_INSTRUCTIONS}\n${input}`),
+        inputTokens: response.usage?.input_tokens ?? null, outputTokens: response.usage?.output_tokens ?? null,
+        costUsd: Number.isFinite(response.costUsd) ? response.costUsd : null });
+      entry.text = String(response.outputText ?? "").slice(0, 2000);
+      const parsed = parseStepReply(response.outputText);
+      if (!parsed.reply) { entry.problems = parsed.problems; b.stepStopped = "unreadable_reply"; return; }
+      // the model has seen this branch's run and said something about it
+      b.stepSeen = true;
+      const applied = applyStepReply(b, parsed.reply, { knownCodes: new Set(collectCodes(b.scenario, b.actions)),
+        maxWatch: MAX_RESULT_CARDS, assumptions });
+      if (applied.problems.length) entry.problems = applied.problems;
+      // the model changed what the plan had assumed: the section shows the assumptions as they now are
+      if (applied.unassumed?.length && Array.isArray(record.plan?.assumptions)) {
+        record.plan.assumptions = record.plan.assumptions.filter((text) => !applied.unassumed.includes(text));
+        entry.unassumed = applied.unassumed;
+      }
+      if (applied.assumed) {
+        b.assumption = [b.assumption, applied.assumed].filter(Boolean).join("；");
+        entry.assumed = applied.assumed;
+      }
+      problems = applied.problems;
+      if (applied.rebuild) { b.stepRebuild = true; return; }
+      if (applied.done && !applied.replay) { b.stepDone = true; return; }
+      if (!applied.replay) continue;                       // an answer that could not be used: say why, ask again
+      b.stepped = (b.stepped || 0) + 1;
+      try {
+        b.engine = (await timedEngine("reproduce", { scenario: b.scenario, actions: b.actions })).result;
+      } catch (error) {
+        b.engine = { status: "not_reproduced", reason_code: "engine_error" };
+        b.stepStopped = isTimeLimit(error) ? "time_limit" : "engine_error";
+        if (isTimeLimit(error)) cut.add("answers");
+        return;
+      }
+      await readSelections([b]);
+      if (applied.done) { b.stepDone = true; return; }
+    }
+    if (stepsLeft <= 0 && wantsTurn(b, pointsAtSomething)) b.stepStopped = "turn_limit";
+  };
+  const stepBranches = async () => {
+    if (stepsLeft <= 0) return;
+    await Promise.all((record.subQuestions || []).flatMap((sq) => (sq.branches || [])
+      .filter((b) => b.engine && !b.planProblems).map(prepareConfirm)));
+    const jobs = (record.subQuestions || []).flatMap((sq) => (sq.branches || [])
+      .filter((b) => b.engine && !b.planProblems && wantsTurn(b, pointsAtSomething)).map((b) => stepBranch(sq, b)));
+    if (!jobs.length) return;
+    record.stepCalled = true;
+    startEarlyConclusion();
+    await Promise.all(jobs);
+  };
 
   // call 1: plan
   record.plannerCalled = true;
@@ -808,7 +1116,10 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
     const firstCheck = await adoptPlan(plan);
     planLevelProblems = firstCheck.problems;
     if (planLevelProblems.length) record.planFailures.push({ call: "plan", kind: "check", problems: planLevelProblems, plain: firstCheck.plain });
-    if (!planLevelProblems.length && plan.applicability === "applicable") await runBranches();
+    if (!planLevelProblems.length && plan.applicability === "applicable") {
+      await runBranches();
+      await stepBranches();
+    }
   }
   if (plan?.applicability === "not_applicable" && !planLevelProblems.length) {
     await verifyArchetype(plan);
@@ -819,11 +1130,18 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
   const failures = [];
   if (planLevelProblems.length) failures.push({ plan_level: true, problems: planLevelProblems });
   else for (const sq of record.subQuestions) for (const b of sq.branches) {
-    if (!branchOutcome(b).ok) failures.push(compactFailure(sq, b));
+    if (b.stepRebuild) failures.push({ ...compactFailure(sq, b), rebuild_reason: b.stepWhy || REBUILD_NO_REASON });
+    else if (!branchOutcome(b).ok) failures.push(compactFailure(sq, b));
     // ran to the end, but the plan named nothing to look at
     else if (!pointsAtSomething(b)) failures.push({ sub_question: sq.id, branch: b.id, reason_code: "no_check_point", problems: [NO_CHECK_POINT] });
   }
   if (!failures.length) return finish();
+  // a rewrite takes 10–21 s (measured) and its replay follows: not started when the time limit leaves less
+  if (left() < REPAIR_MIN_MS + REPLAY_RESERVE_MS) {
+    record.repairSkipped = "time_limit";
+    cut.add("rewrite");
+    return finish();
+  }
   record.repairCalled = true;
   // A later failure (including admission, name lookup or transport) cannot undo a completed replay.
   try {
@@ -831,7 +1149,10 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
   } catch (error) {
     if (!(record.subQuestions || []).some((sq) => sq.branches.some((b) => branchOutcome(b).observed))) throw error;
     record.repairError = String(error?.code || error?.name || "repair_failed").slice(0, 100);
+    if (isTimeLimit(error)) cut.add("rewrite");
   }
+  // a rewritten plan may stop at a question of its own
+  if (!record.repairError) await stepBranches();
   return finish();
 
   async function repair() {
@@ -839,6 +1160,8 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
       repair: { previousPlan: plan || String(r1.outputText || "").slice(0, 4000), failures, planLevel: planLevelProblems.length > 0,
         namedCards: [...namedCards.values()] } });
     record.plannerContext.push(repaired.context);
+    // the rewrite is also sent the texts of the cards the first plan named itself
+    currentShown = shownOf(repaired.context, [...namedCards.keys()]);
     const r2 = await timedModel(modelOpts("repair", repaired.input));
     record.planRaw.push({ call: "repair", status: r2.status, incomplete: r2.incomplete, text: r2.outputText });
     let fix = null;
@@ -900,16 +1223,24 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
           firstPlanProblems: b.planProblems, planProblems: extraCheck.branchProblems.get(`${sq.id}/${b.id}`) || null,
           ...(extraCheck.branchPlain.get(`${sq.id}/${b.id}`) ? { planProblemsPlain: extraCheck.branchPlain.get(`${sq.id}/${b.id}`) } : {}) };
         if (branchOutcome(b).ok && (!pointsAtSomething(candidate) || candidate.planProblems)) continue;
+        seenTexts.set(candidate, currentShown);
         replacements.set(b, { sq, candidate });
       }
     }
     if (fix.extra_cards) record.plan.extra_cards = [...(record.plan.extra_cards || []), ...fix.extra_cards];
     await runBranches([...replacements.values()].map(({ candidate }) => candidate), true);
+    let adopted = 0;
     for (const [original, { sq, candidate }] of replacements) {
       const first = branchOutcome(original);
       const next = branchOutcome(candidate);
       if ((first.ok && (!next.ok || !branchHasVisibleResult(candidate))) || (first.observed && !next.observed)) continue;
       sq.branches[sq.branches.indexOf(original)] = candidate;
+      adopted += 1;
+    }
+    // A rewritten board can make some of the first plan's assumptions untrue (another card, another way to
+    // activate); the repair then restates the whole list (2026-12-04: the section named the replaced card).
+    if (adopted && Array.isArray(fix.assumptions) && fix.assumptions.every((a) => typeof a === "string")) {
+      record.plan.assumptions = fix.assumptions.map((a) => a.trim()).filter(Boolean);
     }
   }
 }

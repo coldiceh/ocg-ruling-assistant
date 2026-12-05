@@ -1,8 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { aggregateQuestion, renderQuestion } from "../backend/engineRepro/aggregate.mjs";
-import { ADMISSION_LIMIT_LINES, CONCISE_DISCLAIMER, CONCISE_NO_CONCLUSION, CONCISE_RECORDED_LEAD, CONCISE_RESULTS_LEAD, cardStateText, engineReproConciseText,
-  engineReproDigest, engineReproShownStatus, normalizeCardState, officialQaExactLine, REASON_PLAIN } from "../backend/engineRepro/concise.mjs";
+import { ADMISSION_LIMIT_LINES, CONCISE_DISCLAIMER, CONCISE_NO_CONCLUSION, CONCISE_RECORDED_LEAD, CONCISE_RESULTS_LEAD, cardStateText, engineReproConciseText, engineReproDigest, engineReproShownStatus, normalizeCardState, officialQaExactLine, REASON_PLAIN, cardStatePlain } from "../backend/engineRepro/concise.mjs";
 import { runEngineReproduction } from "../backend/engineRepro/reproduce.mjs";
 import { appendEngineReproSection, engineReproSectionText } from "../backend/engineRepro/session.mjs";
 import { finalizePreparedRagRulingQuestion } from "../backend/ragRulingPipeline.mjs";
@@ -403,7 +402,7 @@ test("a result question: the plan's result cards at the moment the engine stoppe
     { card: HAND_TRAP, controller: 1 }, { card: FUSION, controller: 0 }], "取消攻击后测试怪兽B是否仍被无效"))).split("\n\n");
   // the moment is the battle command the replay stopped at, in players' terms; ATK and DEF both, never only one
   assert.equal(focused[1], results(
-    `取消攻击后测试怪兽B是否仍被无效——到我方战斗阶段时，对方场上的「测试怪兽B」：表侧守备表示，攻击力 3000，守备力 2000，效果被无效；${MONSTER_MISSING}`,
+    `取消攻击后测试怪兽B是否仍被无效——到我方战斗阶段时，对方场上的「测试怪兽B」：表侧守备表示，攻 3000 / 守 2000，效果被无效；${MONSTER_MISSING}`,
     "到我方战斗阶段时，对方的「测试手坑」在墓地：种类、属性、种族、等级、攻守等状态未取得",
     // this engine state leaves out our banished cards, Extra Deck and Deck: "it is nowhere" is not known
     // (2026-11-29; the card is in fact in the planned Extra Deck)
@@ -425,7 +424,8 @@ test("a result question: the plan's result cards at the moment the engine stoppe
     + "对方场上 测试怪兽A（表侧攻击）、测试怪兽B（里侧守备），手卡 测试手坑（另有填充卡）。");
   // a focus monster that is not negated says so
   const enabled = engineReproConciseText(engineReproDigest(record([{ card: MONSTER_A, controller: 1 }]))).split("\n\n")[1];
-  assert.equal(enabled, results(`到我方战斗阶段时，对方场上的「测试怪兽A」：表侧攻击表示，攻击力 100，守备力 2100，效果没有被无效；${MONSTER_MISSING}`));
+  // (the section prints the reader's form of a card state; `body` below is what the answer-writing model is given)
+  assert.equal(enabled, results(`到我方战斗阶段时，对方场上的「测试怪兽A」：表侧攻击表示，攻 100 / 守 2100，效果没有被无效；${MONSTER_MISSING}`));
   // without result cards: every card on both fields, spells and traps too, goes to the conclusion call; the
   // section prints none of them and does not claim a result
   const whole = engineReproDigest(record(null));
@@ -1036,6 +1036,44 @@ test("a card the question names that the replay never used: the section says so,
   assert.deepEqual(engineReproDigest(none).unusedNamedCards, []);
 });
 
+test("the reader's form of a card state: the same facts as people say them; nothing the engine reported is left out", () => {
+  const state = (entry, context) => normalizeCardState(entry, { names: new Map(), field: [], log: [], ...context });
+  // a monster on the field whose ATK changed: the original value only where it differs
+  const boosted = state({ card: 1, name: "测试怪兽B", seq: 0, position: "faceup_attack", type: 0x800021, attribute: 0x20, race: 0x2, rank: 4,
+    attack: 1900, base_attack: 2500, defense: 1200, base_defense: 1200, disabled: false, counters: [], overlay: [{ card: 2, name: "测试手坑" }],
+    targets: [], owner: 1 }, { side: 1, location: "mzone" });
+  assert.equal(cardStateText(boosted), "对方场上的「测试怪兽B」：表侧攻击表示，种类 怪兽/效果/超量，属性 暗，种族 魔法师，阶级 4，攻击力 1900（原本 2500），"
+    + "守备力 1200（原本 1200），效果没有被无效，超量素材 「测试手坑」，没有指示物、装备卡、持续对象");
+  assert.equal(cardStatePlain(boosted), "对方场上的「测试怪兽B」：表侧攻击表示（效果·超量怪兽，暗属性·魔法师族·4 阶），攻 1900（原本 2500） / 守 1200，"
+    + "效果没有被无效，超量素材「测试手坑」");
+  // a Link Monster off the field: no DEF, its markers, how it got there; copies in a Deck are not mentioned
+  const gone = state({ card: 3, name: "测试连接怪兽", position: "faceup_attack", type: 0x4000021, attribute: 0x2, race: 0x40, link: 2,
+    link_marker: 0x28, attack: 1200, base_attack: 1200 }, { side: 0, location: "removed",
+    log: [{ type: "move", card: 3, from: { location: "mzone" }, to: { location: "removed" }, reason: ["cost"] }] });
+  gone.otherCopies = [{ side: 0, location: "deck", count: 1 }, { side: 1, location: "grave", count: 2 }];
+  assert.match(cardStateText(gone), /连接数 2，连接标记 [^，]+，攻击力 1200（原本 1200）；另有同名卡：我方卡组 1 张、对方墓地 2 张$/u);
+  assert.match(cardStatePlain(gone), /^我方的「测试连接怪兽」被除外（表侧，代价，从场上除外）：效果·连接怪兽，水属性·水族·连接 2（标记 [^）]+），攻 1200；另有同名卡：对方墓地 2 张$/u);
+  // a Spell on the field; a negated card says so; a card that is nowhere reads as before
+  const spell = state({ card: 4, name: "测试永续魔法", seq: 1, position: "faceup", type: 0x20002, disabled: true, counters: [{ type: 1, count: 2, name: "魔力指示物" }],
+    targets: [], owner: 0 }, { side: 0, location: "szone" });
+  assert.equal(cardStatePlain(spell), "我方场上的「测试永续魔法」：表侧表示（永续魔法），效果被无效，魔力指示物 2 个");
+  // a monster with no effect: "效果没有被无效" would say nothing, so it is not printed; negated is always said
+  const vanilla = (disabled) => state({ card: 6, name: "测试通常怪兽", seq: 2, position: "facedown_defense", type: 0x11, attribute: 0x4, race: 0x80,
+    level: 1, attack: 100, base_attack: 100, defense: 2100, base_defense: 2100, disabled, counters: [], targets: [], owner: 0 }, { side: 0, location: "mzone" });
+  assert.equal(cardStatePlain(vanilla(false)), "我方场上的「测试通常怪兽」：里侧守备表示（通常怪兽，炎属性·炎族·1 星），攻 100 / 守 2100");
+  assert.match(cardStatePlain(vanilla(true)), /守 2100，效果被无效$/u);
+  assert.match(cardStateText(vanilla(false)), /效果没有被无效/u, "the model is still given it");
+  // a Spell with no further kind is called a Normal Spell, in the Graveyard as anywhere
+  const used = state({ card: 7, name: "测试通常魔法", type: 0x2 }, { side: 0, location: "grave",
+    log: [{ type: "move", card: 7, from: { location: "szone" }, to: { location: "grave" }, reason: [] }] });
+  assert.match(cardStateText(used), /：种类 魔法$/u);
+  assert.match(cardStatePlain(used), /^我方的「测试通常魔法」在墓地（[^）]*）：通常魔法$/u);
+  const nowhere = { side: 0, name: "测试怪兽A", code: 5, location: null };
+  assert.equal(cardStatePlain(nowhere), cardStateText(nowhere));
+  // the digest keeps both: `text` for the model and for what a stored answer cites, `show` for the page
+  assert.ok(cardStatePlain(boosted).length < cardStateText(boosted).length);
+});
+
 test("a damage question with result cards: life points that changed are listed beside the cards", () => {
   // Before 2026-11-29 a plan that named result cards lost the life-point change (it was only reported with the
   // whole-field listing), and a plan that wrote no life points reported no change at all (8000 is the default).
@@ -1054,7 +1092,7 @@ test("a damage question with result cards: life points that changed are listed b
   assert.equal(digest.observations[1].body, "到我方战斗阶段时，基本分 对方 8000→6100");
   const items = engineReproConciseText(digest).split("\n\n")[1].split("\n");
   assert.equal(items.length, 3);
-  assert.match(items[1], /^- 战斗伤害是多少——到我方战斗阶段时，我方场上的「测试怪兽A」：表侧攻击表示，攻击力 2500/u);
+  assert.match(items[1], /^- 战斗伤害是多少——到我方战斗阶段时，我方场上的「测试怪兽A」：表侧攻击表示，攻 2500 \/ 守 1000/u);
   assert.equal(items[2], "- 到我方战斗阶段时，基本分 对方 8000→6100");
   // no change: no life-point item
   end.state.players[1].lp = 8000;

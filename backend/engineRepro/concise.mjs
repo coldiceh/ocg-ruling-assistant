@@ -1,9 +1,13 @@
 // User-facing short engine-reproduction section; the full step-by-step replay stays in `rendered`
 // (collapsed on the website). Layout since 2026-10-30, top to bottom:
-//   header → 结论 (a model wrote one sentence per sub-question from the observations below, conclusion.mjs;
-//   a question with one sub-question reads "结论：<sentence>", several read one "- 子问题 n「…」：<sentence>"
-//   line each, 2026-11-08) → 依据的引擎观察值 (the observations those sentences used, listed verbatim) → 局面 →
-//   假设 → why a part was not reproduced → official-Q&A line → disclaimer.
+//   header → 结论 (a model answered each sub-question from the observations below, conclusion.mjs; a question
+//   with one sub-question reads "结论：<answer>", several read one "- 子问题 n「…」：<answer>" line each,
+//   2026-11-08) → 引擎里的实际情况 (the observations those answers used; "依据的引擎观察值" until 2026-12-04) →
+//   局面 → 假设 → why a part was not reproduced → official-Q&A line → disclaimer.
+// What is printed for a reader and what a model is given are two wordings of the same engine data since
+// 2026-12-04 (the owner: the section "必须回答人话"): a card state is printed in the reader's form
+// (cardStatePlain: "表侧攻击表示（效果怪兽，暗属性·魔法师族·4 星），攻 1900 / 守 1200，效果没有被无效"); the model
+// that writes the answer, and whatever a stored answer cites, keep the full form (cardStateText).
 // Without a conclusion sentence (switch off, the call failed, an older record) the direct results are listed
 // instead: check points, selections, the plan's result cards and life points. 未复现 shows the reasons only;
 // 不适用 one plain reason.
@@ -33,12 +37,13 @@
 // not replay / log vocabulary.
 // The engine is named (ygopro, MyCard core) so readers know which program produced the result.
 import { DEFINITE_PROBE_RESULTS, STATUS, branchOutcome, probeResult, reproductionFailure } from "./aggregate.mjs";
+import { selectionHint } from "./stepLoop.mjs";
 import { ATTRIBUTE_BITS, FILLER_CARDS, RACE_BITS } from "./plannerPrompt.mjs";
 
 export const CONCISE_HEADER = "【ygopro 引擎复现（实验性）】";
 export const CONCISE_RESULTS_LEAD = "ygopro（MyCard 版核心）的运行结果：";
 export const CONCISE_CONCLUSION_LEAD = "结论：";
-export const CONCISE_EVIDENCE_LEAD = "依据的引擎观察值：";
+export const CONCISE_EVIDENCE_LEAD = "引擎里的实际情况：";
 // What the engine did record for the sub-questions the conclusion found no result for.
 export const CONCISE_RECORDED_LEAD = "这个局面里引擎记录到的：";
 // No conclusion sentence: the parts (sub-questions, assumptions) the replay ran for without anything to list.
@@ -54,11 +59,13 @@ export const NOT_OBTAINED = "未取得";
 const FALLBACK_SHOWN = 8;     // observations listed when there is no conclusion sentence
 const RECORDED_SHOWN = 4;     // observations listed under sub-questions without a result
 const REASONS_SHOWN = 4;
-// Observation kinds (collectObservations). "probe" / "select": a check point's own result; "state": a result
+// Observation kinds (collectObservations). "duel": the duel ended during the replay (who won, why); "chain": a
+// chain of the replay with two links or more, or with a negation (result questions only);
+// "probe" / "select": a check point's own result; "state": a result
 // card the plan named; "lp": life points that changed; "field": a card of the whole-field listing; "left": a
 // card that left the field; "none": the engine returned nothing to look at. The section lists the first
 // four kinds: what the plan itself pointed at. The rest is material for the conclusion call only.
-const LISTED_KINDS = new Set(["probe", "select", "state", "lp"]);
+const LISTED_KINDS = new Set(["duel", "probe", "noted", "select", "chain", "state", "lp"]);
 const FIELD_CARDS_MAX = 12;   // cards listed for a result question without result cards
 const LEFT_CARDS_MAX = 6;
 
@@ -108,11 +115,22 @@ export const REASON_PLAIN = Object.freeze({
   scope: "本题没有通过范围检查",
 });
 
+// How the answering of single decisions ended (stepLoop.mjs) when that is why a branch has no result.
+const STEP_END_PLAIN = Object.freeze({
+  board_rejected: "引擎照这块局面运行后，题目说的情况没有出现；复现器判断是局面摆得不对，重写局面也没有成功",
+  turn_limit: "复现器在引擎里一步步操作，在允许的回答次数内没有走完",
+  time_limit: "复现器在引擎里一步步操作，在限定的时间内没有走完",
+  unreadable_reply: "复现器在引擎里一步步操作，途中模型的一次回答格式不对、没法使用，没有走完",
+  model_error: "复现器在引擎里一步步操作，途中一次模型调用失败，没有走完",
+  engine_error: "复现器在引擎里一步步操作，途中引擎出错，没有走完",
+});
+
 // A run-time failure of the whole reproduction (session.mjs records error.code / error.name).
 const ERROR_PLAIN = Object.freeze({
   engine_busy: "引擎服务正忙，这次没有运行",
   engine_unavailable: "引擎服务出错或暂时连不上",
   engine_repro_model_error: "规划模型调用失败",
+  engine_repro_time_limit: "在限定的时间内没有跑完，这次没有结果",
   engine_repro_not_configured: "复现功能的配置不完整",
   engine_repro_store_not_configured: "复现功能的计数存储没有配置",
 });
@@ -212,8 +230,17 @@ export function engineReproDigest(record = {}) {
     conclusion: conclusionDigest(record.conclusion),
     // cards the question names that no branch put anywhere (board, steps, check points)
     unusedNamedCards: unusedNamedCards(record),
+    // the question's wording of a card next to the ygopro card name the section uses, where they differ
+    askedNames: askedCardNames(record),
     // cards whose zone the plan did not write and the engine's replay chose (ocg-sim-core, by "auto")
     autoPlaced: [...new Set(subQuestions.flatMap((sq) => sq.branches.flatMap((branch) => branch.autoPlaced || [])))],
+    // what the time limit of the reproduction kept from being done (reproduce.mjs record.timeLimit)
+    ...(Array.isArray(record.timeLimit?.cut) && record.timeLimit.cut.length
+      ? { timeLimit: { seconds: Math.round(Number(record.timeLimit.ms) / 1000) || null, cut: record.timeLimit.cut.filter((x) => typeof x === "string") } } : {}),
+    // runs with a result that the model did not get to look at (their labels; "" for an only branch)
+    ...(subQuestions.some((sq) => sq.branches.some((branch) => branch.ok && branch.reviewed === false))
+      ? { unreviewed: subQuestions.flatMap((sq) => sq.branches.filter((branch) => branch.ok && branch.reviewed === false).map((branch) => branch.label)) }
+      : {}),
     // named cards that ran on a MyCard pre-release ("超先行") script
     prereleaseCards: [...new Set((record.cards || []).filter((card) => card?.script === "prerelease")
       .map((card) => card?.engineName).filter((name) => typeof name === "string" && name.trim()).map((name) => name.trim()))],
@@ -358,7 +385,8 @@ export function engineReproConciseText(digest, { officialQaMatches = [] } = {}) 
   if (status === STATUS.NA) return [head, `原因：${reasonText(digest.reasonCodes)}。`].join("\n\n");
   const reasons = Array.isArray(digest.notReproduced) ? digest.notReproduced : [];
   if (status === STATUS.FAIL) {
-    return [head, reasons.length ? reasonsBlock("原因：", reasons) : `原因：${reasonText(digest.reasonCodes)}。`].join("\n\n");
+    return [head, reasons.length ? reasonsBlock("原因：", reasons) : `原因：${reasonText(digest.reasonCodes)}。`, timeLimitLine(digest)]
+      .filter(Boolean).join("\n\n");
   }
 
   const lines = [`${CONCISE_HEADER}${engineReproShownStatus(digest)}`];
@@ -370,7 +398,9 @@ export function engineReproConciseText(digest, { officialQaMatches = [] } = {}) 
   if (conclusion) {
     lines.push(conclusionText);
     const evidence = cleanTexts(conclusion.evidence);
-    if (evidence.length) lines.push([CONCISE_EVIDENCE_LEAD, ...evidence.map((text) => `- ${text}`)].join("\n"));
+    // printed in the reader's form (the stored answer cites the observation by the text the model was given)
+    const shownAs = new Map(observations.filter((item) => item.show).map((item) => [item.text, item.show]));
+    if (evidence.length) lines.push([CONCISE_EVIDENCE_LEAD, ...evidence.map((text) => `- ${shownAs.get(text) || text}`)].join("\n"));
     // A sentence that says "the engine's result is …" on observations that decided nothing (a record from
     // before the response check refused such a sentence): the part counts as having no result, and says so.
     if (cover.unsupported.length) {
@@ -407,9 +437,16 @@ export function engineReproConciseText(digest, { officialQaMatches = [] } = {}) 
     // them are shown
     const shown = digest.cardless ? 6 : 3;
     if (assumptions.length) lines.push(`假设：${assumptions.slice(0, shown).join("；")}${assumptions.length > shown ? "等" : ""}。`);
+    const asked = digestAskedNames(digest);
+    if (asked.length) lines.push(`卡名（题目里的叫法→ygopro 卡库里的名字）：${asked.slice(0, ASKED_NAMES_SHOWN).join("；")}${asked.length > ASKED_NAMES_SHOWN ? "等" : ""}。`);
     const placed = cleanTexts(digest.autoPlaced);
     if (placed.length) {
       lines.push(`${listText(placed.map((name) => `「${name}」`))}放在哪个格子，步骤里没有指定，引擎里放在第一个可用的格子。`);
+    }
+    // the model that controls the engine is meant to look at every run before its result is used
+    if (Array.isArray(digest.unreviewed) && digest.unreviewed.length) {
+      const which = cleanTexts(digest.unreviewed).slice(0, 3);
+      lines.push(`注意：${which.length ? `${which.join("、")}的回放结果` : "这次回放的结果"}没有经过模型复核（模型没有回应，或已到时间、次数的上限），以上是照计划跑出的记录。`);
     }
   }
   const unused = cleanTexts(digest.unusedNamedCards);
@@ -417,12 +454,24 @@ export function engineReproConciseText(digest, { officialQaMatches = [] } = {}) 
   // a branch whose check points were all unreached is already among the observations
   const unreproduced = reasons.filter((item) => !item.observedBranch);
   if (unreproduced.length) lines.push(reasonsBlock("没能复现的部分：", unreproduced));
+  const limited = timeLimitLine(digest);
+  if (limited) lines.push(limited);
   const officialQaLine = officialQaLineApplies(digest) ? officialQaExactLine(officialQaMatches) : "";
   if (officialQaLine) lines.push(officialQaLine);
   const prerelease = cleanTexts(digest.prereleaseCards);
   if (prerelease.length) lines.push(`${prerelease.map((name) => `「${name}」`).join("、")}用的是萌卡超先行（先行卡）脚本，可能和正式版不同。`);
   lines.push(CONCISE_DISCLAIMER);
   return lines.join("\n\n");
+}
+
+// What the time limit kept from being done, in the reader's words. A run nobody looked at has its own line
+// (unreviewed), so "look" is not repeated here.
+const TIME_CUT_ZH = Object.freeze({ answers: "把引擎后面问的决定答完", rewrite: "重写计划再试一次", closing_sentence: "写出结论句" });
+function timeLimitLine(digest) {
+  const parts = (Array.isArray(digest?.timeLimit?.cut) ? digest.timeLimit.cut : []).map((x) => TIME_CUT_ZH[x]).filter(Boolean);
+  if (!parts.length) return "";
+  const seconds = Number(digest.timeLimit.seconds) > 0 ? ` ${digest.timeLimit.seconds} 秒的` : "";
+  return `注意：这次复现有${seconds}时间限制，没有来得及${parts.join("、")}。`;
 }
 
 /** The planned starting boards of the branches that produced observations, one per distinct board. */
@@ -488,8 +537,8 @@ function listItems(items, cap) {
   const shown = picked.map((item) => {
     const first = !seen.has(item.branch);
     seen.add(item.branch);
-    if (!(first && item.observe)) return `- ${item.text}`;
-    return `- ${item.label ? `${item.label}：` : ""}${trimEndPunctuation(item.observe)}——${item.body}`;
+    if (!(first && item.observe)) return `- ${item.show || item.text}`;
+    return `- ${item.label ? `${item.label}：` : ""}${trimEndPunctuation(item.observe)}——${item.plainBody || item.body}`;
   });
   if (items.length > picked.length) shown.push(`- 另有 ${items.length - picked.length} 条没有列出`);
   return shown;
@@ -565,7 +614,9 @@ function branchDigest(branch, names, namedCodes, label) {
     (Array.isArray(probe?.candidates) ? probe.candidates : []).map((item) => ({ name: names.get(Number(item?.card)) || "卡",
       side: item?.side || null, from: item?.from || null })));
   const resultCards = Array.isArray(branch?.resultCards) ? branch.resultCards : [];
-  const hasChecks = probes.length > 0 || Boolean(branch?.selectProbes?.length);
+  // decisions marked for the result while the engine was answered one decision at a time (stepLoop.mjs)
+  const noted = notedDigest(branch, engine, names);
+  const hasChecks = probes.length > 0 || Boolean(branch?.selectProbes?.length) || noted.length > 0;
   return {
     label,
     assumption: typeof branch?.assumption === "string" && branch.assumption.trim() ? branch.assumption.trim() : null,
@@ -576,14 +627,24 @@ function branchDigest(branch, names, namedCodes, label) {
     probeObserved: outcome.observed === true && !outcome.ok,
     probeNotReached: ["probe_not_reached", "probe_interval_incomplete"].includes(failure?.reason),
     probes,
+    noted,
     selectProbes,
     selectCandidates,
     failure: outcome.ok ? null : failureDigest({ ...engine, failure }, names, branch?.actions?.setup),
+    // the step driver's own end (stepLoop.mjs), when it is why the branch has no result
+    stepNote: outcome.ok ? null : STEP_END_PLAIN[failure?.reason === "board_rejected" ? "board_rejected"
+      : failure?.reason === "step_unfinished" ? failure.stopped : null] || null,
     // Each requested end-state observation is independent of the decision or selection checks.
     end: outcome.ok && (!hasChecks || resultCards.length || branch?.resultLp)
       ? endStateDigest(engine, branch?.scenario, names, resultCards, branch?.resultLp === true,
         hasChecks && !resultCards.length) : null,
     board: boardDigest(branch?.scenario, names, namedCodes),
+    // the duel ended during the replay (the engine's win event): who won and why, whatever the check points
+    duel: duelEnd(engine),
+    // for a result question: the chains of the replay where something answered something (two links or more,
+    // or a negation), so that the result cards can be read with what was activated against what (2026-12-02:
+    // "会被无效吗" questions showed the final card states only)
+    chains: Array.isArray(branch?.resultCards) && branch.resultCards.length ? chainSummaries(engine, names) : [],
     // the cards the plan said answer the question (plan result_cards), by name
     resultCards: (Array.isArray(branch?.resultCards) ? branch.resultCards : [])
       .map(({ card, controller }) => ({ card, controller, name: names.get(Number(card)) || "卡" })),
@@ -596,7 +657,16 @@ function branchDigest(branch, names, namedCodes, label) {
     engineRefusal: engineRefusalText(engine),
     // cards whose zone the replay chose because the plan had no step for it (ocg-sim-core by "auto")
     autoPlaced: autoPlacedNames(engine, names),
+    // whether the model that controls the engine looked at this run (stepLoop.mjs: every branch's own run is
+    // shown to it once). false: the showing was due and did not happen (the call failed, or the time or the
+    // answers ran out); absent: none was due (the answering is off, or the engine has no step interface).
+    ...(reviewedByModel(branch) === null ? {} : { reviewed: reviewedByModel(branch) }),
   };
+}
+
+function reviewedByModel(branch) {
+  if (branch?.stepSeen === true || Number(branch?.stepped) > 0) return true;
+  return branch?.stepConfirm && typeof branch.stepConfirm === "object" ? false : null;
 }
 
 // The cards a replay placed in the first available zone: decisions answered by "auto" (the engine names the
@@ -616,6 +686,31 @@ function autoPlacedNames(engine, names) {
 // result card or a selection candidate, and not named by the engine's own log or end state either (a token
 // or a card the replay itself brought out is not on the planned board). Identity only (card codes); what
 // the omission means is not judged.
+// The names the observations use are the ygopro card database's (zh-CN) names, which often differ from the way the
+// question names the card (another translation, a nickname, the Japanese name): "黑衣龙 阿尔比昂" is 「黑衣龙 白界龙」 in
+// ygopro. The card recognition's pairing is shown so a reader (and the conclusion call) can tell which card the
+// observations are about, and can see a card that was recognized as the wrong one.
+const ASKED_NAMES_KEPT = 6;
+const ASKED_NAMES_SHOWN = 4;
+function askedCardNames(record) {
+  const out = [];
+  for (const card of Array.isArray(record?.cards) ? record.cards : []) {
+    const engine = typeof card?.engineName === "string" ? card.engineName.trim() : "";
+    const asked = (Array.isArray(card?.mentionedAs) ? card.mentionedAs : [])
+      .filter((name) => typeof name === "string").map((name) => name.trim()).filter(Boolean);
+    if (!engine || !asked.length || asked.includes(engine)) continue;
+    if (!out.some((item) => item.asked === asked[0] && item.engine === engine)) out.push({ asked: asked[0], engine });
+  }
+  return out.slice(0, ASKED_NAMES_KEPT);
+}
+
+/** "「黑衣龙 阿尔比昂」→「黑衣龙 白界龙」": the question's wording of a card and its ygopro name, where they differ. */
+export function digestAskedNames(digest) {
+  return (Array.isArray(digest?.askedNames) ? digest.askedNames : [])
+    .filter((item) => typeof item?.asked === "string" && item.asked && typeof item?.engine === "string" && item.engine)
+    .map((item) => `「${item.asked}」→「${item.engine}」`);
+}
+
 function unusedNamedCards(record) {
   const branches = (Array.isArray(record?.subQuestions) ? record.subQuestions : [])
     .flatMap((sq) => (sq?.unrepresentable ? [] : Array.isArray(sq?.branches) ? sq.branches : []));
@@ -678,16 +773,64 @@ function collectObservations(subQuestions) {
       if (!(branch.ok || branch.probeNotReached || branch.probeObserved)) return;
       // an "empty" item says the engine reported nothing to look at; it is listed but is not a result
       // a check point that was never reached (or cut short) is listed with its reason, but decided nothing
-      const list = [...branch.probes.map((probe) => ({ body: probeSentence(probe), kind: "probe",
+      const list = [...(branch.duel ? [{ body: duelEndText(branch.duel), kind: "duel" }] : []),
+        ...branch.probes.map((probe) => ({ body: probeSentence(probe), kind: "probe",
         ...(probeDecided(probe) ? {} : { undecided: true }) })),
+        ...(branch.noted || []).map((item) => ({ body: notedSentence(item), kind: "noted" })),
         ...(branch.selectProbes || []).map((probe) => ({ body: selectSentence(probe), kind: "select", empty: probe.status !== "observed" })),
-        ...(branch.end ? endObservationItems(branch.end) : [])];
+        ...(branch.end ? endObservationItems(branch.end) : []),
+        // after the branch's own observations, so that adding them left the numbering of those unchanged
+        ...(branch.chains || []).map((chain) => ({ body: chainText(chain), kind: "chain" }))];
       if (!list.length) list.push({ body: "引擎做完了计划里的操作，没有返回之后的局面", kind: "none", empty: true });
       list.forEach((item, index) => items.push({ ...item, label: branch.label, branch: `${sqIndex}/${branchIndex}`,
         question: sqIndex, first: index === 0, observe: branch.observe || null }));
     });
   });
-  return items.map((item, index) => ({ id: `o${index + 1}`, text: item.label ? `${item.label}：${item.body}` : item.body, ...item }));
+  // `text` is what the model that writes the answer is given, and what a stored answer cites; `show` is the same
+  // observation as the section prints it for the reader (cardStatePlain), where that differs
+  return items.map(({ plain, ...item }, index) => ({ id: `o${index + 1}`, text: item.label ? `${item.label}：${item.body}` : item.body,
+    ...(plain && plain !== item.body ? { show: item.label ? `${item.label}：${plain}` : plain, plainBody: plain } : {}), ...item }));
+}
+
+// A decision marked for the result (stepLoop.mjs "note"), from the engine's record of the final replay: who was
+// asked what and when, what the engine offered there, and what this run answered. null entries (a decision the
+// final replay no longer has, after going back to an earlier one) are left out.
+function notedDigest(branch, engine, names) {
+  const records = Array.isArray(engine?.decisions) ? engine.decisions : [];
+  const waiting = engine?.pending?.decision || engine?.failure?.decision || null;
+  return (Array.isArray(branch?.noted) ? branch.noted : []).flatMap((item) => {
+    const record = records.find((entry) => entry?.decision?.index === item?.decision && entry.choice !== "decline") || null;
+    const d = record?.decision || (waiting?.index === item?.decision ? waiting : null);
+    if (!d) return [];
+    const options = (Array.isArray(d.options) ? d.options : [])
+      .map((option) => ({ id: option.id, label: optionLabel(option, names) })).filter((option) => option.label);
+    const choice = record && record.by !== "end" ? record.choice : null;
+    const chosen = Array.isArray(choice) ? options.filter((option) => choice.includes(option.id)).map((option) => option.label)
+      : choice === "pass" ? ["不发动"] : [];
+    const time = timeLabel(d.phase, d.turn_player, d.player, d.timing?.at);
+    const chain = windowChainText(d);
+    return [{ player: d.player, kind: d.kind, offer: d.kind === "effect_yn" && d.activation_offer === true,
+      card: typeof d.card?.name === "string" ? d.card.name : null, prompt: promptText(d), hint: selectionHint(d),
+      when: time ? `${time}${chain ? `（${chain}）` : ""}` : chain || null,
+      options: options.map((option) => option.label), chosen, answered: choice !== null && choice !== undefined }];
+  });
+}
+
+const NOTED_OPTIONS_SHOWN = 8;
+function notedSentence(item) {
+  const who = SIDE[item.player] || "";
+  const at = item.when ? `在${item.when}` : "";
+  const yesNo = item.kind === "effect_yn" || item.kind === "yesno";
+  let asked;
+  if (item.offer) asked = `${who}${at}可以选择是否发动「${item.card || "卡"}」的效果`;
+  else if (item.prompt) asked = `${who}${at}被询问「${item.prompt}」`;
+  else asked = `${who}${at}要做的是${DECISION_ZH[item.kind] || "一个选择"}${item.hint ? `（引擎的提示：${item.hint}）` : ""}`;
+  // a yes/no question has nothing to list; any other choice is read by what the engine offered there
+  const offered = !yesNo && item.options.length
+    ? `，引擎给出的选项是：${item.options.slice(0, NOTED_OPTIONS_SHOWN).join("、")}${item.options.length > NOTED_OPTIONS_SHOWN ? "等" : ""}` : "";
+  const answer = !item.answered ? "；这次运行停在这里，没有作答"
+    : item.chosen.length ? `；这次运行里选了「${item.chosen.join("、")}」` : "";
+  return `${asked}${offered}${answer}`;
 }
 
 // A check point decided something when the engine said the target was or was not offered and, for a check
@@ -698,9 +841,73 @@ function probeDecided(probe) {
   return DEFINITE_PROBE_RESULTS.has(probe.result) && !(probe.effectNamed && probe.cardLevelOnly);
 }
 
+// The duel's end in the replay: the engine's win event (ocg-sim-core: winner 0 / 1, or null for a draw; from
+// 2026-12-02 also the reason as strings.conf words it, e.g. 「魂之接力」特殊胜利). null when the duel went on.
+function duelEnd(engine) {
+  const log = Array.isArray(engine?.log) ? engine.log : [];
+  const win = log.findLast((event) => event?.type === "win");
+  if (!win) return null;
+  return { winner: win.winner === 0 || win.winner === 1 ? win.winner : null,
+    reason: typeof win.reason === "string" && win.reason.trim() ? win.reason.trim() : null };
+}
+
+// The chains of the replay (engine log: chaining / chain_negated / chain_disabled / chain_end) in which something
+// answered something: two links or more, or a negated activation or effect. The last CHAINS_SHOWN of them.
+const CHAINS_SHOWN = 2;
+const CHAIN_LINKS_SHOWN = 5;
+function chainSummaries(engine, names) {
+  const log = Array.isArray(engine?.log) ? engine.log : [];
+  const chains = [];
+  let current = null;
+  for (const event of log) {
+    if (event?.type === "chaining") {
+      current ??= { links: [] };
+      const code = Number(event.card);
+      current.links.push({ link: event.link, side: event.player, name: names.get(code) || event.name || "卡" });
+    } else if (current && (event?.type === "chain_negated" || event?.type === "chain_disabled")) {
+      const link = current.links.find((item) => item.link === event.link);
+      if (link) link.negated = event.type === "chain_negated" ? "activation" : "effect";
+    } else if (current && event?.type === "chain_end") {
+      chains.push(current);
+      current = null;
+    }
+  }
+  if (current) chains.push({ ...current, open: true });
+  return chains.filter((chain) => chain.links.length >= 2 || chain.links.some((link) => link.negated)).slice(-CHAINS_SHOWN);
+}
+
+// "连锁：1 我方「A」→ 2 对方「B」；2 的效果被无效，1 正常处理"
+function chainText(chain) {
+  const shown = chain.links.slice(0, CHAIN_LINKS_SHOWN);
+  const links = shown.map((link) => `${link.link} ${SIDE[link.side] || ""}「${link.name}」`).join(" → ");
+  const more = chain.links.length > shown.length ? ` → 等共 ${chain.links.length} 个` : "";
+  const negated = chain.links.filter((link) => link.negated)
+    .map((link) => `${link.link} 的${link.negated === "activation" ? "发动" : "效果"}被无效`);
+  const outcome = chain.open ? "这组连锁在操作做完时还没有处理完"
+    : negated.length ? negated.join("，") : "没有哪个发动或效果被无效";
+  return `回放中的连锁：${links}${more}；${outcome}`;
+}
+
+function duelEndText({ winner, reason }) {
+  const result = winner === null ? "平局" : `${SIDE[winner]}胜利`;
+  return `决斗在这个过程中结束：${result}${reason ? `（${reason}）` : ""}`;
+}
+
 // One item per reported card (its full state), then life points that changed and the cards that left the
 // field. Every card item says when: the moment the engine stopped (the next choice the plan had no step for).
+// A replay that stopped at a choice in the middle of the processing (a check point had its result there; ocg-sim-core
+// from 2026-12-04 also for a check point that waits for the end of its chain) has no state "after" to report: the
+// cards and life points at that moment are not what the plan asked for. The item says so, and is not a result.
 function endObservationItems(end) {
+  if (end.stop && end.stop.settled === false) {
+    const cards = (Array.isArray(end.focus) ? end.focus : []).map((state) => `「${state.name || "卡"}」`);
+    const asked = [cards.length ? `${listText(cards)}处理后的状态` : null,
+      end.lp?.length || end.missingLp?.length ? "处理后的基本分" : null].filter(Boolean);
+    if (!asked.length) return [];
+    const where = `回放停在${end.stop.time || "处理途中"}引擎等${SIDE[end.stop.player] || "玩家"}作答的地方`;
+    return [{ body: `${where}，之后的处理没有进行，所以没有取${asked.join("和")}`, kind: cards.length ? "state" : "lp",
+      undecided: true, empty: true }];
+  }
   const when = end.stop?.time ? `到${end.stop.time}时，` : "操作做完后，";
   const lp = (end.lp || []).map(({ side, from, to, unchanged }) => (unchanged ? `${SIDE[side]} ${to}（没有变化）` : `${SIDE[side]} ${from}→${to}`));
   const lpItems = lp.length ? [{ body: `${when}基本分 ${lp.join("，")}`, kind: "lp" }] : [];
@@ -709,11 +916,11 @@ function endObservationItems(end) {
   // the plan's result cards, then life points that changed (a question about damage has no result card)
   // a result card that was not found while the engine left out some of the zones: nothing is decided about it
   if (Array.isArray(end.focus)) {
-    return [...end.focus.map((state) => ({ body: `${when}${cardStateText(state)}`, kind: "state",
+    return [...end.focus.map((state) => ({ body: `${when}${cardStateText(state)}`, plain: `${when}${cardStatePlain(state)}`, kind: "state",
       ...(state.unreported?.length === SEARCHED_ZONES.length ? { empty: true } : {}),
       ...(!state.location && state.unreported?.length ? { undecided: true } : {}) })), ...lpItems];
   }
-  const items = (end.field || []).map((state) => ({ body: `${when}${cardStateText(state)}`, kind: "field" }));
+  const items = (end.field || []).map((state) => ({ body: `${when}${cardStateText(state)}`, plain: `${when}${cardStatePlain(state)}`, kind: "field" }));
   if (end.fieldOmitted) items.push({ body: `${when}场上另有 ${end.fieldOmitted} 张卡没有列出`, kind: "field" });
   if (!items.length) {
     items.push(end.fieldReported ? { body: `${when}双方场上都没有卡`, kind: "field" }
@@ -740,9 +947,14 @@ function endStateDigest(engine, scenario, names, resultCards = null, lpAsked = f
   const field = fieldEntries(stateOf, names);
   const context = { names, field, log };
   const entries = Array.isArray(engine.decisions) ? engine.decisions : [];
-  const last = entries.length && entries.at(-1)?.by === "end" ? entries.at(-1).decision : null;
+  // where the replay stopped: its last record, or (a replay that ended at a decision marked for the result while
+  // the engine still wanted an answer, stepLoop.mjs) the decision the engine reports as waiting
+  const last = entries.length && entries.at(-1)?.by === "end" ? entries.at(-1).decision : engine.pending?.decision || null;
   const stop = last ? { kind: last.kind, player: last.player, phase: last.phase, turnPlayer: last.turn_player,
-    at: last.timing?.at || null, chain: windowChainText(last) || null } : null;
+    at: last.timing?.at || null, chain: windowChainText(last) || null,
+    // an action choice with no chain to resolve: what the plan did is done. Anything else is a choice the replay
+    // stopped at because a check point had its result there, with the processing around it still unfinished.
+    settled: ["idle", "battle"].includes(last.kind) && !last.in_activation && !last.in_resolution && !(last.chain_links > 0) } : null;
   if (stop) stop.time = momentText(stop);
   // life points that differ from the planned board (8000 when the plan wrote none)
   const lp = [0, 1].map((side) => {
@@ -755,14 +967,19 @@ function endStateDigest(engine, scenario, names, resultCards = null, lpAsked = f
   if (lpOnly) return { stop, focus: [], lp, missingLp };
   if (Array.isArray(resultCards) && resultCards.length) {
     const focus = resultCards.map(({ card, controller }) => {
-      const found = findCard(stateOf, field, card, controller);
+      const copies = findCards(stateOf, field, card, controller);
+      const found = pickCopy(copies, log, card);
       if (!found) {
         // "it is nowhere" holds only for the zones the engine reported (findCard reads a missing zone as empty)
         const sides = controller === 0 || controller === 1 ? [controller] : [0, 1];
         const unreported = SEARCHED_ZONES.filter((zone) => sides.some((side) => !Object.hasOwn(stateOf(side), zone)));
         return { side: controller, name: names.get(card) || "卡", code: card, location: null, ...(unreported.length ? { unreported } : {}) };
       }
-      return normalizeCardState(found.entry, { ...context, side: found.side, location: found.location, host: found.host });
+      const state = normalizeCardState(found.entry, { ...context, side: found.side, location: found.location, host: found.host });
+      const others = otherCopies(copies, found);
+      if (others.length) state.otherCopies = others;
+      if (shownToOpponent(log, card, found.side)) state.shownToOpponent = true;
+      return state;
     });
     return { stop, focus, lp, missingLp };
   }
@@ -801,7 +1018,10 @@ function fieldEntries(stateOf, names) {
       for (const entry of list) {
         if (!entry || typeof entry !== "object") continue;
         const seq = Number.isSafeInteger(entry.seq) ? entry.seq : null;
-        out.push({ player, zone, location: zone === "szone" && seq === 5 ? "fzone" : zone, seq, entry,
+        // a face-up Pendulum card at spell/trap zone 0 or 4 is in a pendulum zone (Master Rule 2020)
+        const pendulum = zone === "szone" && (seq === 0 || seq === 4) && Number.isSafeInteger(entry.type) && (entry.type & 0x1000000)
+          && String(entry.position || "").startsWith("faceup");
+        out.push({ player, zone, location: zone === "szone" && seq === 5 ? "fzone" : pendulum ? "pzone" : zone, seq, entry,
           name: names.get(Number(entry.card)) || (typeof entry.name === "string" && entry.name.trim() ? entry.name.trim() : "卡") });
       }
     }
@@ -815,25 +1035,62 @@ const SEARCHED_ZONES = Object.freeze(["mzone", "szone", "hand", "grave", "remove
 const SEARCHED_ZONE_ZH = Object.freeze({ mzone: "怪兽区", szone: "魔法与陷阱区", hand: "手卡", grave: "墓地", removed: "除外区",
   extra: "额外卡组", deck: "卡组" });
 
-function findCard(stateOf, field, code, controller) {
+// Every copy of the card in the zones the engine reported, in search order: the field, then hand, graveyard,
+// banished, Extra Deck and Deck, then Xyz materials.
+function findCards(stateOf, field, code, controller) {
   const sides = controller === 0 || controller === 1 ? [controller] : [0, 1];
+  const found = [];
   for (const side of sides) {
-    const onField = field.find((item) => item.player === side && Number(item.entry.card) === code);
-    if (onField) return { side, location: onField.location, entry: onField.entry };
+    for (const item of field) {
+      if (item.player === side && Number(item.entry.card) === code) found.push({ side, location: item.location, entry: item.entry });
+    }
     for (const location of ["hand", "grave", "removed", "extra", "deck"]) {
       const list = Array.isArray(stateOf(side)[location]) ? stateOf(side)[location] : [];
-      const entry = list.find((item) => item && typeof item === "object" && Number(item.card) === code);
-      if (entry) return { side, location, entry };
+      for (const entry of list) if (entry && typeof entry === "object" && Number(entry.card) === code) found.push({ side, location, entry });
     }
     for (const holder of field.filter((item) => item.player === side && item.location === "mzone")) {
-      const material = (Array.isArray(holder.entry.overlay) ? holder.entry.overlay : [])
-        .find((item) => Number(item && typeof item === "object" ? item.card : item) === code);
-      if (material !== undefined) {
-        return { side, location: "overlay", host: holder.name, entry: material && typeof material === "object" ? material : { card: code } };
+      for (const material of Array.isArray(holder.entry.overlay) ? holder.entry.overlay : []) {
+        if (Number(material && typeof material === "object" ? material.card : material) !== code) continue;
+        found.push({ side, location: "overlay", host: holder.name, entry: material && typeof material === "object" ? material : { card: code } });
       }
     }
   }
-  return null;
+  return found;
+}
+
+// The copy a result card is about when there are several (review 2026-12-02: a filler copy left in the Deck was
+// reported while the copy that had become an Xyz material was the one the question was about): the copy the
+// replay moved last, by where the log's last move of that card put it; without such a move, the first copy found.
+const FIELD_LOCATION = (location) => (["fzone", "pzone"].includes(location) ? "szone" : location);
+function pickCopy(copies, log, code) {
+  if (copies.length < 2) return copies[0] || null;
+  const sides = new Set(copies.map((copy) => copy.side));
+  for (let i = log.length - 1; i >= 0; i -= 1) {
+    const event = log[i];
+    if (event?.type !== "move" || Number(event.card) !== code || !event.to || !sides.has(event.to.player)) continue;
+    const there = copies.filter((copy) => copy.side === event.to.player && FIELD_LOCATION(copy.location) === event.to.location);
+    if (!there.length) continue;
+    return there.find((copy) => Number.isSafeInteger(event.to.seq) && copy.entry?.seq === event.to.seq) || there[0];
+  }
+  return copies[0];
+}
+
+// The other copies of a result card, counted by side and zone ("我方卡组 1 张").
+function otherCopies(copies, picked) {
+  const counts = new Map();
+  for (const copy of copies) {
+    if (copy === picked) continue;
+    const key = `${copy.side}:${copy.location}`;
+    counts.set(key, { side: copy.side, location: copy.location, count: (counts.get(key)?.count || 0) + 1 });
+  }
+  return [...counts.values()];
+}
+
+// Whether the replay showed the card to the other player (the engine's confirm event, e.g. a card summoned face-down
+// and then shown to the opponent, or a searched card shown from the hand; review 2026-12-02).
+function shownToOpponent(log, code, side) {
+  return log.some((event) => event?.type === "confirm" && (event.player === 0 || event.player === 1) && event.player !== side
+    && Array.isArray(event.cards) && event.cards.some((item) => Number(item?.card) === code && item?.player === side));
 }
 
 /**
@@ -868,6 +1125,15 @@ export function normalizeCardState(entry, { side = null, location = null, names 
   } else if (has("position") && (location === "removed" || location === "extra")) {
     values.position = card.position;
     state.facing = String(card.position).startsWith("facedown") ? "里侧" : "表侧";
+  }
+  // the name the card has now when an effect changed it (ocg-sim-core code_now / name_now, 2026-12-02)
+  const nowCode = Number(card.code_now);
+  if (Number.isSafeInteger(nowCode) && nowCode > 0 && nowCode !== code) {
+    const nowName = names.get(nowCode) || (typeof card.name_now === "string" && card.name_now.trim() ? card.name_now.trim() : "");
+    if (nowName) {
+      values.nameNow = nowName;
+      parts.push(`卡名现在当作「${nowName}」`);
+    }
   }
   if (type) {
     values.type = type.names;
@@ -1084,7 +1350,7 @@ export function cardStateText(state) {
   const missing = Array.isArray(state.missing) ? state.missing : [];
   const shown = [parts.join("，"), none.length ? `没有${none.join("、")}` : ""].filter(Boolean).join("，");
   const detail = [shown, missing.length ? `${missing.join("、")}${NOT_OBTAINED}` : ""].filter(Boolean).join("；");
-  const tail = detail ? `：${detail}` : "";
+  const tail = `${detail ? `：${detail}` : ""}${cardNotesText(state)}`;
   if (state.location === "overlay") return `${who}场上「${state.host || "卡"}」的超量素材「${state.name}」${tail}`;
   if (ON_FIELD.has(state.location)) {
     const where = state.location === "fzone" ? "场地区" : state.location === "pzone" ? "灵摆区" : "场上";
@@ -1092,6 +1358,87 @@ export function cardStateText(state) {
   }
   const note = [state.facing, state.moved].filter(Boolean).join("，");
   return `${who}的「${state.name}」${LOCATION_ZH[state.location] || "不在场上"}${note ? `（${note}）` : ""}${tail}`;
+}
+
+/**
+ * The same card state for the reader (the model that writes the answer is given cardStateText, with everything):
+ * where the card is and how it stands, then its numbers the way players say them ("通常怪兽，炎属性·炎族·1 星，
+ * 攻 100 / 守 2100"). The owner, 2026-12-04: the section has to read as people talk. An original value is repeated
+ * only where the current one differs from it; what the card does not have (no counters, no equip cards, no lasting
+ * targets) is not listed; copies of the same card that sit in a Deck are not mentioned; "效果没有被无效" is not said
+ * of a monster that has no effect. Everything else the engine reported about the card as it stands is printed,
+ * and so is what it did not return ("……未取得").
+ */
+export function cardStatePlain(state) {
+  if (!state || !state.location || state.location === "overlay") return cardStateText(state);
+  const v = state.values && typeof state.values === "object" ? state.values : {};
+  const who = SIDE[state.side] || "";
+  const number = (value) => (Number.isFinite(value) ? (value < 0 ? "?" : String(value)) : null);
+  const pair = (label, now, base) => {
+    const current = number(now);
+    const original = number(base);
+    if (current !== null) return `${label} ${current}${original !== null && original !== current ? `（原本 ${original}）` : ""}`;
+    return original !== null ? `原本${label} ${original}` : null;
+  };
+  // "通常怪兽" / "效果·连接怪兽" / "永续魔法" / "反击陷阱"; a Spell or Trap with no further kind is a Normal one
+  // ("通常魔法"), as players call it
+  const kinds = Array.isArray(v.type) ? v.type : [];
+  const base = ["怪兽", "魔法", "陷阱"].find((name) => kinds.includes(name));
+  const further = kinds.filter((name) => name !== base);
+  const kind = kinds.length ? (base ? `${further.length ? further.join("·") : base === "怪兽" ? "" : "通常"}${base}` : kinds.join("/")) : null;
+  const effectless = base === "怪兽" && !kinds.includes("效果");
+  const size = v.link !== undefined ? `连接 ${v.link}${v.linkMarkers?.length ? `（标记 ${v.linkMarkers.join("、")}）` : ""}`
+    : v.rank !== undefined ? `${v.rank} 阶` : v.level !== undefined ? `${v.level} 星` : null;
+  const build = [v.attribute?.length ? `${v.attribute.join("、")}属性` : null, v.race?.length ? `${v.race.join("、")}族` : null, size]
+    .filter(Boolean).join("·");
+  const power = [pair("攻", v.attack, v.baseAttack), pair("守", v.defense, v.baseDefense)].filter(Boolean).join(" / ");
+  const scales = v.scales ? (v.scales.left === v.scales.right ? `灵摆刻度 ${v.scales.left}`
+    : v.scales.left === null ? `灵摆刻度 右 ${v.scales.right}` : v.scales.right === null ? `灵摆刻度 左 ${v.scales.left}`
+      : `灵摆刻度 左 ${v.scales.left} 右 ${v.scales.right}`) : null;
+  // what the card is goes in brackets after its position; its numbers follow, so that a changed value
+  // ("攻 3450（原本 2700）") is not bracketed twice
+  const identity = [kind, build].filter(Boolean).join("，");
+  const position = ON_FIELD.has(state.location) && v.position ? positionText(v.position, state.location) : null;
+  const facts = [
+    position ? `${position}${identity ? `（${identity}）` : ""}` : identity || null,
+    power || null,
+    scales,
+    v.nameNow ? `卡名现在当作「${v.nameNow}」` : null,
+    // "效果没有被无效" says nothing about a monster that has no effect (a Normal Monster, a non-Effect Fusion…):
+    // left out for those; a negated card always says so
+    typeof v.disabled === "boolean" ? (v.disabled ? "效果被无效" : (effectless ? null : "效果没有被无效")) : null,
+    v.counters?.length ? v.counters.join("、") : null,
+    v.overlay?.length ? `超量素材${v.overlay.join("、")}` : null,
+    v.equippedBy?.length ? `装备着${v.equippedBy.join("、")}` : null,
+    v.equipTarget ? `装备给${v.equipTarget}` : null,
+    v.targets?.length ? `以${v.targets.join("、")}为持续对象` : null,
+    (v.owner === 0 || v.owner === 1) && v.owner !== state.side ? `持有者是${SIDE[v.owner]}` : null,
+  ].filter(Boolean);
+  const missing = Array.isArray(state.missing) ? state.missing : [];
+  const detail = [facts.join("，"), missing.length ? `${missing.join("、")}${NOT_OBTAINED}` : ""].filter(Boolean).join("；");
+  const notes = [];
+  if (state.shownToOpponent) notes.push(`回放中给${SIDE[1 - state.side] || "对方"}确认过这张卡`);
+  const copies = (Array.isArray(state.otherCopies) ? state.otherCopies : []).filter(({ location }) => location !== "deck" && location !== "extra");
+  if (copies.length) notes.push(`另有同名卡：${copies.map(({ side, location, count }) => `${SIDE[side] || ""}${COPY_ZONE_ZH[location] || location} ${count} 张`).join("、")}`);
+  const tail = `${detail ? `：${detail}` : ""}${notes.length ? `；${notes.join("；")}` : ""}`;
+  if (ON_FIELD.has(state.location)) {
+    const where = state.location === "fzone" ? "场地区" : state.location === "pzone" ? "灵摆区" : "场上";
+    return `${who}${where}的「${state.name}」${tail}`;
+  }
+  const note = [state.facing, state.moved].filter(Boolean).join("，");
+  return `${who}的「${state.name}」${LOCATION_ZH[state.location] || "不在场上"}${note ? `（${note}）` : ""}${tail}`;
+}
+
+const COPY_ZONE_ZH = Object.freeze({ mzone: "怪兽区", szone: "魔法与陷阱区", fzone: "场地区", pzone: "灵摆区", hand: "手卡",
+  grave: "墓地", removed: "除外区", extra: "额外卡组", deck: "卡组", overlay: "超量素材" });
+// "；回放中给对方确认过这张卡；另有同名卡：我方卡组 1 张"
+function cardNotesText(state) {
+  const notes = [];
+  if (state.shownToOpponent) notes.push(`回放中给${SIDE[1 - state.side] || "对方"}确认过这张卡`);
+  if (Array.isArray(state.otherCopies) && state.otherCopies.length) {
+    notes.push(`另有同名卡：${state.otherCopies.map(({ side, location, count }) => `${SIDE[side] || ""}${COPY_ZONE_ZH[location] || location} ${count} 张`).join("、")}`);
+  }
+  return notes.length ? `；${notes.join("；")}` : "";
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -1136,7 +1483,7 @@ function notReproducedReasons(record, subQuestions, errorCode) {
 function branchFailureText(branch) {
   if (branch.planProblems?.length) return planProblemsText(branch.planProblemsPlain);
   if (branch.engineRefusal) return branch.engineRefusal;
-  return failureText(branch.failure) || REASON_PLAIN[branch.reason] || REASON_PLAIN.engine_error;
+  return failureText(branch.failure) || branch.stepNote || REASON_PLAIN[branch.reason] || REASON_PLAIN.engine_error;
 }
 
 // A plan the checker refused. The checker's words stay in the record and the full replay.
@@ -1228,8 +1575,9 @@ function failureDigest(engine, names, setup = []) {
   if (!failure || typeof failure !== "object" || failure.reason === "probe_not_reached") return null;
   if (failure.reason === "required_decision_pending") {
     const d = failure.decision || {};
+    // a yes/no question in the engine's own words (是否使用X的效果代替破坏？); null for the core's offer to activate
     return { reason: failure.reason, at: { player: d.player, kind: d.kind,
-      card: names.get(Number(d.card?.card)) || d.card?.name || null } };
+      card: names.get(Number(d.card?.card)) || d.card?.name || null, prompt: promptText(d) } };
   }
   if (failure.reason === "engine_rejected_response") {
     // The core answered MSG_RETRY to the response of the last executed step (harness RetryError); the
@@ -1355,8 +1703,14 @@ function reachedText(at) {
 function failureText(failure) {
   if (failure?.reason === "required_decision_pending") {
     const at = failure.at;
+    // 2026-12-04: a pending yes/no question read "引擎还在等我方是否发动效果的询问", which named neither the question
+    // nor (for a question that is not an offer to activate) the right kind of thing
+    if (at?.prompt) {
+      return `写好的操作步骤都做完了，但引擎还在问${SIDE[at.player] || "玩家"}「${at.prompt}」，步骤里没有回答这一问，处理停在了半路`;
+    }
     const what = at?.card && ["select_position", "select_place"].includes(at.kind)
-      ? `为「${at.card}」${DECISION_ZH[at.kind]}` : DECISION_ZH[at?.kind] || "做选择";
+      ? `为「${at.card}」${DECISION_ZH[at.kind]}`
+      : at?.kind === "effect_yn" ? `回答是否发动${at.card ? `「${at.card}」的` : ""}效果` : DECISION_ZH[at?.kind] || "做选择";
     return `写好的操作步骤都做完了，但引擎还在等${SIDE[at?.player] || "玩家"}${what}，步骤里没有写这一项，处理停在了半路`;
   }
   if (!failure?.step) return null;
@@ -1770,13 +2124,18 @@ function probeSentence(probe) {
   const inner = `${place}${cardName}`;          // inside the brackets of an action: 「发动墓地的X」
   const at = probe.when?.length ? `在${listText(probe.when)}` : "";
   const activation = !probe.cmd || probe.cmd === "activate" || probe.cmd === "chain";
-  const action = activation ? `发动${inner}` : commandAction(probe.cmd, inner) || inner;
+  // a phase command names no card (ocg-sim-core 2026-12-02): whether the player could move on to that phase
+  const phaseAction = !probe.card && PHASE_CMD_ZH[probe.cmd] ? PHASE_CMD_ZH[probe.cmd] : null;
+  const action = phaseAction || (activation ? `发动${inner}` : commandAction(probe.cmd, inner) || inner);
   const cardOnly = probe.cardLevelOnly ? "（只能确认到卡，不能确认是哪个效果）" : "";
   // the engine's own label of the offered effect(s), for an activation it listed as a choice
   const which = activation && !probe.cardLevelOnly && probe.effects?.length
     ? `（引擎给出的是这张卡的效果：${probe.effects.slice(0, 3).map((text) => `“${text}”`).join("、")}${probe.effects.length > 3 ? "等" : ""}）` : "";
   const yesNo = probe.decisionKind === "effect_yn" || probe.decisionKind === "yesno";
-  const pending = probe.interval && !probe.interval.completed ? "（询问已出现，但这段连锁尚未处理完）" : "";
+  // Until 2026-12-04 a question that had come while its chain was still unresolved read "（询问已出现，但这段连锁尚未
+  // 处理完）": the engine then called such a replay unfinished. The question is the check point's result (ocg-sim-core
+  // 2026-12-04); when it was asked is in the sentence ("连锁 n 处理中"), and a replay that broke off later says so itself.
+  const pending = "";
   // The check point named no command and what the engine offered for the card was not an activation: the
   // sentence names what was offered (see offeredCommands).
   const others = !probe.cmd && Array.isArray(probe.offered) && probe.offered.length && !probe.offered.includes("activate")
