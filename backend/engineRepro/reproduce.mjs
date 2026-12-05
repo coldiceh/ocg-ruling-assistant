@@ -14,6 +14,7 @@ import { preparePlannerContext } from "./plannerContext.mjs";
 import { STATUS, aggregateQuestion, branchOutcome, renderQuestion, reproductionFailure } from "./aggregate.mjs";
 import { branchHasVisibleResult, engineReproDigest } from "./concise.mjs";
 import { buildConclusionInput, writeConclusion } from "./conclusion.mjs";
+import { validMeasure } from "./resultMeasure.mjs";
 import { estimateTokens } from "./modelCalls.mjs";
 import { checkSelectProbes, evaluateSelectProbes, normalizeSelectProbes, selectProbeCodes } from "./selectProbes.mjs";
 import { DEFAULT_STEPPER, STEP_INSTRUCTIONS, applyStepReply, parseStepReply, pendingOf, stepFeedback, unwatchedChances,
@@ -279,7 +280,8 @@ export const MAX_RESULT_CARDS = 3;
 export function normalizeResultCards(value) {
   if (!Array.isArray(value)) return null;
   const cards = value.map((item) => ({ card: Number(item?.card),
-    controller: item?.controller === 0 || item?.controller === 1 ? item.controller : null }))
+    controller: item?.controller === 0 || item?.controller === 1 ? item.controller : null,
+    ...(item?.measure ? { measure: item.measure } : {}) }))
     .filter((item) => Number.isSafeInteger(item.card) && item.card > 0).slice(0, MAX_RESULT_CARDS);
   return cards.length ? cards : null;
 }
@@ -366,6 +368,9 @@ async function checkPlan(plan, allowedCodes, engine, named = null) {
             if (typeof item?.card === "string" && !Number.isSafeInteger(code)) nameProblem(item.card);
             else if (!Number.isSafeInteger(code) || !allowed.has(code)) bp.push(`result_cards[${i}] 的卡号 ${item?.card} 不在允许的卡号列表中`);
             if (item?.controller !== undefined && item.controller !== 0 && item.controller !== 1) bp.push(`result_cards[${i}].controller 只能是 0 或 1`);
+            if (item?.measure !== undefined && !validMeasure(item.measure, allowed)) {
+              bp.push(`result_cards[${i}].measure 需要可读取的 stat。after 需指定卡、发动方，以及可核实的效果描述号或 null`);
+            }
           }
         }
       }
@@ -657,6 +662,10 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
       record.conclusion = { status: "failed", error: `conclusion_internal_error:${String(error?.message || error).slice(0, 80)}` };
       return;
     }
+    if (digest.directMeasure) {
+      record.conclusion = { status: "skipped", reason: "direct_measure" };
+      return;
+    }
     // written while the model was looking at the runs (startEarlyConclusion), from an input the looks left as it was
     if (early && early.input === input) {
       record.conclusion = await early.promise;
@@ -704,6 +713,7 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
       record.summary = aggregateQuestion(record);
       if (record.summary.status !== STATUS.OK && record.summary.status !== STATUS.PARTIAL) return;
       const digest = engineReproDigest(record);
+      if (digest.directMeasure) return;
       const input = buildConclusionInput({ question, digest });
       if (early?.input === input) return;
       early = { input, promise: runConclusion(digest) };
@@ -1197,6 +1207,19 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
     });
     const fixNamed = await lookUp({ sub_questions: fixWritten });
     const fixSubQuestions = withCardNumbers({ sub_questions: fixWritten }, fixNamed.numbers).sub_questions;
+    // Repairs often restate only the setup or the watched card. Carry the original
+    // measurement through name resolution and validate it along with the new plan.
+    for (const sq of fixSubQuestions) for (const fb of Array.isArray(sq?.branches) ? sq.branches : []) {
+      if (!fb || typeof fb !== "object") continue;
+      const original = record.plan.sub_questions.find((q) => q?.id === sq.id)?.branches?.find((b) => b?.id === fb.id)?.result_cards;
+      if (!Array.isArray(original) || !original.some((r) => r?.measure)) continue;
+      if (fb.result_cards === undefined) fb.result_cards = original;
+      else if (Array.isArray(fb.result_cards)) fb.result_cards = fb.result_cards.map((r) => {
+        if (!r || r.measure !== undefined) return r;
+        const matching = original.filter((o) => o?.card === r.card && (r.controller == null || o.controller === r.controller));
+        return matching.length === 1 && matching[0].measure ? { ...matching[0], ...r } : r;
+      });
+    }
     const extraCheck = await checkPlan({ ...fix, applicability: "applicable", sub_questions: fixSubQuestions,
       extra_cards: [...(record.plan.extra_cards || []), ...(fix.extra_cards || [])] }, allowed, timedEngine, fixNamed);
     if (extraCheck.problems.length) { record.repairProblems = extraCheck.problems; return; }

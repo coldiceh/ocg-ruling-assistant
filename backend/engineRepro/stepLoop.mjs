@@ -656,7 +656,11 @@ function applyReply(branch, reply, { knownCodes, maxWatch, engine, pending, prob
     else {
       const unknown = codes.filter((code) => !knownCodes.has(code));
       if (unknown.length) problems.push(`watch 里的卡号 ${unknown.join("、")} 不在这局对局里`);
-      const cards = codes.filter((code) => knownCodes.has(code)).slice(0, maxWatch).map((card) => ({ card, controller: null }));
+      // Repeating a watched card must keep the intended copy and any condition on its stat.
+      const cards = [...new Set(codes.filter((code) => knownCodes.has(code)))].flatMap((card) => {
+        const previous = (branch.resultCards || []).filter((item) => item.card === card);
+        return previous.length ? previous : [{ card, controller: null }];
+      }).slice(0, maxWatch);
       if (cards.length) branch.resultCards = cards;
     }
   }

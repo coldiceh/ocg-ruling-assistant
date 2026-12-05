@@ -173,7 +173,7 @@ test("the question decides the sentence: an ATK question over the very same engi
 test("the model call fails or answers out of shape: the section lists every observation instead", async () => {
   const fallback = [
     "【ygopro 引擎复现（实验性）】已复现",
-    [CONCISE_RESULTS_LEAD, `- 测试怪兽B 现在的属性——${ATTRIBUTE_SHOWN}`].join("\n"),
+    [CONCISE_RESULTS_LEAD, `- ${ATTRIBUTE_SHOWN}`].join("\n"),
     "局面：我方手卡 测试属性魔法；对方场上 测试怪兽B（表侧攻击）。",
     "假设：双方无其他适用效果。",
     CONCISE_DISCLAIMER,
@@ -268,7 +268,7 @@ test("the conclusion input: question, plan focus, numbered observations with 未
   // that answers it, to say what is missing instead of a vague "no result", and to use only the observations
   for (const rule of ["每个小问单独回答", "开头直接回答这个小问问的那件事", "问“能不能……”就先答“能”或“不能”",
     "说人话：像平时跟牌友解释那样写", "不要照抄观察值的句式", "观察值里有能直接回答这个小问的事实，就必须用它作答",
-    "这一问引擎这次没有跑出结果", "不要只说一句笼统的“没有结果”", "只根据引擎观察值里写出来的内容回答",
+    "只有最终状态时，先报实际读数", "不能笼统地说没有结果", "只根据引擎观察值里写出来的内容回答",
     "不说官方裁定是什么，也不评价任何回答的对错", "used 列出句子用到的观察值编号"]) assert.ok(CONCLUSION_INSTRUCTIONS.includes(rule), rule);
   assert.ok(!CONCLUSION_INSTRUCTIONS.includes("你不回答裁定"), "the model is no longer told to relay without answering");
   assert.doesNotMatch(CONCLUSION_INSTRUCTIONS, /直说引擎没有给出这一项/u, "the vague wording is gone");
@@ -591,7 +591,7 @@ test("golden (棱镜, as on the live site): no selection was recorded, so the Le
   assert.equal(text.split("\n\n")[0], "【ygopro 引擎复现（实验性）】部分复现");
   assert.equal(engineReproShownStatus(engineReproDigest(record)), "部分复现");
   assert.equal(text.split("\n\n")[3], [CONCISE_RECORDED_LEAD,
-    `- ${Q2}：效果处理后的场面——回放中的连锁：1 我方「水晶机巧-继承玻纤·棱镜」 → 2 对方「幽鬼兔」；没有哪个发动或效果被无效`].join("\n"));
+    `- ${Q2}：回放中的连锁：1 我方「水晶机巧-继承玻纤·棱镜」 → 2 对方「幽鬼兔」；没有哪个发动或效果被无效`].join("\n"));
   assert.match(text.split("\n\n")[4], /^局面：/u);
 });
 
@@ -604,9 +604,9 @@ test("a single sub-question the engine record cannot answer: the sentence says w
   // recorded for the card the plan pointed at is still listed, under a lead that does not call it the result
   assert.equal(record.summary.status, "已复现");
   assert.deepEqual(text.split("\n\n").slice(0, 3), [
-    "【ygopro 引擎复现（实验性）】未得出结果",
+    "【ygopro 引擎复现（实验性）】仅确认卡片状态",
     `结论：${missing}`,
-    [CONCISE_RECORDED_LEAD, `- 测试怪兽B 现在的属性——${ATTRIBUTE_SHOWN}`].join("\n"),
+    [CONCISE_RECORDED_LEAD, `- ${ATTRIBUTE_SHOWN}`].join("\n"),
   ]);
   assert.doesNotMatch(text, new RegExp(CONCISE_RESULTS_LEAD, "u"));
 });

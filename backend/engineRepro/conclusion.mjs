@@ -69,7 +69,7 @@ export const CONCLUSION_INSTRUCTIONS = [
   "   说人话：像平时跟牌友解释那样写，短句，口语。不要照抄观察值的句式，不要写“引擎里的结果是”“观察值”“未取得”这类词，不要罗列这一问用不到的数值。例：小问是“X 的效果处理后还能不能把 Y 特殊召唤”，观察值写着处理后 Y 在我方场上，就写“能。X 的效果处理完之后，Y 特殊召唤到了我方场上。”",
   "2. 观察值里有能直接回答这个小问的事实，就必须用它作答：verdict 写 \"observed\"。例如问效果处理后还能不能把怪兽特殊召唤，而观察值写着处理后那只怪兽在场上，这条就是答案。选卡类的小问照观察值说可选和不可选的卡；对照候选属于条件的哪一侧是计划的说明，可以用来说明可选的卡落在哪一侧，但不是引擎结果。计划在假设或看点里写明了某张卡、某次发动机会是用来检测什么的（例如“用X检测某种限制是否适用”、对照卡），就按计划的这个说明点出结果对应哪一边，并标明是计划的说明（例如“我方还能发动X（计划用它检测……），即……”）；计划没写的用途不要自己补。",
   "   观察值是程序按固定格式写的句子，读法：“可以选择「发动X」”就是那时能发动X，括号里写“连锁 n 处理前”就是能在连锁 n 上连锁发动；“没有出现「…」的选项 / 发动机会”就是那时不能那样做；“被询问「…」”就是引擎在那时让那位玩家选要不要那样做（例如被询问「是否使用X的效果代替破坏？」，就是那时可以选择用X的效果代替），“没有被问到…询问”就是引擎没有给这个选择；“可选：… 不可选：…”就是能选和不能选的卡；结果卡的“效果没有被无效 / 被无效”、所在区域和括号里的移动原因（解放、代价、破坏、素材等）、攻守的“（原本 n）”，以及“基本分 …（没有变化）/ a→b”“回放中的连锁：…；n 的效果被无效 / 没有哪个发动或效果被无效”“决斗在这个过程中结束：…”，都是可以直接拿来回答的结果。",
-  "3. 观察值里确实没有能回答这个小问的事实时，verdict 写 \"not_observable\"，直接说“这一问引擎这次没有跑出结果”，并说清缺的是什么（例如没有记录到选卡时能选哪些卡、要看的那一项引擎没有给出、这一问的局面没能摆出来）。不要只说一句笼统的“没有结果”。",
+  "3. 题目问某效果处理后的结果时，分别核对实际发动的效果、题目要求的对象、结算和之后的状态。计划里的看点和假设都不能证明这些事发生过。记录齐全就报实际数值和经过。只有最终状态时，先报实际读数，再说明哪一步没有得到确认，verdict 写 \"not_observable\"。没有能回答这个小问的事实时说明具体缺少的记录，不能笼统地说没有结果。",
   "4. 只根据引擎观察值里写出来的内容回答，卡名和数值不能改；不补充、不换算、不推测观察值里没有的内容；不用游戏规则推断引擎“本该”怎样；不说官方裁定是什么，也不评价任何回答的对错。",
   "5. 时点用玩家的说法（“我方主要阶段1”“对方回合的伤害计算前”“效果处理时”）。不要写“日志、回放、决策、窗口、探测、分支、setup”和步骤编号，也不要在句子里写观察值或小问的编号。",
   "6. used 列出句子用到的观察值编号，只能是输入里出现的编号。observed 至少引用一条在本小问实际取得的结果。not_observable 没有可引的就写空数组。",
@@ -202,6 +202,7 @@ const finiteOrNull = (value) => (Number.isFinite(value) ? value : null);
 export async function writeConclusion({ question, digest, modelCall, config = CONCLUSION_MODEL, now = Date.now }) {
   const base = { promptVersion: CONCLUSION_PROMPT_VERSION, model: config.model, effort: config.effort };
   if (config.enabled === false) return { ...base, status: "skipped", reason: "disabled" };
+  if (digest?.directMeasure) return { status: "skipped", reason: "direct_measure" };
   const observations = (Array.isArray(digest?.observations) ? digest.observations : []).slice(0, MAX_OBSERVATIONS);
   if (!observations.some((item) => !item.empty)) return { ...base, status: "skipped", reason: "no_observations" };
   if (typeof modelCall !== "function") return { ...base, status: "skipped", reason: "no_model_call" };

@@ -402,7 +402,7 @@ test("a result question: the plan's result cards at the moment the engine stoppe
     { card: HAND_TRAP, controller: 1 }, { card: FUSION, controller: 0 }], "取消攻击后测试怪兽B是否仍被无效"))).split("\n\n");
   // the moment is the battle command the replay stopped at, in players' terms; ATK and DEF both, never only one
   assert.equal(focused[1], results(
-    `取消攻击后测试怪兽B是否仍被无效——到我方战斗阶段时，对方场上的「测试怪兽B」：表侧守备表示，攻 3000 / 守 2000，效果被无效；${MONSTER_MISSING}`,
+    `到我方战斗阶段时，对方场上的「测试怪兽B」：表侧守备表示，攻 3000 / 守 2000，效果被无效；${MONSTER_MISSING}`,
     "到我方战斗阶段时，对方的「测试手坑」在墓地：种类、属性、种族、等级、攻守等状态未取得",
     // this engine state leaves out our banished cards, Extra Deck and Deck: "it is nowhere" is not known
     // (2026-11-29; the card is in fact in the planned Extra Deck)
@@ -1092,7 +1092,7 @@ test("a damage question with result cards: life points that changed are listed b
   assert.equal(digest.observations[1].body, "到我方战斗阶段时，基本分 对方 8000→6100");
   const items = engineReproConciseText(digest).split("\n\n")[1].split("\n");
   assert.equal(items.length, 3);
-  assert.match(items[1], /^- 战斗伤害是多少——到我方战斗阶段时，我方场上的「测试怪兽A」：表侧攻击表示，攻 2500 \/ 守 1000/u);
+  assert.match(items[1], /^- 到我方战斗阶段时，我方场上的「测试怪兽A」：表侧攻击表示，攻 2500 \/ 守 1000/u);
   assert.equal(items[2], "- 到我方战斗阶段时，基本分 对方 8000→6100");
   // no change: no life-point item
   end.state.players[1].lp = 8000;

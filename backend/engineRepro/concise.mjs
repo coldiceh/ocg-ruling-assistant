@@ -38,6 +38,7 @@
 // The engine is named (ygopro, MyCard core) so readers know which program produced the result.
 import { DEFINITE_PROBE_RESULTS, STATUS, branchOutcome, probeResult, reproductionFailure } from "./aggregate.mjs";
 import { selectionHint } from "./stepLoop.mjs";
+import { finalChain, measuredCopy, measureResult, witnessedSelfEffect } from "./resultMeasure.mjs";
 import { ATTRIBUTE_BITS, FILLER_CARDS, RACE_BITS } from "./plannerPrompt.mjs";
 
 export const CONCISE_HEADER = "【ygopro 引擎复现（实验性）】";
@@ -52,6 +53,7 @@ export const CONCISE_UNANSWERED_LEAD = "没有得出结果的部分：";
 export const CONCISE_NO_CONCLUSION = "引擎按步骤把局面跑完了，但这次没能整理出题目要的结果。";
 // The engine ran, and no sub-question got a result.
 export const NO_ANSWER_STATUS = "未得出结果";
+export const SNAPSHOT_STATUS = "仅确认卡片状态";
 export const CONCISE_DISCLAIMER = "ygopro 只显示它运行的结果，卡片脚本可能有 bug，不代表官方裁定。";
 // A state field the engine did not report.
 export const NOT_OBTAINED = "未取得";
@@ -217,6 +219,14 @@ export function engineReproDigest(record = {}) {
         [label, branches.length > 1 ? branchLabel(branch) : ""].filter(Boolean).join("，"))),
     };
   });
+  const observations = collectObservations(subQuestions);
+  // A single explicit stat check has a verifiable answer even if the closing model
+  // is unavailable. Extra questions, branches and independently requested checks
+  // still go through the usual coverage and conclusion logic.
+  const only = subQuestions.length === 1 && subQuestions[0].branches.length === 1 && subQuestions[0].branches[0];
+  const sources = only && observations.filter((o) => o.measure);
+  const directMeasure = only && only.ok && only.resultCards.length === 1 && !only.probes.length && !only.selectProbes.length
+    && !only.noted.length && !allSubQuestions[0].branches[0].resultLp && sources.length === 1 ? sources[0] : null;
   return {
     status: record.summary?.status || null,
     reasonCodes: (record.summary?.reasonCodes || []).filter((code) => typeof code === "string" && code),
@@ -225,9 +235,10 @@ export function engineReproDigest(record = {}) {
     // the question named no card: the cards were chosen by the planner, which says so in its assumptions
     cardless: record.cardless === true,
     subQuestions,
-    observations: collectObservations(subQuestions),
+    observations,
     notReproduced: notReproducedReasons(record, subQuestions, errorCode),
-    conclusion: conclusionDigest(record.conclusion),
+    conclusion: directMeasure ? null : conclusionDigest(record.conclusion),
+    ...(directMeasure ? { directMeasure } : {}),
     // cards the question names that no branch put anywhere (board, steps, check points)
     unusedNamedCards: unusedNamedCards(record),
     // the question's wording of a card next to the ygopro card name the section uses, where they differ
@@ -266,13 +277,22 @@ export function officialQaLineApplies(digest) {
 export function engineReproShownStatus(digest) {
   const status = SHOWN_STATUS[digest?.status] || STATUS.FAIL;
   if (status !== STATUS.OK && status !== STATUS.PARTIAL) return status;
+  if (digest.directMeasure) return decided(digest.directMeasure) ? status
+    : digest.directMeasure.hasValue ? SNAPSHOT_STATUS : NO_ANSWER_STATUS;
   const cover = coverage(digest);
+  const singleSnapshot = cover.questions === 1 && digest.observations?.length === 1
+    && digest.observations[0].snapshot && decided(digest.observations[0]);
+  if (singleSnapshot && cover.mode === "list" && digest.unreviewed?.length) return SNAPSHOT_STATUS;
   // an older record's single sentence: nothing per sub-question is known, only whether it cited any result
   if (cover.mode === "single") {
     if (cover.unsupported.length) return NO_ANSWER_STATUS;
     return status === STATUS.OK && cover.open.length ? STATUS.PARTIAL : status;
   }
-  if (!cover.answered.size) return NO_ANSWER_STATUS;
+  if (!cover.answered.size) {
+    // Earlier plans did not specify a stat. A model may say which part it couldn't
+    // answer, but the single card snapshot it did obtain should still be identified.
+    return singleSnapshot && digest.conclusion?.perQuestion?.[0]?.verdict === "not_observable" ? SNAPSHOT_STATUS : NO_ANSWER_STATUS;
+  }
   const complete = status === STATUS.OK && cover.answered.size >= cover.questions
     && cover.branches.every((branch) => branch.covered) && !cover.open.length;
   return complete ? STATUS.OK : STATUS.PARTIAL;
@@ -389,13 +409,17 @@ export function engineReproConciseText(digest, { officialQaMatches = [] } = {}) 
       .filter(Boolean).join("\n\n");
   }
 
-  const lines = [`${CONCISE_HEADER}${engineReproShownStatus(digest)}`];
+  const shownStatus = engineReproShownStatus(digest);
+  const lines = [`${CONCISE_HEADER}${shownStatus}`];
   const conclusionText = conclusionBlock(digest.conclusion, digest.subQuestions);
   const conclusion = conclusionText ? digest.conclusion : null;
   const observations = Array.isArray(digest.observations) ? digest.observations : [];
   const cover = coverage(digest);
   let listed = false;       // whether any engine observation is shown (the board and assumptions go with them)
-  if (conclusion) {
+  if (digest.directMeasure) {
+    lines.push(`${CONCISE_CONCLUSION_LEAD}${sentence(digest.directMeasure.body)}`);
+    listed = true;
+  } else if (conclusion) {
     lines.push(conclusionText);
     const evidence = cleanTexts(conclusion.evidence);
     // printed in the reader's form (the stored answer cites the observation by the text the model was given)
@@ -414,7 +438,7 @@ export function engineReproConciseText(digest, { officialQaMatches = [] } = {}) 
   } else {
     const shown = fallbackItems(observations);
     // "运行结果" only when something listed is a result; check points that decided nothing are what was recorded
-    const lead = cover.answered.size ? CONCISE_RESULTS_LEAD : CONCISE_RECORDED_LEAD;
+    const lead = cover.answered.size && shownStatus !== SNAPSHOT_STATUS ? CONCISE_RESULTS_LEAD : CONCISE_RECORDED_LEAD;
     lines.push(shown.length ? [lead, ...shown].join("\n") : CONCISE_NO_CONCLUSION);
     listed = shown.length > 0;
   }
@@ -537,7 +561,8 @@ function listItems(items, cap) {
   const shown = picked.map((item) => {
     const first = !seen.has(item.branch);
     seen.add(item.branch);
-    if (!(first && item.observe)) return `- ${item.show || item.text}`;
+    // The plan's intended timing ("after X") is not evidence of that timing.
+    if (!(first && item.observe) || ["state", "lp", "chain"].includes(item.kind)) return `- ${item.show || item.text}`;
     return `- ${item.label ? `${item.label}：` : ""}${trimEndPunctuation(item.observe)}——${item.plainBody || item.body}`;
   });
   if (items.length > picked.length) shown.push(`- 另有 ${items.length - picked.length} 条没有列出`);
@@ -906,6 +931,7 @@ function endObservationItems(end) {
     if (!asked.length) return [];
     const where = `回放停在${end.stop.time || "处理途中"}引擎等${SIDE[end.stop.player] || "玩家"}作答的地方`;
     return [{ body: `${where}，之后的处理没有进行，所以没有取${asked.join("和")}`, kind: cards.length ? "state" : "lp",
+      ...(end.focus?.length === 1 && end.focus[0].reading ? { measure: true } : {}),
       undecided: true, empty: true }];
   }
   const when = end.stop?.time ? `到${end.stop.time}时，` : "操作做完后，";
@@ -916,9 +942,15 @@ function endObservationItems(end) {
   // the plan's result cards, then life points that changed (a question about damage has no result card)
   // a result card that was not found while the engine left out some of the zones: nothing is decided about it
   if (Array.isArray(end.focus)) {
-    return [...end.focus.map((state) => ({ body: `${when}${cardStateText(state)}`, plain: `${when}${cardStatePlain(state)}`, kind: "state",
-      ...(state.unreported?.length === SEARCHED_ZONES.length ? { empty: true } : {}),
-      ...(!state.location && state.unreported?.length ? { undecided: true } : {}) })), ...lpItems];
+    return [...end.focus.map((state) => {
+      if (state.reading) return { kind: "state", measure: true, body: state.reading.body, hasValue: state.reading.hasValue,
+        ...(state.reading.decided ? {} : { undecided: true }) };
+      const prefix = state.witness ? `${state.witness}。${when}` : when;
+      return { body: `${prefix}${cardStateText(state)}`, plain: `${prefix}${cardStatePlain(state)}`, kind: "state",
+        ...(state.location && !state.witness ? { snapshot: true } : {}),
+        ...(state.unreported?.length === SEARCHED_ZONES.length ? { empty: true } : {}),
+        ...(!state.location && state.unreported?.length ? { undecided: true } : {}) };
+    }), ...lpItems];
   }
   const items = (end.field || []).map((state) => ({ body: `${when}${cardStateText(state)}`, plain: `${when}${cardStatePlain(state)}`, kind: "field" }));
   if (end.fieldOmitted) items.push({ body: `${when}场上另有 ${end.fieldOmitted} 张卡没有列出`, kind: "field" });
@@ -966,19 +998,30 @@ function endStateDigest(engine, scenario, names, resultCards = null, lpAsked = f
   const missingLp = lpAsked ? [0, 1].filter((side) => !lp.some((value) => value.side === side)) : [];
   if (lpOnly) return { stop, focus: [], lp, missingLp };
   if (Array.isArray(resultCards) && resultCards.length) {
-    const focus = resultCards.map(({ card, controller }) => {
+    const links = stop?.settled ? finalChain(engine) : [];
+    const focus = resultCards.map(({ card, controller, measure }) => {
       const copies = findCards(stateOf, field, card, controller);
-      const found = pickCopy(copies, log, card);
+      const selected = measure ? measuredCopy(copies, measure, links) : null;
+      const found = selected ? selected.found : pickCopy(copies, log, card);
+      let state;
       if (!found) {
         // "it is nowhere" holds only for the zones the engine reported (findCard reads a missing zone as empty)
         const sides = controller === 0 || controller === 1 ? [controller] : [0, 1];
         const unreported = SEARCHED_ZONES.filter((zone) => sides.some((side) => !Object.hasOwn(stateOf(side), zone)));
-        return { side: controller, name: names.get(card) || "卡", code: card, location: null, ...(unreported.length ? { unreported } : {}) };
+        state = { side: controller, name: names.get(card) || "卡", code: card, location: null,
+          ...(selected?.ambiguous ? { ambiguous: true } : {}), ...(unreported.length ? { unreported } : {}) };
+      } else {
+        state = normalizeCardState(found.entry, { ...context, side: found.side, location: found.location, host: found.host });
+        const others = otherCopies(copies, found);
+        if (others.length) state.otherCopies = others;
+        if (shownToOpponent(log, card, found.side)) state.shownToOpponent = true;
       }
-      const state = normalizeCardState(found.entry, { ...context, side: found.side, location: found.location, host: found.host });
-      const others = otherCopies(copies, found);
-      if (others.length) state.otherCopies = others;
-      if (shownToOpponent(log, card, found.side)) state.shownToOpponent = true;
+      if (measure) {
+        state.reading = measureResult({ measure, state, links, names, settled: stop?.settled === true, moment: stop?.time });
+      } else {
+        const witness = witnessedSelfEffect(links, state, names);
+        if (witness) state.witness = witness;
+      }
       return state;
     });
     return { stop, focus, lp, missingLp };

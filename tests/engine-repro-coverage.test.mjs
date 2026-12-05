@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { aggregateQuestion } from "../backend/engineRepro/aggregate.mjs";
 import { CONCISE_DISCLAIMER, CONCISE_NO_CONCLUSION, CONCISE_RECORDED_LEAD, CONCISE_RESULTS_LEAD, CONCISE_UNANSWERED_LEAD,
-  NO_ANSWER_STATUS, engineReproConciseText, engineReproDigest, engineReproShownStatus } from "../backend/engineRepro/concise.mjs";
+  NO_ANSWER_STATUS, SNAPSHOT_STATUS, engineReproConciseText, engineReproDigest, engineReproShownStatus } from "../backend/engineRepro/concise.mjs";
 import { parseConclusionOutput } from "../backend/engineRepro/conclusion.mjs";
 
 const KNIGHT = 9000011, OTHER = 9000012, FILLER = 1184620;
@@ -475,7 +475,11 @@ function expectedStatus(record, digest, text) {
     } else if (digest.observations.some((item) => item.question === index && decided(item) && printed(item)
       && ["probe", "select", "state", "lp"].includes(item.kind))) answered.add(index);
   }
-  if (!answered.size) return NO_ANSWER_STATUS;
+  if (!answered.size) {
+    const [only] = digest.observations;
+    return count === 1 && stored?.[0]?.verdict === "not_observable" && digest.observations.length === 1
+      && only.snapshot && decided(only) && printed(only) ? SNAPSHOT_STATUS : NO_ANSWER_STATUS;
+  }
   // every part the replay ran for has a result on the page
   const ran = [...new Set(digest.observations.map((item) => item.branch))];
   const covered = ran.every((key) => digest.observations.some((item) => item.branch === key && decided(item) && printed(item)));
@@ -517,7 +521,7 @@ test(`randomized: the first line is what the printed lines support (${ROUNDS} ge
       // nothing the plan pointed at is without a result, printed or not (2026-11-30: an undecided check point
       // next to a result of the same part used to be allowed here)
       assert.deepEqual(pointedAt(digest).filter((item) => item.undecided || item.empty).map((item) => item.body), [], context());
-    } else if (status === "部分复现" || status === NO_ANSWER_STATUS) {
+    } else if (status === "部分复现" || status === SNAPSHOT_STATUS || status === NO_ANSWER_STATUS) {
       // whatever the plan pointed at and got no result for is on the page, with its own reason
       // (a 未复现 section is a list of reasons, which may be cut short and then says how many it left out)
       for (const item of pointedAt(digest).filter((observation) => observation.undecided || observation.empty)) {
@@ -535,7 +539,7 @@ test(`randomized: the first line is what the printed lines support (${ROUNDS} ge
         || digest.observations.some((item) => (item.undecided || item.empty) && text.includes(item.body));
       assert.ok(explained, context());
     }
-    if (!single && ["已复现", "部分复现", NO_ANSWER_STATUS].includes(status)) {
+    if (!single && ["已复现", "部分复现", NO_ANSWER_STATUS, SNAPSHOT_STATUS].includes(status)) {
       // every part the replay ran for is on the page by its label, unless its sub-question's own sentence (or
       // the note under an unsupported one) already says there is no result
       const stored = sentences ? record.conclusion.perQuestion : null;
@@ -551,7 +555,7 @@ test(`randomized: the first line is what the printed lines support (${ROUNDS} ge
         }
       }
     }
-    if (["已复现", "部分复现", NO_ANSWER_STATUS].includes(status)) assert.ok(text.endsWith(CONCISE_DISCLAIMER), context());
+    if (["已复现", "部分复现", NO_ANSWER_STATUS, SNAPSHOT_STATUS].includes(status)) assert.ok(text.endsWith(CONCISE_DISCLAIMER), context());
     else assert.ok(text.startsWith(`${HEAD}${status}\n\n原因：`), context());
   }
   // the generator reaches every header in both modes
