@@ -82,6 +82,9 @@ export function safeQueryAuditEngineRepro(source) {
     plannerCalls: Number.isSafeInteger(source.plannerCalls) && source.plannerCalls >= 0 && source.plannerCalls <= 4 ? source.plannerCalls : null,
     // how many single decisions the model was asked to answer (2026-12-04; absent when none, and on earlier entries)
     ...(Number.isSafeInteger(source.stepCalls) && source.stepCalls > 0 && source.stepCalls <= 40 ? { stepCalls: source.stepCalls } : {}),
+    // why such a call brought no answer ("openai_http_400:invalid_request_error"; 2026-12-06: for two days every one of
+    // them was refused, and the history only showed how many there had been)
+    ...((list) => (list.length ? { stepErrors: list } : {}))((Array.isArray(source.stepErrors) ? source.stepErrors : []).map(token).filter(Boolean).slice(0, 3)),
     rendered: typeof source.rendered === 'string' ? source.rendered.slice(0, 12000) : null,
   };
   return { engineRepro: out };

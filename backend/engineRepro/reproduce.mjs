@@ -13,7 +13,7 @@ import { DEFAULT_DECK, DEFAULT_SEED, FILLER_CARDS, MECHANISM_CARD_CODES, planner
 import { preparePlannerContext } from "./plannerContext.mjs";
 import { STATUS, aggregateQuestion, branchOutcome, renderQuestion, reproductionFailure } from "./aggregate.mjs";
 import { branchHasVisibleResult, engineReproDigest } from "./concise.mjs";
-import { buildConclusionInput, writeConclusion } from "./conclusion.mjs";
+import { buildConclusionInput, engineAccounts, writeConclusion } from "./conclusion.mjs";
 import { validMeasure } from "./resultMeasure.mjs";
 import { estimateTokens } from "./modelCalls.mjs";
 import { checkSelectProbes, evaluateSelectProbes, normalizeSelectProbes, selectProbeCodes } from "./selectProbes.mjs";
@@ -656,7 +656,7 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
     let input;
     try {
       digest = engineReproDigest(record);
-      input = early ? buildConclusionInput({ question, digest }) : null;
+      input = early ? buildConclusionInput({ question, digest, accounts: engineAccounts(record, digest) }) : null;
     } catch (error) {
       // a fault while building the sentence's input never fails the reproduction
       record.conclusion = { status: "failed", error: `conclusion_internal_error:${String(error?.message || error).slice(0, 80)}` };
@@ -685,7 +685,7 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
     const t0 = clock();
     let result;
     try {
-      result = await writeConclusion({ question, digest, modelCall,
+      result = await writeConclusion({ question, digest, accounts: engineAccounts(record, digest), modelCall,
         config: limitMs ? { ...conclusion, timeoutMs: callTimeout(Number(conclusion.timeoutMs) || 20_000, 300) } : conclusion });
     } catch (error) {
       // writeConclusion records every call outcome itself; this only catches a fault while building its input
@@ -714,7 +714,7 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
       if (record.summary.status !== STATUS.OK && record.summary.status !== STATUS.PARTIAL) return;
       const digest = engineReproDigest(record);
       if (digest.directMeasure) return;
-      const input = buildConclusionInput({ question, digest });
+      const input = buildConclusionInput({ question, digest, accounts: engineAccounts(record, digest) });
       if (early?.input === input) return;
       early = { input, promise: runConclusion(digest) };
     } catch {
@@ -1056,6 +1056,7 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
         // budget, rate limit, provider trouble or the time limit: the replay that already ran stays as it is
         const error = limitFailure(raised);
         entry.error = String(error?.code || error?.name || "step_failed").slice(0, 100);
+        if (error?.message && error.message !== entry.error) entry.errorMessage = String(error.message).slice(0, 200);
         b.stepStopped = isTimeLimit(error) ? "time_limit" : "model_error";
         if (isTimeLimit(error)) cut.add(b.stepSeen || b.stepped ? "answers" : "look");
         return;

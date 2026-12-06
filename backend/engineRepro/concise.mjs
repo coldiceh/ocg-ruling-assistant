@@ -1596,6 +1596,8 @@ function identityText(preStatus) {
 }
 
 function errorText(error, reasonCode) {
+  // neither the engine nor a model had been asked yet (session.mjs): the section's own counter did not answer in time
+  if (error?.stage === "admission" && Object.hasOwn(ERROR_NAME_PLAIN, error?.name)) return "网站后台的计数服务没有及时回应，复现没有开始";
   return ERROR_PLAIN[error?.code] || ERROR_NAME_PLAIN[error?.name] || REASON_PLAIN[reasonCode] || REASON_PLAIN.engine_error;
 }
 

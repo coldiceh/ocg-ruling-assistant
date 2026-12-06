@@ -157,6 +157,7 @@ export function createEngineReproSession({
       shownStatus: engineReproShownStatus(engineReproDigest(record)), reasonCodes: record.summary?.reasonCodes,
       flags: record.summary?.flags, timings: record.timings, answerDelay: record.answerDelay || null,
       plannerCalls: (record.planRaw || []).length, stepCalls: (record.steps || []).length,
+      stepErrors: [...new Set((record.steps || []).map((step) => step.errorMessage || step.error).filter(Boolean))],
       rendered: String(record.rendered || "").slice(0, 12000) } });
   };
 
@@ -176,8 +177,10 @@ export function createEngineReproSession({
       const cardsById = new Map(cards.filter((c) => wanted.has(String(c.id))).map((c) => [String(c.id), c]));
       const lim = limits || createEngineReproLimits({ env, fetchImpl, now, command });
       const run = async () => {
+        let admitted = false;
         try {
           await lim.admit();
+          admitted = true;
           return await runEngineReproduction({
             question, identity, cardsById, cidMap: cidMap || loadCidMap(), clock,
             // where a card the plan names itself is looked up: the same card list, by exact official name
@@ -199,11 +202,14 @@ export function createEngineReproSession({
           const record = { ...previous, text: question, identity,
             timings: { ...previous?.timings, startedAtMs: state.startedAtMs, finishedAtMs: clock() },
             error: { code: error.code || null, name: typeof error.name === "string" ? error.name : null,
-              message: String(error.message || error).slice(0, 300) },
+              message: String(error.message || error).slice(0, 300),
+              // before anything was run: the section's own per-minute counter (limits.mjs) refused or did not answer
+              ...(admitted ? {} : { stage: "admission" }) },
             summary: { status: STATUS.FAIL, reasonCodes: [reason],
               flags: previous?.plannerContext?.some((context) => context.trimmed) ? ["context_trimmed"] : [] } };
           record.rendered = previous ? renderQuestion(record, record.summary)
-            : `【ygopro 引擎复现（实验性，未经评测）】\n状态：未复现 —— ${reason}（${record.error.code || record.error.message}）`;
+            : `【ygopro 引擎复现（实验性，未经评测）】\n状态：未复现 —— ${reason}（${[record.error.stage,
+              typeof record.error.code === "string" ? record.error.code : record.error.name || record.error.message].filter(Boolean).join("：")}）`;
           return record;
         }
       };

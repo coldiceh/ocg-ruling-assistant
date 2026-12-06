@@ -348,7 +348,7 @@ test("every option of a decision is shown under the id the engine gave it", () =
       pending: { required: true, decision: IDLE }, rendered_zh: "局面：\n过程：\n" } } });
   assert.match(shown, /程序替你做的决定（回放没有问任何人；和题目不一致就用 at 写那个决定的编号回去重选）：\n {2}没有发动的效果——[^\n]*\n {4}P1（对方）可以发动「测试全破怪兽」（P1 怪兽区\[0\]），整个过程中没有发动过。没有发动的时点：第 8 个（P1 回合·主要阶段1）/u);
   assert.match(shown, /现在等回答的是第 14 个决定（现在没有处理在进行，引擎在等下一个行动）/u);
-  assert.match(shown, /这道题还可以再回答 3 次。$/u);
+  assert.match(shown, /这道题还可以再回答 3 次。\n\n按要求输出 JSON。$/u);
 });
 
 test("a marked decision that is not a yes/no question is reported with what the engine offered there", () => {
@@ -1122,8 +1122,8 @@ test("the model is told how many answers still fit in the time, and that the nex
       return { status: "completed", usage: {}, outputText: opts.stage === "plan" ? JSON.stringify(PLAN)
         : JSON.stringify(inputs.length === 1 ? { answer: 5 } : { note: true, drop: [1], answer: 0, last: true }) };
     } });
-  assert.match(inputs[0], /这道题还可以再回答 3 次。$/u, "23 s left: three calls of six seconds");
-  assert.match(inputs[1], /这道题还可以再回答 2 次。$/u);
+  assert.match(inputs[0], /这道题还可以再回答 3 次。\n/u, "23 s left: three calls of six seconds");
+  assert.match(inputs[1], /这道题还可以再回答 2 次。\n/u);
   assert.equal(record.summary.status, "已复现");
   // with 8 s left, one call fits: the prompt says this is the last answer
   const last = [];

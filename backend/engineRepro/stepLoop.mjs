@@ -524,6 +524,8 @@ export function stepFeedback({ question, branch, cardTexts = [], names = new Map
     + `；已经记进结果的决定：${noted.length ? noted.join("、") : "（没有）"}`);
   out.push(turnsLeft > 1 ? `这道题还可以再回答 ${turnsLeft} 次。`
     : "这是这道题最后一次回答。回答之后就走完了的话，写上 \"last\": true；不写的话这一问会按“没走完”处理。");
+  // the word JSON has to be in the request's input, not only in its instructions (modelCalls.mjs jsonRequestInput)
+  out.push("", "按要求输出 JSON。");
   return out.join("\n");
 }
 

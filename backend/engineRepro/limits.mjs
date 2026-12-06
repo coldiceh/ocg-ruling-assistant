@@ -1,5 +1,6 @@
 // Separate daily budget bucket and per-minute rate counter for the engine-reproduction section.
 // Upstash REST, same store as the rest of the site, own keys; never touches the answer ledger.
+import { loopAwareTimeout } from "../loopAwareTimeout.mjs";
 
 export function redisConfigFromEnv(env = {}) {
   for (const [url, token] of [
@@ -16,7 +17,7 @@ export async function redisCommand(env, fetchImpl, command, timeoutMs = 3000) {
   const response = await fetchImpl(redis.url, {
     method: "POST",
     headers: { authorization: `Bearer ${redis.token}`, "content-type": "application/json" },
-    body: JSON.stringify(command), signal: AbortSignal.timeout(timeoutMs),
+    body: JSON.stringify(command), signal: loopAwareTimeout(timeoutMs),
   });
   if (!response?.ok) throw new Error(`engine_repro_store_http_${response?.status}`);
   const payload = await response.json();

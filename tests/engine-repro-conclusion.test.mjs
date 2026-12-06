@@ -268,7 +268,8 @@ test("the conclusion input: question, plan focus, numbered observations with 未
   // that answers it, to say what is missing instead of a vague "no result", and to use only the observations
   for (const rule of ["每个小问单独回答", "开头直接回答这个小问问的那件事", "问“能不能……”就先答“能”或“不能”",
     "说人话：像平时跟牌友解释那样写", "不要照抄观察值的句式", "观察值里有能直接回答这个小问的事实，就必须用它作答",
-    "只有最终状态时，先报实际读数", "不能笼统地说没有结果", "只根据引擎观察值里写出来的内容回答",
+    "经过里写着就是真的发生了", "先报实际读数，再说明缺的是哪一步", "不能笼统地说没有结果",
+    "只根据引擎观察值和引擎里的经过写出来的内容回答",
     "不说官方裁定是什么，也不评价任何回答的对错", "used 列出句子用到的观察值编号"]) assert.ok(CONCLUSION_INSTRUCTIONS.includes(rule), rule);
   assert.ok(!CONCLUSION_INSTRUCTIONS.includes("你不回答裁定"), "the model is no longer told to relay without answering");
   assert.doesNotMatch(CONCLUSION_INSTRUCTIONS, /直说引擎没有给出这一项/u, "the vague wording is gone");

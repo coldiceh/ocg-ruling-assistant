@@ -18,6 +18,12 @@
 // can check them (in the reader's form of a card state, concise.mjs cardStatePlain; the model is given the
 // full form).
 //
+// Since 2026-12-06 the call is also given what the engine did from start to finish (engineAccount: the engine's own
+// account of the run). The observations are mostly where things ended up; whether the effect the question is about
+// was activated, the attack went through or the chain resolved stood nowhere in the input, so the model could not
+// tell an answer from a leftover ("没有记录……是否发动、这次攻击是否结算" over a run in which both had happened) and the
+// section read 未得出结果. The account is there to check against; an answer still cites observations.
+//
 // Nothing here inspects a sentence. Only the response shape is checked, fail closed: a completed response, a
 // JSON object whose perQuestion has exactly one entry for every sub-question id given, each with a known
 // verdict, a non-empty sentence and cited observation ids that are all listed ones. An "observed" verdict must
@@ -61,6 +67,7 @@ export const CONCLUSION_INSTRUCTIONS = [
   "- 计划要看的：每个子问题在题面的原话、计划写的看点、要看结果的卡、选卡时放的对照候选、分支的假设。",
   "- 小问：计划把题目拆成的小问，每个前面有编号（如 [q1]）；每个小问都要回答。",
   "- 引擎观察值：每条前面有编号（如 [o1]），是引擎实际运行给出的结果；“未取得”表示引擎没有返回这一项。",
+  "- 引擎里的经过：引擎这次运行从头到尾真的发生过的事，按先后顺序写（谁发动了什么、以什么为对象、攻击、伤害、卡移动到哪里、连锁处理完没有）。",
   "- 没能复现的部分、计划补充的假设、局面：只是背景，不是观察值。",
   "- 卡名对照：题目里对一张卡的叫法和 ygopro 卡库里的卡名不同时给出（题目的叫法→卡库的名字）。观察值用的是卡库的名字；题目问的卡就是对照里对应的那张。",
   "",
@@ -69,8 +76,9 @@ export const CONCLUSION_INSTRUCTIONS = [
   "   说人话：像平时跟牌友解释那样写，短句，口语。不要照抄观察值的句式，不要写“引擎里的结果是”“观察值”“未取得”这类词，不要罗列这一问用不到的数值。例：小问是“X 的效果处理后还能不能把 Y 特殊召唤”，观察值写着处理后 Y 在我方场上，就写“能。X 的效果处理完之后，Y 特殊召唤到了我方场上。”",
   "2. 观察值里有能直接回答这个小问的事实，就必须用它作答：verdict 写 \"observed\"。例如问效果处理后还能不能把怪兽特殊召唤，而观察值写着处理后那只怪兽在场上，这条就是答案。选卡类的小问照观察值说可选和不可选的卡；对照候选属于条件的哪一侧是计划的说明，可以用来说明可选的卡落在哪一侧，但不是引擎结果。计划在假设或看点里写明了某张卡、某次发动机会是用来检测什么的（例如“用X检测某种限制是否适用”、对照卡），就按计划的这个说明点出结果对应哪一边，并标明是计划的说明（例如“我方还能发动X（计划用它检测……），即……”）；计划没写的用途不要自己补。",
   "   观察值是程序按固定格式写的句子，读法：“可以选择「发动X」”就是那时能发动X，括号里写“连锁 n 处理前”就是能在连锁 n 上连锁发动；“没有出现「…」的选项 / 发动机会”就是那时不能那样做；“被询问「…」”就是引擎在那时让那位玩家选要不要那样做（例如被询问「是否使用X的效果代替破坏？」，就是那时可以选择用X的效果代替），“没有被问到…询问”就是引擎没有给这个选择；“可选：… 不可选：…”就是能选和不能选的卡；结果卡的“效果没有被无效 / 被无效”、所在区域和括号里的移动原因（解放、代价、破坏、素材等）、攻守的“（原本 n）”，以及“基本分 …（没有变化）/ a→b”“回放中的连锁：…；n 的效果被无效 / 没有哪个发动或效果被无效”“决斗在这个过程中结束：…”，都是可以直接拿来回答的结果。",
-  "3. 题目问某效果处理后的结果时，分别核对实际发动的效果、题目要求的对象、结算和之后的状态。计划里的看点和假设都不能证明这些事发生过。记录齐全就报实际数值和经过。只有最终状态时，先报实际读数，再说明哪一步没有得到确认，verdict 写 \"not_observable\"。没有能回答这个小问的事实时说明具体缺少的记录，不能笼统地说没有结果。",
-  "4. 只根据引擎观察值里写出来的内容回答，卡名和数值不能改；不补充、不换算、不推测观察值里没有的内容；不用游戏规则推断引擎“本该”怎样；不说官方裁定是什么，也不评价任何回答的对错。",
+  "3. 题目问做了某件事之后会怎样时，先在“引擎里的经过”里核对题目说的那几步：谁发动了什么、以谁为对象、有没有攻击、有没有处理完。经过里写着就是真的发生了，不需要观察值再写一遍：用观察值里的结果直接作答，verdict 写 \"observed\"。经过里确实缺了题目要求的某一步（没有发动、发动或效果被无效、对象不对、没有处理完）时，先报实际读数，再说明缺的是哪一步，verdict 写 \"not_observable\"。计划里的看点和假设只是打算怎么做，不能证明这些事发生过。",
+  "   题目问“为什么”时，用经过里的事实说清是哪一步造成的（例如那个效果是哪一方发动的），verdict 写 \"observed\"。观察值和经过里都没有能回答这个小问的事实时，verdict 写 \"not_observable\"，说明具体缺少什么，不能笼统地说没有结果。",
+  "4. 只根据引擎观察值和引擎里的经过写出来的内容回答，卡名和数值不能改；不补充、不换算、不推测里面没有的内容；不用游戏规则推断引擎“本该”怎样；不说官方裁定是什么，也不评价任何回答的对错。",
   "5. 时点用玩家的说法（“我方主要阶段1”“对方回合的伤害计算前”“效果处理时”）。不要写“日志、回放、决策、窗口、探测、分支、setup”和步骤编号，也不要在句子里写观察值或小问的编号。",
   "6. used 列出句子用到的观察值编号，只能是输入里出现的编号。observed 至少引用一条在本小问实际取得的结果。not_observable 没有可引的就写空数组。",
   "",
@@ -91,8 +99,38 @@ export function conclusionQuestions(digest) {
     head: `子问题 ${index + 1}${sq?.quotedSpan ? `「${sq.quotedSpan}」` : ""}`, unrepresentable: Boolean(sq?.unrepresentable) }));
 }
 
-/** The model input: the question, what the plan looks at, the sub-question ids, the numbered observations and the background. */
-export function buildConclusionInput({ question, digest }) {
+// What the engine did in one run, start to finish: its own Chinese account (ocg-sim-core rendered_zh, the part
+// 过程), with the players called what the section calls them. Lines about the replay rather than the duel are left
+// out: the windows it passed without activating anything ("· …"), where it stopped ("■ …"), and how many windows
+// had nothing to offer ("（另有 …"). A long account keeps its beginning and its end.
+const ACCOUNT_HEAD_CHARS = 2000;
+const ACCOUNT_TAIL_CHARS = 4000;
+export function engineAccount(engine) {
+  const rendered = typeof engine?.rendered_zh === "string" ? engine.rendered_zh : "";
+  const from = rendered.indexOf("过程：");
+  if (from < 0) return "";
+  const to = rendered.indexOf("结束时基本分", from);
+  const text = rendered.slice(from + "过程：".length, to > from ? to : undefined).split(/\r?\n/u).map((line) => line.trim())
+    .filter((line) => line && !/^(?:·|■|（另有)/u.test(line))
+    .map((line) => line.replace(/^▶ (?:步骤\d+|作答)：/u, "").replace(/\bP0\b/gu, SIDE[0]).replace(/\bP1\b/gu, SIDE[1]))
+    .join("\n");
+  if (text.length <= ACCOUNT_HEAD_CHARS + ACCOUNT_TAIL_CHARS) return text;
+  return `${text.slice(0, ACCOUNT_HEAD_CHARS)}\n……（中间省略）……\n${text.slice(-ACCOUNT_TAIL_CHARS)}`;
+}
+
+/** The accounts of the runs the observations come from: [{ label, text }], labelled as the digest labels them. */
+export function engineAccounts(record, digest) {
+  return (Array.isArray(digest?.subQuestions) ? digest.subQuestions : []).flatMap((sq, i) =>
+    (Array.isArray(sq?.branches) ? sq.branches : []).flatMap((branch, j) => {
+      if (!(branch?.ok || branch?.probeNotReached || branch?.probeObserved)) return [];
+      const text = engineAccount(record?.subQuestions?.[i]?.branches?.[j]?.engine);
+      return text ? [{ label: branch.label || "", text }] : [];
+    }));
+}
+
+/** The model input: the question, what the plan looks at, the sub-question ids, the numbered observations, what the
+ *  engine did (engineAccounts) and the background. */
+export function buildConclusionInput({ question, digest, accounts = [] }) {
   const parts = ["## 题目（原文）", String(question || "").trim(), "", "## 计划要看的"];
   const subQuestions = Array.isArray(digest?.subQuestions) ? digest.subQuestions : [];
   const questions = conclusionQuestions(digest);
@@ -118,6 +156,10 @@ export function buildConclusionInput({ question, digest }) {
   const observations = (Array.isArray(digest?.observations) ? digest.observations : []).slice(0, MAX_OBSERVATIONS);
   parts.push("", "## 引擎观察值（只能引用这些；“未取得”表示引擎没有返回这一项）",
     ...observations.map((item) => `[${item.id}] ${item.text}`));
+  if (accounts.length) {
+    parts.push("", "## 引擎里的经过（真的发生过的事，按先后顺序；不用编号，不写进 used）",
+      ...accounts.flatMap((account) => (account.label ? [`【${account.label}】`, account.text] : [account.text])));
+  }
   const background = (title, lines) => { if (lines.length) parts.push("", title, ...lines); };
   background("## 没能复现的部分（背景，不是观察值）", (Array.isArray(digest?.notReproduced) ? digest.notReproduced : [])
     .filter((item) => !item.observedBranch).map((item) => `- ${item.label ? `${item.label}：` : ""}${item.text}`));
@@ -199,7 +241,7 @@ const finiteOrNull = (value) => (Number.isFinite(value) ? value : null);
  *   { status: "failed", error, ... }          a call was attempted (or refused by the budget)
  * `responded` is true when the provider returned a response (its usage and cost are then recorded).
  */
-export async function writeConclusion({ question, digest, modelCall, config = CONCLUSION_MODEL, now = Date.now }) {
+export async function writeConclusion({ question, digest, accounts = [], modelCall, config = CONCLUSION_MODEL, now = Date.now }) {
   const base = { promptVersion: CONCLUSION_PROMPT_VERSION, model: config.model, effort: config.effort };
   if (config.enabled === false) return { ...base, status: "skipped", reason: "disabled" };
   if (digest?.directMeasure) return { status: "skipped", reason: "direct_measure" };
@@ -208,7 +250,7 @@ export async function writeConclusion({ question, digest, modelCall, config = CO
   if (typeof modelCall !== "function") return { ...base, status: "skipped", reason: "no_model_call" };
   const questions = conclusionQuestions(digest);
   if (!questions.length) return { ...base, status: "skipped", reason: "no_sub_questions" };
-  const input = buildConclusionInput({ question, digest: { ...digest, observations } });
+  const input = buildConclusionInput({ question, digest: { ...digest, observations }, accounts });
   const measured = { inputTokensEstimate: estimateTokens(`${CONCLUSION_INSTRUCTIONS}\n${input}`), observationCount: observations.length };
   const startedAt = now();
   let response;

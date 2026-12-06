@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { preparePlannerContext } from "../backend/engineRepro/plannerContext.mjs";
 import { DEFAULT_PLANNER, runEngineReproduction } from "../backend/engineRepro/reproduce.mjs";
 import { createEngineReproSession, plannerFromEnv } from "../backend/engineRepro/session.mjs";
-import { createModelRunner, createOfficialModelCall } from "../backend/engineRepro/modelCalls.mjs";
+import { createModelRunner, createOfficialModelCall, jsonRequestInput } from "../backend/engineRepro/modelCalls.mjs";
 
 const card = { code: 14558127, cid: "12950", engineName: "灰流丽", mentionedAs: ["灰流丽"],
   effectText: "不可裁剪的题目点名卡文。", pendulumEffectText: "不可裁剪的灵摆卡文。" };
@@ -96,7 +96,7 @@ test("official transport keeps all essential text above the soft target and stil
     return { ok: true, headers: new Headers(), text: async () => JSON.stringify({ status: "completed", output: [], usage: { input_tokens: 20, output_tokens: 2 } }) };
   } });
   await call({ model: DEFAULT_PLANNER.model, input: card.effectText, maxInputTokens: 1, maxOutputTokens: 1600, reasoningEffort: "low" });
-  assert.equal(sent.input, card.effectText);
+  assert.equal(sent.input, jsonRequestInput(card.effectText));
   assert.deepEqual(sent.prompt_cache_options, { mode: "explicit" }, "no paid prompt-cache write");
   assert.equal(reserved, 1);
   assert.equal(settled, 1);
@@ -115,7 +115,7 @@ test("batch transport also treats the input target as soft", async () => {
   const dir = mkdtempSync(join(tmpdir(), "engine-context-"));
   try {
     const runner = createModelRunner({ outDir: dir, budgetUsd: 1,
-      mock: async ({ body }) => { assert.equal(body.input, card.effectText);
+      mock: async ({ body }) => { assert.equal(body.input, jsonRequestInput(card.effectText));
         assert.deepEqual(body.prompt_cache_options, { mode: "explicit" }); return { status: "completed", output: [] }; } });
     await runner.call({ qid: "synthetic", stage: "plan", model: DEFAULT_PLANNER.model, input: card.effectText,
       maxInputTokens: 1, maxOutputTokens: 1600 });

@@ -10,6 +10,16 @@ import { OFFICIAL_PROMPT_CACHE_OPTIONS } from "../officialPromptCache.mjs";
 
 export const OFFICIAL_RESPONSES_URL = "https://api.openai.com/v1/responses";
 
+// Every request here asks for JSON output (text.format json_object), and the Responses API refuses such a request
+// with HTTP 400 unless the word "json" stands in its `input`; the `instructions` do not count. The input of the step
+// calls did not have it: all 12 of the first two days (2026-12-05/06) failed within a second, so the model never saw
+// what the engine had done. An input without the word gets one line that has it.
+export const JSON_OUTPUT_LINE = "按要求输出 JSON。";
+export function jsonRequestInput(input) {
+  const text = String(input ?? "");
+  return /json/iu.test(text) ? text : `${text}\n\n${JSON_OUTPUT_LINE}`;
+}
+
 // Official list prices per 1M tokens (developers.openai.com model pages, checked 2026-10-16).
 // Above 272k input tokens: input x2, output x1.5 for the whole request.
 export const PRICES_USD_PER_MTOK = Object.freeze({
@@ -59,7 +69,8 @@ export function createModelRunner({ outDir, apiKey = null, mock = null, budgetUs
     }
   }
 
-  async function call({ qid, stage, model, instructions = null, input, reasoningEffort, maxOutputTokens, maxInputTokens = null }) {
+  async function call({ qid, stage, model, instructions = null, input: written, reasoningEffort, maxOutputTokens, maxInputTokens = null }) {
+    const input = jsonRequestInput(written);
     const body = {
       model,
       ...(instructions ? { instructions } : {}),
@@ -160,9 +171,10 @@ export function createOfficialModelCall({ env, limits, fetchImpl = globalThis.fe
   // retryTransient (the planner's calls): one more attempt after a transient provider error (2026-12-02: a planner
   // call answered 503 server_is_overloaded and the whole section ended as 规划模型调用失败). A timeout or a
   // transport failure is never retried: whether the provider generated (and charged) anything is unknown.
-  return async function modelCall({ model, instructions = null, input, reasoningEffort, maxOutputTokens, maxInputTokens = null,
+  return async function modelCall({ model, instructions = null, input: written, reasoningEffort, maxOutputTokens, maxInputTokens = null,
     timeoutMs = 120000, retryTransient = false }) {
     if (!apiKey) throw Object.assign(new Error("engine_repro_api_key_missing"), { code: "engine_repro_not_configured" });
+    const input = jsonRequestInput(written);
     const body = { model, ...(instructions ? { instructions } : {}), input, reasoning: { effort: reasoningEffort },
       text: { format: { type: "json_object" } }, max_output_tokens: maxOutputTokens, stream: false,
       prompt_cache_options: OFFICIAL_PROMPT_CACHE_OPTIONS };
@@ -183,7 +195,7 @@ export function createOfficialModelCall({ env, limits, fetchImpl = globalThis.fe
       const text = await response.text();
       if (!response.ok) {
         let code = "";
-        try { code = JSON.parse(text)?.error?.code || ""; } catch { /* plain-text error */ }
+        try { const refusal = JSON.parse(text)?.error; code = refusal?.code || refusal?.type || ""; } catch { /* plain-text error */ }
         const error = Object.assign(new Error(`openai_http_${response.status}${code ? `:${code}` : ""}`), { code: "engine_repro_model_error" });
         if (retryTransient && attempt === 0 && TRANSIENT_HTTP_STATUSES.includes(response.status)) {
           // the provider answered that it generated nothing: release this attempt's reservation, then try once more

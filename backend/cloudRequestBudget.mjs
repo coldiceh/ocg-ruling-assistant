@@ -2,6 +2,7 @@ import { AsyncLocalStorage } from 'node:async_hooks';
 import { createHash, randomUUID } from 'node:crypto';
 import { estimateOpenAIModelCost, estimateRelayModelCost, getModelPricingConfig } from './modelPricing.mjs';
 import { publicFinalBudgetEnabled, publicFinalBudgetKeys, publicFinalBudgetCommand, publicFinalPoolStatus } from './cloudFinalBudget.mjs';
+import { loopAwareTimeout } from './loopAwareTimeout.mjs';
 import {
   assertGenerationCapacity,
   estimateGenerationUpperBoundUsd,
@@ -293,7 +294,7 @@ async function sendRedisCommand({env,fetchImpl}, args) {
   const redis=redisConfig(env);
   const response=await fetchImpl(redis.url,{
     method:'POST',headers:{authorization:`Bearer ${redis.token}`,'content-type':'application/json'},
-    body:JSON.stringify(args),signal:AbortSignal.timeout(5000),
+    body:JSON.stringify(args),signal:loopAwareTimeout(5000),
   });
   if(!response.ok) throw new Error(`cloud_budget_store_http_${response.status}`);
   const payload=await response.json();
@@ -385,7 +386,7 @@ export async function getCloudEvidenceBudgetStatus({env, fetchImpl = globalThis.
   const redis = redisConfig(env);
   const [response, finalResult] = await Promise.all([fetchImpl(redis.url, {
     method:'POST', headers:{authorization:`Bearer ${redis.token}`,'content-type':'application/json'},
-    body:JSON.stringify(['HGETALL', key]), signal:AbortSignal.timeout(5000),
+    body:JSON.stringify(['HGETALL', key]), signal:loopAwareTimeout(5000),
   }), publicFinalBudgetEnabled(env)
     ? sendRedisCommand({env, fetchImpl}, publicFinalBudgetCommand(key, 'status'))
     : null]);
@@ -482,7 +483,7 @@ export function createCloudRequestBudget({env, fetchImpl = globalThis.fetch, com
   let decisionsBusy = false;
   const redis = command ? null : redisConfig(env);
   const send = command || (async (args, {signal} = {}) => {
-    const timeout = AbortSignal.timeout(5000);
+    const timeout = loopAwareTimeout(5000);
     const requestSignal = signal ? AbortSignal.any([signal, timeout]) : timeout;
     requestSignal.throwIfAborted();
     const response = await fetchImpl(redis.url, {
