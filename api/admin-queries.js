@@ -56,6 +56,7 @@ export function createAdminQueriesHandler(options = {}) {
     try {
       const result = await listQueries({
         limit: body.limit ?? query.get("limit") ?? undefined,
+        offset: body.offset ?? query.get("offset") ?? undefined,
         env,
         fetchImpl,
       });

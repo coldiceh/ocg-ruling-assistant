@@ -1,24 +1,36 @@
 import { createHash, randomUUID } from "node:crypto";
 
 const DEFAULT_KEY = "rag-query-audit:v1";
-const DEFAULT_MAX_ENTRIES = 1000;
-const MAX_ENTRIES = 1000;
+// How many questions the history keeps: past it, every new question deletes the oldest one.
+const DEFAULT_MAX_ENTRIES = 10000;
+const MAX_ENTRIES = 10000;
+// One read returns a page of it. Vercel refuses a response over 4.5 MB, so a page also ends at MAX_LIST_BYTES.
 const DEFAULT_LIST_LIMIT = 100;
+const MAX_LIST_LIMIT = 500;
+const MAX_LIST_BYTES = 3_500_000;
 const DEFAULT_RETENTION_DAYS = 30;
 const DEFAULT_TIMEOUT_MS = 1800;
 const MAX_QUESTION_LENGTH = 12000;
+// The record to update belongs to a question being answered, so it is among the newest, which come first. Reading
+// them a few at a time keeps this fast however long the history is: on Upstash a running script blocks every other
+// command of the database.
+const UPDATE_SEARCH_ENTRIES = 1000;
+const UPDATE_SEARCH_STEP = 50;
 const UPDATE_ENTRY = `
-local values = redis.call("LRANGE", KEYS[1], 0, ${MAX_ENTRIES - 1})
-for index, raw in ipairs(values) do
-  local decoded, entry = pcall(cjson.decode, raw)
-  if decoded and type(entry) == "table" and entry.id == ARGV[1] then
-    local patch = cjson.decode(ARGV[2])
-    for field, value in pairs(patch) do
-      entry[field] = value
+for first = 0, ${UPDATE_SEARCH_ENTRIES - 1}, ${UPDATE_SEARCH_STEP} do
+  local values = redis.call("LRANGE", KEYS[1], first, first + ${UPDATE_SEARCH_STEP - 1})
+  if #values == 0 then return nil end
+  for index, raw in ipairs(values) do
+    local decoded, entry = pcall(cjson.decode, raw)
+    if decoded and type(entry) == "table" and entry.id == ARGV[1] then
+      local patch = cjson.decode(ARGV[2])
+      for field, value in pairs(patch) do
+        entry[field] = value
+      end
+      local updated = cjson.encode(entry)
+      redis.call("LSET", KEYS[1], first + index - 1, updated)
+      return updated
     end
-    local updated = cjson.encode(entry)
-    redis.call("LSET", KEYS[1], index - 1, updated)
-    return updated
   end
 end
 return nil
@@ -194,18 +206,13 @@ export async function appendQueryAudit({
     ...optionalString("profileId", profileId),
   };
   const key = String(env.QUERY_AUDIT_REDIS_KEY || DEFAULT_KEY).trim() || DEFAULT_KEY;
-  const maxEntries = boundedInteger(env.QUERY_AUDIT_MAX_ENTRIES, DEFAULT_MAX_ENTRIES, 10, MAX_ENTRIES);
-  const retentionSeconds = boundedInteger(
-    env.QUERY_AUDIT_RETENTION_DAYS,
-    DEFAULT_RETENTION_DAYS,
-    1,
-    90,
-  ) * 86400;
+  const maxEntries = queryAuditMaxEntries(env);
 
-  await redisCommand(env, fetchImpl, ["LPUSH", key, JSON.stringify(entry)]);
+  await historyWriteCommand(env, fetchImpl, key, ["LPUSH", key, JSON.stringify(entry)]);
   await Promise.all([
     redisCommand(env, fetchImpl, ["LTRIM", key, "0", String(maxEntries - 1)]),
-    redisCommand(env, fetchImpl, ["EXPIRE", key, String(retentionSeconds)]),
+    // The history has no expiry. Until 2026-12-07 all of it was deleted after 30 days without a question.
+    redisCommand(env, fetchImpl, ["PERSIST", key]),
   ]);
   return { stored: true, ...status, entry };
 }
@@ -231,7 +238,7 @@ export async function updateQueryAudit({
 
   const normalizedPatch = normalizeAuditPatch(patch);
   const key = String(env.QUERY_AUDIT_REDIS_KEY || DEFAULT_KEY).trim() || DEFAULT_KEY;
-  const updated = await redisCommand(env, fetchImpl, [
+  const updated = await historyWriteCommand(env, fetchImpl, key, [
     "EVAL", UPDATE_ENTRY, "1", key, normalizedId, JSON.stringify(normalizedPatch),
   ]);
   if (updated === null || updated === undefined) {
@@ -242,8 +249,12 @@ export async function updateQueryAudit({
   return { updated: true, ...storage, entry };
 }
 
+// The records from `offset` on, newest first, and where the next page begins (null after the oldest record).
+// A question asked between two pages moves every record one place down, so the second page can repeat a record of
+// the first; it never skips one.
 export async function listQueryAudits({
   limit = DEFAULT_LIST_LIMIT,
+  offset = 0,
   env = globalThis.process?.env || {},
   fetchImpl = globalThis.fetch,
 } = {}) {
@@ -255,16 +266,46 @@ export async function listQueryAudits({
   }
 
   const key = String(env.QUERY_AUDIT_REDIS_KEY || DEFAULT_KEY).trim() || DEFAULT_KEY;
-  const safeLimit = boundedInteger(limit, DEFAULT_LIST_LIMIT, 1, MAX_ENTRIES);
-  const values = await redisCommand(env, fetchImpl, ["LRANGE", key, "0", String(safeLimit - 1)]);
-  const entries = (Array.isArray(values) ? values : [])
-    .map(parseEntry)
-    .filter(Boolean);
+  const safeLimit = boundedInteger(limit, DEFAULT_LIST_LIMIT, 1, MAX_LIST_LIMIT);
+  const first = boundedInteger(offset, 0, 0, MAX_ENTRIES);
+  const values = await redisCommand(env, fetchImpl, ["LRANGE", key, String(first), String(first + safeLimit - 1)]);
+  const length = await redisCommand(env, fetchImpl, ["LLEN", key]);
+  const entries = [];
+  let next = first;
+  let bytes = 0;
+  for (const value of Array.isArray(values) ? values : []) {
+    bytes += Buffer.byteLength(String(value));
+    if (bytes > MAX_LIST_BYTES && next > first) break;
+    next += 1;
+    const entry = parseEntry(value);
+    if (entry) entries.push(entry);
+  }
+  const total = Number.isSafeInteger(length) ? length : next;
   return {
     ...status,
     entries,
     count: entries.length,
+    total,
+    maxEntries: queryAuditMaxEntries(env),
+    nextOffset: next > first && next < total ? next : null,
   };
+}
+
+function queryAuditMaxEntries(env) {
+  return boundedInteger(env.QUERY_AUDIT_MAX_ENTRIES, DEFAULT_MAX_ENTRIES, 10, MAX_ENTRIES);
+}
+
+// The history is one Redis list, and Upstash refuses to make a list larger than 100 MB. Deleting its oldest tenth
+// makes room, so that a history of unusually long records still takes new ones.
+async function historyWriteCommand(env, fetchImpl, key, command) {
+  try {
+    return await redisCommand(env, fetchImpl, command);
+  } catch (error) {
+    if (!/max single record size exceeded/iu.test(error?.message)) throw error;
+    const length = Number(await redisCommand(env, fetchImpl, ["LLEN", key]));
+    await redisCommand(env, fetchImpl, ["LTRIM", key, "0", String(Math.floor(length * 0.9) - 1)]);
+    return redisCommand(env, fetchImpl, command);
+  }
 }
 
 async function redisCommand(env, fetchImpl, command) {
@@ -282,7 +323,10 @@ async function redisCommand(env, fetchImpl, command) {
       body: JSON.stringify(command),
       signal: controller.signal,
     });
-    if (!response?.ok) throw new Error("redis " + (response?.status || "error"));
+    if (!response?.ok) {
+      const refusal = await response?.json?.().catch(() => null);
+      throw new Error(String(refusal?.error || "redis " + (response?.status || "error")));
+    }
     const payload = await response.json();
     if (payload?.error) throw new Error(String(payload.error));
     return payload?.result;

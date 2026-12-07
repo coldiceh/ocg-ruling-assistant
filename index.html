@@ -16,7 +16,7 @@
       property="og:description"
       content="结合卡片文本、公开规则资料与官方 Q&amp;A，分析游戏王 OCG 裁定问题。"
     />
-    <link rel="stylesheet" href="src/styles.css?v=20261121-author-follow-1" />
+    <link rel="stylesheet" href="src/styles.css?v=20261207-question-history-1" />
   </head>
   <body class="theme-night">
     <div class="page-background" aria-hidden="true"></div>
@@ -260,11 +260,12 @@
                 <div class="admin-section-head">
                   <div>
                     <h3 id="adminQuestionHistoryTitle">后台历史提问</h3>
-                    <p id="adminQuestionHistoryStatus">显示最近保存的公开问答记录，最多保留并显示最近 1000 条。</p>
+                    <p id="adminQuestionHistoryStatus">显示最近保存的公开问答记录。</p>
                   </div>
                   <button class="text-button" id="adminQuestionHistoryRefreshButton" type="button">刷新</button>
                 </div>
                 <ol class="admin-history-list admin-question-history-list" id="adminQuestionHistoryList"></ol>
+                <button class="text-button admin-question-history-older" id="adminQuestionHistoryOlderButton" type="button" hidden>显示更早的提问</button>
               </section>
             </div>
           </section>
@@ -279,6 +280,6 @@
       </main>
     </div>
 
-    <script src="src/app.js?v=20261121-author-follow-1"></script>
+    <script src="src/app.js?v=20261207-question-history-1"></script>
   </body>
 </html>

@@ -17,7 +17,7 @@ const redisEnv = {
   UPSTASH_REDIS_REST_TOKEN: "test-token",
 };
 
-test("query_audit_persists_preparing_request_context_with_retention", async () => {
+test("query_audit_persists_preparing_request_context_without_expiry", async () => {
   const commands = [];
   const fetchImpl = async (_url, options) => {
     const command = JSON.parse(options.body);
@@ -42,7 +42,7 @@ test("query_audit_persists_preparing_request_context_with_retention", async () =
   });
 
   assert.equal(result.stored, true);
-  assert.deepEqual(commands.map((command) => command[0]), ["LPUSH", "LTRIM", "EXPIRE"]);
+  assert.deepEqual(commands.map((command) => command[0]), ["LPUSH", "LTRIM", "PERSIST"]);
   const stored = JSON.parse(commands[0][2]);
   assert.deepEqual(Object.keys(stored).sort(), [
     "createdAt", "id", "ip", "ipSource", "mode", "profileId", "question", "requestId", "status",
@@ -58,8 +58,8 @@ test("query_audit_persists_preparing_request_context_with_retention", async () =
   assert.equal(stored.profileId, "official-astra-low");
   assert.ok(!("headers" in stored));
   assert.ok(!("cookies" in stored));
-  assert.equal(commands[1][3], "999");
-  assert.equal(commands[2][2], String(30 * 86400));
+  assert.equal(commands[1][3], "9999");
+  assert.deepEqual(commands[2], ["PERSIST", "rag-query-audit:v1"]);
 });
 
 test("query audit ids remain unique for identical questions created in the same millisecond", async () => {
@@ -190,7 +190,7 @@ test("query audit update atomically finds the exact id and merges only allowed f
   assert.equal(commands[0][2], "1");
   assert.equal(commands[0][3], "rag-query-audit:v1");
   assert.equal(commands[0][4], original.id);
-  assert.match(commands[0][1], /LRANGE[\s\S]*0, 99/u);
+  assert.match(commands[0][1], /for first = 0, 999, 50 do[\s\S]*LRANGE[\s\S]*first, first \+ 49/u);
   assert.match(commands[0][1], /entry\.id == ARGV\[1\]/u);
   assert.match(commands[0][1], /LSET/u);
   assert.equal(commands[0][1].includes("LPUSH"), false);
@@ -223,20 +223,20 @@ test("query audit update leaves an evicted id absent and validates mechanical pa
   );
 });
 
-test("query audit retention supports 1000 questions while default listing remains 100", async () => {
+test("query audit retention supports 10000 questions while default listing remains 100", async () => {
   const appendCommands = [];
   await appendQueryAudit({
     question: "合成查询输入5",
     env: {
       ...redisEnv,
-      QUERY_AUDIT_MAX_ENTRIES: "5000",
+      QUERY_AUDIT_MAX_ENTRIES: "50000",
     },
     fetchImpl: async (_url, options) => {
       appendCommands.push(JSON.parse(options.body));
       return jsonResponse(1);
     },
   });
-  assert.deepEqual(appendCommands[1], ["LTRIM", "rag-query-audit:v1", "0", "999"]);
+  assert.deepEqual(appendCommands[1], ["LTRIM", "rag-query-audit:v1", "0", "9999"]);
 
   const lowerConfiguredCommands = [];
   await appendQueryAudit({
@@ -272,6 +272,92 @@ test("query audit retention supports 1000 questions while default listing remain
     },
   });
   assert.deepEqual(defaultListCommands[0], ["LRANGE", "rag-query-audit:v1", "0", "99"]);
+});
+
+test("query audit makes room when Upstash refuses a longer list, and deletes nothing on any other refusal", async () => {
+  const refusingOnce = (error) => {
+    const commands = [];
+    let refused = false;
+    return { commands, fetchImpl: async (_url, options) => {
+      const command = JSON.parse(options.body);
+      commands.push(command);
+      if (!refused && ["LPUSH", "EVAL"].includes(command[0])) {
+        refused = true;
+        return { ok: false, status: 400, json: async () => ({ error }) };
+      }
+      if (command[0] === "EVAL") {
+        return jsonResponse(JSON.stringify({ id: "entry", createdAt: "2026-12-07T00:00:00.000Z", question: "合成查询输入8" }));
+      }
+      return jsonResponse(command[0] === "LLEN" ? 9000 : 1);
+    } };
+  };
+  const tooLong = "ERR max single record size exceeded. Limit: 104857600 bytes, Actual: 104857700 bytes";
+
+  const append = refusingOnce(tooLong);
+  const appended = await appendQueryAudit({ question: "合成查询输入8", env: redisEnv, fetchImpl: append.fetchImpl });
+  assert.equal(appended.stored, true);
+  assert.deepEqual(append.commands.map((command) => command[0]), ["LPUSH", "LLEN", "LTRIM", "LPUSH", "LTRIM", "PERSIST"]);
+  assert.deepEqual(append.commands[2], ["LTRIM", "rag-query-audit:v1", "0", "8099"]);
+  assert.deepEqual(append.commands[3], append.commands[0]);
+
+  const update = refusingOnce(`ERR Error running script: ${tooLong}`);
+  const updated = await updateQueryAudit({ id: "entry", patch: { answer: "合成响应内容3" }, env: redisEnv, fetchImpl: update.fetchImpl });
+  assert.equal(updated.updated, true);
+  assert.deepEqual(update.commands.map((command) => command[0]), ["EVAL", "LLEN", "LTRIM", "EVAL"]);
+
+  for (const error of ["ERR DB capacity quota exceeded", "ERR max request size exceeded", undefined]) {
+    const other = refusingOnce(error);
+    await assert.rejects(appendQueryAudit({ question: "合成查询输入8", env: redisEnv, fetchImpl: other.fetchImpl }),
+      { message: error || "redis 400" });
+    assert.deepEqual(other.commands.map((command) => command[0]), ["LPUSH"]);
+  }
+});
+
+test("query audit listing reads one page at a time and says where the next one begins", async () => {
+  const stored = Array.from({ length: 2300 }, (_, index) => JSON.stringify({
+    id: `entry-${index}`, createdAt: "2026-12-07T00:00:00.000Z", question: `合成查询输入${index}`, mode: "rag",
+  }));
+  const fetchImpl = async (_url, options) => {
+    const [command, , start, stop] = JSON.parse(options.body);
+    return jsonResponse(command === "LLEN" ? stored.length : stored.slice(Number(start), Number(stop) + 1));
+  };
+  const page = (input) => listQueryAudits({ env: redisEnv, fetchImpl, ...input });
+
+  const firstPage = await page({ limit: 200 });
+  assert.equal(firstPage.entries.length, 200);
+  assert.equal(firstPage.total, 2300);
+  assert.equal(firstPage.maxEntries, 10000);
+  assert.equal(firstPage.nextOffset, 200);
+
+  const middle = await page({ limit: "200", offset: "1000" });
+  assert.equal(middle.entries[0].id, "entry-1000");
+  assert.equal(middle.nextOffset, 1200);
+
+  const largest = await page({ limit: 5000, offset: 1500 });
+  assert.equal(largest.entries.length, 500);
+  assert.equal(largest.nextOffset, 2000);
+
+  const last = await page({ limit: 500, offset: largest.nextOffset });
+  assert.equal(last.entries.at(-1).id, "entry-2299");
+  assert.equal(last.nextOffset, null);
+  assert.equal((await page({ offset: 2300 })).nextOffset, null);
+});
+
+test("query audit listing ends a page before the response is too large for Vercel", async () => {
+  const stored = Array.from({ length: 300 }, (_, index) => JSON.stringify({
+    id: `entry-${index}`, createdAt: "2026-12-07T00:00:00.000Z", question: "问".repeat(12000), mode: "rag",
+  }));
+  const seen = [];
+  for (let offset = 0; offset !== null;) {
+    const page = await listQueryAudits({ limit: 1000, offset, env: redisEnv, fetchImpl: async (_url, options) => {
+      const [command, , start, stop] = JSON.parse(options.body);
+      return jsonResponse(command === "LLEN" ? stored.length : stored.slice(Number(start), Number(stop) + 1));
+    } });
+    assert.ok(Buffer.byteLength(JSON.stringify(page)) < 4_500_000);
+    seen.push(...page.entries.map((entry) => entry.id));
+    offset = page.nextOffset;
+  }
+  assert.deepEqual(seen, stored.map((value) => JSON.parse(value).id));
 });
 
 test("query audit timeout covers a stalled response body and aborts the request", async () => {
@@ -312,7 +398,7 @@ test("admin_queries_endpoint_uses_cookie_session_and_never_body_password", async
   const handler = createAdminQueriesHandler({
     env,
     manager,
-    listQueries: async ({ limit }) => ({
+    listQueries: async ({ limit, offset }) => ({
       entries: [{
         id: "entry-2",
         createdAt: "2026-07-16T03:04:05.000Z",
@@ -321,6 +407,7 @@ test("admin_queries_endpoint_uses_cookie_session_and_never_body_password", async
       }],
       count: 1,
       receivedLimit: limit,
+      receivedOffset: offset,
     }),
   });
 
@@ -349,12 +436,13 @@ test("admin_queries_endpoint_uses_cookie_session_and_never_body_password", async
   response = createJsonResponse();
   await handler({
     method: "GET",
-    url: "/api/admin-queries?limit=5&admin=1",
+    url: "/api/admin-queries?limit=5&offset=200&admin=1",
     headers: { origin, cookie },
   }, response);
   assert.equal(response.statusCode, 200);
   assert.equal(response.payload.entries[0].question, "合成查询输入7");
   assert.equal(response.payload.receivedLimit, "5");
+  assert.equal(response.payload.receivedOffset, "200");
   assert.equal(response.headers["access-control-allow-origin"], origin);
   assert.equal(response.headers["access-control-allow-credentials"], "true");
   assert.notEqual(response.headers["access-control-allow-origin"], "*");

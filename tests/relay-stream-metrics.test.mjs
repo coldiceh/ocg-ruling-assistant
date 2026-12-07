@@ -83,6 +83,7 @@ function auditMemory() {
           record = { ...record, ...JSON.parse(command[5]) };
           return Response.json({ result: JSON.stringify(record) });
         }
+        if (command[0] === 'LLEN') return Response.json({ result: 1 });
         assert.equal(command[0], 'LRANGE');
         return Response.json({ result: [JSON.stringify(record)] });
       },

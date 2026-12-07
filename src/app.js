@@ -289,6 +289,7 @@ const ui = {
   adminQuestionHistoryRefreshButton: document.querySelector("#adminQuestionHistoryRefreshButton"),
   adminQuestionHistoryStatus: document.querySelector("#adminQuestionHistoryStatus"),
   adminQuestionHistoryList: document.querySelector("#adminQuestionHistoryList"),
+  adminQuestionHistoryOlderButton: document.querySelector("#adminQuestionHistoryOlderButton"),
   adminEvaluationRefreshButton: document.querySelector("#adminEvaluationRefreshButton"),
   adminEvaluationStatus: document.querySelector("#adminEvaluationStatus"),
   adminEvaluationSelect: document.querySelector("#adminEvaluationSelect"),
@@ -337,6 +338,8 @@ let adminElapsedTimer = 0;
 let adminEvaluationCases = [];
 let adminComparisonRunning = false;
 let adminComparisonOptions = [];
+const adminQuestionHistoryShownIds = new Set();
+let adminQuestionHistoryNextOffset = null;
 const adminExecuteAttemptedRunIds = new Set();
 const adminStageStates = new Map();
 const adminCurrentRunStorageKey = "ocg-admin-current-run:v1";
@@ -3046,6 +3049,8 @@ function setAdminAuthenticated(authenticated, payload = {}) {
     clearAdminRiskControlStatus();
     if (ui.adminBudgetActionStatus) ui.adminBudgetActionStatus.textContent = "";
     if (ui.adminQuestionHistoryList) clearElement(ui.adminQuestionHistoryList);
+    if (ui.adminQuestionHistoryOlderButton) ui.adminQuestionHistoryOlderButton.hidden = true;
+    adminQuestionHistoryNextOffset = null;
     if (ui.adminQuestionHistoryStatus) ui.adminQuestionHistoryStatus.textContent = "登录后读取后台历史提问。";
   }
 }
@@ -5143,21 +5148,42 @@ function normalizeStoredAdminRunId(value) {
   return text && text.length <= 200 && !/[\u0000-\u001f{}\s]/u.test(text) ? text : "";
 }
 
-async function loadAdminQuestionHistory() {
+async function loadAdminQuestionHistory({ older = false } = {}) {
   if (!adminSession.authenticated || !ui.adminQuestionHistoryList) return;
+  let offset = older ? adminQuestionHistoryNextOffset : 0;
+  if (offset === null) return;
   const historySessionToken = adminSession.csrfToken;
-  ui.adminQuestionHistoryRefreshButton.disabled = true;
-  ui.adminQuestionHistoryStatus.textContent = "正在读取后台最近保存的提问…";
+  const setLoading = (loading) => {
+    ui.adminQuestionHistoryRefreshButton.disabled = loading;
+    if (ui.adminQuestionHistoryOlderButton) {
+      ui.adminQuestionHistoryOlderButton.hidden = loading || adminQuestionHistoryNextOffset === null;
+    }
+  };
+  setLoading(true);
+  ui.adminQuestionHistoryStatus.textContent = older ? "正在读取更早的提问…" : "正在读取后台最近保存的提问…";
   try {
-    const payload = await requestAdminQuestionHistory();
-    if (!adminSession.authenticated || adminSession.csrfToken !== historySessionToken) return;
-    const entries = firstAdminArray(
-      payload?.entries,
-      payload?.records,
-      payload?.items,
-      Array.isArray(payload) ? payload : null,
-    );
-    renderAdminQuestionHistory(entries.slice(0, 1000));
+    // One load shows 1000 records.
+    for (let loaded = 0; offset !== null && loaded < 1000;) {
+      const payload = await requestAdminQuestionHistory(offset);
+      if (!adminSession.authenticated || adminSession.csrfToken !== historySessionToken) return;
+      const entries = firstAdminArray(
+        payload?.entries,
+        payload?.records,
+        payload?.items,
+        Array.isArray(payload) ? payload : null,
+      );
+      if (offset === 0) {
+        clearElement(ui.adminQuestionHistoryList);
+        adminQuestionHistoryShownIds.clear();
+      }
+      // A question asked while the pages are being read moves the older ones down, so a page can repeat a record.
+      renderAdminQuestionHistory(entries.filter((entry) => !adminQuestionHistoryShownIds.has(entry?.id)));
+      for (const entry of entries) if (entry?.id) adminQuestionHistoryShownIds.add(entry.id);
+      loaded += entries.length;
+      offset = Number(payload?.nextOffset) > offset ? Number(payload.nextOffset) : null;
+      adminQuestionHistoryNextOffset = offset;
+      showAdminQuestionHistoryStatus(payload);
+    }
   } catch (error) {
     if (!adminSession.authenticated || adminSession.csrfToken !== historySessionToken) return;
     ui.adminQuestionHistoryStatus.textContent = adminErrorMessage(
@@ -5165,15 +5191,24 @@ async function loadAdminQuestionHistory() {
       "暂时无法读取后台历史提问。",
     );
   } finally {
-    if (adminSession.authenticated && adminSession.csrfToken === historySessionToken) {
-      ui.adminQuestionHistoryRefreshButton.disabled = false;
-    }
+    if (adminSession.authenticated && adminSession.csrfToken === historySessionToken) setLoading(false);
   }
 }
 
-async function requestAdminQuestionHistory() {
+function showAdminQuestionHistoryStatus(payload) {
+  const shown = ui.adminQuestionHistoryList.children.length;
+  const total = Math.max(shown, Number(payload?.total) || 0);
+  const limit = Number(payload?.maxEntries) > 0 ? `（最多保留 ${payload.maxEntries} 条）` : "";
+  ui.adminQuestionHistoryStatus.textContent = shown
+    ? `后台共保存 ${total} 条提问${limit}，下面是最近 ${shown} 条。旧记录未保存的字段显示“未记录”。`
+    : "后台暂时没有已保存的提问。";
+}
+
+async function requestAdminQuestionHistory(offset = 0) {
   const url = new URL(getAdminEndpointUrl("/api/admin-queries"));
-  url.searchParams.set("limit", "1000");
+  // A page of 200 stays well under Vercel's 4.5 MB per response.
+  url.searchParams.set("limit", "200");
+  url.searchParams.set("offset", String(offset));
   const response = await fetch(url, {
     method: "GET",
     cache: "no-store",
@@ -5191,10 +5226,6 @@ async function requestAdminQuestionHistory() {
 }
 
 function renderAdminQuestionHistory(entries) {
-  clearElement(ui.adminQuestionHistoryList);
-  ui.adminQuestionHistoryStatus.textContent = entries.length
-    ? `后台最近保存的 ${entries.length} 条提问（最多保留并显示最近 1000 条）。旧记录未保存的字段显示“未记录”。`
-    : "后台暂时没有已保存的提问。";
   for (const entry of entries) {
     const item = document.createElement("li");
     const card = document.createElement("details");
@@ -7253,7 +7284,8 @@ async function init() {
   ui.adminLoginForm?.addEventListener("submit", handleAdminLogin);
   ui.adminLogoutButton?.addEventListener("click", handleAdminLogout);
   ui.adminRiskControlUnlockButton?.addEventListener("click", unlockAdminRiskControl);
-  ui.adminQuestionHistoryRefreshButton?.addEventListener("click", loadAdminQuestionHistory);
+  ui.adminQuestionHistoryRefreshButton?.addEventListener("click", () => loadAdminQuestionHistory());
+  ui.adminQuestionHistoryOlderButton?.addEventListener("click", () => loadAdminQuestionHistory({ older: true }));
 }
 
 function selectRulingVersion(version) {

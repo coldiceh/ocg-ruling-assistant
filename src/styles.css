@@ -1549,6 +1549,14 @@ label[for="evidenceSelector"] > span::before {
   list-style: none;
 }
 
+.admin-question-history-older {
+  margin-top: 12px;
+}
+
+.admin-question-history-older[hidden] {
+  display: none;
+}
+
 .admin-budget-pools {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));

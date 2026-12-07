@@ -119,6 +119,71 @@ test("logout clears private history and a late history response cannot repopulat
   assert.equal(list.children.length, 0);
 });
 
+test("question history loads 1000 records in pages and older ones on request", async () => {
+  const stored = Array.from({ length: 2450 }, (_, index) => ({ id: `entry-${index}`, question: `问题${index}` }));
+  const requested = [];
+  const list = { children: [] };
+  const status = { textContent: "" };
+  const refresh = { disabled: false };
+  const older = { hidden: true };
+  let failNext = false;
+  const context = vm.createContext({
+    adminSession: { authenticated: true, csrfToken: "session-a" },
+    adminQuestionHistoryShownIds: new Set(), adminQuestionHistoryNextOffset: null,
+    ui: { adminQuestionHistoryList: list, adminQuestionHistoryStatus: status,
+      adminQuestionHistoryRefreshButton: refresh, adminQuestionHistoryOlderButton: older },
+    clearElement: element => { element.children = []; },
+    requestAdminQuestionHistory: async offset => {
+      requested.push(offset);
+      assert.equal(refresh.disabled, true);
+      assert.equal(older.hidden, true);
+      if (failNext) throw new Error("synthetic");
+      const end = offset + 200;
+      const page = { entries: stored.slice(offset, end), total: stored.length, maxEntries: 10000,
+        nextOffset: end < stored.length ? end : null };
+      // a question asked between two pages moves every stored record one place down
+      if (requested.length === 3) stored.unshift({ id: "entry-new", question: "新问题" });
+      return page;
+    },
+    renderAdminQuestionHistory: entries => { list.children.push(...entries.map(entry => entry.id)); },
+    firstAdminArray: (...values) => values.find(Array.isArray) || [],
+    adminErrorMessage: () => "读取失败",
+  });
+  for (const name of ["loadAdminQuestionHistory", "showAdminQuestionHistoryStatus"]) {
+    const source = app.match(new RegExp(`(?:async )?function ${name}\\([^]*?\\n\\}`, "u"))?.[0];
+    assert.ok(source, name);
+    vm.runInContext(source, context);
+  }
+  const ids = (from, to) => Array.from({ length: to - from }, (_, index) => `entry-${from + index}`);
+
+  await context.loadAdminQuestionHistory();
+  assert.deepEqual(requested, [0, 200, 400, 600, 800]);
+  assert.deepEqual(list.children, ids(0, 999));
+  assert.equal(status.textContent, "后台共保存 2451 条提问（最多保留 10000 条），下面是最近 999 条。旧记录未保存的字段显示“未记录”。");
+  assert.equal(refresh.disabled, false);
+  assert.equal(older.hidden, false);
+
+  await context.loadAdminQuestionHistory({ older: true });
+  assert.deepEqual(requested.slice(5), [1000, 1200, 1400, 1600, 1800]);
+  assert.deepEqual(list.children, ids(0, 1999));
+  assert.equal(older.hidden, false);
+
+  failNext = true;
+  await context.loadAdminQuestionHistory({ older: true });
+  assert.equal(list.children.length, 1999);
+  assert.equal(status.textContent, "读取失败");
+  assert.equal(older.hidden, false);
+
+  failNext = false;
+  await context.loadAdminQuestionHistory({ older: true });
+  assert.deepEqual(list.children, ids(0, 2450));
+  assert.equal(older.hidden, true);
+
+  await context.loadAdminQuestionHistory();
+  assert.deepEqual(list.children.slice(0, 2), ["entry-new", "entry-0"]);
+  assert.equal(list.children.length, 1000);
+});
+
 test("admin bootstrap does not read removed experiment modules", () => {
   const bootstrap = app.match(/async function loadAdminLabBootstrap\(\) \{[\s\S]*?\n\}/u)?.[0] || "";
   assert.match(bootstrap, /loadAdminRiskControlStatus\(\)/u);
