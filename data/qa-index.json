@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T07:19:47.958Z",
+  "generatedAt": "2026-12-09T06:06:52.254Z",
   "records": [
     {
       "id": "ygoresources-qa-24345",
@@ -96,7 +96,7 @@
       "question": "\"墓地・除外状態のカードを選んでデッキに戻す効果\"である「<<21363>>」を発動した時、チェーンして「<<13587>>」の効果を発動できますか?",
       "rawQuestion": "\"墓地・除外状態のカードを選んでデッキに戻す効果\"である「<<21363>>」を発動した時、チェーンして「<<13587>>」の効果を発動できますか?",
       "rawDetailedQuestion": "相手の墓地に「ドラゴンテイル」カード1枚も存在していない状態で、相手が「<<21363>>」の『1:フィールドの攻撃表示モンスター1体を対象として発動できる。そのモンスターを手札・EXデッキに戻す。その後、以下の効果を適用できる。●「<<21363>>」以外の自分の墓地・除外状態の「ドラゴンテイル」カード1枚をデッキの一番下に戻す。その後、自分は1枚ドローする』効果を発動しました。\n\nこの時、「<<13587>>」の効果をチェーンして発動できますか?",
-      "answer": "発動できます。\n(「<<21363>>」には『●墓地からカードを手札・デッキ・EXデッキに加える効果』が含まれているためです。)\n\n以下の効果にも『●墓地からカードを手札・デッキ・EXデッキに加える効果』が含まれていますので、墓地に該当のカードが存在しない状態で発動した時でも、「<<13587>>」の効果をチェーンして発動できます。\n\nモンスター効果\n「<<24075>>」3\n「<<23824>>」1\n「<<23835>>」2\n「<<23343>>」2\n「<<23344>>」2\n「<<22338>>」2\n「<<22337>>」1\n「<<22987>>」1\n「<<21955>>」1\n「<<20947>>」1\n「<<22516>>」1\n「<<22192>>」2\n「<<21162>>」2\n「<<22154>>」1\n「<<22522>>」2\n「<<22152>>」1\n「<<21781>>」2\n「<<16749>>」2\n「<<21164>>」\n「<<14384>>」2\n「<<19475>>」1\n「<<17762>>」2\n「<<17070>>」\n「<<14710>>」1\n「<<14110>>」3\n\n魔法カード\n「<<23552>>」3\n「<<23391>>」1\n「<<19196>>」1\n「<<22354>>」1\n「<<22200>>」1\n「<<22210>>」2\n「<<22167>>」1の1つ目の『●』\n「<<22156>>」1の3つ目の『●』\n「<<22157>>」1\n「<<15286>>」\n「<<8492>>」\n「<<12337>>」\n「<<20526>>」\n「<<5673>>」\n「<<16856>>」\n「<<13947>>」1\n「<<21476>>」1\n「<<21464>>」2\n「<<20432>>」3\n「<<18745>>」\n「<<19904>>」1\n\n罠カード\n「<<23553>>」1\n「<<22178>>」2\n「<<21843>>」\n「<<21364>>」\n「<<23025>>」2",
+      "answer": "発動できます。\n(「<<21363>>」には『●墓地からカードを手札・デッキ・EXデッキに加える効果』が含まれているためです。)\n\n以下の効果にも『●墓地からカードを手札・デッキ・EXデッキに加える効果』が含まれていますので、墓地に該当のカードが存在しない状態で発動した時でも、「<<13587>>」の効果をチェーンして発動できます。\n\nモンスター効果\n「<<24075>>」3\n「<<23824>>」1\n「<<23835>>」2\n「<<23343>>」2\n「<<23344>>」2\n「<<22338>>」2\n「<<22337>>」1\n「<<22987>>」1\n「<<21955>>」1\n「<<20947>>」1\n「<<22516>>」1\n「<<22192>>」2\n「<<21162>>」2\n「<<22154>>」1\n「<<22522>>」2\n「<<22152>>」1\n「<<21781>>」2\n「<<16749>>」2\n「<<21164>>」\n「<<14384>>」2\n「<<19475>>」1\n「<<17762>>」2\n「<<17070>>」\n「<<14710>>」1\n「<<14110>>」3\n\n魔法カード\n「<<23552>>」3\n「<<23391>>」1\n「<<19196>>」1\n「<<22354>>」1\n「<<22200>>」1\n「<<22210>>」2\n「<<22167>>」1の1つ目の『●』\n「<<22156>>」1の3つ目の『●』\n「<<23167>>」1の2つ目の『●』\n「<<22157>>」1\n「<<15286>>」\n「<<8492>>」\n「<<12337>>」\n「<<20526>>」\n「<<5673>>」\n「<<16856>>」\n「<<13947>>」1\n「<<21476>>」1\n「<<21464>>」2\n「<<20432>>」3\n「<<18745>>」\n「<<19904>>」1\n\n罠カード\n「<<23553>>」1\n「<<22178>>」2\n「<<21843>>」\n「<<21364>>」\n「<<23025>>」2",
       "cards": [
         "7"
       ],
@@ -146,6 +146,7 @@
         "22522",
         "22987",
         "23025",
+        "23167",
         "23343",
         "23344",
         "23391",
@@ -160,7 +161,7 @@
       "keywords": [
         "魔法"
       ],
-      "text": "\"墓地・除外状態のカードを選んでデッキに戻す効果\"である「<<21363>>」を発動した時、チェーンして「<<13587>>」の効果を発動できますか?\n相手の墓地に「ドラゴンテイル」カード1枚も存在していない状態で、相手が「<<21363>>」の『1:フィールドの攻撃表示モンスター1体を対象として発動できる。そのモンスターを手札・EXデッキに戻す。その後、以下の効果を適用できる。●「<<21363>>」以外の自分の墓地・除外状態の「ドラゴンテイル」カード1枚をデッキの一番下に戻す。その後、自分は1枚ドローする』効果を発動しました。\n\nこの時、「<<13587>>」の効果をチェーンして発動できますか?\n\"墓地・除外状態のカードを選んでデッキに戻す効果\"である「<<21363>>」を発動した時、チェーンして「<<13587>>」の効果を発動できますか?\n発動できます。\n(「<<21363>>」には『●墓地からカードを手札・デッキ・EXデッキに加える効果』が含まれているためです。)\n\n以下の効果にも『●墓地からカードを手札・デッキ・EXデッキに加える効果』が含まれていますので、墓地に該当のカードが存在しない状態で発動した時でも、「<<13587>>」の効果をチェーンして発動できます。\n\nモンスター効果\n「<<24075>>」3\n「<<23824>>」1\n「<<23835>>」2\n「<<23343>>」2\n「<<23344>>」2\n「<<22338>>」2\n「<<22337>>」1\n「<<22987>>」1\n「<<21955>>」1\n「<<20947>>」1\n「<<22516>>」1\n「<<22192>>」2\n「<<21162>>」2\n「<<22154>>」1\n「<<22522>>」2\n「<<22152>>」1\n「<<21781>>」2\n「<<16749>>」2\n「<<21164>>」\n「<<14384>>」2\n「<<19475>>」1\n「<<17762>>」2\n「<<17070>>」\n「<<14710>>」1\n「<<14110>>」3\n\n魔法カード\n「<<23552>>」3\n「<<23391>>」1\n「<<19196>>」1\n「<<22354>>」1\n「<<22200>>」1\n「<<22210>>」2\n「<<22167>>」1の1つ目の『●』\n「<<22156>>」1の3つ目の『●』\n「<<22157>>」1\n「<<15286>>」\n「<<8492>>」\n「<<12337>>」\n「<<20526>>」\n「<<5673>>」\n「<<16856>>」\n「<<13947>>」1\n「<<21476>>」1\n「<<21464>>」2\n「<<20432>>」3\n「<<18745>>」\n「<<19904>>」1\n\n罠カード\n「<<23553>>」1\n「<<22178>>」2\n「<<21843>>」\n「<<21364>>」\n「<<23025>>」2",
+      "text": "\"墓地・除外状態のカードを選んでデッキに戻す効果\"である「<<21363>>」を発動した時、チェーンして「<<13587>>」の効果を発動できますか?\n相手の墓地に「ドラゴンテイル」カード1枚も存在していない状態で、相手が「<<21363>>」の『1:フィールドの攻撃表示モンスター1体を対象として発動できる。そのモンスターを手札・EXデッキに戻す。その後、以下の効果を適用できる。●「<<21363>>」以外の自分の墓地・除外状態の「ドラゴンテイル」カード1枚をデッキの一番下に戻す。その後、自分は1枚ドローする』効果を発動しました。\n\nこの時、「<<13587>>」の効果をチェーンして発動できますか?\n\"墓地・除外状態のカードを選んでデッキに戻す効果\"である「<<21363>>」を発動した時、チェーンして「<<13587>>」の効果を発動できますか?\n発動できます。\n(「<<21363>>」には『●墓地からカードを手札・デッキ・EXデッキに加える効果』が含まれているためです。)\n\n以下の効果にも『●墓地からカードを手札・デッキ・EXデッキに加える効果』が含まれていますので、墓地に該当のカードが存在しない状態で発動した時でも、「<<13587>>」の効果をチェーンして発動できます。\n\nモンスター効果\n「<<24075>>」3\n「<<23824>>」1\n「<<23835>>」2\n「<<23343>>」2\n「<<23344>>」2\n「<<22338>>」2\n「<<22337>>」1\n「<<22987>>」1\n「<<21955>>」1\n「<<20947>>」1\n「<<22516>>」1\n「<<22192>>」2\n「<<21162>>」2\n「<<22154>>」1\n「<<22522>>」2\n「<<22152>>」1\n「<<21781>>」2\n「<<16749>>」2\n「<<21164>>」\n「<<14384>>」2\n「<<19475>>」1\n「<<17762>>」2\n「<<17070>>」\n「<<14710>>」1\n「<<14110>>」3\n\n魔法カード\n「<<23552>>」3\n「<<23391>>」1\n「<<19196>>」1\n「<<22354>>」1\n「<<22200>>」1\n「<<22210>>」2\n「<<22167>>」1の1つ目の『●』\n「<<22156>>」1の3つ目の『●』\n「<<23167>>」1の2つ目の『●』\n「<<22157>>」1\n「<<15286>>」\n「<<8492>>」\n「<<12337>>」\n「<<20526>>」\n「<<5673>>」\n「<<16856>>」\n「<<13947>>」1\n「<<21476>>」1\n「<<21464>>」2\n「<<20432>>」3\n「<<18745>>」\n「<<19904>>」1\n\n罠カード\n「<<23553>>」1\n「<<22178>>」2\n「<<21843>>」\n「<<21364>>」\n「<<23025>>」2",
       "sourceId": "21722",
       "sourceName": "YGOResources DB",
       "sourceUrl": "https://db.ygoresources.com/data/qa/21722",
@@ -37389,72 +37390,60 @@
     {
       "id": "ygoresources-qa-19901",
       "recordType": "qa",
-      "title": "「<<12385>>」のモンスター効果の処理時に、対象とした除外されている自分の「Kozmo」と名のついたモンスター3体全てが墓地に戻っている場合、処理はどうなりますか?",
-      "question": "「<<12385>>」のモンスター効果の処理時に、対象とした除外されている自分の「Kozmo」と名のついたモンスター3体全てが墓地に戻っている場合、処理はどうなりますか?",
-      "rawQuestion": "「<<12385>>」のモンスター効果の処理時に、対象とした除外されている自分の「Kozmo」と名のついたモンスター3体全てが墓地に戻っている場合、処理はどうなりますか?",
-      "rawDetailedQuestion": "「<<12385>>」の『2:1ターンに1度、500LPを払い、除外されている自分の「Kozmo」モンスター3体を対象として発動できる。そのモンスターを墓地に戻し、相手に500ダメージを与える』モンスター効果を発動し、除外されている「<<12033>>」「<<12034>>」「<<12100>>」を対象に選択しました。\n\nその発動にチェーンして相手が「<<6941>>」を発動し、対象の「<<12033>>」「<<12034>>」「<<12100>>」の全てを墓地へ戻した場合、「<<12385>>」のモンスター効果の処理はどうなりますか?",
-      "answer": "「<<12385>>」のモンスター効果の対象とした、除外されている自分の「Kozmo」と名のついたモンスター3体全てが墓地に戻っている場合には『そのモンスターを墓地に戻し』の処理を適用する事ができませんので、『相手に500ダメージを与える』処理も適用されません。",
-      "cards": [],
+      "title": "I activate the effect of <<12385>> that returns 3 of my banished \"Kozmo\" monsters to my G…",
+      "question": "I activate the effect of <<12385>> that returns 3 of my banished \"Kozmo\" monsters to my Graveyard, targeting <<12033>>, <<12034>>, and <<12100>>. If my opponent chains <<6941>> and returns all 3 of those monsters to the Graveyard, how does the effect of <<12385>> resolve?",
+      "rawQuestion": "I activate the effect of <<12385>> that returns 3 of my banished \"Kozmo\" monsters to my Graveyard, targeting <<12033>>, <<12034>>, and <<12100>>. If my opponent chains <<6941>> and returns all 3 of those monsters to the Graveyard, how does the effect of <<12385>> resolve?",
+      "rawDetailedQuestion": "I activate the effect of <<12385>> that returns 3 of my banished \"Kozmo\" monsters to my Graveyard, targeting <<12033>>, <<12034>>, and <<12100>>. If my opponent chains <<6941>> and returns all 3 of those monsters to the Graveyard, how does the effect of <<12385>> resolve?",
+      "answer": "When resolving the effect of <<12385>>, if all 3 targeted \"Kozmo\" monsters has already been returned to the Graveyard, you will not be able to inflict 500 damage to your opponent.",
+      "cards": [
+        "差し戻し"
+      ],
       "cardIds": [
-        "6941",
-        "12033",
-        "12034",
-        "12100",
-        "12385"
+        "10098"
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "「<<12385>>」のモンスター効果の処理時に、対象とした除外されている自分の「Kozmo」と名のついたモンスター3体全てが墓地に戻っている場合、処理はどうなりますか?\n「<<12385>>」の『2:1ターンに1度、500LPを払い、除外されている自分の「Kozmo」モンスター3体を対象として発動できる。そのモンスターを墓地に戻し、相手に500ダメージを与える』モンスター効果を発動し、除外されている「<<12033>>」「<<12034>>」「<<12100>>」を対象に選択しました。\n\nその発動にチェーンして相手が「<<6941>>」を発動し、対象の「<<12033>>」「<<12034>>」「<<12100>>」の全てを墓地へ戻した場合、「<<12385>>」のモンスター効果の処理はどうなりますか?\n「<<12385>>」のモンスター効果の処理時に、対象とした除外されている自分の「Kozmo」と名のついたモンスター3体全てが墓地に戻っている場合、処理はどうなりますか?\n「<<12385>>」のモンスター効果の対象とした、除外されている自分の「Kozmo」と名のついたモンスター3体全てが墓地に戻っている場合には『そのモンスターを墓地に戻し』の処理を適用する事ができませんので、『相手に500ダメージを与える』処理も適用されません。",
+      "text": "I activate the effect of <<12385>> that returns 3 of my banished \"Kozmo\" monsters to my Graveyard, targeting <<12033>>, <<12034>>, and <<12100>>. If my opponent chains <<6941>> and returns all 3 of those monsters to the Graveyard, how does the effect of <<12385>> resolve?\nI activate the effect of <<12385>> that returns 3 of my banished \"Kozmo\" monsters to my G…\nWhen resolving the effect of <<12385>>, if all 3 targeted \"Kozmo\" monsters has already been returned to the Graveyard, you will not be able to inflict 500 damage to your opponent.",
       "sourceId": "19901",
       "sourceName": "YGOResources DB",
       "sourceUrl": "https://db.ygoresources.com/data/qa/19901",
-      "questionLocale": "ja",
-      "detailedQuestionLocale": "ja",
-      "answerLocale": "ja",
+      "questionLocale": "en",
+      "detailedQuestionLocale": "en",
+      "answerLocale": "en",
       "questionLocales": {
         "en": {
           "title": "I activate the effect of <<12385>> that returns 3 of my banished \"Kozmo\" monsters to my Graveyard, targeting <<12033>>, <<12034>>, and <<12100>>. If my opponent chains <<6941>> and returns all 3 of those monsters to the Graveyard, how does the effect of <<12385>> resolve?",
           "question": "I activate the effect of <<12385>> that returns 3 of my banished \"Kozmo\" monsters to my Graveyard, targeting <<12033>>, <<12034>>, and <<12100>>. If my opponent chains <<6941>> and returns all 3 of those monsters to the Graveyard, how does the effect of <<12385>> resolve?"
-        },
-        "ja": {
-          "title": "「<<12385>>」のモンスター効果の処理時に、対象とした除外されている自分の「Kozmo」と名のついたモンスター3体全てが墓地に戻っている場合、処理はどうなりますか?",
-          "question": "「<<12385>>」の『2:1ターンに1度、500LPを払い、除外されている自分の「Kozmo」モンスター3体を対象として発動できる。そのモンスターを墓地に戻し、相手に500ダメージを与える』モンスター効果を発動し、除外されている「<<12033>>」「<<12034>>」「<<12100>>」を対象に選択しました。\n\nその発動にチェーンして相手が「<<6941>>」を発動し、対象の「<<12033>>」「<<12034>>」「<<12100>>」の全てを墓地へ戻した場合、「<<12385>>」のモンスター効果の処理はどうなりますか?"
         }
       }
     },
     {
       "id": "ygoresources-qa-19941",
       "recordType": "qa",
-      "title": "「<<12385>>」のモンスター効果の処理時に、対象とした除外されている自分の「Kozmo」と名のついたモンスター3体の内、1体が墓地に戻っている場合、処理はどうなりますか?",
-      "question": "「<<12385>>」のモンスター効果の処理時に、対象とした除外されている自分の「Kozmo」と名のついたモンスター3体の内、1体が墓地に戻っている場合、処理はどうなりますか?",
-      "rawQuestion": "「<<12385>>」のモンスター効果の処理時に、対象とした除外されている自分の「Kozmo」と名のついたモンスター3体の内、1体が墓地に戻っている場合、処理はどうなりますか?",
-      "rawDetailedQuestion": "「<<12385>>」の『2:1ターンに1度、500LPを払い、除外されている自分の「Kozmo」モンスター3体を対象として発動できる。そのモンスターを墓地に戻し、相手に500ダメージを与える』モンスター効果を発動し、除外されている「<<12033>>」「<<12034>>」「<<12100>>」を対象に選択しました。\n\nその発動にチェーンして相手が「<<6941>>」を発動し、対象の「<<12034>>」1体のみを墓地へ戻した場合、「<<12385>>」のモンスター効果の処理はどうなりますか?",
-      "answer": "「<<12385>>」のモンスター効果の対象とした、除外されている自分の「Kozmo」と名のついたモンスター3体の内、1体が墓地に戻っている場合でも、効果処理は適用されます。\n\n質問の状況の場合、除外されている対象の「<<12033>>」と「<<12100>>」を墓地へ戻し、『相手に500ダメージを与える』処理も通常通り適用される事になります。",
-      "cards": [],
+      "title": "I activate the effect of <<12385>> that returns 3 of my banished \"Kozmo\" monsters to my G…",
+      "question": "I activate the effect of <<12385>> that returns 3 of my banished \"Kozmo\" monsters to my Graveyard, targeting <<12033>>, <<12034>>, and <<12100>>. If my opponent chains <<6941>> and returns <<12034>> to the Graveyard, how does the effect of <<12385>> resolve?",
+      "rawQuestion": "I activate the effect of <<12385>> that returns 3 of my banished \"Kozmo\" monsters to my Graveyard, targeting <<12033>>, <<12034>>, and <<12100>>. If my opponent chains <<6941>> and returns <<12034>> to the Graveyard, how does the effect of <<12385>> resolve?",
+      "rawDetailedQuestion": "I activate the effect of <<12385>> that returns 3 of my banished \"Kozmo\" monsters to my Graveyard, targeting <<12033>>, <<12034>>, and <<12100>>. If my opponent chains <<6941>> and returns <<12034>> to the Graveyard, how does the effect of <<12385>> resolve?",
+      "answer": "When resolving the effect of <<12385>>, if 1 of the 3 targeted \"Kozmo\" monsters has already been returned to the Graveyard, the effect is applied. In this scenario, the targeted <<12033>> and <<12100>> return to the Graveyard, and your opponent still takes 500 damage.",
+      "cards": [
+        "差し戻し"
+      ],
       "cardIds": [
-        "6941",
-        "12033",
-        "12034",
-        "12100",
-        "12385"
+        "10098"
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "「<<12385>>」のモンスター効果の処理時に、対象とした除外されている自分の「Kozmo」と名のついたモンスター3体の内、1体が墓地に戻っている場合、処理はどうなりますか?\n「<<12385>>」の『2:1ターンに1度、500LPを払い、除外されている自分の「Kozmo」モンスター3体を対象として発動できる。そのモンスターを墓地に戻し、相手に500ダメージを与える』モンスター効果を発動し、除外されている「<<12033>>」「<<12034>>」「<<12100>>」を対象に選択しました。\n\nその発動にチェーンして相手が「<<6941>>」を発動し、対象の「<<12034>>」1体のみを墓地へ戻した場合、「<<12385>>」のモンスター効果の処理はどうなりますか?\n「<<12385>>」のモンスター効果の処理時に、対象とした除外されている自分の「Kozmo」と名のついたモンスター3体の内、1体が墓地に戻っている場合、処理はどうなりますか?\n「<<12385>>」のモンスター効果の対象とした、除外されている自分の「Kozmo」と名のついたモンスター3体の内、1体が墓地に戻っている場合でも、効果処理は適用されます。\n\n質問の状況の場合、除外されている対象の「<<12033>>」と「<<12100>>」を墓地へ戻し、『相手に500ダメージを与える』処理も通常通り適用される事になります。",
+      "text": "I activate the effect of <<12385>> that returns 3 of my banished \"Kozmo\" monsters to my Graveyard, targeting <<12033>>, <<12034>>, and <<12100>>. If my opponent chains <<6941>> and returns <<12034>> to the Graveyard, how does the effect of <<12385>> resolve?\nI activate the effect of <<12385>> that returns 3 of my banished \"Kozmo\" monsters to my G…\nWhen resolving the effect of <<12385>>, if 1 of the 3 targeted \"Kozmo\" monsters has already been returned to the Graveyard, the effect is applied. In this scenario, the targeted <<12033>> and <<12100>> return to the Graveyard, and your opponent still takes 500 damage.",
       "sourceId": "19941",
       "sourceName": "YGOResources DB",
       "sourceUrl": "https://db.ygoresources.com/data/qa/19941",
-      "questionLocale": "ja",
-      "detailedQuestionLocale": "ja",
-      "answerLocale": "ja",
+      "questionLocale": "en",
+      "detailedQuestionLocale": "en",
+      "answerLocale": "en",
       "questionLocales": {
         "en": {
           "title": "I activate the effect of <<12385>> that returns 3 of my banished \"Kozmo\" monsters to my Graveyard, targeting <<12033>>, <<12034>>, and <<12100>>. If my opponent chains <<6941>> and returns <<12034>> to the Graveyard, how does the effect of <<12385>> resolve?",
           "question": "I activate the effect of <<12385>> that returns 3 of my banished \"Kozmo\" monsters to my Graveyard, targeting <<12033>>, <<12034>>, and <<12100>>. If my opponent chains <<6941>> and returns <<12034>> to the Graveyard, how does the effect of <<12385>> resolve?"
-        },
-        "ja": {
-          "title": "「<<12385>>」のモンスター効果の処理時に、対象とした除外されている自分の「Kozmo」と名のついたモンスター3体の内、1体が墓地に戻っている場合、処理はどうなりますか?",
-          "question": "「<<12385>>」の『2:1ターンに1度、500LPを払い、除外されている自分の「Kozmo」モンスター3体を対象として発動できる。そのモンスターを墓地に戻し、相手に500ダメージを与える』モンスター効果を発動し、除外されている「<<12033>>」「<<12034>>」「<<12100>>」を対象に選択しました。\n\nその発動にチェーンして相手が「<<6941>>」を発動し、対象の「<<12034>>」1体のみを墓地へ戻した場合、「<<12385>>」のモンスター効果の処理はどうなりますか?"
         }
       }
     },
@@ -79425,37 +79414,32 @@
     {
       "id": "ygoresources-qa-19523",
       "recordType": "qa",
-      "title": "墓地で発動した「<<12663>>」の効果処理時に、対象のデュアルモンスターが墓地に戻っている場合、処理はどうなりますか?",
-      "question": "墓地で発動した「<<12663>>」の効果処理時に、対象のデュアルモンスターが墓地に戻っている場合、処理はどうなりますか?",
-      "rawQuestion": "墓地で発動した「<<12663>>」の効果処理時に、対象のデュアルモンスターが墓地に戻っている場合、処理はどうなりますか?",
-      "rawDetailedQuestion": "相手モンスターの直接攻撃宣言時に、自分は墓地の「<<12663>>」の『2:相手モンスターの直接攻撃宣言時に、墓地のこのカードを除外し、除外されている自分のデュアルモンスター1体を対象として発動できる。そのモンスターを特殊召喚する。この効果で特殊召喚したモンスターはもう1度召喚された状態として扱う。この効果はこのカードが墓地へ送られたターンには発動できない』効果を発動し、除外されている「<<12617>>」を対象としました。\n\nその発動にチェーンして「<<6941>>」が発動し、対象の「<<12617>>」が墓地へ戻っている場合、効果処理はどうなりますか?",
-      "answer": "墓地で発動した「<<12663>>」の効果処理時に、対象としたデュアルモンスターが墓地に戻っている場合、対象のデュアルモンスターを特殊召喚する処理は適用されません。",
+      "title": "When an opponent's monster declares a direct attack, I activate the second effect of <<12…",
+      "question": "When an opponent's monster declares a direct attack, I activate the second effect of <<12663>> by banishing it from my Graveyard, targeting my banished <<12617>>. If <<6941>> is chained, and <<12617>> is returned to the Graveyard, how does the effect of <<12663>> resolve?",
+      "rawQuestion": "When an opponent's monster declares a direct attack, I activate the second effect of <<12663>> by banishing it from my Graveyard, targeting my banished <<12617>>. If <<6941>> is chained, and <<12617>> is returned to the Graveyard, how does the effect of <<12663>> resolve?",
+      "rawDetailedQuestion": "When an opponent's monster declares a direct attack, I activate the second effect of <<12663>> by banishing it from my Graveyard, targeting my banished <<12617>>. If <<6941>> is chained, and <<12617>> is returned to the Graveyard, how does the effect of <<12663>> resolve?",
+      "answer": "If the Gemini monster targeted by the second effect of <<12663>> is in your Graveyard when the effect resolves, it is not Special Summoned.",
       "cards": [
+        "差し戻し",
         "7"
       ],
       "cardIds": [
-        "6941",
-        "12617",
-        "12663",
+        "10098",
         "6053"
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "墓地で発動した「<<12663>>」の効果処理時に、対象のデュアルモンスターが墓地に戻っている場合、処理はどうなりますか?\n相手モンスターの直接攻撃宣言時に、自分は墓地の「<<12663>>」の『2:相手モンスターの直接攻撃宣言時に、墓地のこのカードを除外し、除外されている自分のデュアルモンスター1体を対象として発動できる。そのモンスターを特殊召喚する。この効果で特殊召喚したモンスターはもう1度召喚された状態として扱う。この効果はこのカードが墓地へ送られたターンには発動できない』効果を発動し、除外されている「<<12617>>」を対象としました。\n\nその発動にチェーンして「<<6941>>」が発動し、対象の「<<12617>>」が墓地へ戻っている場合、効果処理はどうなりますか?\n墓地で発動した「<<12663>>」の効果処理時に、対象のデュアルモンスターが墓地に戻っている場合、処理はどうなりますか?\n墓地で発動した「<<12663>>」の効果処理時に、対象としたデュアルモンスターが墓地に戻っている場合、対象のデュアルモンスターを特殊召喚する処理は適用されません。",
+      "text": "When an opponent's monster declares a direct attack, I activate the second effect of <<12663>> by banishing it from my Graveyard, targeting my banished <<12617>>. If <<6941>> is chained, and <<12617>> is returned to the Graveyard, how does the effect of <<12663>> resolve?\nWhen an opponent's monster declares a direct attack, I activate the second effect of <<12…\nIf the Gemini monster targeted by the second effect of <<12663>> is in your Graveyard when the effect resolves, it is not Special Summoned.",
       "sourceId": "19523",
       "sourceName": "YGOResources DB",
       "sourceUrl": "https://db.ygoresources.com/data/qa/19523",
-      "questionLocale": "ja",
-      "detailedQuestionLocale": "ja",
-      "answerLocale": "ja",
+      "questionLocale": "en",
+      "detailedQuestionLocale": "en",
+      "answerLocale": "en",
       "questionLocales": {
         "en": {
           "title": "When an opponent's monster declares a direct attack, I activate the second effect of <<12663>> by banishing it from my Graveyard, targeting my banished <<12617>>. If <<6941>> is chained, and <<12617>> is returned to the Graveyard, how does the effect of <<12663>> resolve?",
           "question": "When an opponent's monster declares a direct attack, I activate the second effect of <<12663>> by banishing it from my Graveyard, targeting my banished <<12617>>. If <<6941>> is chained, and <<12617>> is returned to the Graveyard, how does the effect of <<12663>> resolve?"
-        },
-        "ja": {
-          "title": "墓地で発動した「<<12663>>」の効果処理時に、対象のデュアルモンスターが墓地に戻っている場合、処理はどうなりますか?",
-          "question": "相手モンスターの直接攻撃宣言時に、自分は墓地の「<<12663>>」の『2:相手モンスターの直接攻撃宣言時に、墓地のこのカードを除外し、除外されている自分のデュアルモンスター1体を対象として発動できる。そのモンスターを特殊召喚する。この効果で特殊召喚したモンスターはもう1度召喚された状態として扱う。この効果はこのカードが墓地へ送られたターンには発動できない』効果を発動し、除外されている「<<12617>>」を対象としました。\n\nその発動にチェーンして「<<6941>>」が発動し、対象の「<<12617>>」が墓地へ戻っている場合、効果処理はどうなりますか?"
         }
       }
     },
@@ -101545,37 +101529,32 @@
     {
       "id": "ygoresources-qa-19905",
       "recordType": "qa",
-      "title": "「<<12037>>」の効果の対象としたモンスターが効果処理時に除外されていない場合、ライフポイントは失いますか?",
-      "question": "「<<12037>>」の効果の対象としたモンスターが効果処理時に除外されていない場合、ライフポイントは失いますか?",
-      "rawQuestion": "「<<12037>>」の効果の対象としたモンスターが効果処理時に除外されていない場合、ライフポイントは失いますか?",
-      "rawDetailedQuestion": "「<<12037>>」の『1:1ターンに1度、除外されている自分の「Kozmo」モンスター1体を対象として発動できる。そのモンスターを手札に戻し、自分はそのモンスターの元々のレベル×100LPを失う』効果を発動し、除外されている「<<12033>>」を対象としました。\n\nその発動にチェーンして「<<6941>>」が発動し、その「<<12033>>」が墓地に戻っている場合、「<<12037>>」の効果処理はどうなりますか?",
-      "answer": "「<<12037>>」の効果の対象とした、除外されている「Kozmo」と名のついたモンスターが効果処理時に墓地に戻っており、除外されていない状態となる場合、『そのモンスターを手札に戻し』の処理は適用されず、『自分はそのモンスターの元々のレベル×100LPを失う』処理も適用されません。",
+      "title": "I activate the effect of <<12037>> that adds 1 of my banished \"Kozmo\" monsters to my hand…",
+      "question": "I activate the effect of <<12037>> that adds 1 of my banished \"Kozmo\" monsters to my hand, targeting <<12033>>. If <<6941>> is chained and <<12033>> is returned to the Graveyard, how does the effect of <<12037>> resolve?",
+      "rawQuestion": "I activate the effect of <<12037>> that adds 1 of my banished \"Kozmo\" monsters to my hand, targeting <<12033>>. If <<6941>> is chained and <<12033>> is returned to the Graveyard, how does the effect of <<12037>> resolve?",
+      "rawDetailedQuestion": "I activate the effect of <<12037>> that adds 1 of my banished \"Kozmo\" monsters to my hand, targeting <<12033>>. If <<6941>> is chained and <<12033>> is returned to the Graveyard, how does the effect of <<12037>> resolve?",
+      "answer": "When resolving the effect of <<12037>>, if the targeted \"Kozmo\" monster has been returned to the Graveyard, it can no longer be added to your hand and you do not lose any Life Points.",
       "cards": [
+        "差し戻し",
         "7"
       ],
       "cardIds": [
-        "6941",
-        "12033",
-        "12037",
+        "10098",
         "6053"
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "「<<12037>>」の効果の対象としたモンスターが効果処理時に除外されていない場合、ライフポイントは失いますか?\n「<<12037>>」の『1:1ターンに1度、除外されている自分の「Kozmo」モンスター1体を対象として発動できる。そのモンスターを手札に戻し、自分はそのモンスターの元々のレベル×100LPを失う』効果を発動し、除外されている「<<12033>>」を対象としました。\n\nその発動にチェーンして「<<6941>>」が発動し、その「<<12033>>」が墓地に戻っている場合、「<<12037>>」の効果処理はどうなりますか?\n「<<12037>>」の効果の対象としたモンスターが効果処理時に除外されていない場合、ライフポイントは失いますか?\n「<<12037>>」の効果の対象とした、除外されている「Kozmo」と名のついたモンスターが効果処理時に墓地に戻っており、除外されていない状態となる場合、『そのモンスターを手札に戻し』の処理は適用されず、『自分はそのモンスターの元々のレベル×100LPを失う』処理も適用されません。",
+      "text": "I activate the effect of <<12037>> that adds 1 of my banished \"Kozmo\" monsters to my hand, targeting <<12033>>. If <<6941>> is chained and <<12033>> is returned to the Graveyard, how does the effect of <<12037>> resolve?\nI activate the effect of <<12037>> that adds 1 of my banished \"Kozmo\" monsters to my hand…\nWhen resolving the effect of <<12037>>, if the targeted \"Kozmo\" monster has been returned to the Graveyard, it can no longer be added to your hand and you do not lose any Life Points.",
       "sourceId": "19905",
       "sourceName": "YGOResources DB",
       "sourceUrl": "https://db.ygoresources.com/data/qa/19905",
-      "questionLocale": "ja",
-      "detailedQuestionLocale": "ja",
-      "answerLocale": "ja",
+      "questionLocale": "en",
+      "detailedQuestionLocale": "en",
+      "answerLocale": "en",
       "questionLocales": {
         "en": {
           "title": "I activate the effect of <<12037>> that adds 1 of my banished \"Kozmo\" monsters to my hand, targeting <<12033>>. If <<6941>> is chained and <<12033>> is returned to the Graveyard, how does the effect of <<12037>> resolve?",
           "question": "I activate the effect of <<12037>> that adds 1 of my banished \"Kozmo\" monsters to my hand, targeting <<12033>>. If <<6941>> is chained and <<12033>> is returned to the Graveyard, how does the effect of <<12037>> resolve?"
-        },
-        "ja": {
-          "title": "「<<12037>>」の効果の対象としたモンスターが効果処理時に除外されていない場合、ライフポイントは失いますか?",
-          "question": "「<<12037>>」の『1:1ターンに1度、除外されている自分の「Kozmo」モンスター1体を対象として発動できる。そのモンスターを手札に戻し、自分はそのモンスターの元々のレベル×100LPを失う』効果を発動し、除外されている「<<12033>>」を対象としました。\n\nその発動にチェーンして「<<6941>>」が発動し、その「<<12033>>」が墓地に戻っている場合、「<<12037>>」の効果処理はどうなりますか?"
         }
       }
     },
@@ -126920,37 +126899,30 @@
     {
       "id": "ygoresources-qa-6091",
       "recordType": "qa",
-      "title": "『そのモンスターを手札に戻し、自分はそのモンスターの元々のレベル×100LPを失う』効果を発動した「<<12037>>」が、効果処理時に破壊されている場合、どうなりますか?",
-      "question": "『そのモンスターを手札に戻し、自分はそのモンスターの元々のレベル×100LPを失う』効果を発動した「<<12037>>」が、効果処理時に破壊されている場合、どうなりますか?",
-      "rawQuestion": "『そのモンスターを手札に戻し、自分はそのモンスターの元々のレベル×100LPを失う』効果を発動した「<<12037>>」が、効果処理時に破壊されている場合、どうなりますか?",
-      "rawDetailedQuestion": "「<<12037>>」の『1:1ターンに1度、除外されている自分の「Kozmo」モンスター1体を対象として発動できる。そのモンスターを手札に戻し、自分はそのモンスターの元々のレベル×100LPを失う』効果を発動し、除外されている「<<12243>>」を対象としました。\n\nその発動にチェーンして「<<4909>>」が発動し、その「<<12037>>」が破壊された場合、効果処理はどうなりますか?",
-      "answer": "「<<12037>>」の『そのモンスターを手札に戻し、自分はそのモンスターの元々のレベル×100LPを失う』効果の処理時に、「<<12037>>」自身が破壊されている場合、効果処理は適用されません。\n\n質問の状況の場合、対象の「<<12243>>」は除外されたままとなり、自分がライフポイントを失う事もありません。\nなお、破壊された「<<12037>>」の『3:フィールドゾーンのこのカードが効果で破壊された場合に発動できる。デッキから「Kozmo」カード1枚を手札に加える』効果は発動する事ができます。",
+      "title": "I activate the effect of <<12037>> that adds one of my banished \"Kozmo\" monsters to my ha…",
+      "question": "I activate the effect of <<12037>> that adds one of my banished \"Kozmo\" monsters to my hand, targeting <<12243>>. If <<4909>> is chained, and <<12037>> is destroyed, how will this affect the resolution?",
+      "rawQuestion": "I activate the effect of <<12037>> that adds one of my banished \"Kozmo\" monsters to my hand, targeting <<12243>>. If <<4909>> is chained, and <<12037>> is destroyed, how will this affect the resolution?",
+      "rawDetailedQuestion": "I activate the effect of <<12037>> that adds one of my banished \"Kozmo\" monsters to my hand, targeting <<12243>>. If <<4909>> is chained, and <<12037>> is destroyed, how will this affect the resolution?",
+      "answer": "When resolving the effect of <<12037>>, if <<12037>> has been destroyed, the effect is not applied. In this scenario, <<12243>> remains banished, and you do not lose any Life Points. Note that since <<12037>> was destroyed, you can activate its effect that adds a \"Kozmo\" card from your Deck to your hand.",
       "cards": [
         "7"
       ],
       "cardIds": [
-        "4909",
-        "12037",
-        "12243",
         "6053"
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "『そのモンスターを手札に戻し、自分はそのモンスターの元々のレベル×100LPを失う』効果を発動した「<<12037>>」が、効果処理時に破壊されている場合、どうなりますか?\n「<<12037>>」の『1:1ターンに1度、除外されている自分の「Kozmo」モンスター1体を対象として発動できる。そのモンスターを手札に戻し、自分はそのモンスターの元々のレベル×100LPを失う』効果を発動し、除外されている「<<12243>>」を対象としました。\n\nその発動にチェーンして「<<4909>>」が発動し、その「<<12037>>」が破壊された場合、効果処理はどうなりますか?\n『そのモンスターを手札に戻し、自分はそのモンスターの元々のレベル×100LPを失う』効果を発動した「<<12037>>」が、効果処理時に破壊されている場合、どうなりますか?\n「<<12037>>」の『そのモンスターを手札に戻し、自分はそのモンスターの元々のレベル×100LPを失う』効果の処理時に、「<<12037>>」自身が破壊されている場合、効果処理は適用されません。\n\n質問の状況の場合、対象の「<<12243>>」は除外されたままとなり、自分がライフポイントを失う事もありません。\nなお、破壊された「<<12037>>」の『3:フィールドゾーンのこのカードが効果で破壊された場合に発動できる。デッキから「Kozmo」カード1枚を手札に加える』効果は発動する事ができます。",
+      "text": "I activate the effect of <<12037>> that adds one of my banished \"Kozmo\" monsters to my hand, targeting <<12243>>. If <<4909>> is chained, and <<12037>> is destroyed, how will this affect the resolution?\nI activate the effect of <<12037>> that adds one of my banished \"Kozmo\" monsters to my ha…\nWhen resolving the effect of <<12037>>, if <<12037>> has been destroyed, the effect is not applied. In this scenario, <<12243>> remains banished, and you do not lose any Life Points. Note that since <<12037>> was destroyed, you can activate its effect that adds a \"Kozmo\" card from your Deck to your hand.",
       "sourceId": "6091",
       "sourceName": "YGOResources DB",
       "sourceUrl": "https://db.ygoresources.com/data/qa/6091",
-      "questionLocale": "ja",
-      "detailedQuestionLocale": "ja",
-      "answerLocale": "ja",
+      "questionLocale": "en",
+      "detailedQuestionLocale": "en",
+      "answerLocale": "en",
       "questionLocales": {
         "en": {
           "title": "I activate the effect of <<12037>> that adds one of my banished \"Kozmo\" monsters to my hand, targeting <<12243>>. If <<4909>> is chained, and <<12037>> is destroyed, how will this affect the resolution?",
           "question": "I activate the effect of <<12037>> that adds one of my banished \"Kozmo\" monsters to my hand, targeting <<12243>>. If <<4909>> is chained, and <<12037>> is destroyed, how will this affect the resolution?"
-        },
-        "ja": {
-          "title": "『そのモンスターを手札に戻し、自分はそのモンスターの元々のレベル×100LPを失う』効果を発動した「<<12037>>」が、効果処理時に破壊されている場合、どうなりますか?",
-          "question": "「<<12037>>」の『1:1ターンに1度、除外されている自分の「Kozmo」モンスター1体を対象として発動できる。そのモンスターを手札に戻し、自分はそのモンスターの元々のレベル×100LPを失う』効果を発動し、除外されている「<<12243>>」を対象としました。\n\nその発動にチェーンして「<<4909>>」が発動し、その「<<12037>>」が破壊された場合、効果処理はどうなりますか?"
         }
       }
     },
@@ -130716,28 +130688,34 @@
     {
       "id": "ygoresources-qa-6382",
       "recordType": "qa",
-      "title": "『手札の「Kozmo」モンスターを任意の数だけ相手に見せ、デッキに戻してシャッフルする』効果を発動した「<<12037>>」が、効果処理時に破壊されている場合、どうなりますか?",
-      "question": "『手札の「Kozmo」モンスターを任意の数だけ相手に見せ、デッキに戻してシャッフルする』効果を発動した「<<12037>>」が、効果処理時に破壊されている場合、どうなりますか?",
-      "rawQuestion": "『手札の「Kozmo」モンスターを任意の数だけ相手に見せ、デッキに戻してシャッフルする』効果を発動した「<<12037>>」が、効果処理時に破壊されている場合、どうなりますか?",
-      "rawDetailedQuestion": "「<<12037>>」の『2:1ターンに1度、自分メインフェイズに発動できる。手札の「Kozmo」モンスターを任意の数だけ相手に見せ、デッキに戻してシャッフルする。その後、自分はデッキに戻した数だけデッキからドローする』効果を発動しました。\n\nその発動にチェーンして「<<4909>>」が発動し、その「<<12037>>」が破壊された場合、効果処理はどうなりますか?",
-      "answer": "「<<12037>>」の『手札の「Kozmo」モンスターを任意の数だけ相手に見せ、デッキに戻してシャッフルする』効果の処理時に、「<<12037>>」自身が破壊されている場合、効果処理は適用されません。\n(手札の「Kozmo」と名のついたモンスターを相手に見せる処理、デッキに戻してシャッフルする処理、その後にドローする処理、いずれも適用されません。)\n\nなお、破壊された「<<12037>>」の『3:フィールドゾーンのこのカードが効果で破壊された場合に発動できる。デッキから「Kozmo」カード1枚を手札に加える』効果は発動する事ができます。",
+      "title": "I activate the effect of <<12037>> that returns \"Kozmo\" monsters in my hand to my Deck, t…",
+      "question": "I activate the effect of <<12037>> that returns \"Kozmo\" monsters in my hand to my Deck, then draws the same number of cards. If <<4909>> is chained, and <<12037>> is destroyed, how will this affect the resolution?",
+      "rawQuestion": "I activate the effect of <<12037>> that returns \"Kozmo\" monsters in my hand to my Deck, then draws the same number of cards. If <<4909>> is chained, and <<12037>> is destroyed, how will this affect the resolution?",
+      "rawDetailedQuestion": "I activate the effect of <<12037>> that returns \"Kozmo\" monsters in my hand to my Deck, then draws the same number of cards. If <<4909>> is chained, and <<12037>> is destroyed, how will this affect the resolution?",
+      "answer": "When resolving the effect of <<12037>>, if <<12037>> has been destroyed, the effect is not applied. (No \"Kozmo\" monsters are revealed or shuffled into the Deck, and no cards are drawn.) Note that since <<12037>> was destroyed, you can activate its effect that adds a \"Kozmo\" card from your Deck to your hand.",
       "cards": [
+        "差し戻し",
         "7"
       ],
       "cardIds": [
-        "4909",
-        "12037",
+        "10098",
         "6053"
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "『手札の「Kozmo」モンスターを任意の数だけ相手に見せ、デッキに戻してシャッフルする』効果を発動した「<<12037>>」が、効果処理時に破壊されている場合、どうなりますか?\n「<<12037>>」の『2:1ターンに1度、自分メインフェイズに発動できる。手札の「Kozmo」モンスターを任意の数だけ相手に見せ、デッキに戻してシャッフルする。その後、自分はデッキに戻した数だけデッキからドローする』効果を発動しました。\n\nその発動にチェーンして「<<4909>>」が発動し、その「<<12037>>」が破壊された場合、効果処理はどうなりますか?\n『手札の「Kozmo」モンスターを任意の数だけ相手に見せ、デッキに戻してシャッフルする』効果を発動した「<<12037>>」が、効果処理時に破壊されている場合、どうなりますか?\n「<<12037>>」の『手札の「Kozmo」モンスターを任意の数だけ相手に見せ、デッキに戻してシャッフルする』効果の処理時に、「<<12037>>」自身が破壊されている場合、効果処理は適用されません。\n(手札の「Kozmo」と名のついたモンスターを相手に見せる処理、デッキに戻してシャッフルする処理、その後にドローする処理、いずれも適用されません。)\n\nなお、破壊された「<<12037>>」の『3:フィールドゾーンのこのカードが効果で破壊された場合に発動できる。デッキから「Kozmo」カード1枚を手札に加える』効果は発動する事ができます。",
+      "text": "I activate the effect of <<12037>> that returns \"Kozmo\" monsters in my hand to my Deck, then draws the same number of cards. If <<4909>> is chained, and <<12037>> is destroyed, how will this affect the resolution?\nI activate the effect of <<12037>> that returns \"Kozmo\" monsters in my hand to my Deck, t…\nWhen resolving the effect of <<12037>>, if <<12037>> has been destroyed, the effect is not applied. (No \"Kozmo\" monsters are revealed or shuffled into the Deck, and no cards are drawn.) Note that since <<12037>> was destroyed, you can activate its effect that adds a \"Kozmo\" card from your Deck to your hand.",
       "sourceId": "6382",
       "sourceName": "YGOResources DB",
       "sourceUrl": "https://db.ygoresources.com/data/qa/6382",
-      "questionLocale": "ja",
-      "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "questionLocale": "en",
+      "detailedQuestionLocale": "en",
+      "answerLocale": "en",
+      "questionLocales": {
+        "en": {
+          "title": "I activate the effect of <<12037>> that returns \"Kozmo\" monsters in my hand to my Deck, then draws the same number of cards. If <<4909>> is chained, and <<12037>> is destroyed, how will this affect the resolution?",
+          "question": "I activate the effect of <<12037>> that returns \"Kozmo\" monsters in my hand to my Deck, then draws the same number of cards. If <<4909>> is chained, and <<12037>> is destroyed, how will this affect the resolution?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-6383",
@@ -135225,35 +135203,26 @@
     {
       "id": "ygoresources-qa-6908",
       "recordType": "qa",
-      "title": "「<<6690>>」の効果は、墓地の「<<12015>>」の効果が発動した場合にも適用されますか?",
-      "question": "「<<6690>>」の効果は、墓地の「<<12015>>」の効果が発動した場合にも適用されますか?",
-      "rawQuestion": "「<<6690>>」の効果は、墓地の「<<12015>>」の効果が発動した場合にも適用されますか?",
-      "rawDetailedQuestion": "「<<6690>>」が自分のモンスターゾーンに表側表示で存在しています。\n\n自分が墓地の「<<12015>>」の『2:このカードが墓地に存在する場合、自分フィールドの魔力カウンターを1つ取り除いて発動できる。墓地のこのカードを自分フィールドにセットする。この効果でセットしたこのカードはフィールドから離れた場合に除外される』効果を発動し、自分の魔法&罠ゾーンにセットしました。\n\nこの場合、「<<6690>>」の『このカードがフィールド上に表側表示で存在する限り、カウンター罠が発動される度に自分のデッキからカードを1枚ドローする』効果は適用されますか?",
-      "answer": "「<<6690>>」の効果は、カウンター罠カードのカードの発動が行われた場合に適用され、ドローする処理を行います。\n\n質問の状況のように、墓地の「<<12015>>」の効果の発動が行われた際には、カウンター罠カードのカードの発動が行われていませんので、「<<6690>>」の効果は適用されません。",
+      "title": "<<6690>> is face-up in my Monster Zone. If I activate the effect of <<12015>> in my Grave…",
+      "question": "<<6690>> is face-up in my Monster Zone. If I activate the effect of <<12015>> in my Graveyard that Sets it in my Spell & Trap Zone again, can I draw a card for the effect of <<6690>>?",
+      "rawQuestion": "<<6690>> is face-up in my Monster Zone. If I activate the effect of <<12015>> in my Graveyard that Sets it in my Spell & Trap Zone again, can I draw a card for the effect of <<6690>>?",
+      "rawDetailedQuestion": "<<6690>> is face-up in my Monster Zone. If I activate the effect of <<12015>> in my Graveyard that Sets it in my Spell & Trap Zone again, can I draw a card for the effect of <<6690>>?",
+      "answer": "The effect of <<6690>> allows you to draw 1 card each time a Counter Trap Card is activated and resolved. In this scenario, since activating the effect of <<12015>> in your Graveyard is not considering activating a Counter Trap Card, the effect of <<6690>> is not applied.",
       "cards": [],
-      "cardIds": [
-        "6690",
-        "12015"
-      ],
+      "cardIds": [],
       "questionCardIds": [],
-      "keywords": [
-        "魔法"
-      ],
-      "text": "「<<6690>>」の効果は、墓地の「<<12015>>」の効果が発動した場合にも適用されますか?\n「<<6690>>」が自分のモンスターゾーンに表側表示で存在しています。\n\n自分が墓地の「<<12015>>」の『2:このカードが墓地に存在する場合、自分フィールドの魔力カウンターを1つ取り除いて発動できる。墓地のこのカードを自分フィールドにセットする。この効果でセットしたこのカードはフィールドから離れた場合に除外される』効果を発動し、自分の魔法&罠ゾーンにセットしました。\n\nこの場合、「<<6690>>」の『このカードがフィールド上に表側表示で存在する限り、カウンター罠が発動される度に自分のデッキからカードを1枚ドローする』効果は適用されますか?\n「<<6690>>」の効果は、墓地の「<<12015>>」の効果が発動した場合にも適用されますか?\n「<<6690>>」の効果は、カウンター罠カードのカードの発動が行われた場合に適用され、ドローする処理を行います。\n\n質問の状況のように、墓地の「<<12015>>」の効果の発動が行われた際には、カウンター罠カードのカードの発動が行われていませんので、「<<6690>>」の効果は適用されません。",
+      "keywords": [],
+      "text": "<<6690>> is face-up in my Monster Zone. If I activate the effect of <<12015>> in my Graveyard that Sets it in my Spell & Trap Zone again, can I draw a card for the effect of <<6690>>?\n<<6690>> is face-up in my Monster Zone. If I activate the effect of <<12015>> in my Grave…\nThe effect of <<6690>> allows you to draw 1 card each time a Counter Trap Card is activated and resolved. In this scenario, since activating the effect of <<12015>> in your Graveyard is not considering activating a Counter Trap Card, the effect of <<6690>> is not applied.",
       "sourceId": "6908",
       "sourceName": "YGOResources DB",
       "sourceUrl": "https://db.ygoresources.com/data/qa/6908",
-      "questionLocale": "ja",
-      "detailedQuestionLocale": "ja",
-      "answerLocale": "ja",
+      "questionLocale": "en",
+      "detailedQuestionLocale": "en",
+      "answerLocale": "en",
       "questionLocales": {
         "en": {
           "title": "<<6690>> is face-up in my Monster Zone. If I activate the effect of <<12015>> in my Graveyard that Sets it in my Spell & Trap Zone again, can I draw a card for the effect of <<6690>>?",
           "question": "<<6690>> is face-up in my Monster Zone. If I activate the effect of <<12015>> in my Graveyard that Sets it in my Spell & Trap Zone again, can I draw a card for the effect of <<6690>>?"
-        },
-        "ja": {
-          "title": "「<<6690>>」の効果は、墓地の「<<12015>>」の効果が発動した場合にも適用されますか?",
-          "question": "「<<6690>>」が自分のモンスターゾーンに表側表示で存在しています。\n\n自分が墓地の「<<12015>>」の『2:このカードが墓地に存在する場合、自分フィールドの魔力カウンターを1つ取り除いて発動できる。墓地のこのカードを自分フィールドにセットする。この効果でセットしたこのカードはフィールドから離れた場合に除外される』効果を発動し、自分の魔法&罠ゾーンにセットしました。\n\nこの場合、「<<6690>>」の『このカードがフィールド上に表側表示で存在する限り、カウンター罠が発動される度に自分のデッキからカードを1枚ドローする』効果は適用されますか?"
         }
       }
     },
@@ -153265,7 +153234,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/8778",
       "questionLocale": "en",
       "detailedQuestionLocale": "en",
-      "answerLocale": "en"
+      "answerLocale": "en",
+      "questionLocales": {
+        "en": {
+          "title": "Can I return a face-down <<7285>> to the Deck to Special Summon <<7617>>?",
+          "question": "In order to Special Summon <<7617>>, a \"<<7285>>\" and another \"Gladiator Beast\" monster must be shuffled into the Deck. Is it possible to Special Summon <<7617>> by shuffling a face-down <<7285>>, or a face-down \"Gladiator Beast\" monster, into the Deck?\nFurthermore, in order to Special Summon <<6766>>, can I shuffle a face-down <<6653>> or <<6768>> into the Deck?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-8780",
@@ -163265,7 +163240,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/9796",
       "questionLocale": "en",
       "detailedQuestionLocale": "en",
-      "answerLocale": "en"
+      "answerLocale": "en",
+      "questionLocales": {
+        "en": {
+          "title": "While the effect of <<8808>> is applying, can the second effect of <<12218>> be activated?",
+          "question": "While the effect of <<8808>> is applying, can the second effect of <<12218>> be activated?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-9798",
@@ -171428,35 +171409,6 @@
         "ja": {
           "title": "「<<9287>>」の2回目の効果処理時に「<<5982>>」が破壊されていた場合、効果は適用されますか?",
           "question": "「<<9287>>」の効果を2回目として発動した際に、チェーンして発動した「<<4909>>」等の効果によって、フィールド上に表側表示で存在する「<<5982>>」が破壊された場合、「<<9287>>」の効果によってフィールド上のカードを破壊する事はできますか?"
-        }
-      }
-    },
-    {
-      "id": "ygoresources-qa-10705",
-      "recordType": "qa",
-      "title": "「<<9554>>」の処理時に、シンクロ召喚に成功したモンスターがフィールドに存在しない場合、ドローできますか?",
-      "question": "「<<9554>>」の処理時に、シンクロ召喚に成功したモンスターがフィールドに存在しない場合、ドローできますか?",
-      "rawQuestion": "「<<9554>>」の処理時に、シンクロ召喚に成功したモンスターがフィールドに存在しない場合、ドローできますか?",
-      "rawDetailedQuestion": "「<<9554>>」のドローする効果の発動にチェーンして「<<5400>>」等が発動し、シンクロ召喚に成功したモンスターがフィールド上から離れている場合、ドローする効果は適用されますか?",
-      "answer": "「<<9554>>」の効果処理時に、シンクロ召喚に成功したシンクロモンスターがフィールド上から離れている場合であっても、「<<9554>>」の効果は適用され、ドローを行います。",
-      "cards": [],
-      "cardIds": [
-        "5400",
-        "9554"
-      ],
-      "questionCardIds": [],
-      "keywords": [],
-      "text": "「<<9554>>」の処理時に、シンクロ召喚に成功したモンスターがフィールドに存在しない場合、ドローできますか?\n「<<9554>>」のドローする効果の発動にチェーンして「<<5400>>」等が発動し、シンクロ召喚に成功したモンスターがフィールド上から離れている場合、ドローする効果は適用されますか?\n「<<9554>>」の処理時に、シンクロ召喚に成功したモンスターがフィールドに存在しない場合、ドローできますか?\n「<<9554>>」の効果処理時に、シンクロ召喚に成功したシンクロモンスターがフィールド上から離れている場合であっても、「<<9554>>」の効果は適用され、ドローを行います。",
-      "sourceId": "10705",
-      "sourceName": "YGOResources DB",
-      "sourceUrl": "https://db.ygoresources.com/data/qa/10705",
-      "questionLocale": "ja",
-      "detailedQuestionLocale": "ja",
-      "answerLocale": "ja",
-      "questionLocales": {
-        "ja": {
-          "title": "「<<9554>>」の処理時に、シンクロ召喚に成功したモンスターがフィールドに存在しない場合、ドローできますか?",
-          "question": "「<<9554>>」のドローする効果の発動にチェーンして「<<5400>>」等が発動し、シンクロ召喚に成功したモンスターがフィールド上から離れている場合、ドローする効果は適用されますか?"
         }
       }
     },
@@ -199521,37 +199473,30 @@
     {
       "id": "ygoresources-qa-13131",
       "recordType": "qa",
-      "title": "自分の手札や墓地に「<<13350>>」が複数体存在する場合、カウンター罠カードが発動した時に、それぞれの効果を発動できますか?",
-      "question": "自分の手札や墓地に「<<13350>>」が複数体存在する場合、カウンター罠カードが発動した時に、それぞれの効果を発動できますか?",
-      "rawQuestion": "自分の手札や墓地に「<<13350>>」が複数体存在する場合、カウンター罠カードが発動した時に、それぞれの効果を発動できますか?",
-      "rawDetailedQuestion": "自分の手札や墓地に「<<13350>>」が複数体存在する状況で、自分がカウンター罠カードを発動しました。\n\nその場合、それぞれの「<<13350>>」の『1:このカードが手札・墓地に存在し、自分がカウンター罠カードを発動した場合、または自分がモンスターの効果・魔法・罠カードの発動を無効にした場合、自分の手札・フィールド・墓地からこのカード以外の天使族モンスター2体を除外して発動できる。このカードを特殊召喚する』モンスター効果を発動する事はできますか?",
-      "answer": "手札や墓地にて発動する「<<13350>>」の自身を特殊召喚するモンスター効果は、自分がカウンター罠を発動した一連のチェーン処理後、または、自分がモンスターの効果・魔法・罠カードの発動を無効にした一連のチェーン処理後に発動する効果です。\n\nその時、手札や墓地に複数体の「<<13350>>」が存在する場合でも、効果を発動する事ができる「<<13350>>」はいずれか1体のみとなります。(それぞれの「<<13350>>」の効果をチェーンして発動する事はできません。)",
+      "title": "I activate a Counter Trap Card while there are multiple copies of <<13350>> in my hand an…",
+      "question": "I activate a Counter Trap Card while there are multiple copies of <<13350>> in my hand and/or Graveyard. In that case, can I activate the effect of each <<13350>> that Special Summons it?",
+      "rawQuestion": "I activate a Counter Trap Card while there are multiple copies of <<13350>> in my hand and/or Graveyard. In that case, can I activate the effect of each <<13350>> that Special Summons it?",
+      "rawDetailedQuestion": "I activate a Counter Trap Card while there are multiple copies of <<13350>> in my hand and/or Graveyard. In that case, can I activate the effect of each <<13350>> that Special Summons it?",
+      "answer": "The effect of <<13350>> that Special Summons it activates after a Chain resolves that included the activation of a Counter Trap Card, or an effect that negated the activation of a Spell/Trap Card or monster effect. At that time, even if there are multiple copies of <<13350>> in your hand and/or Graveyard, you can only activate the effect of one of them. (The effects of each <<13350>> cannot be chained to each other.)",
       "cards": [
-        "無効"
+        "I：P百变莱娜"
       ],
       "cardIds": [
-        "13350",
-        "5362"
+        "14676"
       ],
       "questionCardIds": [],
-      "keywords": [
-        "魔法"
-      ],
-      "text": "自分の手札や墓地に「<<13350>>」が複数体存在する場合、カウンター罠カードが発動した時に、それぞれの効果を発動できますか?\n自分の手札や墓地に「<<13350>>」が複数体存在する状況で、自分がカウンター罠カードを発動しました。\n\nその場合、それぞれの「<<13350>>」の『1:このカードが手札・墓地に存在し、自分がカウンター罠カードを発動した場合、または自分がモンスターの効果・魔法・罠カードの発動を無効にした場合、自分の手札・フィールド・墓地からこのカード以外の天使族モンスター2体を除外して発動できる。このカードを特殊召喚する』モンスター効果を発動する事はできますか?\n自分の手札や墓地に「<<13350>>」が複数体存在する場合、カウンター罠カードが発動した時に、それぞれの効果を発動できますか?\n手札や墓地にて発動する「<<13350>>」の自身を特殊召喚するモンスター効果は、自分がカウンター罠を発動した一連のチェーン処理後、または、自分がモンスターの効果・魔法・罠カードの発動を無効にした一連のチェーン処理後に発動する効果です。\n\nその時、手札や墓地に複数体の「<<13350>>」が存在する場合でも、効果を発動する事ができる「<<13350>>」はいずれか1体のみとなります。(それぞれの「<<13350>>」の効果をチェーンして発動する事はできません。)",
+      "keywords": [],
+      "text": "I activate a Counter Trap Card while there are multiple copies of <<13350>> in my hand and/or Graveyard. In that case, can I activate the effect of each <<13350>> that Special Summons it?\nI activate a Counter Trap Card while there are multiple copies of <<13350>> in my hand an…\nThe effect of <<13350>> that Special Summons it activates after a Chain resolves that included the activation of a Counter Trap Card, or an effect that negated the activation of a Spell/Trap Card or monster effect. At that time, even if there are multiple copies of <<13350>> in your hand and/or Graveyard, you can only activate the effect of one of them. (The effects of each <<13350>> cannot be chained to each other.)",
       "sourceId": "13131",
       "sourceName": "YGOResources DB",
       "sourceUrl": "https://db.ygoresources.com/data/qa/13131",
-      "questionLocale": "ja",
-      "detailedQuestionLocale": "ja",
-      "answerLocale": "ja",
+      "questionLocale": "en",
+      "detailedQuestionLocale": "en",
+      "answerLocale": "en",
       "questionLocales": {
         "en": {
           "title": "I activate a Counter Trap Card while there are multiple copies of <<13350>> in my hand and/or Graveyard. In that case, can I activate the effect of each <<13350>> that Special Summons it?",
           "question": "I activate a Counter Trap Card while there are multiple copies of <<13350>> in my hand and/or Graveyard. In that case, can I activate the effect of each <<13350>> that Special Summons it?"
-        },
-        "ja": {
-          "title": "自分の手札や墓地に「<<13350>>」が複数体存在する場合、カウンター罠カードが発動した時に、それぞれの効果を発動できますか?",
-          "question": "自分の手札や墓地に「<<13350>>」が複数体存在する状況で、自分がカウンター罠カードを発動しました。\n\nその場合、それぞれの「<<13350>>」の『1:このカードが手札・墓地に存在し、自分がカウンター罠カードを発動した場合、または自分がモンスターの効果・魔法・罠カードの発動を無効にした場合、自分の手札・フィールド・墓地からこのカード以外の天使族モンスター2体を除外して発動できる。このカードを特殊召喚する』モンスター効果を発動する事はできますか?"
         }
       }
     },
@@ -255832,53 +255777,58 @@
     {
       "id": "ygoresources-qa-16657",
       "recordType": "qa",
-      "title": "他のカードの効果の発動にチェーンして、墓地の「<<12015>>」の効果を発動できますか?",
-      "question": "他のカードの効果の発動にチェーンして、墓地の「<<12015>>」の効果を発動できますか?",
-      "rawQuestion": "他のカードの効果の発動にチェーンして、墓地の「<<12015>>」の効果を発動できますか?",
-      "rawDetailedQuestion": "他のカードの効果の発動にチェーンして、「<<12015>>」の『2:このカードが墓地に存在する場合、自分フィールドの魔力カウンターを1つ取り除いて発動できる。墓地のこのカードを自分フィールドにセットする。この効果でセットしたこのカードはフィールドから離れた場合に除外される』効果を発動する事はできますか?",
-      "answer": "墓地にて発動する「<<12015>>」の効果は、スペルスピード2の効果です。したがって、他のカードの効果の発動にチェーンして、効果を発動する事はできます。",
+      "title": "Can the effect of <<12015>> in the Graveyard be activated in a chain to the activation of…",
+      "question": "Can the effect of <<12015>> in the Graveyard be activated in a chain to the activation of the effects of other cards?",
+      "rawQuestion": "Can the effect of <<12015>> in the Graveyard be activated in a chain to the activation of the effects of other cards?",
+      "rawDetailedQuestion": "Can the effect of <<12015>> in the Graveyard be activated in a chain to the activation of the effects of other cards?",
+      "answer": "The effect of a <<12015>> in the Graveyard is of Spell Speed 2. Therefore, it can be activated in a chain to the activation of the effect of other cards.",
       "cards": [],
-      "cardIds": [
-        "12015"
-      ],
+      "cardIds": [],
       "questionCardIds": [],
       "keywords": [],
-      "text": "他のカードの効果の発動にチェーンして、墓地の「<<12015>>」の効果を発動できますか?\n他のカードの効果の発動にチェーンして、「<<12015>>」の『2:このカードが墓地に存在する場合、自分フィールドの魔力カウンターを1つ取り除いて発動できる。墓地のこのカードを自分フィールドにセットする。この効果でセットしたこのカードはフィールドから離れた場合に除外される』効果を発動する事はできますか?\n他のカードの効果の発動にチェーンして、墓地の「<<12015>>」の効果を発動できますか?\n墓地にて発動する「<<12015>>」の効果は、スペルスピード2の効果です。したがって、他のカードの効果の発動にチェーンして、効果を発動する事はできます。",
+      "text": "Can the effect of <<12015>> in the Graveyard be activated in a chain to the activation of the effects of other cards?\nCan the effect of <<12015>> in the Graveyard be activated in a chain to the activation of…\nThe effect of a <<12015>> in the Graveyard is of Spell Speed 2. Therefore, it can be activated in a chain to the activation of the effect of other cards.",
       "sourceId": "16657",
       "sourceName": "YGOResources DB",
       "sourceUrl": "https://db.ygoresources.com/data/qa/16657",
-      "questionLocale": "ja",
-      "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "questionLocale": "en",
+      "detailedQuestionLocale": "en",
+      "answerLocale": "en",
+      "questionLocales": {
+        "en": {
+          "title": "Can the effect of <<12015>> in the Graveyard be activated in a chain to the activation of the effects of other cards?",
+          "question": "Can the effect of <<12015>> in the Graveyard be activated in a chain to the activation of the effects of other cards?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-16658",
       "recordType": "qa",
-      "title": "フィールドのモンスターと、魔法・罠カードを対象として発動した「<<6709>>」にチェーンして「<<12015>>」を発動できますか?",
-      "question": "フィールドのモンスターと、魔法・罠カードを対象として発動した「<<6709>>」にチェーンして「<<12015>>」を発動できますか?",
-      "rawQuestion": "フィールドのモンスターと、魔法・罠カードを対象として発動した「<<6709>>」にチェーンして「<<12015>>」を発動できますか?",
-      "rawDetailedQuestion": "モンスターゾーンに存在するモンスター1体と、魔法&罠ゾーンの魔法・罠カード1枚を対象として「<<6709>>」が発動した場合、チェーンして「<<12015>>」を発動する事はできますか?",
-      "answer": "質問の状況の場合でも、自分のモンスターゾーンに「<<19092>>」と名のついたモンスターが表側表示で存在しているのであれば、「<<6709>>」の発動にチェーンして「<<12015>>」を発動する事ができます。",
+      "title": "Can <<12015>> be activated in a chain to <<6709>> being activated by targeting a monster …",
+      "question": "Can <<12015>> be activated in a chain to <<6709>> being activated by targeting a monster on the field and a Spell or Trap Card in the Spell & Trap Zone?",
+      "rawQuestion": "Can <<12015>> be activated in a chain to <<6709>> being activated by targeting a monster on the field and a Spell or Trap Card in the Spell & Trap Zone?",
+      "rawDetailedQuestion": "Can <<12015>> be activated in a chain to <<6709>> being activated by targeting a monster on the field and a Spell or Trap Card in the Spell & Trap Zone?",
+      "answer": "Even in the proposed scenario, providing you control a face-up \"<<4370>>\" Monster, <<12015>> can be activated in a chain to the activation of <<6709>>.",
       "cards": [
         "7"
       ],
       "cardIds": [
-        "6709",
-        "12015",
-        "19092",
         "6053"
       ],
       "questionCardIds": [],
-      "keywords": [
-        "魔法"
-      ],
-      "text": "フィールドのモンスターと、魔法・罠カードを対象として発動した「<<6709>>」にチェーンして「<<12015>>」を発動できますか?\nモンスターゾーンに存在するモンスター1体と、魔法&罠ゾーンの魔法・罠カード1枚を対象として「<<6709>>」が発動した場合、チェーンして「<<12015>>」を発動する事はできますか?\nフィールドのモンスターと、魔法・罠カードを対象として発動した「<<6709>>」にチェーンして「<<12015>>」を発動できますか?\n質問の状況の場合でも、自分のモンスターゾーンに「<<19092>>」と名のついたモンスターが表側表示で存在しているのであれば、「<<6709>>」の発動にチェーンして「<<12015>>」を発動する事ができます。",
+      "keywords": [],
+      "text": "Can <<12015>> be activated in a chain to <<6709>> being activated by targeting a monster on the field and a Spell or Trap Card in the Spell & Trap Zone?\nCan <<12015>> be activated in a chain to <<6709>> being activated by targeting a monster …\nEven in the proposed scenario, providing you control a face-up \"<<4370>>\" Monster, <<12015>> can be activated in a chain to the activation of <<6709>>.",
       "sourceId": "16658",
       "sourceName": "YGOResources DB",
       "sourceUrl": "https://db.ygoresources.com/data/qa/16658",
-      "questionLocale": "ja",
-      "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "questionLocale": "en",
+      "detailedQuestionLocale": "en",
+      "answerLocale": "en",
+      "questionLocales": {
+        "en": {
+          "title": "Can <<12015>> be activated in a chain to <<6709>> being activated by targeting a monster on the field and a Spell or Trap Card in the Spell & Trap Zone?",
+          "question": "Can <<12015>> be activated in a chain to <<6709>> being activated by targeting a monster on the field and a Spell or Trap Card in the Spell & Trap Zone?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-16661",
@@ -296032,38 +295982,30 @@
     {
       "id": "ygoresources-qa-19541",
       "recordType": "qa",
-      "title": "「<<12637>>」のモンスター効果によって、効果が無効になっている「<<9755>>」が、自身を除外してモンスター効果を発動した場合、処理はどうなりますか?",
-      "question": "「<<12637>>」のモンスター効果によって、効果が無効になっている「<<9755>>」が、自身を除外してモンスター効果を発動した場合、処理はどうなりますか?",
-      "rawQuestion": "「<<12637>>」のモンスター効果によって、効果が無効になっている「<<9755>>」が、自身を除外してモンスター効果を発動した場合、処理はどうなりますか?",
-      "rawDetailedQuestion": "相手のターンに自分の「<<12637>>」の『2:1ターンに1度、自分のLPが回復した場合、相手フィールドの表側表示のカード1枚を対象として発動する。そのカードの効果をターン終了時まで無効にする』モンスター効果が発動し、相手のモンスターゾーンに表側表示で存在する「<<9755>>」を対象としました。\n\nそのターンに、その「<<9755>>」の『1:フィールドのこのカードを除外して発動できる。デッキからレベル4以下の同名の通常モンスター2体を特殊召喚する。この効果で特殊召喚したモンスターはエンドフェイズに破壊される』モンスター効果を発動した場合、その効果は適用されますか?",
-      "answer": "「<<12637>>」のモンスター効果によって、効果が無効になっているカードは、フィールドにて発動・適用される効果がターン終了時まで無効になります。\n\nしたがって、「<<9755>>」の自身を除外して発動するモンスター効果もフィールドにて発動する効果となりますので、効果は無効化され、モンスターは特殊召喚されません。",
+      "title": "I activate the effect of <<12637>> that negates the effects of an opponent's card, target…",
+      "question": "I activate the effect of <<12637>> that negates the effects of an opponent's card, targeting my opponent's <<9755>>. This turn, if my opponent activates the effect of <<9755>> by banishing it, will it be negated?",
+      "rawQuestion": "I activate the effect of <<12637>> that negates the effects of an opponent's card, targeting my opponent's <<9755>>. This turn, if my opponent activates the effect of <<9755>> by banishing it, will it be negated?",
+      "rawDetailedQuestion": "I activate the effect of <<12637>> that negates the effects of an opponent's card, targeting my opponent's <<9755>>. This turn, if my opponent activates the effect of <<9755>> by banishing it, will it be negated?",
+      "answer": "If a monster's effects are negated by the effect of <<12637>>, any effect that activates or applies on the field is negated. Since the effect of <<9755>> is a monster effect activated on the field by banishing it, the effect is negated, and no monsters are Special Summoned.",
       "cards": [
-        "無効",
         "7"
       ],
       "cardIds": [
-        "9755",
-        "12637",
-        "5362",
         "6053"
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "「<<12637>>」のモンスター効果によって、効果が無効になっている「<<9755>>」が、自身を除外してモンスター効果を発動した場合、処理はどうなりますか?\n相手のターンに自分の「<<12637>>」の『2:1ターンに1度、自分のLPが回復した場合、相手フィールドの表側表示のカード1枚を対象として発動する。そのカードの効果をターン終了時まで無効にする』モンスター効果が発動し、相手のモンスターゾーンに表側表示で存在する「<<9755>>」を対象としました。\n\nそのターンに、その「<<9755>>」の『1:フィールドのこのカードを除外して発動できる。デッキからレベル4以下の同名の通常モンスター2体を特殊召喚する。この効果で特殊召喚したモンスターはエンドフェイズに破壊される』モンスター効果を発動した場合、その効果は適用されますか?\n「<<12637>>」のモンスター効果によって、効果が無効になっている「<<9755>>」が、自身を除外してモンスター効果を発動した場合、処理はどうなりますか?\n「<<12637>>」のモンスター効果によって、効果が無効になっているカードは、フィールドにて発動・適用される効果がターン終了時まで無効になります。\n\nしたがって、「<<9755>>」の自身を除外して発動するモンスター効果もフィールドにて発動する効果となりますので、効果は無効化され、モンスターは特殊召喚されません。",
+      "text": "I activate the effect of <<12637>> that negates the effects of an opponent's card, targeting my opponent's <<9755>>. This turn, if my opponent activates the effect of <<9755>> by banishing it, will it be negated?\nI activate the effect of <<12637>> that negates the effects of an opponent's card, target…\nIf a monster's effects are negated by the effect of <<12637>>, any effect that activates or applies on the field is negated. Since the effect of <<9755>> is a monster effect activated on the field by banishing it, the effect is negated, and no monsters are Special Summoned.",
       "sourceId": "19541",
       "sourceName": "YGOResources DB",
       "sourceUrl": "https://db.ygoresources.com/data/qa/19541",
-      "questionLocale": "ja",
-      "detailedQuestionLocale": "ja",
-      "answerLocale": "ja",
+      "questionLocale": "en",
+      "detailedQuestionLocale": "en",
+      "answerLocale": "en",
       "questionLocales": {
         "en": {
           "title": "I activate the effect of <<12637>> that negates the effects of an opponent's card, targeting my opponent's <<9755>>. This turn, if my opponent activates the effect of <<9755>> by banishing it, will it be negated?",
           "question": "I activate the effect of <<12637>> that negates the effects of an opponent's card, targeting my opponent's <<9755>>. This turn, if my opponent activates the effect of <<9755>> by banishing it, will it be negated?"
-        },
-        "ja": {
-          "title": "「<<12637>>」のモンスター効果によって、効果が無効になっている「<<9755>>」が、自身を除外してモンスター効果を発動した場合、処理はどうなりますか?",
-          "question": "相手のターンに自分の「<<12637>>」の『2:1ターンに1度、自分のLPが回復した場合、相手フィールドの表側表示のカード1枚を対象として発動する。そのカードの効果をターン終了時まで無効にする』モンスター効果が発動し、相手のモンスターゾーンに表側表示で存在する「<<9755>>」を対象としました。\n\nそのターンに、その「<<9755>>」の『1:フィールドのこのカードを除外して発動できる。デッキからレベル4以下の同名の通常モンスター2体を特殊召喚する。この効果で特殊召喚したモンスターはエンドフェイズに破壊される』モンスター効果を発動した場合、その効果は適用されますか?"
         }
       }
     },
@@ -297013,70 +296955,56 @@
     {
       "id": "ygoresources-qa-19600",
       "recordType": "qa",
-      "title": "「<<12663>>」の効果処理時に、自分のモンスターゾーンの空きが1つになっている場合、処理はどうなりますか?",
-      "question": "「<<12663>>」の効果処理時に、自分のモンスターゾーンの空きが1つになっている場合、処理はどうなりますか?",
-      "rawQuestion": "「<<12663>>」の効果処理時に、自分のモンスターゾーンの空きが1つになっている場合、処理はどうなりますか?",
-      "rawDetailedQuestion": "自分のモンスターゾーンの空きが1つのみの時に、自分のモンスターゾーンに表側表示で存在する「<<12615>>」を除外して、「<<12663>>」の『1:自分フィールドの表側表示の「化合獣」モンスター1体を除外して発動できる。デッキから「化合獣」モンスター2体を特殊召喚する(同名カードは1枚まで)』効果を発動しました。\n\nその発動にチェーンして自分が「<<4989>>」を発動し、自分のモンスターゾーンの空きが1つになった場合、効果処理はどうなりますか?",
-      "answer": "質問の状況の場合、モンスターゾーンの空きは1つのみの状態ですが、「<<12663>>」を発動する際に、コストとなる「化合獣」と名のついたモンスター1体を自分のモンスターゾーンから除外する事で、自分のモンスターゾーンの空きがちょうど2つとなりますので、この場合、「<<12663>>」のカードの発動を行う事はできます。\n\nその「<<12663>>」の発動にチェーンした「<<4989>>」の効果によって新たなモンスターが墓地から特殊召喚され、自分のモンスターゾーンの空きが1つの状態になっている場合には、「<<12663>>」の効果は適用されません。\n(「化合獣」と名のついたモンスターは1体も特殊召喚されず、デッキから墓地へ送られる事もありません。)",
+      "title": "While I only have 1 available Monster Zone, I activate <<12663>> by banishing <<12615>> f…",
+      "question": "While I only have 1 available Monster Zone, I activate <<12663>> by banishing <<12615>> from my field. If I then chain <<4989>>, so that I once again only have 1 available Monster Zone, how does <<12663>> resolve?",
+      "rawQuestion": "While I only have 1 available Monster Zone, I activate <<12663>> by banishing <<12615>> from my field. If I then chain <<4989>>, so that I once again only have 1 available Monster Zone, how does <<12663>> resolve?",
+      "rawDetailedQuestion": "While I only have 1 available Monster Zone, I activate <<12663>> by banishing <<12615>> from my field. If I then chain <<4989>>, so that I once again only have 1 available Monster Zone, how does <<12663>> resolve?",
+      "answer": "Even if you only have 1 available Monster Zone, since you banish a \"Chemicritter\" monster from your field to activate <<12663>>, you can still activate the card. If you chain <<4989>> to Special Summon another monster from your Graveyard, so that you only have 1 available Monster Zone when <<12663>> resolves, its effect does not apply. (No \"Chemicritter\" monsters are Special Summoned from your Deck, nor do they have to be sent to the Graveyard.)",
       "cards": [],
-      "cardIds": [
-        "4989",
-        "12615",
-        "12663"
-      ],
+      "cardIds": [],
       "questionCardIds": [],
       "keywords": [],
-      "text": "「<<12663>>」の効果処理時に、自分のモンスターゾーンの空きが1つになっている場合、処理はどうなりますか?\n自分のモンスターゾーンの空きが1つのみの時に、自分のモンスターゾーンに表側表示で存在する「<<12615>>」を除外して、「<<12663>>」の『1:自分フィールドの表側表示の「化合獣」モンスター1体を除外して発動できる。デッキから「化合獣」モンスター2体を特殊召喚する(同名カードは1枚まで)』効果を発動しました。\n\nその発動にチェーンして自分が「<<4989>>」を発動し、自分のモンスターゾーンの空きが1つになった場合、効果処理はどうなりますか?\n「<<12663>>」の効果処理時に、自分のモンスターゾーンの空きが1つになっている場合、処理はどうなりますか?\n質問の状況の場合、モンスターゾーンの空きは1つのみの状態ですが、「<<12663>>」を発動する際に、コストとなる「化合獣」と名のついたモンスター1体を自分のモンスターゾーンから除外する事で、自分のモンスターゾーンの空きがちょうど2つとなりますので、この場合、「<<12663>>」のカードの発動を行う事はできます。\n\nその「<<12663>>」の発動にチェーンした「<<4989>>」の効果によって新たなモンスターが墓地から特殊召喚され、自分のモンスターゾーンの空きが1つの状態になっている場合には、「<<12663>>」の効果は適用されません。\n(「化合獣」と名のついたモンスターは1体も特殊召喚されず、デッキから墓地へ送られる事もありません。)",
+      "text": "While I only have 1 available Monster Zone, I activate <<12663>> by banishing <<12615>> from my field. If I then chain <<4989>>, so that I once again only have 1 available Monster Zone, how does <<12663>> resolve?\nWhile I only have 1 available Monster Zone, I activate <<12663>> by banishing <<12615>> f…\nEven if you only have 1 available Monster Zone, since you banish a \"Chemicritter\" monster from your field to activate <<12663>>, you can still activate the card. If you chain <<4989>> to Special Summon another monster from your Graveyard, so that you only have 1 available Monster Zone when <<12663>> resolves, its effect does not apply. (No \"Chemicritter\" monsters are Special Summoned from your Deck, nor do they have to be sent to the Graveyard.)",
       "sourceId": "19600",
       "sourceName": "YGOResources DB",
       "sourceUrl": "https://db.ygoresources.com/data/qa/19600",
-      "questionLocale": "ja",
-      "detailedQuestionLocale": "ja",
-      "answerLocale": "ja",
+      "questionLocale": "en",
+      "detailedQuestionLocale": "en",
+      "answerLocale": "en",
       "questionLocales": {
         "en": {
           "title": "While I only have 1 available Monster Zone, I activate <<12663>> by banishing <<12615>> from my field. If I then chain <<4989>>, so that I once again only have 1 available Monster Zone, how does <<12663>> resolve?",
           "question": "While I only have 1 available Monster Zone, I activate <<12663>> by banishing <<12615>> from my field. If I then chain <<4989>>, so that I once again only have 1 available Monster Zone, how does <<12663>> resolve?"
-        },
-        "ja": {
-          "title": "「<<12663>>」の効果処理時に、自分のモンスターゾーンの空きが1つになっている場合、処理はどうなりますか?",
-          "question": "自分のモンスターゾーンの空きが1つのみの時に、自分のモンスターゾーンに表側表示で存在する「<<12615>>」を除外して、「<<12663>>」の『1:自分フィールドの表側表示の「化合獣」モンスター1体を除外して発動できる。デッキから「化合獣」モンスター2体を特殊召喚する(同名カードは1枚まで)』効果を発動しました。\n\nその発動にチェーンして自分が「<<4989>>」を発動し、自分のモンスターゾーンの空きが1つになった場合、効果処理はどうなりますか?"
         }
       }
     },
     {
       "id": "ygoresources-qa-19601",
       "recordType": "qa",
-      "title": "「<<12663>>」の効果処理時に、自分のデッキに存在する「化合獣」と名のついたモンスターが1体のみの場合、処理はどうなりますか?",
-      "question": "「<<12663>>」の効果処理時に、自分のデッキに存在する「化合獣」と名のついたモンスターが1体のみの場合、処理はどうなりますか?",
-      "rawQuestion": "「<<12663>>」の効果処理時に、自分のデッキに存在する「化合獣」と名のついたモンスターが1体のみの場合、処理はどうなりますか?",
-      "rawDetailedQuestion": "自分が「<<12663>>」の『1:自分フィールドの表側表示の「化合獣」モンスター1体を除外して発動できる。デッキから「化合獣」モンスター2体を特殊召喚する(同名カードは1枚まで)』効果を発動した際に、チェーンして自分が「<<7769>>」を発動しました。\n\nその「<<7769>>」の『1:自分のデッキの上からカードを5枚墓地へ送る』処理が適用された事で、自分のデッキに存在する「化合獣」と名のついたモンスターが1体のみになった場合、効果処理はどうなりますか?",
-      "answer": "「<<12663>>」の『デッキから「化合獣」モンスター2体を特殊召喚する(同名カードは1枚まで)』効果は、デッキに特殊召喚が可能な「化合獣」と名のついたモンスターが2種類存在していなければ、効果処理は適用されません。\n\nしたがって、質問の状況の場合、「化合獣」と名のついたモンスターは1体も特殊召喚されません。",
+      "title": "I activate <<12663>>, and then chain <<7769>>. If the effect of <<7769>> results in me on…",
+      "question": "I activate <<12663>>, and then chain <<7769>>. If the effect of <<7769>> results in me only having 1 \"Chemicritter\" monster in my Deck, how does <<12663>> resolve?",
+      "rawQuestion": "I activate <<12663>>, and then chain <<7769>>. If the effect of <<7769>> results in me only having 1 \"Chemicritter\" monster in my Deck, how does <<12663>> resolve?",
+      "rawDetailedQuestion": "I activate <<12663>>, and then chain <<7769>>. If the effect of <<7769>> results in me only having 1 \"Chemicritter\" monster in my Deck, how does <<12663>> resolve?",
+      "answer": "The effect of <<12663>> Special Summons 2 \"Chemicritter\" monsters from your Deck with different names, so if it is not possible to Special Summon 2, the effect is not applied. In this scenario, you do not Special Summon any \"Chemicritter\" monsters.",
       "cards": [
         "7"
       ],
       "cardIds": [
-        "7769",
-        "12663",
         "6053"
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "「<<12663>>」の効果処理時に、自分のデッキに存在する「化合獣」と名のついたモンスターが1体のみの場合、処理はどうなりますか?\n自分が「<<12663>>」の『1:自分フィールドの表側表示の「化合獣」モンスター1体を除外して発動できる。デッキから「化合獣」モンスター2体を特殊召喚する(同名カードは1枚まで)』効果を発動した際に、チェーンして自分が「<<7769>>」を発動しました。\n\nその「<<7769>>」の『1:自分のデッキの上からカードを5枚墓地へ送る』処理が適用された事で、自分のデッキに存在する「化合獣」と名のついたモンスターが1体のみになった場合、効果処理はどうなりますか?\n「<<12663>>」の効果処理時に、自分のデッキに存在する「化合獣」と名のついたモンスターが1体のみの場合、処理はどうなりますか?\n「<<12663>>」の『デッキから「化合獣」モンスター2体を特殊召喚する(同名カードは1枚まで)』効果は、デッキに特殊召喚が可能な「化合獣」と名のついたモンスターが2種類存在していなければ、効果処理は適用されません。\n\nしたがって、質問の状況の場合、「化合獣」と名のついたモンスターは1体も特殊召喚されません。",
+      "text": "I activate <<12663>>, and then chain <<7769>>. If the effect of <<7769>> results in me only having 1 \"Chemicritter\" monster in my Deck, how does <<12663>> resolve?\nI activate <<12663>>, and then chain <<7769>>. If the effect of <<7769>> results in me on…\nThe effect of <<12663>> Special Summons 2 \"Chemicritter\" monsters from your Deck with different names, so if it is not possible to Special Summon 2, the effect is not applied. In this scenario, you do not Special Summon any \"Chemicritter\" monsters.",
       "sourceId": "19601",
       "sourceName": "YGOResources DB",
       "sourceUrl": "https://db.ygoresources.com/data/qa/19601",
-      "questionLocale": "ja",
-      "detailedQuestionLocale": "ja",
-      "answerLocale": "ja",
+      "questionLocale": "en",
+      "detailedQuestionLocale": "en",
+      "answerLocale": "en",
       "questionLocales": {
         "en": {
           "title": "I activate <<12663>>, and then chain <<7769>>. If the effect of <<7769>> results in me only having 1 \"Chemicritter\" monster in my Deck, how does <<12663>> resolve?",
           "question": "I activate <<12663>>, and then chain <<7769>>. If the effect of <<7769>> results in me only having 1 \"Chemicritter\" monster in my Deck, how does <<12663>> resolve?"
-        },
-        "ja": {
-          "title": "「<<12663>>」の効果処理時に、自分のデッキに存在する「化合獣」と名のついたモンスターが1体のみの場合、処理はどうなりますか?",
-          "question": "自分が「<<12663>>」の『1:自分フィールドの表側表示の「化合獣」モンスター1体を除外して発動できる。デッキから「化合獣」モンスター2体を特殊召喚する(同名カードは1枚まで)』効果を発動した際に、チェーンして自分が「<<7769>>」を発動しました。\n\nその「<<7769>>」の『1:自分のデッキの上からカードを5枚墓地へ送る』処理が適用された事で、自分のデッキに存在する「化合獣」と名のついたモンスターが1体のみになった場合、効果処理はどうなりますか?"
         }
       }
     },
@@ -297857,107 +297785,90 @@
     {
       "id": "ygoresources-qa-19662",
       "recordType": "qa",
-      "title": "墓地の「<<12621>>」のモンスター効果の処理時に、自分のライフポイントよりも相手のライフポイントの方が多くなった場合、特殊召喚されますか?",
-      "question": "墓地の「<<12621>>」のモンスター効果の処理時に、自分のライフポイントよりも相手のライフポイントの方が多くなった場合、特殊召喚されますか?",
-      "rawQuestion": "墓地の「<<12621>>」のモンスター効果の処理時に、自分のライフポイントよりも相手のライフポイントの方が多くなった場合、特殊召喚されますか?",
-      "rawDetailedQuestion": "自分の墓地の「<<12621>>」の『2:このカードが墓地に存在し、自分のLPが相手より多く、自分フィールドに「アロマ」モンスターが存在する場合に発動できる。このカードを墓地から特殊召喚する。この効果で特殊召喚したこのカードは、フィールドから離れた場合に除外される』モンスター効果を発動しました。\n\nその発動にチェーンして、相手が「<<7053>>」を発動し、ライフポイントを回復した事で、自分のライフポイントよりも相手のライフポイントの方が多くなった場合、「<<12621>>」は特殊召喚されますか?",
-      "answer": "質問の状況のように、墓地の「<<12621>>」のモンスター効果の処理時に、自分のライフポイントよりも相手のライフポイントの方が多くなっている場合でも、「<<12621>>」自身を特殊召喚する処理は通常通り適用されます。",
+      "title": "I activate the effect of <<12621>> that Special Summons it from the Graveyard. If my oppo…",
+      "question": "I activate the effect of <<12621>> that Special Summons it from the Graveyard. If my opponent chains <<7053>>, and their Life Points become higher than mine, how does the effect of <<12621>> resolve?",
+      "rawQuestion": "I activate the effect of <<12621>> that Special Summons it from the Graveyard. If my opponent chains <<7053>>, and their Life Points become higher than mine, how does the effect of <<12621>> resolve?",
+      "rawDetailedQuestion": "I activate the effect of <<12621>> that Special Summons it from the Graveyard. If my opponent chains <<7053>>, and their Life Points become higher than mine, how does the effect of <<12621>> resolve?",
+      "answer": "In this scenario, when resolving the effect of <<12621>>, even if your Life Points are not higher than your opponent's, <<12621>> is Special Summoned normally.",
       "cards": [
         "7"
       ],
       "cardIds": [
-        "7053",
-        "12621",
         "6053"
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "墓地の「<<12621>>」のモンスター効果の処理時に、自分のライフポイントよりも相手のライフポイントの方が多くなった場合、特殊召喚されますか?\n自分の墓地の「<<12621>>」の『2:このカードが墓地に存在し、自分のLPが相手より多く、自分フィールドに「アロマ」モンスターが存在する場合に発動できる。このカードを墓地から特殊召喚する。この効果で特殊召喚したこのカードは、フィールドから離れた場合に除外される』モンスター効果を発動しました。\n\nその発動にチェーンして、相手が「<<7053>>」を発動し、ライフポイントを回復した事で、自分のライフポイントよりも相手のライフポイントの方が多くなった場合、「<<12621>>」は特殊召喚されますか?\n墓地の「<<12621>>」のモンスター効果の処理時に、自分のライフポイントよりも相手のライフポイントの方が多くなった場合、特殊召喚されますか?\n質問の状況のように、墓地の「<<12621>>」のモンスター効果の処理時に、自分のライフポイントよりも相手のライフポイントの方が多くなっている場合でも、「<<12621>>」自身を特殊召喚する処理は通常通り適用されます。",
+      "text": "I activate the effect of <<12621>> that Special Summons it from the Graveyard. If my opponent chains <<7053>>, and their Life Points become higher than mine, how does the effect of <<12621>> resolve?\nI activate the effect of <<12621>> that Special Summons it from the Graveyard. If my oppo…\nIn this scenario, when resolving the effect of <<12621>>, even if your Life Points are not higher than your opponent's, <<12621>> is Special Summoned normally.",
       "sourceId": "19662",
       "sourceName": "YGOResources DB",
       "sourceUrl": "https://db.ygoresources.com/data/qa/19662",
-      "questionLocale": "ja",
-      "detailedQuestionLocale": "ja",
-      "answerLocale": "ja",
+      "questionLocale": "en",
+      "detailedQuestionLocale": "en",
+      "answerLocale": "en",
       "questionLocales": {
         "en": {
           "title": "I activate the effect of <<12621>> that Special Summons it from the Graveyard. If my opponent chains <<7053>>, and their Life Points become higher than mine, how does the effect of <<12621>> resolve?",
           "question": "I activate the effect of <<12621>> that Special Summons it from the Graveyard. If my opponent chains <<7053>>, and their Life Points become higher than mine, how does the effect of <<12621>> resolve?"
-        },
-        "ja": {
-          "title": "墓地の「<<12621>>」のモンスター効果の処理時に、自分のライフポイントよりも相手のライフポイントの方が多くなった場合、特殊召喚されますか?",
-          "question": "自分の墓地の「<<12621>>」の『2:このカードが墓地に存在し、自分のLPが相手より多く、自分フィールドに「アロマ」モンスターが存在する場合に発動できる。このカードを墓地から特殊召喚する。この効果で特殊召喚したこのカードは、フィールドから離れた場合に除外される』モンスター効果を発動しました。\n\nその発動にチェーンして、相手が「<<7053>>」を発動し、ライフポイントを回復した事で、自分のライフポイントよりも相手のライフポイントの方が多くなった場合、「<<12621>>」は特殊召喚されますか?"
         }
       }
     },
     {
       "id": "ygoresources-qa-19663",
       "recordType": "qa",
-      "title": "墓地の「<<12621>>」のモンスター効果の処理時に、自分のモンスターゾーンに「アロマ」と名のついたモンスターが存在しなくなった場合、特殊召喚されますか?",
-      "question": "墓地の「<<12621>>」のモンスター効果の処理時に、自分のモンスターゾーンに「アロマ」と名のついたモンスターが存在しなくなった場合、特殊召喚されますか?",
-      "rawQuestion": "墓地の「<<12621>>」のモンスター効果の処理時に、自分のモンスターゾーンに「アロマ」と名のついたモンスターが存在しなくなった場合、特殊召喚されますか?",
-      "rawDetailedQuestion": "自分の墓地の「<<12621>>」の『2:このカードが墓地に存在し、自分のLPが相手より多く、自分フィールドに「アロマ」モンスターが存在する場合に発動できる。このカードを墓地から特殊召喚する。この効果で特殊召喚したこのカードは、フィールドから離れた場合に除外される』モンスター効果を発動しました。\n\nその発動にチェーンして、相手が「<<5914>>」を発動し、自分のモンスターゾーンに表側表示で存在していた「<<11821>>」が持ち主の手札に戻った事で、自分のモンスターゾーンに「アロマ」と名のついたモンスターが存在しなくなった場合、「<<12621>>」は特殊召喚されますか?",
-      "answer": "質問の状況のように、墓地の「<<12621>>」のモンスター効果の処理時に、自分のモンスターゾーンに「アロマ」と名のついたモンスターが存在しなくなっている場合でも、「<<12621>>」自身を特殊召喚する処理は通常通り適用されます。",
-      "cards": [],
+      "title": "I activate the effect of <<12621>> that Special Summons it from the Graveyard. If my oppo…",
+      "question": "I activate the effect of <<12621>> that Special Summons it from the Graveyard. If my opponent chains <<5914>>, and my <<11821>> is returned to my hand so that I no longer have an \"Aroma\" monster on my field, how does the effect of <<12621>> resolve?",
+      "rawQuestion": "I activate the effect of <<12621>> that Special Summons it from the Graveyard. If my opponent chains <<5914>>, and my <<11821>> is returned to my hand so that I no longer have an \"Aroma\" monster on my field, how does the effect of <<12621>> resolve?",
+      "rawDetailedQuestion": "I activate the effect of <<12621>> that Special Summons it from the Graveyard. If my opponent chains <<5914>>, and my <<11821>> is returned to my hand so that I no longer have an \"Aroma\" monster on my field, how does the effect of <<12621>> resolve?",
+      "answer": "In this scenario, when resolving the effect of <<12621>>, even if you do not have an \"Aroma\" monster on your field, <<12621>> is Special Summoned normally.",
+      "cards": [
+        "差し戻し"
+      ],
       "cardIds": [
-        "5914",
-        "11821",
-        "12621"
+        "10098"
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "墓地の「<<12621>>」のモンスター効果の処理時に、自分のモンスターゾーンに「アロマ」と名のついたモンスターが存在しなくなった場合、特殊召喚されますか?\n自分の墓地の「<<12621>>」の『2:このカードが墓地に存在し、自分のLPが相手より多く、自分フィールドに「アロマ」モンスターが存在する場合に発動できる。このカードを墓地から特殊召喚する。この効果で特殊召喚したこのカードは、フィールドから離れた場合に除外される』モンスター効果を発動しました。\n\nその発動にチェーンして、相手が「<<5914>>」を発動し、自分のモンスターゾーンに表側表示で存在していた「<<11821>>」が持ち主の手札に戻った事で、自分のモンスターゾーンに「アロマ」と名のついたモンスターが存在しなくなった場合、「<<12621>>」は特殊召喚されますか?\n墓地の「<<12621>>」のモンスター効果の処理時に、自分のモンスターゾーンに「アロマ」と名のついたモンスターが存在しなくなった場合、特殊召喚されますか?\n質問の状況のように、墓地の「<<12621>>」のモンスター効果の処理時に、自分のモンスターゾーンに「アロマ」と名のついたモンスターが存在しなくなっている場合でも、「<<12621>>」自身を特殊召喚する処理は通常通り適用されます。",
+      "text": "I activate the effect of <<12621>> that Special Summons it from the Graveyard. If my opponent chains <<5914>>, and my <<11821>> is returned to my hand so that I no longer have an \"Aroma\" monster on my field, how does the effect of <<12621>> resolve?\nI activate the effect of <<12621>> that Special Summons it from the Graveyard. If my oppo…\nIn this scenario, when resolving the effect of <<12621>>, even if you do not have an \"Aroma\" monster on your field, <<12621>> is Special Summoned normally.",
       "sourceId": "19663",
       "sourceName": "YGOResources DB",
       "sourceUrl": "https://db.ygoresources.com/data/qa/19663",
-      "questionLocale": "ja",
-      "detailedQuestionLocale": "ja",
-      "answerLocale": "ja",
+      "questionLocale": "en",
+      "detailedQuestionLocale": "en",
+      "answerLocale": "en",
       "questionLocales": {
         "en": {
           "title": "I activate the effect of <<12621>> that Special Summons it from the Graveyard. If my opponent chains <<5914>>, and my <<11821>> is returned to my hand so that I no longer have an \"Aroma\" monster on my field, how does the effect of <<12621>> resolve?",
           "question": "I activate the effect of <<12621>> that Special Summons it from the Graveyard. If my opponent chains <<5914>>, and my <<11821>> is returned to my hand so that I no longer have an \"Aroma\" monster on my field, how does the effect of <<12621>> resolve?"
-        },
-        "ja": {
-          "title": "墓地の「<<12621>>」のモンスター効果の処理時に、自分のモンスターゾーンに「アロマ」と名のついたモンスターが存在しなくなった場合、特殊召喚されますか?",
-          "question": "自分の墓地の「<<12621>>」の『2:このカードが墓地に存在し、自分のLPが相手より多く、自分フィールドに「アロマ」モンスターが存在する場合に発動できる。このカードを墓地から特殊召喚する。この効果で特殊召喚したこのカードは、フィールドから離れた場合に除外される』モンスター効果を発動しました。\n\nその発動にチェーンして、相手が「<<5914>>」を発動し、自分のモンスターゾーンに表側表示で存在していた「<<11821>>」が持ち主の手札に戻った事で、自分のモンスターゾーンに「アロマ」と名のついたモンスターが存在しなくなった場合、「<<12621>>」は特殊召喚されますか?"
         }
       }
     },
     {
       "id": "ygoresources-qa-19664",
       "recordType": "qa",
-      "title": "手札の「<<12621>>」のモンスター効果の対象として選択した墓地のモンスターが、処理時に墓地に存在しなくなった場合、自分のライフポイントは回復しますか?",
-      "question": "手札の「<<12621>>」のモンスター効果の対象として選択した墓地のモンスターが、処理時に墓地に存在しなくなった場合、自分のライフポイントは回復しますか?",
-      "rawQuestion": "手札の「<<12621>>」のモンスター効果の対象として選択した墓地のモンスターが、処理時に墓地に存在しなくなった場合、自分のライフポイントは回復しますか?",
-      "rawDetailedQuestion": "手札の「<<12621>>」の『1:このカードを手札から捨て、自分の墓地の「アロマ」モンスター1体を対象として発動できる。そのモンスターの攻撃力分だけ自分のLPを回復する。この効果は相手ターンでも発動できる』モンスター効果を発動し、自分の墓地の「<<12637>>」を対象としました。\n\nその発動にチェーンして、相手が「<<6980>>」のモンスター効果を発動し、対象の「<<12637>>」を墓地から除外した場合、自分のライフポイントは回復しますか?",
-      "answer": "手札の「<<12621>>」のモンスター効果の対象として選択した墓地のモンスターが、効果処理時に墓地に存在しなくなっている場合には、『そのモンスターの攻撃力分だけ自分のLPを回復する』処理は適用されません。",
+      "title": "I activate the effect of <<12621>> by discarding it from my hand, targeting an <<12637>> …",
+      "question": "I activate the effect of <<12621>> by discarding it from my hand, targeting an <<12637>> in my Graveyard. If my opponent chains the effect of <<6980>>, and banishes the targeted <<12637>> from my Graveyard, how does the effect of <<12621>> resolve?",
+      "rawQuestion": "I activate the effect of <<12621>> by discarding it from my hand, targeting an <<12637>> in my Graveyard. If my opponent chains the effect of <<6980>>, and banishes the targeted <<12637>> from my Graveyard, how does the effect of <<12621>> resolve?",
+      "rawDetailedQuestion": "I activate the effect of <<12621>> by discarding it from my hand, targeting an <<12637>> in my Graveyard. If my opponent chains the effect of <<6980>>, and banishes the targeted <<12637>> from my Graveyard, how does the effect of <<12621>> resolve?",
+      "answer": "When resolving the first effect of <<12621>>, if the targeted monster is no longer in your Graveyard, you do not gain any Life Points.",
       "cards": [
         "7"
       ],
       "cardIds": [
-        "6980",
-        "12621",
-        "12637",
         "6053"
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "手札の「<<12621>>」のモンスター効果の対象として選択した墓地のモンスターが、処理時に墓地に存在しなくなった場合、自分のライフポイントは回復しますか?\n手札の「<<12621>>」の『1:このカードを手札から捨て、自分の墓地の「アロマ」モンスター1体を対象として発動できる。そのモンスターの攻撃力分だけ自分のLPを回復する。この効果は相手ターンでも発動できる』モンスター効果を発動し、自分の墓地の「<<12637>>」を対象としました。\n\nその発動にチェーンして、相手が「<<6980>>」のモンスター効果を発動し、対象の「<<12637>>」を墓地から除外した場合、自分のライフポイントは回復しますか?\n手札の「<<12621>>」のモンスター効果の対象として選択した墓地のモンスターが、処理時に墓地に存在しなくなった場合、自分のライフポイントは回復しますか?\n手札の「<<12621>>」のモンスター効果の対象として選択した墓地のモンスターが、効果処理時に墓地に存在しなくなっている場合には、『そのモンスターの攻撃力分だけ自分のLPを回復する』処理は適用されません。",
+      "text": "I activate the effect of <<12621>> by discarding it from my hand, targeting an <<12637>> in my Graveyard. If my opponent chains the effect of <<6980>>, and banishes the targeted <<12637>> from my Graveyard, how does the effect of <<12621>> resolve?\nI activate the effect of <<12621>> by discarding it from my hand, targeting an <<12637>> …\nWhen resolving the first effect of <<12621>>, if the targeted monster is no longer in your Graveyard, you do not gain any Life Points.",
       "sourceId": "19664",
       "sourceName": "YGOResources DB",
       "sourceUrl": "https://db.ygoresources.com/data/qa/19664",
-      "questionLocale": "ja",
-      "detailedQuestionLocale": "ja",
-      "answerLocale": "ja",
+      "questionLocale": "en",
+      "detailedQuestionLocale": "en",
+      "answerLocale": "en",
       "questionLocales": {
         "en": {
           "title": "I activate the effect of <<12621>> by discarding it from my hand, targeting an <<12637>> in my Graveyard. If my opponent chains the effect of <<6980>>, and banishes the targeted <<12637>> from my Graveyard, how does the effect of <<12621>> resolve?",
           "question": "I activate the effect of <<12621>> by discarding it from my hand, targeting an <<12637>> in my Graveyard. If my opponent chains the effect of <<6980>>, and banishes the targeted <<12637>> from my Graveyard, how does the effect of <<12621>> resolve?"
-        },
-        "ja": {
-          "title": "手札の「<<12621>>」のモンスター効果の対象として選択した墓地のモンスターが、処理時に墓地に存在しなくなった場合、自分のライフポイントは回復しますか?",
-          "question": "手札の「<<12621>>」の『1:このカードを手札から捨て、自分の墓地の「アロマ」モンスター1体を対象として発動できる。そのモンスターの攻撃力分だけ自分のLPを回復する。この効果は相手ターンでも発動できる』モンスター効果を発動し、自分の墓地の「<<12637>>」を対象としました。\n\nその発動にチェーンして、相手が「<<6980>>」のモンスター効果を発動し、対象の「<<12637>>」を墓地から除外した場合、自分のライフポイントは回復しますか?"
         }
       }
     },
@@ -299199,38 +299110,32 @@
     {
       "id": "ygoresources-qa-19749",
       "recordType": "qa",
-      "title": "自分の「EM」と名のついたモンスターが、元々の持ち主が自分のモンスターを戦闘で破壊した場合、「<<12701>>」のペンデュラム効果は適用されますか?",
-      "question": "自分の「EM」と名のついたモンスターが、元々の持ち主が自分のモンスターを戦闘で破壊した場合、「<<12701>>」のペンデュラム効果は適用されますか?",
-      "rawQuestion": "自分の「EM」と名のついたモンスターが、元々の持ち主が自分のモンスターを戦闘で破壊した場合、「<<12701>>」のペンデュラム効果は適用されますか?",
-      "rawDetailedQuestion": "自分のペンデュラムゾーンに「<<12701>>」が1枚存在し、相手のモンスターゾーンには「<<4842>>」の効果によって自分の墓地から特殊召喚された「<<12376>>」が存在しています。\n\nこの状況で、自分の「<<12372>>」が戦闘で、その「<<12376>>」を戦闘で破壊した場合、「<<12701>>」の『1:1ターンに1度、自分の「EM」モンスターが戦闘で相手モンスターを破壊した場合に発動する。相手に1000ダメージを与える』ペンデュラム効果は適用されますか?",
-      "answer": "「<<12701>>」のペンデュラム効果は、自分の「EM」と名のついたモンスターが戦闘で相手モンスターを破壊した場合に必ず発動する効果です。\n\n質問の状況の場合、相手のモンスターゾーンに存在する「<<12376>>」が破壊された際には元々の持ち主である自分の墓地へ送られる事になりますが、相手がコントロールしている状態で戦闘の結果破壊されていますので、「<<12701>>」のペンデュラム効果は発動し、相手に1000のダメージを与える事になります。",
+      "title": "<<12701>> is face-up in my Pendulum Zone, and a <<12376>> that was Special Summoned from …",
+      "question": "<<12701>> is face-up in my Pendulum Zone, and a <<12376>> that was Special Summoned from my Graveyard by my opponent's <<4842>> is face-up on their field. In this situation, if my <<12372>> attacks and destroys <<12376>> by battle, will the Pendulum Effect of <<12701>> activate?",
+      "rawQuestion": "<<12701>> is face-up in my Pendulum Zone, and a <<12376>> that was Special Summoned from my Graveyard by my opponent's <<4842>> is face-up on their field. In this situation, if my <<12372>> attacks and destroys <<12376>> by battle, will the Pendulum Effect of <<12701>> activate?",
+      "rawDetailedQuestion": "<<12701>> is face-up in my Pendulum Zone, and a <<12376>> that was Special Summoned from my Graveyard by my opponent's <<4842>> is face-up on their field. In this situation, if my <<12372>> attacks and destroys <<12376>> by battle, will the Pendulum Effect of <<12701>> activate?",
+      "answer": "The Pendulum Effect of <<12701>> will always activate if a \"Performapal\" monster on your field destroys an opponent's monster by battle. In this scenario, even though a <<12376>> that you own was destroyed by battle, but was controlled by your opponent when it was destroyed, so the effect of <<12701>> activates and inflicts 1000 damage to your opponent.",
       "cards": [
+        "バット",
         "7"
       ],
       "cardIds": [
-        "4842",
-        "12372",
-        "12376",
-        "12701",
+        "4417",
         "6053"
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "自分の「EM」と名のついたモンスターが、元々の持ち主が自分のモンスターを戦闘で破壊した場合、「<<12701>>」のペンデュラム効果は適用されますか?\n自分のペンデュラムゾーンに「<<12701>>」が1枚存在し、相手のモンスターゾーンには「<<4842>>」の効果によって自分の墓地から特殊召喚された「<<12376>>」が存在しています。\n\nこの状況で、自分の「<<12372>>」が戦闘で、その「<<12376>>」を戦闘で破壊した場合、「<<12701>>」の『1:1ターンに1度、自分の「EM」モンスターが戦闘で相手モンスターを破壊した場合に発動する。相手に1000ダメージを与える』ペンデュラム効果は適用されますか?\n自分の「EM」と名のついたモンスターが、元々の持ち主が自分のモンスターを戦闘で破壊した場合、「<<12701>>」のペンデュラム効果は適用されますか?\n「<<12701>>」のペンデュラム効果は、自分の「EM」と名のついたモンスターが戦闘で相手モンスターを破壊した場合に必ず発動する効果です。\n\n質問の状況の場合、相手のモンスターゾーンに存在する「<<12376>>」が破壊された際には元々の持ち主である自分の墓地へ送られる事になりますが、相手がコントロールしている状態で戦闘の結果破壊されていますので、「<<12701>>」のペンデュラム効果は発動し、相手に1000のダメージを与える事になります。",
+      "text": "<<12701>> is face-up in my Pendulum Zone, and a <<12376>> that was Special Summoned from my Graveyard by my opponent's <<4842>> is face-up on their field. In this situation, if my <<12372>> attacks and destroys <<12376>> by battle, will the Pendulum Effect of <<12701>> activate?\n<<12701>> is face-up in my Pendulum Zone, and a <<12376>> that was Special Summoned from …\nThe Pendulum Effect of <<12701>> will always activate if a \"Performapal\" monster on your field destroys an opponent's monster by battle. In this scenario, even though a <<12376>> that you own was destroyed by battle, but was controlled by your opponent when it was destroyed, so the effect of <<12701>> activates and inflicts 1000 damage to your opponent.",
       "sourceId": "19749",
       "sourceName": "YGOResources DB",
       "sourceUrl": "https://db.ygoresources.com/data/qa/19749",
-      "questionLocale": "ja",
-      "detailedQuestionLocale": "ja",
-      "answerLocale": "ja",
+      "questionLocale": "en",
+      "detailedQuestionLocale": "en",
+      "answerLocale": "en",
       "questionLocales": {
         "en": {
           "title": "<<12701>> is face-up in my Pendulum Zone, and a <<12376>> that was Special Summoned from my Graveyard by my opponent's <<4842>> is face-up on their field. In this situation, if my <<12372>> attacks and destroys <<12376>> by battle, will the Pendulum Effect of <<12701>> activate?",
           "question": "<<12701>> is face-up in my Pendulum Zone, and a <<12376>> that was Special Summoned from my Graveyard by my opponent's <<4842>> is face-up on their field. In this situation, if my <<12372>> attacks and destroys <<12376>> by battle, will the Pendulum Effect of <<12701>> activate?"
-        },
-        "ja": {
-          "title": "自分の「EM」と名のついたモンスターが、元々の持ち主が自分のモンスターを戦闘で破壊した場合、「<<12701>>」のペンデュラム効果は適用されますか?",
-          "question": "自分のペンデュラムゾーンに「<<12701>>」が1枚存在し、相手のモンスターゾーンには「<<4842>>」の効果によって自分の墓地から特殊召喚された「<<12376>>」が存在しています。\n\nこの状況で、自分の「<<12372>>」が戦闘で、その「<<12376>>」を戦闘で破壊した場合、「<<12701>>」の『1:1ターンに1度、自分の「EM」モンスターが戦闘で相手モンスターを破壊した場合に発動する。相手に1000ダメージを与える』ペンデュラム効果は適用されますか?"
         }
       }
     },
@@ -299308,37 +299213,32 @@
     {
       "id": "ygoresources-qa-19752",
       "recordType": "qa",
-      "title": "自分の「EM」と名のついたモンスターが同じ攻撃力のモンスターと戦闘を行い、お互いに破壊される場合、「<<12701>>」のペンデュラム効果は適用されますか?",
-      "question": "自分の「EM」と名のついたモンスターが同じ攻撃力のモンスターと戦闘を行い、お互いに破壊される場合、「<<12701>>」のペンデュラム効果は適用されますか?",
-      "rawQuestion": "自分の「EM」と名のついたモンスターが同じ攻撃力のモンスターと戦闘を行い、お互いに破壊される場合、「<<12701>>」のペンデュラム効果は適用されますか?",
-      "rawDetailedQuestion": "自分のペンデュラムゾーンに「<<12701>>」が1枚存在しています。\n\nこの状況で、自分の「<<11938>>」と相手の「<<11474>>」が戦闘を行い、お互いに破壊されました。\n\nこの時、「<<12701>>」の『1:1ターンに1度、自分の「EM」モンスターが戦闘で相手モンスターを破壊した場合に発動する。相手に1000ダメージを与える』ペンデュラム効果は適用されますか?",
-      "answer": "「<<12701>>」のペンデュラム効果は、自分の「EM」と名のついたモンスターが戦闘で相手モンスターを破壊した場合に必ず発動する効果です。\n\n質問の状況の場合、戦闘を行った「<<11938>>」自身も戦闘によって破壊されていますが、戦闘を行った相手のモンスターを破壊していますので、「<<12701>>」のペンデュラム効果は発動し、相手に1000のダメージを与える事になります。",
+      "title": "<<12701>> is face-up in my Pendulum Zone. In this situation, my <<11938>> and my opponent…",
+      "question": "<<12701>> is face-up in my Pendulum Zone. In this situation, my <<11938>> and my opponent's <<11474>> battle each other, and both are destroyed. At this time, will the Pendulum Effect of <<12701>> activate?",
+      "rawQuestion": "<<12701>> is face-up in my Pendulum Zone. In this situation, my <<11938>> and my opponent's <<11474>> battle each other, and both are destroyed. At this time, will the Pendulum Effect of <<12701>> activate?",
+      "rawDetailedQuestion": "<<12701>> is face-up in my Pendulum Zone. In this situation, my <<11938>> and my opponent's <<11474>> battle each other, and both are destroyed. At this time, will the Pendulum Effect of <<12701>> activate?",
+      "answer": "The Pendulum Effect of <<12701>> will always activate if a \"Performapal\" monster on your field destroys an opponent's monster by battle. In this scenario, even though your <<11938>> was destroyed by battle, it also destroyed your opponent's monster by battle, so the effect of <<12701>> activates and inflicts 1000 damage to your opponent.",
       "cards": [
+        "バット",
         "7"
       ],
       "cardIds": [
-        "11474",
-        "11938",
-        "12701",
+        "4417",
         "6053"
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "自分の「EM」と名のついたモンスターが同じ攻撃力のモンスターと戦闘を行い、お互いに破壊される場合、「<<12701>>」のペンデュラム効果は適用されますか?\n自分のペンデュラムゾーンに「<<12701>>」が1枚存在しています。\n\nこの状況で、自分の「<<11938>>」と相手の「<<11474>>」が戦闘を行い、お互いに破壊されました。\n\nこの時、「<<12701>>」の『1:1ターンに1度、自分の「EM」モンスターが戦闘で相手モンスターを破壊した場合に発動する。相手に1000ダメージを与える』ペンデュラム効果は適用されますか?\n自分の「EM」と名のついたモンスターが同じ攻撃力のモンスターと戦闘を行い、お互いに破壊される場合、「<<12701>>」のペンデュラム効果は適用されますか?\n「<<12701>>」のペンデュラム効果は、自分の「EM」と名のついたモンスターが戦闘で相手モンスターを破壊した場合に必ず発動する効果です。\n\n質問の状況の場合、戦闘を行った「<<11938>>」自身も戦闘によって破壊されていますが、戦闘を行った相手のモンスターを破壊していますので、「<<12701>>」のペンデュラム効果は発動し、相手に1000のダメージを与える事になります。",
+      "text": "<<12701>> is face-up in my Pendulum Zone. In this situation, my <<11938>> and my opponent's <<11474>> battle each other, and both are destroyed. At this time, will the Pendulum Effect of <<12701>> activate?\n<<12701>> is face-up in my Pendulum Zone. In this situation, my <<11938>> and my opponent…\nThe Pendulum Effect of <<12701>> will always activate if a \"Performapal\" monster on your field destroys an opponent's monster by battle. In this scenario, even though your <<11938>> was destroyed by battle, it also destroyed your opponent's monster by battle, so the effect of <<12701>> activates and inflicts 1000 damage to your opponent.",
       "sourceId": "19752",
       "sourceName": "YGOResources DB",
       "sourceUrl": "https://db.ygoresources.com/data/qa/19752",
-      "questionLocale": "ja",
-      "detailedQuestionLocale": "ja",
-      "answerLocale": "ja",
+      "questionLocale": "en",
+      "detailedQuestionLocale": "en",
+      "answerLocale": "en",
       "questionLocales": {
         "en": {
           "title": "<<12701>> is face-up in my Pendulum Zone. In this situation, my <<11938>> and my opponent's <<11474>> battle each other, and both are destroyed. At this time, will the Pendulum Effect of <<12701>> activate?",
           "question": "<<12701>> is face-up in my Pendulum Zone. In this situation, my <<11938>> and my opponent's <<11474>> battle each other, and both are destroyed. At this time, will the Pendulum Effect of <<12701>> activate?"
-        },
-        "ja": {
-          "title": "自分の「EM」と名のついたモンスターが同じ攻撃力のモンスターと戦闘を行い、お互いに破壊される場合、「<<12701>>」のペンデュラム効果は適用されますか?",
-          "question": "自分のペンデュラムゾーンに「<<12701>>」が1枚存在しています。\n\nこの状況で、自分の「<<11938>>」と相手の「<<11474>>」が戦闘を行い、お互いに破壊されました。\n\nこの時、「<<12701>>」の『1:1ターンに1度、自分の「EM」モンスターが戦闘で相手モンスターを破壊した場合に発動する。相手に1000ダメージを与える』ペンデュラム効果は適用されますか?"
         }
       }
     },
@@ -301599,36 +301499,32 @@
     {
       "id": "ygoresources-qa-19879",
       "recordType": "qa",
-      "title": "「<<12247>>」の対象となった「<<12101>>」が自身のモンスター効果を発動した場合、処理はどうなりますか?",
-      "question": "「<<12247>>」の対象となった「<<12101>>」が自身のモンスター効果を発動した場合、処理はどうなりますか?",
-      "rawQuestion": "「<<12247>>」の対象となった「<<12101>>」が自身のモンスター効果を発動した場合、処理はどうなりますか?",
-      "rawDetailedQuestion": "「<<12247>>」の『1:自分フィールドの「Kozmo」モンスター1体を対象として発動できる。そのモンスターを破壊し、相手のフィールド・墓地のカード1枚を選んで除外する』効果の対象として、自分のモンスターゾーンに表側表示で存在する「<<12101>>」を対象としました。\n\nその発動にチェーンして、その「<<12101>>」の『2:1ターンに1度、1000LPを払って発動できる。このターン、このカードは戦闘・効果では破壊されない。この効果は相手ターンでも発動できる』モンスター効果を発動した場合、処理はどうなりますか?",
-      "answer": "質問の状況の場合、対象となった「<<12101>>」は、チェーンして発動した自身のモンスター効果によって、「<<12247>>」の効果では破壊されません。\n\nこの場合、『そのモンスターを破壊し』の処理によって、対象のモンスターが破壊されていませんので、『相手のフィールド・墓地のカード1枚を選んで除外する』処理も適用されません。",
+      "title": "I activate <<12247>>, targeting a face-up <<12101>> on my field. If I then chain the effe…",
+      "question": "I activate <<12247>>, targeting a face-up <<12101>> on my field. If I then chain the effect of <<12101>> that prevents it from being destroyed by battle or card effects this turn, how does <<12247>> resolve?",
+      "rawQuestion": "I activate <<12247>>, targeting a face-up <<12101>> on my field. If I then chain the effect of <<12101>> that prevents it from being destroyed by battle or card effects this turn, how does <<12247>> resolve?",
+      "rawDetailedQuestion": "I activate <<12247>>, targeting a face-up <<12101>> on my field. If I then chain the effect of <<12101>> that prevents it from being destroyed by battle or card effects this turn, how does <<12247>> resolve?",
+      "answer": "In this scenario, if the effect of <<12101>> was chained to <<12247>>, it will not be destroyed. Therefore, since the targeted monster was not destroyed, you cannot banish a card from your opponent's field or Graveyard.",
       "cards": [
+        "バット",
         "7"
       ],
       "cardIds": [
-        "12101",
-        "12247",
+        "4417",
         "6053"
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "「<<12247>>」の対象となった「<<12101>>」が自身のモンスター効果を発動した場合、処理はどうなりますか?\n「<<12247>>」の『1:自分フィールドの「Kozmo」モンスター1体を対象として発動できる。そのモンスターを破壊し、相手のフィールド・墓地のカード1枚を選んで除外する』効果の対象として、自分のモンスターゾーンに表側表示で存在する「<<12101>>」を対象としました。\n\nその発動にチェーンして、その「<<12101>>」の『2:1ターンに1度、1000LPを払って発動できる。このターン、このカードは戦闘・効果では破壊されない。この効果は相手ターンでも発動できる』モンスター効果を発動した場合、処理はどうなりますか?\n「<<12247>>」の対象となった「<<12101>>」が自身のモンスター効果を発動した場合、処理はどうなりますか?\n質問の状況の場合、対象となった「<<12101>>」は、チェーンして発動した自身のモンスター効果によって、「<<12247>>」の効果では破壊されません。\n\nこの場合、『そのモンスターを破壊し』の処理によって、対象のモンスターが破壊されていませんので、『相手のフィールド・墓地のカード1枚を選んで除外する』処理も適用されません。",
+      "text": "I activate <<12247>>, targeting a face-up <<12101>> on my field. If I then chain the effect of <<12101>> that prevents it from being destroyed by battle or card effects this turn, how does <<12247>> resolve?\nI activate <<12247>>, targeting a face-up <<12101>> on my field. If I then chain the effe…\nIn this scenario, if the effect of <<12101>> was chained to <<12247>>, it will not be destroyed. Therefore, since the targeted monster was not destroyed, you cannot banish a card from your opponent's field or Graveyard.",
       "sourceId": "19879",
       "sourceName": "YGOResources DB",
       "sourceUrl": "https://db.ygoresources.com/data/qa/19879",
-      "questionLocale": "ja",
-      "detailedQuestionLocale": "ja",
-      "answerLocale": "ja",
+      "questionLocale": "en",
+      "detailedQuestionLocale": "en",
+      "answerLocale": "en",
       "questionLocales": {
         "en": {
           "title": "I activate <<12247>>, targeting a face-up <<12101>> on my field. If I then chain the effect of <<12101>> that prevents it from being destroyed by battle or card effects this turn, how does <<12247>> resolve?",
           "question": "I activate <<12247>>, targeting a face-up <<12101>> on my field. If I then chain the effect of <<12101>> that prevents it from being destroyed by battle or card effects this turn, how does <<12247>> resolve?"
-        },
-        "ja": {
-          "title": "「<<12247>>」の対象となった「<<12101>>」が自身のモンスター効果を発動した場合、処理はどうなりますか?",
-          "question": "「<<12247>>」の『1:自分フィールドの「Kozmo」モンスター1体を対象として発動できる。そのモンスターを破壊し、相手のフィールド・墓地のカード1枚を選んで除外する』効果の対象として、自分のモンスターゾーンに表側表示で存在する「<<12101>>」を対象としました。\n\nその発動にチェーンして、その「<<12101>>」の『2:1ターンに1度、1000LPを払って発動できる。このターン、このカードは戦闘・効果では破壊されない。この効果は相手ターンでも発動できる』モンスター効果を発動した場合、処理はどうなりますか?"
         }
       }
     },
@@ -301872,34 +301768,26 @@
     {
       "id": "ygoresources-qa-19902",
       "recordType": "qa",
-      "title": "「<<12245>>」のモンスター効果によって、デッキから墓地へ送った「Kozmo」と名のついたモンスターが墓地に存在しなくなっている場合、処理はどうなりますか?",
-      "question": "「<<12245>>」のモンスター効果によって、デッキから墓地へ送った「Kozmo」と名のついたモンスターが墓地に存在しなくなっている場合、処理はどうなりますか?",
-      "rawQuestion": "「<<12245>>」のモンスター効果によって、デッキから墓地へ送った「Kozmo」と名のついたモンスターが墓地に存在しなくなっている場合、処理はどうなりますか?",
-      "rawDetailedQuestion": "「<<12245>>」の『1:1ターンに1度、デッキから「Kozmo」モンスター1体を墓地へ送り、フィールドの表側表示モンスター1体を対象として発動できる。対象のモンスターの攻撃力・守備力は、この効果を発動するために墓地へ送ったモンスターのレベル×100ダウンする』モンスター効果によって、自分のデッキから「<<12035>>」を墓地へ送りました。\n\nその発動にチェーンして、相手が「<<6980>>」のモンスター効果を発動し、その墓地へ送られた「<<12035>>」を除外した場合、効果処理は適用されますか?",
-      "answer": "「<<12245>>」のモンスター効果によって、デッキから墓地へ送った「Kozmo」と名のついたモンスターが効果処理時に墓地に存在しなくなっている場合でも、『対象のモンスターの攻撃力・守備力は、この効果を発動するために墓地へ送ったモンスターのレベル×100ダウンする』処理は通常通り適用されます。\n\n(質問の状況の場合、レベル5の「<<12035>>」を墓地へ送っていますので、対象のモンスターの攻撃力・守備力は500ダウンする事になります。)",
+      "title": "I activate the effect of <<12245>> that reduces the ATK and DEF of a monster on the field…",
+      "question": "I activate the effect of <<12245>> that reduces the ATK and DEF of a monster on the field, by sending <<12035>> from my Deck to the Graveyard. If my opponent chains the effect of <<6980>> and banishes <<12035>> from the Graveyard, will the effect of <<12245>> be applied?",
+      "rawQuestion": "I activate the effect of <<12245>> that reduces the ATK and DEF of a monster on the field, by sending <<12035>> from my Deck to the Graveyard. If my opponent chains the effect of <<6980>> and banishes <<12035>> from the Graveyard, will the effect of <<12245>> be applied?",
+      "rawDetailedQuestion": "I activate the effect of <<12245>> that reduces the ATK and DEF of a monster on the field, by sending <<12035>> from my Deck to the Graveyard. If my opponent chains the effect of <<6980>> and banishes <<12035>> from the Graveyard, will the effect of <<12245>> be applied?",
+      "answer": "When resolving the effect of <<12245>>, even if the \"Kozmo\" monster sent to the Graveyard to activate the effect is no longer in the Graveyard, the targeted monster still loses ATK and DEF equal to the sent monster's Level × 100. (In this scenario, since <<12035>> is a Level 5 monster, the targeted monster loses 500 ATK and DEF.)",
       "cards": [],
-      "cardIds": [
-        "6980",
-        "12035",
-        "12245"
-      ],
+      "cardIds": [],
       "questionCardIds": [],
       "keywords": [],
-      "text": "「<<12245>>」のモンスター効果によって、デッキから墓地へ送った「Kozmo」と名のついたモンスターが墓地に存在しなくなっている場合、処理はどうなりますか?\n「<<12245>>」の『1:1ターンに1度、デッキから「Kozmo」モンスター1体を墓地へ送り、フィールドの表側表示モンスター1体を対象として発動できる。対象のモンスターの攻撃力・守備力は、この効果を発動するために墓地へ送ったモンスターのレベル×100ダウンする』モンスター効果によって、自分のデッキから「<<12035>>」を墓地へ送りました。\n\nその発動にチェーンして、相手が「<<6980>>」のモンスター効果を発動し、その墓地へ送られた「<<12035>>」を除外した場合、効果処理は適用されますか?\n「<<12245>>」のモンスター効果によって、デッキから墓地へ送った「Kozmo」と名のついたモンスターが墓地に存在しなくなっている場合、処理はどうなりますか?\n「<<12245>>」のモンスター効果によって、デッキから墓地へ送った「Kozmo」と名のついたモンスターが効果処理時に墓地に存在しなくなっている場合でも、『対象のモンスターの攻撃力・守備力は、この効果を発動するために墓地へ送ったモンスターのレベル×100ダウンする』処理は通常通り適用されます。\n\n(質問の状況の場合、レベル5の「<<12035>>」を墓地へ送っていますので、対象のモンスターの攻撃力・守備力は500ダウンする事になります。)",
+      "text": "I activate the effect of <<12245>> that reduces the ATK and DEF of a monster on the field, by sending <<12035>> from my Deck to the Graveyard. If my opponent chains the effect of <<6980>> and banishes <<12035>> from the Graveyard, will the effect of <<12245>> be applied?\nI activate the effect of <<12245>> that reduces the ATK and DEF of a monster on the field…\nWhen resolving the effect of <<12245>>, even if the \"Kozmo\" monster sent to the Graveyard to activate the effect is no longer in the Graveyard, the targeted monster still loses ATK and DEF equal to the sent monster's Level × 100. (In this scenario, since <<12035>> is a Level 5 monster, the targeted monster loses 500 ATK and DEF.)",
       "sourceId": "19902",
       "sourceName": "YGOResources DB",
       "sourceUrl": "https://db.ygoresources.com/data/qa/19902",
-      "questionLocale": "ja",
-      "detailedQuestionLocale": "ja",
-      "answerLocale": "ja",
+      "questionLocale": "en",
+      "detailedQuestionLocale": "en",
+      "answerLocale": "en",
       "questionLocales": {
         "en": {
           "title": "I activate the effect of <<12245>> that reduces the ATK and DEF of a monster on the field, by sending <<12035>> from my Deck to the Graveyard. If my opponent chains the effect of <<6980>> and banishes <<12035>> from the Graveyard, will the effect of <<12245>> be applied?",
           "question": "I activate the effect of <<12245>> that reduces the ATK and DEF of a monster on the field, by sending <<12035>> from my Deck to the Graveyard. If my opponent chains the effect of <<6980>> and banishes <<12035>> from the Graveyard, will the effect of <<12245>> be applied?"
-        },
-        "ja": {
-          "title": "「<<12245>>」のモンスター効果によって、デッキから墓地へ送った「Kozmo」と名のついたモンスターが墓地に存在しなくなっている場合、処理はどうなりますか?",
-          "question": "「<<12245>>」の『1:1ターンに1度、デッキから「Kozmo」モンスター1体を墓地へ送り、フィールドの表側表示モンスター1体を対象として発動できる。対象のモンスターの攻撃力・守備力は、この効果を発動するために墓地へ送ったモンスターのレベル×100ダウンする』モンスター効果によって、自分のデッキから「<<12035>>」を墓地へ送りました。\n\nその発動にチェーンして、相手が「<<6980>>」のモンスター効果を発動し、その墓地へ送られた「<<12035>>」を除外した場合、効果処理は適用されますか?"
         }
       }
     },
@@ -315038,38 +314926,26 @@
     {
       "id": "ygoresources-qa-20612",
       "recordType": "qa",
-      "title": "「<<13004>>」の効果処理時に、対象とした2体のモンスターの内、1体が墓地に存在しなくなっている場合、処理はどうなりますか?",
-      "question": "「<<13004>>」の効果処理時に、対象とした2体のモンスターの内、1体が墓地に存在しなくなっている場合、処理はどうなりますか?",
-      "rawQuestion": "「<<13004>>」の効果処理時に、対象とした2体のモンスターの内、1体が墓地に存在しなくなっている場合、処理はどうなりますか?",
-      "rawDetailedQuestion": "「<<13004>>」の『1:自分の墓地のモンスター2体を対象として発動できる。そのモンスター2体を効果を無効にして特殊召喚し、その2体のみを素材として光属性の「ホープ」Xモンスター1体をX召喚する』効果を発動し、自分の墓地の「<<9618>>」と「<<9619>>」を対象に選択しました。\n\nその発動にチェーンして、相手が「<<6980>>」のモンスター効果を発動し、対象の「<<9618>>」を除外した場合、処理はどうなりますか?",
-      "answer": "質問の状況のように、「<<13004>>」の効果処理時に、対象とした2体のモンスターの内、1体が墓地に存在しなくなっている場合には効果処理は適用されません。\n(もう1体の対象である「<<9619>>」は墓地に残り、その後のエクシーズ召喚の処理も行われません。)",
-      "cards": [
-        "無効"
-      ],
-      "cardIds": [
-        "6980",
-        "9618",
-        "9619",
-        "13004",
-        "5362"
-      ],
+      "title": "I activate <<13004>>, targeting a <<9618>> and a <<9619>> in my Graveyard. If my opponent…",
+      "question": "I activate <<13004>>, targeting a <<9618>> and a <<9619>> in my Graveyard. If my opponent chains the effect of their <<6980>> and banishes <<9618>> from my Graveyard, how does the effect of <<13004>> resolve?",
+      "rawQuestion": "I activate <<13004>>, targeting a <<9618>> and a <<9619>> in my Graveyard. If my opponent chains the effect of their <<6980>> and banishes <<9618>> from my Graveyard, how does the effect of <<13004>> resolve?",
+      "rawDetailedQuestion": "I activate <<13004>>, targeting a <<9618>> and a <<9619>> in my Graveyard. If my opponent chains the effect of their <<6980>> and banishes <<9618>> from my Graveyard, how does the effect of <<13004>> resolve?",
+      "answer": "As in this scenario, if either of the 2 targeted monsters is no longer in the Graveyard when <<13004>> resolves, its effect is not applied. (<<9619>> remains in the Graveyard, and you do not perform an Xyz Summon.)",
+      "cards": [],
+      "cardIds": [],
       "questionCardIds": [],
       "keywords": [],
-      "text": "「<<13004>>」の効果処理時に、対象とした2体のモンスターの内、1体が墓地に存在しなくなっている場合、処理はどうなりますか?\n「<<13004>>」の『1:自分の墓地のモンスター2体を対象として発動できる。そのモンスター2体を効果を無効にして特殊召喚し、その2体のみを素材として光属性の「ホープ」Xモンスター1体をX召喚する』効果を発動し、自分の墓地の「<<9618>>」と「<<9619>>」を対象に選択しました。\n\nその発動にチェーンして、相手が「<<6980>>」のモンスター効果を発動し、対象の「<<9618>>」を除外した場合、処理はどうなりますか?\n「<<13004>>」の効果処理時に、対象とした2体のモンスターの内、1体が墓地に存在しなくなっている場合、処理はどうなりますか?\n質問の状況のように、「<<13004>>」の効果処理時に、対象とした2体のモンスターの内、1体が墓地に存在しなくなっている場合には効果処理は適用されません。\n(もう1体の対象である「<<9619>>」は墓地に残り、その後のエクシーズ召喚の処理も行われません。)",
+      "text": "I activate <<13004>>, targeting a <<9618>> and a <<9619>> in my Graveyard. If my opponent chains the effect of their <<6980>> and banishes <<9618>> from my Graveyard, how does the effect of <<13004>> resolve?\nI activate <<13004>>, targeting a <<9618>> and a <<9619>> in my Graveyard. If my opponent…\nAs in this scenario, if either of the 2 targeted monsters is no longer in the Graveyard when <<13004>> resolves, its effect is not applied. (<<9619>> remains in the Graveyard, and you do not perform an Xyz Summon.)",
       "sourceId": "20612",
       "sourceName": "YGOResources DB",
       "sourceUrl": "https://db.ygoresources.com/data/qa/20612",
-      "questionLocale": "ja",
-      "detailedQuestionLocale": "ja",
-      "answerLocale": "ja",
+      "questionLocale": "en",
+      "detailedQuestionLocale": "en",
+      "answerLocale": "en",
       "questionLocales": {
         "en": {
           "title": "I activate <<13004>>, targeting a <<9618>> and a <<9619>> in my Graveyard. If my opponent chains the effect of their <<6980>> and banishes <<9618>> from my Graveyard, how does the effect of <<13004>> resolve?",
           "question": "I activate <<13004>>, targeting a <<9618>> and a <<9619>> in my Graveyard. If my opponent chains the effect of their <<6980>> and banishes <<9618>> from my Graveyard, how does the effect of <<13004>> resolve?"
-        },
-        "ja": {
-          "title": "「<<13004>>」の効果処理時に、対象とした2体のモンスターの内、1体が墓地に存在しなくなっている場合、処理はどうなりますか?",
-          "question": "「<<13004>>」の『1:自分の墓地のモンスター2体を対象として発動できる。そのモンスター2体を効果を無効にして特殊召喚し、その2体のみを素材として光属性の「ホープ」Xモンスター1体をX召喚する』効果を発動し、自分の墓地の「<<9618>>」と「<<9619>>」を対象に選択しました。\n\nその発動にチェーンして、相手が「<<6980>>」のモンスター効果を発動し、対象の「<<9618>>」を除外した場合、処理はどうなりますか?"
         }
       }
     },
@@ -332123,38 +331999,26 @@
     {
       "id": "ygoresources-qa-21425",
       "recordType": "qa",
-      "title": "墓地の「<<12015>>」の効果を発動した場合、手札や墓地の「<<13350>>」のモンスター効果を発動できますか?",
-      "question": "墓地の「<<12015>>」の効果を発動した場合、手札や墓地の「<<13350>>」のモンスター効果を発動できますか?",
-      "rawQuestion": "墓地の「<<12015>>」の効果を発動した場合、手札や墓地の「<<13350>>」のモンスター効果を発動できますか?",
-      "rawDetailedQuestion": "自分の墓地に存在する「<<12015>>」の『2:このカードが墓地に存在する場合、自分フィールドの魔力カウンターを1つ取り除いて発動できる。墓地のこのカードを自分フィールドにセットする。この効果でセットしたこのカードはフィールドから離れた場合に除外される』効果を発動し、その処理が行われました。\n\nこの時、手札または墓地の「<<13350>>」の『1:このカードが手札・墓地に存在し、自分がカウンター罠カードを発動した場合、または自分がモンスターの効果・魔法・罠カードの発動を無効にした場合、自分の手札・フィールド・墓地からこのカード以外の天使族モンスター2体を除外して発動できる。このカードを特殊召喚する』モンスター効果を発動する事はできますか?",
-      "answer": "質問の状況の場合、カウンター罠カードのカードの発動も行われておらず、自分がモンスターの効果の発動(または魔法・罠カードのカードの発動)を無効にもしていませんので、手札または墓地の「<<13350>>」の『このカードを特殊召喚する』モンスター効果を発動する事はできません。",
-      "cards": [
-        "無効"
-      ],
-      "cardIds": [
-        "12015",
-        "13350",
-        "5362"
-      ],
+      "title": "I activate and resolve the effect of <<12015>> that Sets it from the Graveyard. Afterward…",
+      "question": "I activate and resolve the effect of <<12015>> that Sets it from the Graveyard. Afterward, if <<13350>> is in my hand or Graveyard, can I activate its effect that Special Summons it?",
+      "rawQuestion": "I activate and resolve the effect of <<12015>> that Sets it from the Graveyard. Afterward, if <<13350>> is in my hand or Graveyard, can I activate its effect that Special Summons it?",
+      "rawDetailedQuestion": "I activate and resolve the effect of <<12015>> that Sets it from the Graveyard. Afterward, if <<13350>> is in my hand or Graveyard, can I activate its effect that Special Summons it?",
+      "answer": "In this scenario, you did not activate a Counter Trap Card or negate the activation of a Spell/Trap Card or monster effect, so you cannot activate the effect of <<13350>> that Special Summons it.",
+      "cards": [],
+      "cardIds": [],
       "questionCardIds": [],
-      "keywords": [
-        "魔法"
-      ],
-      "text": "墓地の「<<12015>>」の効果を発動した場合、手札や墓地の「<<13350>>」のモンスター効果を発動できますか?\n自分の墓地に存在する「<<12015>>」の『2:このカードが墓地に存在する場合、自分フィールドの魔力カウンターを1つ取り除いて発動できる。墓地のこのカードを自分フィールドにセットする。この効果でセットしたこのカードはフィールドから離れた場合に除外される』効果を発動し、その処理が行われました。\n\nこの時、手札または墓地の「<<13350>>」の『1:このカードが手札・墓地に存在し、自分がカウンター罠カードを発動した場合、または自分がモンスターの効果・魔法・罠カードの発動を無効にした場合、自分の手札・フィールド・墓地からこのカード以外の天使族モンスター2体を除外して発動できる。このカードを特殊召喚する』モンスター効果を発動する事はできますか?\n墓地の「<<12015>>」の効果を発動した場合、手札や墓地の「<<13350>>」のモンスター効果を発動できますか?\n質問の状況の場合、カウンター罠カードのカードの発動も行われておらず、自分がモンスターの効果の発動(または魔法・罠カードのカードの発動)を無効にもしていませんので、手札または墓地の「<<13350>>」の『このカードを特殊召喚する』モンスター効果を発動する事はできません。",
+      "keywords": [],
+      "text": "I activate and resolve the effect of <<12015>> that Sets it from the Graveyard. Afterward, if <<13350>> is in my hand or Graveyard, can I activate its effect that Special Summons it?\nI activate and resolve the effect of <<12015>> that Sets it from the Graveyard. Afterward…\nIn this scenario, you did not activate a Counter Trap Card or negate the activation of a Spell/Trap Card or monster effect, so you cannot activate the effect of <<13350>> that Special Summons it.",
       "sourceId": "21425",
       "sourceName": "YGOResources DB",
       "sourceUrl": "https://db.ygoresources.com/data/qa/21425",
-      "questionLocale": "ja",
-      "detailedQuestionLocale": "ja",
-      "answerLocale": "ja",
+      "questionLocale": "en",
+      "detailedQuestionLocale": "en",
+      "answerLocale": "en",
       "questionLocales": {
         "en": {
           "title": "I activate and resolve the effect of <<12015>> that Sets it from the Graveyard. Afterward, if <<13350>> is in my hand or Graveyard, can I activate its effect that Special Summons it?",
           "question": "I activate and resolve the effect of <<12015>> that Sets it from the Graveyard. Afterward, if <<13350>> is in my hand or Graveyard, can I activate its effect that Special Summons it?"
-        },
-        "ja": {
-          "title": "墓地の「<<12015>>」の効果を発動した場合、手札や墓地の「<<13350>>」のモンスター効果を発動できますか?",
-          "question": "自分の墓地に存在する「<<12015>>」の『2:このカードが墓地に存在する場合、自分フィールドの魔力カウンターを1つ取り除いて発動できる。墓地のこのカードを自分フィールドにセットする。この効果でセットしたこのカードはフィールドから離れた場合に除外される』効果を発動し、その処理が行われました。\n\nこの時、手札または墓地の「<<13350>>」の『1:このカードが手札・墓地に存在し、自分がカウンター罠カードを発動した場合、または自分がモンスターの効果・魔法・罠カードの発動を無効にした場合、自分の手札・フィールド・墓地からこのカード以外の天使族モンスター2体を除外して発動できる。このカードを特殊召喚する』モンスター効果を発動する事はできますか?"
         }
       }
     },
@@ -419557,7 +419421,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "芬芳炽天使－欧白芷 FAQ 1\n【1の効果について】\n手札で発動できる誘発即時効果です。\nダメージステップには発動できません。\nこの効果を発動する際に対象として、自分の墓地の攻撃力が0でない「アロマ」モンスター1体を選択します。"
+      "text": "芬芳炽天使－欧白芷 FAQ 1\n【1の効果について】\n手札で発動できる誘発即時効果です。\nダメージステップには発動できません。\nこの効果を発動する際に対象として、自分の墓地の攻撃力が0でない「アロマ」モンスター1体を選択します。\n処理時に、対象のモンスターが墓地に存在しない場合、処理は何も行われません。"
     },
     {
       "id": "card-faq-12621-2",
@@ -419574,7 +419438,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "芬芳炽天使－欧白芷 FAQ 2\n【2の効果について】\n墓地で発動できる起動効果です。\nこの効果の処理は特殊召喚で完了です。(特殊召喚に成功した場合、ただちに『フィールドから離れた場合に除外される』状態になります。)\nこの効果で特殊召喚したこのカードがモンスターゾーンに存在しなくなった場合、表側表示から裏側守備表示になった場合に、『フィールドから離れた場合に除外される』状態ではなくなります。"
+      "text": "芬芳炽天使－欧白芷 FAQ 2\n【2の効果について】\n墓地で発動できる起動効果です。\nこの効果の処理は特殊召喚で完了です。(特殊召喚に成功した場合、ただちに『フィールドから離れた場合に除外される』状態になります。)\nこの効果で特殊召喚したこのカードがモンスターゾーンに存在しなくなった場合、表側表示から裏側守備表示になった場合に、『フィールドから離れた場合に除外される』状態ではなくなります。\n処理時に、『自分のLPが相手より多く、自分フィールドに「アロマ」モンスターが存在する』状況ではなくなってる場合でも、墓地のこのカードを特殊召喚する処理はテキスト通りに行われます。"
     },
     {
       "id": "card-faq-13505-1",
@@ -419659,7 +419523,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "芬芳炽天使－迷迭香 FAQ 2\n【2の効果について】\nモンスターゾーンで発動する誘発効果です。\n条件を満たした場合に必ず発動します。\nダメージステップ中に条件を満たした場合でも発動します。\nこの効果を発動する際に、相手フィールドに表側表示のカードが存在する場合、対象としてそのうち1枚を選択します。存在しない場合、対象を選択せずに発動します。"
+      "text": "芬芳炽天使－迷迭香 FAQ 2\n【2の効果について】\nモンスターゾーンで発動する誘発効果です。\n条件を満たした場合に必ず発動します。\nダメージステップ中に条件を満たした場合でも発動します。\nこの効果を発動する際に、相手フィールドに表側表示のカードが存在する場合、対象としてそのうち1枚を選択します。存在しない場合、対象を選択せずに発動し、処理は行われません。\nこの効果が適用されたモンスターが、自身の効果を発動する際のコストとしてモンスターゾーンを離れた場合や、チェーンして発動した効果のコストや処理によってモンスターゾーンを離れた場合、無効になりますので、その処理は行われません。"
     },
     {
       "id": "card-faq-14661-1",
@@ -443525,9 +443389,9 @@
       "text": "バウンド・ワンド FAQ 2\n『2:装備モンスターが相手によって破壊され、このカードが墓地へ送られた場合に発動できる。そのモンスターを墓地から自分フィールドに特殊召喚する』効果は、墓地にて発動しチェーンブロックの作られる効果です。(対象を取る効果ではありません。ダメージステップでも発動する事ができます。)\n『そのモンスターを墓地から自分フィールドに特殊召喚する』効果は、「<<10074>>」とその装備モンスターがカードの効果によって同時に破壊されるような場合には発動する事はできません。"
     },
     {
-      "id": "card-faq-6690-0",
+      "id": "card-faq-6690-1",
       "recordType": "card-faq",
-      "title": "豊穣のアルテミス FAQ 0",
+      "title": "豊穣のアルテミス FAQ 1",
       "question": "",
       "rawQuestion": "",
       "rawDetailedQuestion": "",
@@ -443539,7 +443403,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "豊穣のアルテミス FAQ 0\n「<<6690>>」のモンスター効果は永続効果です。\n自分または相手のカウンター罠カードのカードの発動が行われる度に効果が適用されます。(カウンター罠カードの効果の発動が行われた際には適用されません。)\nカウンター罠カードの1枚の効果処理が終了した時点でただちにドローの処理が行われます。(チェーンブロックは作られません。)\nダメージステップにてカウンター罠カードの発動が行われた場合でも、効果が適用されます。"
+      "text": "豊穣のアルテミス FAQ 1\n【1の効果について】\nモンスターゾーンで適用する永続効果です。\nカウンター罠カード1枚の効果処理が終了した時点でただちにドローの処理が行われます。(ドローする際にチェーンブロックは作られません。)\nダメージステップにてカウンター罠カードの発動が行われた際にも適用されます。\nカードの発動を伴わない、墓地や除外状態でのカウンター罠の効果の発動が行われたことをきっかけとしては適用されません。"
     },
     {
       "id": "card-faq-10092-0",
@@ -448603,7 +448467,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "完全燃焼 FAQ 1\n『1:自分フィールドの表側表示の「化合獣」モンスター1体を除外して発動できる。デッキから「化合獣」モンスター2体を特殊召喚する(同名カードは1枚まで)』は、「<<12663>>」のカードの発動時の効果処理です。(ダメージステップに発動する事はできません。)\n『デッキから「化合獣」モンスター2体を特殊召喚する(同名カードは1枚まで)』効果は、対象を取る効果ではありません。\n「<<12663>>」のカードの発動の際に、コストとして、自分のモンスターゾーンに表側表示で存在する「化合獣」と名のついたモンスター1体を除外します。"
+      "text": "完全燃焼 FAQ 1\n【1の効果について】\nこのカードの発動時の効果です。\nこの効果を発動する際にコストとして、自分のモンスターゾーンに表側表示で存在する「化合獣」と名のついたモンスター1体を除外します。\nダメージステップには発動できません。\n処理時に、自分のデッキに存在する該当モンスターが1種類のみになっている場合や、使用可能なモンスターゾーンが存在しない場合または1つしかない場合、処理は何も行われません。(デッキからモンスターを選びません。)"
     },
     {
       "id": "card-faq-12663-2",
@@ -448620,7 +448484,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "完全燃焼 FAQ 2\n『2:相手モンスターの直接攻撃宣言時に、墓地のこのカードを除外し、除外されている自分のデュアルモンスター1体を対象として発動できる。そのモンスターを特殊召喚する。この効果で特殊召喚したモンスターはもう1度召喚された状態として扱う。この効果はこのカードが墓地へ送られたターンには発動できない』効果は、墓地にて発動しチェーンブロックの作られる効果です。(除外されている自分のデュアルモンスター1体を対象に取る効果です。この効果を発動する際に、コストとして、墓地の「<<12663>>」自身を除外します。)"
+      "text": "完全燃焼 FAQ 2\n【2の効果について】\n墓地で発動できるチェーンブロックの作られる効果です。\nこの効果を発動する際にコストとして、墓地のこのカード自身を除外します。\n除外状態(表側)の自分のデュアルモンスター1体を対象に取る効果です。\n処理時に、対象としたモンスターが除外状態ではなくなっている場合、処理は何も行われません。"
     },
     {
       "id": "card-faq-10581-1",
@@ -487208,6 +487072,23 @@
       "questionCardIds": [],
       "keywords": [],
       "text": "天刑王 ブラック・ハイランダー FAQ 0\n『このカードがフィールド上に表側表示で存在する限り、お互いにシンクロ召喚をする事ができない』効果は永続効果です。\n『1ターンに1度、装備カードを装備した相手モンスター1体を選択して発動する事ができる。選択したモンスターに装備された装備カードを全て破壊し、破壊した数×400ポイントダメージを相手ライフに与える』効果は起動効果です。(装備カードを装備した相手のモンスターゾーンのモンスター1体を対象に取る効果です。)\n『選択したモンスターに装備された装備カードを全て破壊し』の処理と、『破壊した数×400ポイントダメージを相手ライフに与える』処理は同時に行われる扱いとなります。"
+    },
+    {
+      "id": "card-faq-4342-1",
+      "recordType": "card-faq",
+      "title": "黑洞 FAQ 1",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "黑洞"
+      ],
+      "cardIds": [
+        "4342"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "黑洞 FAQ 1\n【1の効果について】\n自分・相手のいずれかまたは両方のモンスターゾーンにモンスターが存在する状況で発動できます。\n処理時に、モンスターゾーンのモンスターを表示形式を問わず全て破壊します。"
     },
     {
       "id": "card-faq-19162-1",
@@ -550611,6 +550492,23 @@
       "text": "空牙团之大义 风吼雷 FAQ 0.5\n【『このカードはリンク素材にできない』について】\n効果として扱いません。"
     },
     {
+      "id": "card-faq-4333-0",
+      "recordType": "card-faq",
+      "title": "フォロー・ウィンド FAQ 0",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "フォロー・ウィンド"
+      ],
+      "cardIds": [
+        "4333"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "フォロー・ウィンド FAQ 0\n鳥獣族モンスターにのみ、装備させる事ができます。"
+    },
+    {
       "id": "card-faq-10394-0",
       "recordType": "card-faq",
       "title": "魔導化士 マット FAQ 0",
@@ -584236,9 +584134,9 @@
       "text": "ハーフorストップ FAQ 0\nダメージステップに発動する事はできません。\n対象を取る効果ではありません。\n「<<8062>>」の効果処理時に、相手プレイヤーは『●』のどちらかの効果を選び、処理を適用します。\n『●バトルフェイズ終了時まで、自分フィールド上に存在する全てのモンスターの攻撃力は半分になる』効果を選んだ場合、相手プレイヤーのモンスターゾーンに表側表示で存在する全てのモンスターに適用され、攻撃力が半分になります。(その後に新たに特殊召喚されたモンスター等には効果は適用されません。)\n『●バトルフェイズを終了する』効果を選んだ場合、その相手ターンのバトルフェイズのエンドステップへと進みます。"
     },
     {
-      "id": "card-faq-13004-0",
+      "id": "card-faq-13004-1",
       "recordType": "card-faq",
-      "title": "杰作碎片 FAQ 0",
+      "title": "杰作碎片 FAQ 1",
       "question": "",
       "rawQuestion": "",
       "rawDetailedQuestion": "",
@@ -584250,7 +584148,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "杰作碎片 FAQ 0\nダメージステップには発動できません。\n効果の処理時に、対象のモンスター2体を効果を無効にして特殊召喚します。この効果の処理が完了した後、ただちに特殊召喚した2体のみを素材として光属性の「ホープ」エクシーズモンスター1体をエクシーズ召喚します。\n対象のモンスター2体を素材としてエクシーズ召喚できる光属性の「ホープ」エクシーズモンスターがエクストラデッキにない状況では、このカードを発動できません。"
+      "text": "杰作碎片 FAQ 1\n【1の効果について】\nダメージステップには発動できません。\nエクシーズ召喚を正しく行える組み合わせとなるモンスターを対象として発動できる効果です。\n処理時に、『そのモンスター2体を効果を無効にして特殊召喚し』の処理を行います。この効果のチェーンブロックの処理後、ただちに、その2体のみを素材として該当モンスターのエクシーズ召喚を行います。\n墓地のモンスター2体を同時に特殊召喚する処理とエクシーズ召喚は同時に行われません。\n処理時に、対象とした2体のモンスターの内、1体が墓地に存在しなくなった場合には、処理は何も行われません。"
     },
     {
       "id": "card-faq-20723-1",
@@ -614814,7 +614712,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "Kozmo－デルタシャトル FAQ 1\n『1:1ターンに1度、デッキから「Kozmo」モンスター1体を墓地へ送り、フィールドの表側表示モンスター1体を対象として発動できる。対象のモンスターの攻撃力・守備力は、この効果を発動するために墓地へ送ったモンスターのレベル×100ダウンする』モンスター効果は起動効果です。(モンスターゾーンに表側表示で存在するモンスター1体を対象に取る効果です。この効果を発動する際に、コストとして、デッキから「Kozmo」と名のついたモンスター1体を墓地へ送ります。)"
+      "text": "Kozmo－デルタシャトル FAQ 1\n【1の効果について】\nモンスターゾーンで発動できる起動効果です。\nこの効果を発動する際にコストとして、自分のデッキから「Kozmo」と名のついたモンスター1体を墓地へ送ります。\n処理時に、『この効果を発動するために墓地へ送ったモンスター』が墓地から離れている場合でも、効果処理はテキスト通りに行われます。(そのモンスターのレベル×100だけ、対象のモンスターの攻撃力と守備力をそれぞれダウンします。)"
     },
     {
       "id": "card-faq-12245-2",
@@ -614831,7 +614729,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "Kozmo－デルタシャトル FAQ 2\n『2:このカードが戦闘・効果で破壊され墓地へ送られた場合、墓地のこのカードを除外して発動できる。デッキからレベル4以下の「Kozmo」モンスター1体を特殊召喚する』モンスター効果は、墓地にて発動する誘発効果です。(この効果を発動する際に、コストとして、破壊され墓地へ送られた「<<12245>>」自身を除外します。ダメージステップでも発動する事ができます。)\n『デッキからレベル4以下の「Kozmo」モンスター1体を特殊召喚する』モンスター効果は対象を取る効果ではありません。(効果処理時に、デッキから特殊召喚するモンスター1体を選びます。なお、デッキにレベル4以下の「Kozmo」と名のついたモンスターが存在しない場合、効果を発動する事はできません。)\nチェーン2以降に発動したカードの効果によって、「<<12245>>」が破壊され墓地へ送られた場合でも、『デッキからレベル4以下の「Kozmo」モンスター1体を特殊召喚する』モンスター効果を発動する事ができます。"
+      "text": "Kozmo－デルタシャトル FAQ 2\n【2の効果について】\n墓地で発動できる誘発効果です。\nこの効果を発動する際にコストとして、墓地のこのカードを除外します。\nダメージステップでも発動できます。\n自分のデッキに特殊召喚可能な該当モンスターが存在しない場合には発動できません。"
     },
     {
       "id": "card-faq-12033-1",
@@ -615035,7 +614933,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "Kozmo－パーヴィッド FAQ 1\n『1:フィールドのこのカードを除外して発動できる。手札からレベル3以上の「Kozmo」モンスター1体を特殊召喚する。この効果は相手ターンでも発動できる』モンスター効果は誘発即時効果です。(この効果を発動する際に、コストとして、自分のモンスターゾーンに表側表示で存在する「<<12385>>」自身を除外します。また、ダメージステップに発動する事はできません。)\n『手札からレベル3以上の「Kozmo」モンスター1体を特殊召喚する』モンスター効果は対象を取る効果ではありません。(効果処理時に、手札から特殊召喚するモンスター1体を選びます。なお、手札にレベル3以上の「Kozmo」と名のついたモンスターが存在しない場合には、効果を発動する事はできません。)"
+      "text": "Kozmo－パーヴィッド FAQ 1\n【1の効果について】\nモンスターゾーンで発動できる誘発即時効果です。\nこの効果を発動する際にコストとして、自分モンスターゾーンに表側表示で存在するこのカード自身を除外します。\nダメージステップには発動できません。\n手札に、特殊召喚可能な該当モンスターが存在しない場合には発動できません。"
     },
     {
       "id": "card-faq-12385-2",
@@ -615052,7 +614950,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "Kozmo－パーヴィッド FAQ 2\n『2:1ターンに1度、500LPを払い、除外されている自分の「Kozmo」モンスター3体を対象として発動できる。そのモンスターを墓地に戻し、相手に500ダメージを与える』モンスター効果は起動効果です。(この効果を発動する際に、コストとして、500ライフポイントを払います。)\n『そのモンスターを墓地に戻し、相手に500ダメージを与える』モンスター効果は、除外されている自分の「Kozmo」と名のついたモンスター3体を対象に取る効果です。\n『そのモンスターを墓地に戻し』の処理と、『相手に500ダメージを与える』処理は同時に行われる扱いとなります。"
+      "text": "Kozmo－パーヴィッド FAQ 2\n【2の効果について】\nモンスターゾーンで発動できる起動効果です。\nこの効果を発動する際にコストとして、500ライフポイントを払います。\n自分の除外状態の、「Kozmo」と名のついたモンスター3体を対象として発動する効果です。\n処理時に、『そのモンスターを墓地に戻し』の処理を行い、1体以上墓地へ戻すことに成功した場合、『相手に500ダメージを与える』処理を行います。(これらは同時に行われる扱いです。)\n処理時に、対象のカードの一部が対象から外れていた場合でも、残りの対象のカードについて処理を行います。"
     },
     {
       "id": "card-faq-12035-1",
@@ -615193,9 +615091,9 @@
       "text": "Kozmo－フェルブラン FAQ 2\n『2:自分・相手のエンドフェイズに500LPを払って発動できる。デッキから「Kozmo」カード3種類を相手に見せ、相手はその中からランダムに1枚選ぶ。そのカード1枚を自分の手札に加え、残りは墓地へ送る』モンスター効果は誘発効果です。(自分及び相手のエンドフェイズを迎える毎に1度、任意に発動する事ができる効果です。この効果を発動する際に、コストとして、500ライフポイントを払います。)\n『デッキから「Kozmo」カード3種類を相手に見せ、相手はその中からランダムに1枚選ぶ』モンスター効果は対象を取る効果ではありません。(効果処理時に、デッキから3種類の「Kozmo」と名のついたカードを1枚ずつ選びます。なお、デッキに「Kozmo」と名のついたカードが2種類以下しか存在しない場合には、効果を発動する事はできません。)\n『そのカード1枚を自分の手札に加え』の処理と、『残りは墓地へ送る』処理は同時に行われる扱いとなります。"
     },
     {
-      "id": "card-faq-12247-0",
+      "id": "card-faq-12247-1",
       "recordType": "card-faq",
-      "title": "Kozmo－エナジーアーツ FAQ 0",
+      "title": "Kozmo－エナジーアーツ FAQ 1",
       "question": "",
       "rawQuestion": "",
       "rawDetailedQuestion": "",
@@ -615207,7 +615105,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "Kozmo－エナジーアーツ FAQ 0\n自分のモンスターゾーンに表側表示で存在する「Kozmo」と名のついたモンスター1体を対象に取る効果です。\nダメージステップに発動する事はできません。\n『そのモンスターを破壊し』の処理と、『相手のフィールド・墓地のカード1枚を選んで除外する』処理は同時に行われる扱いとなります。\n『相手のフィールド・墓地のカード1枚を選んで除外する』処理によって除外する、相手フィールドまたは相手の墓地のカードは、効果処理時に選びます。なお、相手のフィールドと相手の墓地にカードが1枚も存在しない場合、「<<12247>>」を発動する事はできません。"
+      "text": "Kozmo－エナジーアーツ FAQ 1\n【1の効果について】\n自分のモンスターゾーンに表側表示で存在する「Kozmo」と名のついたモンスター1体を対象に取る効果です。\nダメージステップには発動できません。\n処理時に、『そのモンスターを破壊し』の処理を行い、対象のモンスターを破壊することに成功した場合、『相手のフィールド・墓地のカード1枚を選んで除外する』処理を行います。\n破壊する処理と除外の処理は同時に行われる扱いです。\n『相手のフィールド・墓地のカード1枚を選んで除外する』処理によって除外する、相手フィールドまたは相手の墓地のカードは、効果処理時に選びます。\n相手のフィールド・相手の墓地のいずれにもカードが1枚も存在しない場合には発動できません。"
     },
     {
       "id": "card-faq-12386-1",
@@ -615292,7 +615190,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "Kozmo－エメラルドポリス FAQ 1\n『1:1ターンに1度、除外されている自分の「Kozmo」モンスター1体を対象として発動できる。そのモンスターを手札に戻し、自分はそのモンスターの元々のレベル×100LPを失う』効果はチェーンブロックの作られる効果です。(除外されている自分の「Kozmo」と名のついたモンスター1体を対象に取る効果です。自分のメインフェイズにのみ発動する事ができます。)\n『そのモンスターを手札に戻し』の処理と、『自分はそのモンスターの元々のレベル×100LPを失う』処理は同時に行われる扱いとなります。"
+      "text": "Kozmo－エメラルドポリス FAQ 1\n【1の効果について】\nフィールドゾーンで発動できるチェーンブロックの作られる効果です。\n自分の除外状態(表側)の「Kozmo」と名のついたモンスター1体を対象に取る効果です。\n自分のメインフェイズにのみ発動できます。\n処理時に、対象のモンスターを手札に戻す処理を行い、手札に戻すことに成功した場合、『自分はそのモンスターの元々のレベル×100LPを失う』処理を行います。\n手札に戻す処理とライフポイントを失う処理は同時に行われる扱いです。\n処理時に、このカードがフィールドゾーンに存在しない場合や、対象のモンスターが除外状態ではなくなっている場合、処理は何も行われません。"
     },
     {
       "id": "card-faq-12037-2",
@@ -615309,7 +615207,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "Kozmo－エメラルドポリス FAQ 2\n『2:1ターンに1度、自分メインフェイズに発動できる。手札の「Kozmo」モンスターを任意の数だけ相手に見せ、デッキに戻してシャッフルする。その後、自分はデッキに戻した数だけデッキからドローする』効果はチェーンブロックの作られる効果です。(対象を取る効果ではありません。自分のメインフェイズにのみ発動する事ができます。)\n『手札の「Kozmo」モンスターを任意の数だけ相手に見せ、デッキに戻してシャッフルする』処理と、『その後、自分はデッキに戻した数だけデッキからドローする』処理は同時に行われる扱いではありません。"
+      "text": "Kozmo－エメラルドポリス FAQ 2\n【2の効果について】\nフィールドゾーンで発動できるチェーンブロックの作られる効果です。\n処理時に、『手札の「Kozmo」モンスターを任意の数だけ相手に見せ、デッキに戻してシャッフルする』処理を行い、1枚以上戻した場合、『その後、自分はデッキに戻した数だけデッキからドローする』処理を行います。\n処理時に、このカードがフィールドゾーンに存在しない場合、処理は何も行われません。"
     },
     {
       "id": "card-faq-12037-3",
@@ -615326,7 +615224,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "Kozmo－エメラルドポリス FAQ 3\n『3:フィールドゾーンのこのカードが効果で破壊された場合に発動できる。デッキから「Kozmo」カード1枚を手札に加える』効果はチェーンブロックの作られる効果です。(対象を取る効果ではありません。ダメージステップでも発動する事ができます。)"
+      "text": "Kozmo－エメラルドポリス FAQ 3\n【3の効果について】\nチェーンブロックの作られる効果です。\nこのカードがフィールドゾーンで破壊され、墓地へ送られた場合は墓地で、表側で除外された場合は除外状態で発動できます。"
     },
     {
       "id": "card-faq-12389-0",
@@ -672161,9 +672059,9 @@
       "text": "抹殺の使徒 FAQ 1\n【1の効果について】\n自分または相手のモンスターゾーンに裏側守備表示で存在するモンスター1体を対象に取る効果です。\n対象の裏側守備表示モンスターは表側表示で除外されます。\nこの効果で破壊された除外されたモンスターがリバースモンスターではなかった場合には、対象のモンスターを破壊し除外する処理にて処理が完了します。\nこの効果で破壊された除外されたモンスターがリバースモンスターだった場合には、『除外したモンスターがリバースモンスターだった場合、さらにお互いはお互いのデッキを確認し、その中から自分は除外したモンスターの同名モンスターを全て除外する』処理を行います。\n裏側表示モンスターを除外する処理とデッキから除外する処理を両方行う場合、それらは同時に行われません。"
     },
     {
-      "id": "card-faq-4964-0",
+      "id": "card-faq-4964-0.5",
       "recordType": "card-faq",
-      "title": "撲滅の使徒 FAQ 0",
+      "title": "撲滅の使徒 FAQ 0.5",
       "question": "",
       "rawQuestion": "",
       "rawDetailedQuestion": "",
@@ -672177,7 +672075,7 @@
       "keywords": [
         "魔法"
       ],
-      "text": "撲滅の使徒 FAQ 0\n自分または相手フィールドにセットされている魔法・罠カード1枚を対象に取る効果です。\n対象のセットされた魔法・罠カードは表側表示で除外されます。\n処理時に、対象のカードが表側表示になっている場合、処理は何も行われません。\nこの効果で除外されたカードが罠カードではなかった場合には、対象のカードを除外する処理にて処理が完了します。\nこの効果で除外されたカードが罠カードだった場合、『お互いのデッキを確認し、同名カードを全てゲームから除外する』処理を行います。(対象のカードを除外する処理にて処理が完了した扱いにはなりません。)"
+      "text": "撲滅の使徒 FAQ 0.5\n【『フィールド上にセットされた魔法・罠カード1枚を選択して破壊し、ゲームから除外する。それが罠カードだった場合、お互いのデッキを確認し、同名カードを全てゲームから除外する』効果について】\n自分または相手フィールドにセットされている魔法・罠カード1枚を対象に取る効果です。\n対象のセットされた魔法・罠カードは表側表示で除外されます。\n処理時に、対象のカードが表側表示になっている場合、処理は何も行われません。\nこの効果で除外されたカードが罠カードではなかった場合には、対象のカードを除外する処理にて処理が完了します。\nこの効果で除外されたカードが罠カードだった場合、さらにお互いはお互いのデッキを確認し、その中から「<<4964>>」を発動したプレイヤーが、除外したカードの同名カードを全て除外します。\nセットされている魔法・罠カードを除外する処理とデッキから除外する処理を両方行う場合、それらは同時に行われません。"
     },
     {
       "id": "card-faq-6122-0",
@@ -692765,9 +692663,9 @@
       "text": "娱乐伙伴 粗鲁先生 Pendulum FAQ 1\n『1』はペンデュラムゾーンで発動できるチェーンブロックの作られる効果です。\n『1』の効果は、自分フィールドに裏側守備表示のモンスターが存在する状況では発動できません。"
     },
     {
-      "id": "card-faq-12701-1",
+      "id": "card-faq-12701-0.5",
       "recordType": "card-faq",
-      "title": "EMゴールド・ファング FAQ 1",
+      "title": "EMゴールド・ファング FAQ 0.5",
       "question": "",
       "rawQuestion": "",
       "rawDetailedQuestion": "",
@@ -692779,7 +692677,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "EMゴールド・ファング FAQ 1\n『1:このカードが召喚・特殊召喚に成功した場合に発動する。自分フィールドの「EM」モンスターの攻撃力はターン終了時まで200アップする』モンスター効果は誘発効果です。\n「<<12701>>」自身が表側表示で召喚・特殊召喚に成功した場合に必ず発動する効果です。(ダメージステップでも発動します。)\n対象を取る効果ではありません。\n効果処理時に自分のモンスターゾーンに表側表示で存在する「EM」と名のついたモンスター全てに適用されます。(「<<12701>>」自身にも適用されます。)"
+      "text": "EMゴールド・ファング FAQ 0.5\n【1のモンスター効果について】\nモンスターゾーンで発動する誘発効果です。\n必ず発動する効果です。\nダメージステップでも発動します。\n効果処理時に自分のモンスターゾーンに表側表示で存在する「EM」と名のついたモンスター全てに適用されます。(「EM」モンスターであるこのカード自身にも適用されます。)\nこの効果の適用後にモンスターゾーンに表側表示で存在するようになったモンスターには適用されません。"
     },
     {
       "id": "card-faq-12701-pendulum-1",
@@ -692796,7 +692694,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "EMゴールド・ファング Pendulum FAQ 1\n『1:1ターンに1度、自分の「EM」モンスターが戦闘で相手モンスターを破壊した場合に発動する。相手に1000ダメージを与える』ペンデュラム効果はチェーンブロックの作られる効果です。(対象を取る効果ではありません。)\n自分のモンスターゾーンに存在する「EM」と名のついたモンスターが戦闘を行い、相手モンスターを戦闘で破壊したダメージステップ終了時に効果が発動します。"
+      "text": "EMゴールド・ファング Pendulum FAQ 1\n【1のペンデュラム効果について】\nペンデュラムゾーンで発動するチェーンブロックの作られる効果です。\n自分のモンスターゾーンに存在する「EM」と名のついたモンスターが戦闘を行い、相手モンスターを戦闘で破壊したダメージステップ終了時に必ず発動します。\n元々の持ち主が自分となる相手フィールドのモンスターを戦闘で破壊した場合や、「EM」モンスターと相手モンスターが同時に破壊された場合、相手モンスターが自分の「EM」モンスターに攻撃を行い、その戦闘によって相手モンスターが破壊された場合でも発動します。"
     },
     {
       "id": "card-faq-12401-0.5",
@@ -693349,9 +693247,9 @@
       "text": "EMリザードロー Pendulum FAQ 1\n『1:自分メインフェイズにもう片方の自分のPゾーンに「<<11679>>」以外の「EM」カードが存在する場合に発動できる。このカードを破壊し、自分はデッキから1枚ドローする』ペンデュラム効果は、チェーンブロックの作られる効果です。(対象を取る効果ではありません。)\n「<<11679>>」自身を破壊する処理と、ドローする処理は同時に行われる扱いとなります。"
     },
     {
-      "id": "card-faq-12376-0",
+      "id": "card-faq-12376-1",
       "recordType": "card-faq",
-      "title": "EMロングフォーン・ブル FAQ 0",
+      "title": "EMロングフォーン・ブル FAQ 1",
       "question": "",
       "rawQuestion": "",
       "rawDetailedQuestion": "",
@@ -693363,7 +693261,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "EMロングフォーン・ブル FAQ 0\n「<<12376>>」のモンスター効果は誘発効果です。(対象を取る効果ではありません。)\n「<<12376>>」自身が特殊召喚に成功した場合に、任意に発動する事ができる効果です。\n「<<12376>>」自身がダメージステップにて特殊召喚に成功した場合にも、自身のモンスター効果を発動する事ができます。\nチェーン2以降に発動したカードの効果によって「<<12376>>」が特殊召喚に成功した場合でも、自身のモンスター効果を発動する事ができます。"
+      "text": "EMロングフォーン・ブル FAQ 1\n【1の効果について】\nモンスターゾーンで発動できる誘発効果です。\nダメージステップに条件を満たした場合でも発動できます。"
     },
     {
       "id": "card-faq-14737-1",
@@ -703784,7 +703682,43 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "プリベント・スター FAQ 0\n「<<8040>>」のカードの発動の際に、装備モンスターとなる自分のモンスターゾーンに表側表示で存在するモンスター1体と、相手のモンスターゾーンに表側表示で存在するモンスター1体、合計2体のモンスターを対象に取ります。\n装備モンスターとなる対象の自分のモンスターは、そのターン中に表示形式が表側攻撃表示から表側守備表示に変更されているモンスターでなければなりません。\n『そのモンスターは攻撃と表示形式の変更ができない』効果はチェーンブロックの作られない効果です。(対象の相手のモンスターに適用される効果です。)\n『装備モンスターが破壊される事によってこのカードが墓地へ送られた時、選択した相手モンスターをゲームから除外する』効果は、墓地にて発動しチェーンブロックの作られる効果です。(装備モンスターが戦闘やカードの効果によって破壊される事で「<<8040>>」が墓地へ送られた場合に必ず発動する効果です。ダメージステップでも発動します。)"
+      "text": "プリベント・スター FAQ 0\nこのカードを発動する際に、装備モンスターとなる自分のモンスターゾーンに表側表示で存在するモンスター1体と、相手のモンスターゾーンに存在するモンスター1体、合計2体のモンスターを対象に取ります。(相手のモンスターゾーンに裏側守備表示で存在するモンスターを選択することもできます。)\n装備モンスターとなる対象の自分のモンスターは、そのターン中に表示形式が攻撃表示から表側守備表示に変更されているモンスターでなければなりません。"
+    },
+    {
+      "id": "card-faq-8040-0.5",
+      "recordType": "card-faq",
+      "title": "プリベント・スター FAQ 0.5",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "プリベント・スター"
+      ],
+      "cardIds": [
+        "8040"
+      ],
+      "questionCardIds": [],
+      "keywords": [
+        "魔法"
+      ],
+      "text": "プリベント・スター FAQ 0.5\n【『そのモンスターは攻撃と表示形式の変更ができない』効果について】\n魔法&罠ゾーンで適用するチェーンブロックの作られない効果です。\n対象の相手のモンスターに適用される効果です。\n装備モンスターには、この効果は適用されません。"
+    },
+    {
+      "id": "card-faq-8040-0.75",
+      "recordType": "card-faq",
+      "title": "プリベント・スター FAQ 0.75",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "プリベント・スター"
+      ],
+      "cardIds": [
+        "8040"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "プリベント・スター FAQ 0.75\n【『装備モンスターが破壊される事によってこのカードが墓地へ送られた時、選択した相手モンスターをゲームから除外する』効果について】\n墓地で発動するチェーンブロックの作られる効果です。\n装備モンスターが破壊されたことでこのカードが墓地へ送られた場合に必ず発動する効果です。\nこの効果によって、このカードの発動時に対象とした相手モンスターは表側で除外されます。\nダメージステップ中でも発動します。\n対象の相手モンスターが表側表示から裏側守備表示になっていたり、すでにモンスターゾーンに表側表示で存在していない場合、除外する処理は行われません。"
     },
     {
       "id": "card-faq-18332-1",
@@ -722208,7 +722142,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "リインゼルム・アムルサ FAQ 2\n【2の効果について】\n墓地で発動できる誘発効果です。\nダメージステップには発動できません。\n処理時に、『レベルの合計が儀式召喚するモンスターのレベル以上になるように、自分の手札・フィールドのモンスターをリリース、またはリリースの代わりに自分の墓地の昆虫族・ドラゴン族モンスターをデッキに戻し』の処理を行います。その後、『手札から昆虫族の儀式モンスター1体を儀式召喚する』処理を行います。\nリリースする処理やデッキに戻す処理と、特殊召喚する処理は同時には行われません。\n『レベルの合計が儀式召喚するモンスターのレベル以上になるように、自分の手札・フィールドのモンスターをリリース』と、『リリースの代わりに自分の墓地の昆虫族・ドラゴン族モンスターをデッキに戻し』をどのように適用するかは効果処理の際に選びます。(両方を組み合わせて処理を行うこともできます。)"
+      "text": "リインゼルム・アムルサ FAQ 2\n【2の効果について】\n墓地で発動できる誘発効果です。\nダメージステップには発動できません。\n処理時に、『レベルの合計が儀式召喚するモンスターのレベル以上になるように、自分の手札・フィールドのモンスターをリリース、またはリリースの代わりに自分の墓地の昆虫族・ドラゴン族モンスターをデッキに戻し』の処理を行います。その後、『手札から昆虫族の儀式モンスター1体を儀式召喚する』処理を行います。\nリリースする処理やデッキに戻す処理と、特殊召喚する処理は同時には行われません。\n『レベルの合計が儀式召喚するモンスターのレベル以上になるように、自分の手札・フィールドのモンスターをリリース』と、『リリースの代わりに自分の墓地の昆虫族・ドラゴン族モンスターをデッキに戻し』をどのように適用するかは効果処理の際に選びます。(両方を組み合わせて処理を行うこともできます。)\n処理時に、墓地に存在する融合・シンクロモンスターも選ぶことができます。その場合、それらのモンスターはエクストラデッキに裏側で戻りますが、テキスト通りに儀式召喚が行われます。"
     },
     {
       "id": "card-faq-23868-1",
@@ -733072,10 +733006,8 @@
         "13350"
       ],
       "questionCardIds": [],
-      "keywords": [
-        "魔法"
-      ],
-      "text": "天空聖騎士アークパーシアス FAQ 1\n『1:このカードが手札・墓地に存在し、自分がカウンター罠カードを発動した場合、または自分がモンスターの効果・魔法・罠カードの発動を無効にした場合、自分の手札・フィールド・墓地からこのカード以外の天使族モンスター2体を除外して発動できる。このカードを特殊召喚する』モンスター効果は、手札または墓地にて発動する誘発効果です。(対象を取る効果ではありません。また、ダメージステップに発動する事はできません。)\n『このカードを特殊召喚する』モンスター効果を発動する際に、コストとして、自分の手札の天使族モンスター及び自分のモンスターゾーンに表側表示で存在する天使族モンスター及び自分の墓地に存在する天使族モンスターの中から、合計2体を除外します。(効果を発動する「<<13350>>」自身を除外する事はできません。)"
+      "keywords": [],
+      "text": "天空聖騎士アークパーシアス FAQ 1\n【1の効果について】\n手札または墓地で発動できる誘発効果です。\nこの効果を発動する際にコストとして、自分の手札の天使族モンスター及び自分のモンスターゾーンに表側表示で存在する天使族モンスター及び自分の墓地に存在する天使族モンスターの中から、合計2体を除外します。\n手札や墓地に「<<13350>>」が2枚以上存在する場合でも、この効果は同一チェーン上ではいずれか1つしか発動できません。(自身を特殊召喚する誘発効果のうち、手札で発動可能である効果は、同一チェーン上ではいずれか1つしか発動できません。)\nダメージステップには発動できません。\nカードの発動を伴わない、墓地や除外状態でのカウンター罠の効果の発動が行われたことをきっかけとしては適用されません。"
     },
     {
       "id": "card-faq-13350-2",
@@ -733092,7 +733024,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "天空聖騎士アークパーシアス FAQ 2\n『2:このカードが守備表示モンスターを攻撃した場合、その守備力を攻撃力が超えた分だけ戦闘ダメージを与える』モンスター効果は永続効果です。"
+      "text": "天空聖騎士アークパーシアス FAQ 2\n【2の効果について】\nモンスターゾーンで適用する永続効果です。"
     },
     {
       "id": "card-faq-13350-3",
@@ -733109,7 +733041,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "天空聖騎士アークパーシアス FAQ 3\n『3:このカードが相手に戦闘ダメージを与えた時に発動できる。デッキから「パーシアス」カードまたはカウンター罠カード1枚を手札に加える』モンスター効果は誘発効果です。(対象を取る効果ではありません。「<<13350>>」自身が戦闘によって相手に戦闘ダメージを与えたダメージ計算後に、任意に発動する事ができる効果です。)"
+      "text": "天空聖騎士アークパーシアス FAQ 3\n【3の効果について】\nモンスターゾーンで発動できる誘発効果です。\nこのカードが戦闘によって相手に戦闘ダメージを与えた、そのダメージ計算後に任意に発動できます。"
     },
     {
       "id": "card-faq-20529-1",
@@ -771160,7 +771092,7 @@
       "keywords": [
         "魔法"
       ],
-      "text": "超战士之盾 FAQ 1\n『1:自分フィールドに「<<19092>>」モンスターが存在し、フィールドのモンスターを対象とするモンスターの効果・魔法・罠カードが発動した時に発動できる。その発動を無効にし破壊する』効果は、「<<12015>>」のカードの発動時の効果処理です。(対象を取る効果ではありません。また、ダメージステップに発動する事もできます。)\nフィールドのモンスターを対象とするモンスターの効果の発動、または、フィールドのモンスターを対象とする魔法・罠カードのカードの発動のいずれかに直接チェーンして発動します。"
+      "text": "超战士之盾 FAQ 1\n【1の効果について】\n自分のモンスターゾーンに「<<19092>>」と名のついたモンスターが表側表示で存在する場合に発動できます。\n自分か相手のモンスターゾーンに存在するモンスターを対象に含むモンスターの効果・魔法・罠カードが発動した時に、直接チェーンして発動できます。(複数枚のカードを対象に取る効果が発動した時でも、該当モンスターが1体以上、その対象に含まれているのであれば、発動できます。)\nカードの発動を伴わない、魔法・罠カードの効果の発動のみが行われた時には発動できません。"
     },
     {
       "id": "card-faq-12015-2",
@@ -771177,7 +771109,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "超战士之盾 FAQ 2\n『2:このカードが墓地に存在する場合、自分フィールドの魔力カウンターを1つ取り除いて発動できる。墓地のこのカードを自分フィールドにセットする。この効果でセットしたこのカードはフィールドから離れた場合に除外される』効果は、墓地にて発動し、チェーンブロックの作られる効果です。(対象を取る効果ではありません。この効果を発動する際に、コストとして、自分フィールドに存在する魔力カウンターを1つ取り除きます。また、この効果をダメージステップに発動する事はできません。)\n『この効果でセットしたこのカードはフィールドから離れた場合に除外される』処理にチェーンブロックは作られません。"
+      "text": "超战士之盾 FAQ 2\n【2の効果について】\n墓地で発動できるチェーンブロックの作られる効果です。\nダメージステップには発動できません。\nこの効果を発動する際にコストとして、自分フィールドに存在する魔力カウンターを1つ取り除きます。\nこの効果のスペルスピードは2です。\n『この効果でセットしたこのカードはフィールドから離れた場合に除外される』処理にチェーンブロックは作られません。"
     },
     {
       "id": "card-faq-11965-1",
@@ -779122,7 +779054,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "T.G.超图书馆员 FAQ 1\n【1の効果について】\nモンスターゾーンで発動する誘発効果です。\n条件を満たした場合に必ず発動します。\nダメージステップ中に条件を満たした場合でも発動します。\n処理時に、このカードがモンスターゾーンに表側表示で存在する場合、『自分は1枚ドローする』処理を行います。存在しなくなった場合には処理は行われません。"
+      "text": "T.G.超图书馆员 FAQ 1\n【1の効果について】\nモンスターゾーンで発動する誘発効果です。\n条件を満たした場合に必ず発動します。\nダメージステップ中に条件を満たした場合でも発動します。\n処理時に、このカードがモンスターゾーンに表側表示で存在しない場合にはドローする処理は行われません。\n処理時に、この効果が発動するきっかけとなったシンクロモンスターがモンスターゾーンに存在しない場合でも、処理はテキスト通りに行われます。"
     },
     {
       "id": "card-faq-9489-0",
@@ -823988,6 +823920,23 @@
       "questionCardIds": [],
       "keywords": [],
       "text": "战场的死装束 FAQ 0\n「<<4624>>」はモンスター効果を持たない融合モンスターです。(通常モンスター・効果モンスターのどちらとしても扱われません。)\n融合召喚によって特殊召喚されているのであれば、その後に墓地へ送られた場合でも「<<4842>>」の効果で特殊召喚する事はできます。"
+    },
+    {
+      "id": "card-faq-4337-0",
+      "recordType": "card-faq",
+      "title": "荒野 FAQ 0",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "荒野"
+      ],
+      "cardIds": [
+        "4337"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "荒野 FAQ 0\n『全ての恐竜・アンデット・岩石族モンスターの攻撃力と守備力は、200ポイントアップする』効果はチェーンブロックの作られない効果です。\n自分のモンスターゾーンに表側表示で存在する恐竜族モンスター・アンデット族モンスター・岩石族モンスターだけでなく、相手のモンスターゾーンに表側表示で存在する恐竜族モンスター・アンデット族モンスター・岩石族モンスターにも適用される効果です。\nお互いのフィールドゾーンに「<<4337>>」が表側表示で存在している場合、それぞれの効果が適用されます。(お互いのモンスターゾーンに表側表示で存在する恐竜族・アンデット族・岩石族のモンスターは攻撃力・守備力が400アップします。)"
     },
     {
       "id": "card-faq-6092-0",
