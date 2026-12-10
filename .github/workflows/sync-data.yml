@@ -115,7 +115,8 @@ jobs:
           node scripts/sync-data.mjs
 
       # The engine reproduction finds a card's engine passcode through data/engine-repro/cid-passcode-map.json.
-      # When the live engine's card pool changes (ocg-sim-core merges its MyCard update and deploys it), or
+      # When the live engine's card pool changes (github.com/coldiceh/ocg-ruling-engine deploys MyCard updates and
+      # pre-release cards from its main branch), or
       # data/cards.json gains cards the map has not seen, rebuild the map here so new cards are not left at
       # "没有卡号"; the rebuilt map is committed with the rest of this sync. The step only adds entries; any
       # failure leaves the map unchanged, shows as a failed step with an error annotation and never stops
