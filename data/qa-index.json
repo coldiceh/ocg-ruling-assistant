@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T06:06:52.254Z",
+  "generatedAt": "2026-12-10T09:57:51.498Z",
   "records": [
     {
       "id": "ygoresources-qa-24345",
@@ -152540,7 +152540,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/8732",
       "questionLocale": "en",
       "detailedQuestionLocale": "en",
-      "answerLocale": "en"
+      "answerLocale": "en",
+      "questionLocales": {
+        "en": {
+          "title": "While the effect of <<7934>> is applying, can the second effect of <<12218>> be activated?",
+          "question": "While the effect of <<7934>> is applying, can the second effect of <<12218>> be activated?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-8733",
@@ -182324,7 +182330,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/11912",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If a monster's original ATK is 0, will it be destroyed by <<4999>>'s effect?",
+          "question": "While <<4999>> is on the field, a monster with 0 original ATK is Normal Summoned.\n\nWill the effect of <<4999>> still activate? Additionally, if it does, will that Normal Summoned monster be destroyed?"
+        },
+        "ja": {
+          "title": "「<<4999>>」の効果によって元々の攻撃力が0のモンスターは破壊されますか?",
+          "question": "「<<4999>>」がフィールド上に存在する時、元々の攻撃力が0のモンスターを召喚しました。\nこの場合、「<<4999>>」の効果は発動しますか?\nまた、元々の攻撃力が0のモンスターは破壊されますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-11913",
@@ -187630,7 +187646,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/12450",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If the effect of <<10270>> would return a \"Madolche\" monster from my Graveyard to my Deck, can I apply the effect of <<10191>>?",
+          "question": "I have activated the effect of my <<10270>> by targeting a \"Madolche\" monster in my Graveyard. When that effect resolves and attempts to return that monster to the Deck, can I apply the effect of <<10191>> and add it to my hand instead?"
+        },
+        "ja": {
+          "title": "「<<10270>>」の効果によって、自分の墓地に存在する「マドルチェ」と名のついたモンスターをデッキに戻す場合、「<<10191>>」の効果を適用できますか?",
+          "question": "「<<10270>>」の『1:1ターンに1度、このカードのX素材を1つ取り除き、自分の墓地の「マドルチェ」カードを2枚まで対象として発動できる。そのカードをデッキに戻し、戻した数まで相手フィールドのカードをデッキに戻す』効果の対象として選択した、自分の墓地に存在する「マドルチェ」と名のついたモンスターをデッキに戻す際に、「<<10191>>」の『3:「マドルチェ」モンスターの効果で自分の墓地のモンスターがデッキに戻る場合、デッキに戻さず手札に戻す事もできる』効果を適用できますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-12451",
@@ -194648,7 +194674,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/12855",
       "questionLocale": "en",
       "detailedQuestionLocale": "en",
-      "answerLocale": "en"
+      "answerLocale": "en",
+      "questionLocales": {
+        "en": {
+          "title": "If the effect of <<10657>> is applied to <<7633>>, will <<7633>> still be destroyed during my 2nd Standby Phase after activation?",
+          "question": "I have applied the『while this card is face-up on the field, that card(s) cannot be destroyed by card effects』effect of my <<10657>> to a face-up <<7633>> in my Spell & Trap Zone. Will that <<7633>> still be destroyed by『destroy this card during your 2nd Standby Phase after activation?』"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-12860",
@@ -273044,7 +273076,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/17979",
       "questionLocale": "en",
       "detailedQuestionLocale": "en",
-      "answerLocale": "en"
+      "answerLocale": "en",
+      "questionLocales": {
+        "en": {
+          "title": "When the second effect of <<12260>> is applied, can the effect of <<7574>> be activated before damage calculation? During damage calculation, can <<11096>> be activated?",
+          "question": "When the second effect of <<12260>> is applied, can the effect of <<7574>> be activated before damage calculation? During damage calculation, can <<11096>> be activated?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-17982",
@@ -646412,7 +646450,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "幻獄神メディクリウス FAQ 1.5\n【1つ目の『●』の効果について】\nモンスターゾーンで発動できる起動効果です。\n相手のモンスターゾーンに表側表示で存在するモンスターが全て通常モンスターや既に効果が無効になっているモンスター、攻撃力が0のモンスターである状況でも発動できます。"
+      "text": "幻獄神メディクリウス FAQ 1.5\n【1つ目の『●』の効果について】\nモンスターゾーンで発動できる起動効果です。\n相手のモンスターゾーンに表側表示で存在するモンスターが全て通常モンスターや既に効果が無効になっているモンスター、攻撃力が0のモンスターである状況でも発動できます。\n処理時に、通常モンスターや既に効果が無効化されているモンスターの攻撃力も半分になります。"
     },
     {
       "id": "card-faq-23370-1.75",
@@ -791911,7 +791949,7 @@
       "keywords": [
         "魔法"
       ],
-      "text": "予幻使 メディウス FAQ 1\n【1の効果について】\n手札で発動できる起動効果です。\n処理時に、『このカードを手札から特殊召喚』する処理を行います。特殊召喚に成功した場合、その後、『デッキから「テオリアライズ」魔法・罠カード1枚を手札に加える』処理を行うことができます。\n特殊召喚する処理と手札に加える処理を両方行う場合、それらは同時には行われません。"
+      "text": "予幻使 メディウス FAQ 1\n【1の効果について】\n手札で発動できる起動効果です。\n自分または相手のフィールドに表側表示の「獄神」カードが存在する場合に発動できます。\n処理時に、『このカードを手札から特殊召喚』する処理を行います。特殊召喚に成功した場合、その後、『デッキから「テオリアライズ」魔法・罠カード1枚を手札に加える』処理を行うことができます。\n特殊召喚する処理と手札に加える処理を両方行う場合、それらは同時には行われません。"
     },
     {
       "id": "card-faq-23339-2",
