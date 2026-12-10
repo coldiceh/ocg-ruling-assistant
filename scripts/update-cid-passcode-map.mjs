@@ -10,8 +10,8 @@
 // 3. Inputs: ygocdb cards.json (--ygocdb: the sync's Baige download; downloaded here when it is missing),
 //    yaml-yugi cards.json at the commit the file already records, and MyCard's zh-CN cards.cdb at the live
 //    engine's database commit, fetched with git from code.moenext.com like the engine build does.
-//    A pool with MyCard's pre-release layers (scripts_888 / prerelease) is not rebuilt here: its cards.cdb
-//    is assembled by the engine build; run build-cid-passcode-map.mjs on such a build instead.
+//    When the live engine carries MyCard's pre-release cards (versions.prerelease), their databases are fetched
+//    at that commit too and merged the way the engine build merges them (scripts/lib/engine-card-pool.mjs).
 // 4. The rebuilt map may only add entries. An existing CID whose passcode would change, or that would no longer
 //    be mapped, stops the step without writing (a person decides). The file is written only when something
 //    other than the download metadata (dates, checksums) changed.
@@ -20,7 +20,7 @@
 // GitHub error annotations and in the step summary; the sync workflow runs this with continue-on-error, so a
 // failure here never stops the data sync.
 //
-// Offline inputs (tests, or a manual run): --health-file, --engine-cdb, --yaml-yugi, --today.
+// Offline inputs (tests, or a manual run): --health-file, --engine-cdb, --prerelease-dir, --yaml-yugi, --today.
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -28,18 +28,16 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import {
-  POOL_VERSION_KEYS, YAML_YUGI_REPO, YGOCDB_URL, checkedAgainstText, cidMapContent, cidPasscodeFile, compareCidMaps,
+  YAML_YUGI_REPO, YGOCDB_URL, checkedAgainstText, cidMapContent, cidPasscodeFile, compareCidMaps,
   samePool, serializeCidPasscodeMap, unseenCids,
 } from "./lib/cid-passcode-map.mjs";
-import { readEngineCards } from "./lib/engine-card-pool.mjs";
+import { readEnginePool } from "./lib/engine-card-pool.mjs";
 
 const HERE = resolve(new URL(".", import.meta.url).pathname, "..");
 export const DATABASE_REPO = "https://code.moenext.com/mycard/ygopro-database";
 export const DATABASE_FILE = "locales/zh-CN/cards.cdb";
+export const PRERELEASE_REPO = "https://code.moenext.com/mycard/pre-release-database-cdb";
 const FULL_COMMIT = /^[0-9a-f]{40}$/u;
-// pool layers the engine build assembles itself (build/layers.py); this step cannot reproduce them
-const LAYERS = POOL_VERSION_KEYS.filter((key) => !["core", "scripts", "database"].includes(key));
-
 class StepError extends Error {
   constructor(code, message) {
     super(message);
@@ -79,7 +77,7 @@ async function liveVersions({ engineUrl, healthFile }) {
   if (health?.ok !== true || !versions || typeof versions !== "object") {
     throw new StepError("engine_health_invalid", "the engine's /health did not report ok with versions");
   }
-  for (const key of ["core", "scripts", "database"]) {
+  for (const key of ["core", "scripts", "database", ...(versions.prerelease ? ["prerelease"] : [])]) {
     if (!FULL_COMMIT.test(String(versions[key] || ""))) {
       throw new StepError("engine_health_invalid", `the engine's /health has no full commit for ${key}`);
     }
@@ -100,6 +98,23 @@ function fetchDatabase(commit, dir) {
   const file = join(dir, "cards.cdb");
   writeFileSync(file, git("cat-file", "blob", `${commit}:${DATABASE_FILE}`));
   return file;
+}
+
+function fetchPrerelease(commit, dir) {
+  // the pre-release repository's root .cdb files at the commit the engine runs (the engine build takes the same)
+  const git = (...args) => execFileSync("git", ["-C", dir, ...args], { stdio: ["ignore", "pipe", "pipe"], maxBuffer: 256 << 20 });
+  mkdirSync(dir, { recursive: true });
+  execFileSync("git", ["init", "-q", dir]);
+  git("remote", "add", "origin", PRERELEASE_REPO);
+  git("fetch", "-q", "--depth", "1", "--filter=blob:none", "origin", commit);
+  const got = git("rev-parse", "FETCH_HEAD").toString().trim();
+  if (got !== commit) throw new Error(`fetched ${got}, expected ${commit}`);
+  const out = join(dir, "pre");
+  mkdirSync(out, { recursive: true });
+  const names = git("ls-tree", "--name-only", commit).toString().split("\n").filter((name) => name.endsWith(".cdb"));
+  if (!names.length) throw new Error(`no .cdb files at ${commit}`);
+  for (const name of names) writeFileSync(join(out, name), git("cat-file", "blob", `${commit}:${name}`));
+  return out;
 }
 
 async function download(url, file) {
@@ -130,12 +145,6 @@ export async function updateCidPasscodeMap(options) {
     unseenCids: unseen.length, forced: force };
   if (!poolChanged && !unseen.length && !force) return { ...report, result: "up_to_date" };
 
-  const layers = LAYERS.filter((key) => versions[key]);
-  if (layers.length) {
-    throw new StepError("pool_layers_not_supported",
-      `the live pool has ${layers.join(" / ")} layers; rebuild by hand from that engine build (build-cid-passcode-map.mjs)`);
-  }
-
   // inputs
   const ygocdbPath = nonEmpty(options.ygocdbPath) ? options.ygocdbPath : await retry("ygocdb_download", 3, async () => {
     const zip = await download(YGOCDB_URL, join(work, "ygocdb.zip"));
@@ -156,7 +165,9 @@ export async function updateCidPasscodeMap(options) {
   }
   const cdbPath = nonEmpty(options.engineCdbPath) ? options.engineCdbPath
     : await retry("engine_database_fetch", 3, async () => fetchDatabase(versions.database, join(work, `db-${Date.now()}`)));
-  const engineCards = readEngineCards(cdbPath);
+  const prereleaseDir = !versions.prerelease ? null : options.prereleaseDir
+    || await retry("prerelease_database_fetch", 3, async () => fetchPrerelease(versions.prerelease, join(work, `pre-${Date.now()}`)));
+  const engineCards = readEnginePool(cdbPath, prereleaseDir);
   // a truncated or wrong file must not shrink the map (the real pool has some 15,000 cards)
   const minPoolCards = options.minPoolCards ?? 10_000;
   if (engineCards.size < minPoolCards) {
@@ -207,7 +218,7 @@ function summaryLines(outcome, error) {
 async function main() {
   const { values: args } = parseArgs({ options: {
     ygocdb: { type: "string" }, "engine-url": { type: "string" }, "health-file": { type: "string" },
-    "engine-cdb": { type: "string" }, "yaml-yugi": { type: "string" }, "yaml-yugi-commit": { type: "string" },
+    "engine-cdb": { type: "string" }, "prerelease-dir": { type: "string" }, "yaml-yugi": { type: "string" }, "yaml-yugi-commit": { type: "string" },
     today: { type: "string" }, force: { type: "boolean", default: false }, "dry-run": { type: "boolean", default: false },
     cards: { type: "string", default: join(HERE, "data", "cards.json") },
     map: { type: "string", default: join(HERE, "data", "engine-repro", "cid-passcode-map.json") },
@@ -217,7 +228,7 @@ async function main() {
   try {
     outcome = await updateCidPasscodeMap({ mapPath: args.map, cardsPath: args.cards, force: args.force,
       dryRun: args["dry-run"], work, today: args.today, ygocdbPath: args.ygocdb, healthFile: args["health-file"],
-      engineUrl: args["engine-url"] ?? process.env.ENGINE_REPRO_URL, engineCdbPath: args["engine-cdb"],
+      engineUrl: args["engine-url"] ?? process.env.ENGINE_REPRO_URL, engineCdbPath: args["engine-cdb"], prereleaseDir: args["prerelease-dir"],
       yamlYugiPath: args["yaml-yugi"], yamlYugiCommit: args["yaml-yugi-commit"] });
     console.log(JSON.stringify(outcome, null, 1));
   } catch (error) {

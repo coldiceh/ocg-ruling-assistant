@@ -8,6 +8,7 @@ import test from "node:test";
 import {
   checkedAgainstText, cidMapContent, compareCidMaps, parseCheckedAgainst, samePool, serializeCidPasscodeMap, unseenCids,
 } from "../scripts/lib/cid-passcode-map.mjs";
+import { prereleaseGroups } from "../scripts/lib/engine-card-pool.mjs";
 import { updateCidPasscodeMap } from "../scripts/update-cid-passcode-map.mjs";
 
 const readWorkflow = (name) => readFileSync(new URL(`../.github/workflows/${name}`, import.meta.url), "utf8");
@@ -141,15 +142,45 @@ test("a rebuild that would change or drop an existing entry writes nothing and f
   await assert.rejects(dropped.run(), (error) => error.code === "existing_entries_would_change" && /drop 1/u.test(error.message));
 });
 
-test("failures that leave the map unchanged: no engine address, a bad health answer, pre-release layers", async () => {
+test("failures that leave the map unchanged: no engine address, a bad health answer", async () => {
   const w = world({ ...base, checkedAgainst: checkedAgainstText(OLD) });
   const before = w.read();
   await assert.rejects(w.run(undefined, { healthFile: undefined, engineUrl: "" }), { code: "engine_url_not_configured" });
   await assert.rejects(w.run({ ok: false }), { code: "engine_health_invalid" });
   await assert.rejects(w.run({ ok: true, versions: { ...LIVE, database: "91d9215" } }), { code: "engine_health_invalid" });
-  await assert.rejects(w.run({ ok: true, versions: { ...LIVE, prerelease: "16afb08aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" } }),
-    { code: "pool_layers_not_supported" });
+  await assert.rejects(w.run({ ok: true, versions: { ...LIVE, prerelease: "16afb08" } }), { code: "engine_health_invalid" });
   assert.equal(w.read(), before);
+});
+
+// a pre-release database as the pre-release repository has them: datas and texts with these rows
+function preCdb(dir, name, rows) {
+  const db = new DatabaseSync(join(dir, name));
+  db.exec("create table datas (id integer primary key, alias integer, type integer, atk integer, def integer, level integer, race integer, attribute integer)");
+  db.exec("create table texts (id integer primary key, name text)");
+  for (const [code, cardName, data = monster] of rows) {
+    db.prepare("insert into datas values (?, 0, ?, ?, ?, ?, ?, ?)").run(code, data.type, data.atk, data.def, data.level, data.race, data.attribute);
+    db.prepare("insert into texts values (?, ?)").run(code, cardName);
+  }
+  db.close();
+}
+
+test("pre-release databases: the release files first one wins, test-update files last, script-fix files left out", () => {
+  assert.deepEqual(prereleaseGroups(["test-update-fusion.cdb", "b.cdb", "script-fix.cdb", "test-update.cdb", "A.cdb", "x.conf"]),
+    { release: ["A.cdb", "b.cdb"], update: ["test-update.cdb", "test-update-fusion.cdb"] });
+});
+
+test("a pool with MyCard's pre-release cards: a released card MyCard has only as a pre-release card is mapped by name", async () => {
+  const PRE = "73b04c7999386dd8f833e2302c7f2df074752670";
+  const w = world({ ...base, cids: [1, 2, 3], checkedAgainst: checkedAgainstText(OLD) });
+  const pre = mkdtempSync(join(tmpdir(), "cid-map-pre-"));
+  preCdb(pre, "PACK.cdb", [[100000003, "丙"]]);
+  preCdb(pre, "script-fix.cdb", [[100000003, "丁"]]);   // not part of the pool: the name stays 丙
+  const out = await w.run({ ok: true, versions: { ...LIVE, prerelease: PRE } }, { prereleaseDir: pre });
+  assert.equal(out.result, "written");
+  const after = JSON.parse(w.read());
+  assert.equal(after.map["3"], 100000003);
+  assert.equal(after.checked_against, checkedAgainstText({ ...LIVE, prerelease: PRE }));
+  assert.equal((await w.run({ ok: true, versions: { ...LIVE, prerelease: PRE } }, { prereleaseDir: pre })).result, "up_to_date");
 });
 
 test("the map's yaml-yugi commit must still be the file the map recorded", async () => {
