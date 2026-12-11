@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T09:57:51.498Z",
+  "generatedAt": "2026-12-11T11:09:26.097Z",
   "records": [
     {
       "id": "ygoresources-qa-24345",
@@ -5623,7 +5623,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/24342",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If I Special Summon <<22973>> by banishing <<6390>>, can I then use it as material to Special Summon <<13358>> from the Extra Deck?",
+          "question": "I reveal <<6396>> from my Extra Deck and banish <<6390>> in order to Special Summon <<22973>> using its『reveal 1 Fusion Monster in your Extra Deck and banish 1 material whose name is mentioned on it from your Deck, then Special Summon this card, and if you do, this card's name can be treated as the banished monster's, if used as Fusion Material this turn』effect.\n\nCan I now Special Summon <<13358>> from my Extra Deck using its『by sending the above cards from either field to the Graveyard』procedure, by sending that <<22973>> to the Graveyard?"
+        },
+        "ja": {
+          "title": "「<<6390>>」を除外して特殊召喚した「<<22973>>」を、「<<13358>>」を特殊召喚する際に墓地へ送るモンスターとして使用できますか?",
+          "question": "エクストラデッキから「<<6396>>」を見せ、「<<6390>>」を除外して特殊召喚したことで、融合素材とする場合「<<6390>>」として扱うことができる状態の「<<22973>>」が存在します。\n\nこの「<<22973>>」と、エクストラモンスターゾーンのモンスター1体以上を墓地へ送り、『「<<6390>>」モンスター+EXモンスターゾーンのモンスター1体以上』を墓地へ送った場合のみエクストラデッキから特殊召喚できる「<<13358>>」を特殊召喚できますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-23993",
@@ -6051,7 +6061,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/24340",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "Can the effects of <<22121>>, <<22120>>, and <<22122>> that Special Summon themselves from the Graveyard be activated in the same Chain?",
+          "question": "If a Ritual Monster is destroyed by battle while <<22121>>, <<22120>>, and <<22122>> are in the Graveyard, can the『When your Ritual Monster is destroyed by battle while this card is in your Graveyard: You can Special Summon this card』effect of each one be activated in the same Chain?"
+        },
+        "ja": {
+          "title": "「<<22121>>」「<<22120>>」「<<22122>>」の墓地から自身を特殊召喚する効果を同一チェーン上で発動できますか?",
+          "question": "「<<22121>>」「<<22120>>」「<<22122>>」が墓地に存在している状態で儀式モンスターが戦闘で破壊された場合、『このカードが墓地に存在する状態で、自分の儀式モンスターが戦闘で破壊された時に発動できる。このカードを特殊召喚する』効果を、それぞれ同一チェーン上で発動できますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-24151",
@@ -123796,7 +123816,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/163",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "What does it mean to be a Special Summon Monster?",
+          "question": "What does it mean to be a Special Summon Monster?"
+        },
+        "ja": {
+          "title": "特殊召喚モンスターとは何ですか?",
+          "question": "特殊召喚モンスターについて教えてください。"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-165",
@@ -124198,18 +124228,19 @@
     {
       "id": "ygoresources-qa-184",
       "recordType": "qa",
-      "title": "「<<8582>>」の効果を発動する際に墓地へ送るカードとして、モンスタートークンを選べますか?",
-      "question": "「<<8582>>」の効果を発動する際に墓地へ送るカードとして、モンスタートークンを選べますか?",
-      "rawQuestion": "「<<8582>>」の効果を発動する際に墓地へ送るカードとして、モンスタートークンを選べますか?",
-      "rawDetailedQuestion": "「<<8582>>」の効果を発動する際のコストとなる『自分フィールド上に存在するこのカード以外のカード1枚を墓地へ送る』にて、自分フィールドのモンスタートークンを選ぶ事はできますか?",
-      "answer": "モンスタートークンは墓地に送られる事はありませんので、「<<8582>>」の効果を発動する際に、モンスタートークンを墓地に送るカードとして選ぶ事はできません。\n(自分フィールドに「<<8582>>」とモンスタートークン以外のカードが1枚も存在していないのであれば、「<<8582>>」の効果を発動する事自体ができません。)",
+      "title": "\"フィールドのカードを墓地へ送って発動できる\"効果のコストとして、モンスタートークンを使用できますか?",
+      "question": "\"フィールドのカードを墓地へ送って発動できる\"効果のコストとして、モンスタートークンを使用できますか?",
+      "rawQuestion": "\"フィールドのカードを墓地へ送って発動できる\"効果のコストとして、モンスタートークンを使用できますか?",
+      "rawDetailedQuestion": "「<<12992>>」の『●手札及び自分フィールドの表側表示モンスターの中から、幻竜族モンスターを任意の数だけ墓地へ送って発動できる。自分は墓地へ送ったモンスターの数+1枚をデッキからドローする』効果や、「<<8582>>」の『自分フィールド上に存在するこのカード以外のカード1枚を墓地へ送る事で』発動できる効果を発動する際に、コストとして墓地へ送るカードとして、モンスタートークンを選ぶことはできますか?",
+      "answer": "できません。\n\nモンスタートークンは、フィールドを離れた際に墓地へは送られず消滅しますので、\"フィールドのカードを墓地へ送って発動できる\"効果のコストとして使用することはできません。",
       "cards": [],
       "cardIds": [
-        "8582"
+        "8582",
+        "12992"
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "「<<8582>>」の効果を発動する際に墓地へ送るカードとして、モンスタートークンを選べますか?\n「<<8582>>」の効果を発動する際のコストとなる『自分フィールド上に存在するこのカード以外のカード1枚を墓地へ送る』にて、自分フィールドのモンスタートークンを選ぶ事はできますか?\n「<<8582>>」の効果を発動する際に墓地へ送るカードとして、モンスタートークンを選べますか?\nモンスタートークンは墓地に送られる事はありませんので、「<<8582>>」の効果を発動する際に、モンスタートークンを墓地に送るカードとして選ぶ事はできません。\n(自分フィールドに「<<8582>>」とモンスタートークン以外のカードが1枚も存在していないのであれば、「<<8582>>」の効果を発動する事自体ができません。)",
+      "text": "\"フィールドのカードを墓地へ送って発動できる\"効果のコストとして、モンスタートークンを使用できますか?\n「<<12992>>」の『●手札及び自分フィールドの表側表示モンスターの中から、幻竜族モンスターを任意の数だけ墓地へ送って発動できる。自分は墓地へ送ったモンスターの数+1枚をデッキからドローする』効果や、「<<8582>>」の『自分フィールド上に存在するこのカード以外のカード1枚を墓地へ送る事で』発動できる効果を発動する際に、コストとして墓地へ送るカードとして、モンスタートークンを選ぶことはできますか?\n\"フィールドのカードを墓地へ送って発動できる\"効果のコストとして、モンスタートークンを使用できますか?\nできません。\n\nモンスタートークンは、フィールドを離れた際に墓地へは送られず消滅しますので、\"フィールドのカードを墓地へ送って発動できる\"効果のコストとして使用することはできません。",
       "sourceId": "184",
       "sourceName": "YGOResources DB",
       "sourceUrl": "https://db.ygoresources.com/data/qa/184",
@@ -124222,8 +124253,8 @@
           "question": "Can Token Monsters be chosen as the cost to activate the effect of <<8582>>?"
         },
         "ja": {
-          "title": "「<<8582>>」の効果を発動する際に墓地へ送るカードとして、モンスタートークンを選べますか?",
-          "question": "「<<8582>>」の効果を発動する際のコストとなる『自分フィールド上に存在するこのカード以外のカード1枚を墓地へ送る』にて、自分フィールドのモンスタートークンを選ぶ事はできますか?"
+          "title": "\"フィールドのカードを墓地へ送って発動できる\"効果のコストとして、モンスタートークンを使用できますか?",
+          "question": "「<<12992>>」の『●手札及び自分フィールドの表側表示モンスターの中から、幻竜族モンスターを任意の数だけ墓地へ送って発動できる。自分は墓地へ送ったモンスターの数+1枚をデッキからドローする』効果や、「<<8582>>」の『自分フィールド上に存在するこのカード以外のカード1枚を墓地へ送る事で』発動できる効果を発動する際に、コストとして墓地へ送るカードとして、モンスタートークンを選ぶことはできますか?"
         }
       }
     },
@@ -138273,28 +138304,34 @@
     {
       "id": "ygoresources-qa-7316",
       "recordType": "qa",
-      "title": "「おジャマトークン」がモンスターゾーンに存在している時に、「<<6231>>」が発動された場合、「おジャマトークン」のコントロールはどうなりますか?",
-      "question": "「おジャマトークン」がモンスターゾーンに存在している時に、「<<6231>>」が発動された場合、「おジャマトークン」のコントロールはどうなりますか?",
-      "rawQuestion": "「おジャマトークン」がモンスターゾーンに存在している時に、「<<6231>>」が発動された場合、「おジャマトークン」のコントロールはどうなりますか?",
-      "rawDetailedQuestion": "自分が「<<5738>>」を発動し、相手のモンスターゾーンに「おジャマトークン」を3体特殊召喚しました。\n\nその後、「<<6231>>」が発動された場合、「おジャマトークン」のコントロールはどうなりますか?",
-      "answer": "「おジャマトークン」の元々の持ち主は、その「<<5738>>」を発動したプレイヤー(=質問の状況の場合は自分)となりますので、「<<6231>>」の効果処理が適用された場合には、その「おジャマトークン」のコントロールは全て自分に移ります。\n\nその際に、自分のモンスターゾーンの空きが少なくコントロールを戻せなかった「おジャマトークン」は破壊される事になります。\n(なお、『「おジャマトークン」が破壊された時、このトークンのコントローラーは1体につき300ポイントダメージを受ける』処理も通常通り適用されます。この場合、コントロールを自分に戻す事ができずに破壊されていますので、ダメージを受けるのは相手プレイヤーとなります。)",
+      "title": "What happens to control of an \"Ojama Token\" if <<6231>> resolves?",
+      "question": "What happens to control of an \"Ojama Token\" if <<6231>> resolves?",
+      "rawQuestion": "What happens to control of an \"Ojama Token\" if <<6231>> resolves?",
+      "rawDetailedQuestion": "I have resolved <<5738>>, and have Special Summoned 3 Ojama Tokens to my opponent's side of the field.\nIf I then activate <<6231>>, what happens?",
+      "answer": "The owner of an Ojama Token is the player who activated <<5738>> (in this case, you), so when you resolve <<6231>>, control of the Ojama Tokens returns to you.\n\nAt this time, if you do not have enough room in your Monster Zones for all the Ojama Tokens, the extras are destroyed.\n(Note that the effect of <<5738>> that inflicts damage to the controller of an Ojama Token when it is destroyed is still applied normally, and since the destroyed Tokens were not able to return to your control, your opponent is the one who takes the damage.)",
       "cards": [
+        "差し戻し",
         "7"
       ],
       "cardIds": [
-        "5738",
-        "6231",
+        "10098",
         "6053"
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "「おジャマトークン」がモンスターゾーンに存在している時に、「<<6231>>」が発動された場合、「おジャマトークン」のコントロールはどうなりますか?\n自分が「<<5738>>」を発動し、相手のモンスターゾーンに「おジャマトークン」を3体特殊召喚しました。\n\nその後、「<<6231>>」が発動された場合、「おジャマトークン」のコントロールはどうなりますか?\n「おジャマトークン」がモンスターゾーンに存在している時に、「<<6231>>」が発動された場合、「おジャマトークン」のコントロールはどうなりますか?\n「おジャマトークン」の元々の持ち主は、その「<<5738>>」を発動したプレイヤー(=質問の状況の場合は自分)となりますので、「<<6231>>」の効果処理が適用された場合には、その「おジャマトークン」のコントロールは全て自分に移ります。\n\nその際に、自分のモンスターゾーンの空きが少なくコントロールを戻せなかった「おジャマトークン」は破壊される事になります。\n(なお、『「おジャマトークン」が破壊された時、このトークンのコントローラーは1体につき300ポイントダメージを受ける』処理も通常通り適用されます。この場合、コントロールを自分に戻す事ができずに破壊されていますので、ダメージを受けるのは相手プレイヤーとなります。)",
+      "text": "What happens to control of an \"Ojama Token\" if <<6231>> resolves?\nI have resolved <<5738>>, and have Special Summoned 3 Ojama Tokens to my opponent's side of the field.\nIf I then activate <<6231>>, what happens?\nWhat happens to control of an \"Ojama Token\" if <<6231>> resolves?\nThe owner of an Ojama Token is the player who activated <<5738>> (in this case, you), so when you resolve <<6231>>, control of the Ojama Tokens returns to you.\n\nAt this time, if you do not have enough room in your Monster Zones for all the Ojama Tokens, the extras are destroyed.\n(Note that the effect of <<5738>> that inflicts damage to the controller of an Ojama Token when it is destroyed is still applied normally, and since the destroyed Tokens were not able to return to your control, your opponent is the one who takes the damage.)",
       "sourceId": "7316",
       "sourceName": "YGOResources DB",
       "sourceUrl": "https://db.ygoresources.com/data/qa/7316",
-      "questionLocale": "ja",
-      "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "questionLocale": "en",
+      "detailedQuestionLocale": "en",
+      "answerLocale": "en",
+      "questionLocales": {
+        "en": {
+          "title": "What happens to control of an \"Ojama Token\" if <<6231>> resolves?",
+          "question": "I have resolved <<5738>>, and have Special Summoned 3 Ojama Tokens to my opponent's side of the field.\nIf I then activate <<6231>>, what happens?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-7317",
@@ -140337,11 +140374,11 @@
     {
       "id": "ygoresources-qa-7625",
       "recordType": "qa",
-      "title": "「ローズ・トークン」の元々の持ち主は、どちらのプレイヤーですか?",
-      "question": "「ローズ・トークン」の元々の持ち主は、どちらのプレイヤーですか?",
-      "rawQuestion": "「ローズ・トークン」の元々の持ち主は、どちらのプレイヤーですか?",
-      "rawDetailedQuestion": "「<<7904>>」の効果で特殊召喚される「ローズ・トークン」を置くモンスターゾーンの位置はどちらのプレイヤーが選びますか?\nまた、「ローズ・トークン」の“元々の持ち主”はどちらのプレイヤーの扱いになりますか?\n例)\n「<<5682>>」を発動した場合、「ローズ・トークン」のコントロールは、変化しますか?",
-      "answer": "「<<7904>>」の効果によって特殊召喚される「ローズ・トークン」は、「<<7904>>」の効果を発動する際に召喚・特殊召喚したモンスターのコントローラーとなり、「ローズ・トークン」を置く位置も、その元々の持ち主であるプレイヤーが選択します。\nまた、例のように「<<5682>>」を発動した場合、相手フィールド上に特殊召喚された「ローズ・トークン」のコントロールは、元々の持ち主である自分フィールド上に移ります。",
+      "title": "「<<7904>>」の効果で特殊召喚された「ローズ・トークン」の元々の持ち主は、どちらのプレイヤーですか?",
+      "question": "「<<7904>>」の効果で特殊召喚された「ローズ・トークン」の元々の持ち主は、どちらのプレイヤーですか?",
+      "rawQuestion": "「<<7904>>」の効果で特殊召喚された「ローズ・トークン」の元々の持ち主は、どちらのプレイヤーですか?",
+      "rawDetailedQuestion": "「<<7904>>」の効果で特殊召喚される「ローズ・トークン」の“元々の持ち主”はどちらのプレイヤーの扱いになりますか?\n\nまた、「ローズ・トークン」を置くモンスターゾーンの位置はどちらのプレイヤーが選びますか?",
+      "answer": "「<<7904>>」の効果によって特殊召喚される「ローズ・トークン」は、「<<7904>>」の効果が発動するきっかけとなったモンスターのコントローラーがその元々の持ち主となり、その「ローズ・トークン」を置く位置も、その元々の持ち主であるプレイヤーが選択します。\n(その「<<7904>>」の元々の持ち主がどちらかによって、違いはありません。)\n\n一例として、「<<5682>>」を発動した場合、自分が相手フィールド上に特殊召喚した「ローズ・トークン」のコントロールは、元々の持ち主である自分フィールド上に移り、相手が自分フィールドに特殊召喚した「ローズ・トークン」のコントロールは相手に移ります。",
       "cards": [
         "7"
       ],
@@ -140352,7 +140389,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "「ローズ・トークン」の元々の持ち主は、どちらのプレイヤーですか?\n「<<7904>>」の効果で特殊召喚される「ローズ・トークン」を置くモンスターゾーンの位置はどちらのプレイヤーが選びますか?\nまた、「ローズ・トークン」の“元々の持ち主”はどちらのプレイヤーの扱いになりますか?\n例)\n「<<5682>>」を発動した場合、「ローズ・トークン」のコントロールは、変化しますか?\n「ローズ・トークン」の元々の持ち主は、どちらのプレイヤーですか?\n「<<7904>>」の効果によって特殊召喚される「ローズ・トークン」は、「<<7904>>」の効果を発動する際に召喚・特殊召喚したモンスターのコントローラーとなり、「ローズ・トークン」を置く位置も、その元々の持ち主であるプレイヤーが選択します。\nまた、例のように「<<5682>>」を発動した場合、相手フィールド上に特殊召喚された「ローズ・トークン」のコントロールは、元々の持ち主である自分フィールド上に移ります。",
+      "text": "「<<7904>>」の効果で特殊召喚された「ローズ・トークン」の元々の持ち主は、どちらのプレイヤーですか?\n「<<7904>>」の効果で特殊召喚される「ローズ・トークン」の“元々の持ち主”はどちらのプレイヤーの扱いになりますか?\n\nまた、「ローズ・トークン」を置くモンスターゾーンの位置はどちらのプレイヤーが選びますか?\n「<<7904>>」の効果で特殊召喚された「ローズ・トークン」の元々の持ち主は、どちらのプレイヤーですか?\n「<<7904>>」の効果によって特殊召喚される「ローズ・トークン」は、「<<7904>>」の効果が発動するきっかけとなったモンスターのコントローラーがその元々の持ち主となり、その「ローズ・トークン」を置く位置も、その元々の持ち主であるプレイヤーが選択します。\n(その「<<7904>>」の元々の持ち主がどちらかによって、違いはありません。)\n\n一例として、「<<5682>>」を発動した場合、自分が相手フィールド上に特殊召喚した「ローズ・トークン」のコントロールは、元々の持ち主である自分フィールド上に移り、相手が自分フィールドに特殊召喚した「ローズ・トークン」のコントロールは相手に移ります。",
       "sourceId": "7625",
       "sourceName": "YGOResources DB",
       "sourceUrl": "https://db.ygoresources.com/data/qa/7625",
@@ -140365,8 +140402,8 @@
           "question": "When the effect of <<7904>> Special Summons a \"Rose Token\", which player chooses the Monster Zone it is placed in?\n\nAlso, which player is considered the original owner of the \"Rose Token\"? For example, if I activate <<5682>>, does control of the \"Rose Token\" change?"
         },
         "ja": {
-          "title": "「ローズ・トークン」の元々の持ち主は、どちらのプレイヤーですか?",
-          "question": "「<<7904>>」の効果で特殊召喚される「ローズ・トークン」を置くモンスターゾーンの位置はどちらのプレイヤーが選びますか?\nまた、「ローズ・トークン」の“元々の持ち主”はどちらのプレイヤーの扱いになりますか?\n例)\n「<<5682>>」を発動した場合、「ローズ・トークン」のコントロールは、変化しますか?"
+          "title": "「<<7904>>」の効果で特殊召喚された「ローズ・トークン」の元々の持ち主は、どちらのプレイヤーですか?",
+          "question": "「<<7904>>」の効果で特殊召喚される「ローズ・トークン」の“元々の持ち主”はどちらのプレイヤーの扱いになりますか?\n\nまた、「ローズ・トークン」を置くモンスターゾーンの位置はどちらのプレイヤーが選びますか?"
         }
       }
     },
@@ -146258,28 +146295,28 @@
     {
       "id": "ygoresources-qa-8165",
       "recordType": "qa",
-      "title": "「<<13686>>」の効果によって特殊召喚される「シャドウトークン」は、「<<6231>>」が適用された場合、どうなりますか?",
-      "question": "「<<13686>>」の効果によって特殊召喚される「シャドウトークン」は、「<<6231>>」が適用された場合、どうなりますか?",
-      "rawQuestion": "「<<13686>>」の効果によって特殊召喚される「シャドウトークン」は、「<<6231>>」が適用された場合、どうなりますか?",
-      "rawDetailedQuestion": "自分の「<<13686>>」の『3:自分・相手のエンドフェイズに発動する。このターンにこのカードが表側表示で存在する状態でリリースされたモンスターの数まで、ターンプレイヤーのフィールドに「シャドウトークン」(悪魔族・闇・星3・攻/守1000)を可能な限り守備表示で特殊召喚する』効果によって、相手のモンスターゾーンに「シャドウトークン」が特殊召喚されています。\n\nその後、「<<6231>>」の『フィールド上の全てのモンスターのコントロールは、元々の持ち主に戻る』効果が発動した場合、「シャドウトークン」はどうなりますか?",
-      "answer": "「<<13686>>」の『ターンプレイヤーのフィールドに「シャドウトークン」(悪魔族・闇・星3・攻/守1000)を可能な限り守備表示で特殊召喚する』効果によって特殊召喚された「シャドウトークン」の元々の持ち主は、その効果を発動したプレイヤーとなります。(自分のモンスターゾーン・相手のモンスターゾーンのどちらに特殊召喚されている場合でも、違いはありません。)\n\n質問の状況の場合、自分が「シャドウトークン」の元々の持ち主となりますので、「<<6231>>」の効果が適用された場合、相手のモンスターゾーンに存在する「シャドウトークン」のコントロールが自分へと移ります。",
-      "cards": [
-        "闇"
-      ],
-      "cardIds": [
-        "6231",
-        "13686",
-        "4341"
-      ],
+      "title": "A Shadow Token was Special Summoned to my opponent's field by the effect of my <<13686>>.…",
+      "question": "A Shadow Token was Special Summoned to my opponent's field by the effect of my <<13686>>. After that, if <<6231>> is activated, what happens to that Shadow Token?",
+      "rawQuestion": "A Shadow Token was Special Summoned to my opponent's field by the effect of my <<13686>>. After that, if <<6231>> is activated, what happens to that Shadow Token?",
+      "rawDetailedQuestion": "A Shadow Token was Special Summoned to my opponent's field by the effect of my <<13686>>. After that, if <<6231>> is activated, what happens to that Shadow Token?",
+      "answer": "The owner of a Shadow Token is the player who activated the effect of <<13686>> that Special Summoned it. (Even if it is Special Summoned to the opponent's field, there is no difference.) In this scenario, you are the owner of the Shadow Token, so when the effect of <<6231>> is applied, you gain control of it.",
+      "cards": [],
+      "cardIds": [],
       "questionCardIds": [],
       "keywords": [],
-      "text": "「<<13686>>」の効果によって特殊召喚される「シャドウトークン」は、「<<6231>>」が適用された場合、どうなりますか?\n自分の「<<13686>>」の『3:自分・相手のエンドフェイズに発動する。このターンにこのカードが表側表示で存在する状態でリリースされたモンスターの数まで、ターンプレイヤーのフィールドに「シャドウトークン」(悪魔族・闇・星3・攻/守1000)を可能な限り守備表示で特殊召喚する』効果によって、相手のモンスターゾーンに「シャドウトークン」が特殊召喚されています。\n\nその後、「<<6231>>」の『フィールド上の全てのモンスターのコントロールは、元々の持ち主に戻る』効果が発動した場合、「シャドウトークン」はどうなりますか?\n「<<13686>>」の効果によって特殊召喚される「シャドウトークン」は、「<<6231>>」が適用された場合、どうなりますか?\n「<<13686>>」の『ターンプレイヤーのフィールドに「シャドウトークン」(悪魔族・闇・星3・攻/守1000)を可能な限り守備表示で特殊召喚する』効果によって特殊召喚された「シャドウトークン」の元々の持ち主は、その効果を発動したプレイヤーとなります。(自分のモンスターゾーン・相手のモンスターゾーンのどちらに特殊召喚されている場合でも、違いはありません。)\n\n質問の状況の場合、自分が「シャドウトークン」の元々の持ち主となりますので、「<<6231>>」の効果が適用された場合、相手のモンスターゾーンに存在する「シャドウトークン」のコントロールが自分へと移ります。",
+      "text": "A Shadow Token was Special Summoned to my opponent's field by the effect of my <<13686>>. After that, if <<6231>> is activated, what happens to that Shadow Token?\nA Shadow Token was Special Summoned to my opponent's field by the effect of my <<13686>>.…\nThe owner of a Shadow Token is the player who activated the effect of <<13686>> that Special Summoned it. (Even if it is Special Summoned to the opponent's field, there is no difference.) In this scenario, you are the owner of the Shadow Token, so when the effect of <<6231>> is applied, you gain control of it.",
       "sourceId": "8165",
       "sourceName": "YGOResources DB",
       "sourceUrl": "https://db.ygoresources.com/data/qa/8165",
-      "questionLocale": "ja",
-      "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "questionLocale": "en",
+      "detailedQuestionLocale": "en",
+      "answerLocale": "en",
+      "questionLocales": {
+        "en": {
+          "title": "A Shadow Token was Special Summoned to my opponent's field by the effect of my <<13686>>. After that, if <<6231>> is activated, what happens to that Shadow Token?",
+          "question": "A Shadow Token was Special Summoned to my opponent's field by the effect of my <<13686>>. After that, if <<6231>> is activated, what happens to that Shadow Token?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-8167",
@@ -269377,7 +269414,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/17684",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "Can a monster that was targeted for the effect of <<12207>> be targeted to activate a second copy of <<12207>>?",
+          "question": "Can a monster that was targeted for the effect of <<12207>> be targeted to activate a second copy of <<12207>>?"
+        },
+        "ja": {
+          "title": "「<<12207>>」の効果が適用されているモンスターを対象として、2枚目の「<<12207>>」を発動できますか?",
+          "question": "「<<12207>>」の『1:フィールドの表側表示モンスター1体を対象として発動できる。そのモンスターの攻撃力は500アップし、このターンに1度だけ戦闘・効果では破壊されない』効果が適用されているモンスターを対象として、2枚目の「<<12207>>」を発動できますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-17685",
@@ -314536,32 +314583,26 @@
     {
       "id": "ygoresources-qa-20593",
       "recordType": "qa",
-      "title": "「<<12992>>」の効果を発動する際に、墓地へ送るモンスターとして、幻竜族のモンスタートークンを選べますか?",
-      "question": "「<<12992>>」の効果を発動する際に、墓地へ送るモンスターとして、幻竜族のモンスタートークンを選べますか?",
-      "rawQuestion": "「<<12992>>」の効果を発動する際に、墓地へ送るモンスターとして、幻竜族のモンスタートークンを選べますか?",
-      "rawDetailedQuestion": "「<<12992>>」の『●手札及び自分フィールドの表側表示モンスターの中から、幻竜族モンスターを任意の数だけ墓地へ送って発動できる。自分は墓地へ送ったモンスターの数+1枚をデッキからドローする』効果を発動する際に、コストとして墓地へ送る幻竜族モンスターとして、「幻煌龍トークン」等の幻竜族のモンスタートークンを選ぶ事はできますか?",
-      "answer": "「<<12992>>」の『自分は墓地へ送ったモンスターの数+1枚をデッキからドローする』効果を発動する際に、コストとして、モンスターゾーンの表側表示モンスターを墓地へ送る場合には、幻竜族のモンスタートークンを選ぶ事はできません。",
+      "title": "When activating the second effect of <<12992>>, can I send a Wyrm-Type Token, such as a <…",
+      "question": "When activating the second effect of <<12992>>, can I send a Wyrm-Type Token, such as a <<12942>> Token, to the Graveyard for its cost?",
+      "rawQuestion": "When activating the second effect of <<12992>>, can I send a Wyrm-Type Token, such as a <<12942>> Token, to the Graveyard for its cost?",
+      "rawDetailedQuestion": "When activating the second effect of <<12992>>, can I send a Wyrm-Type Token, such as a <<12942>> Token, to the Graveyard for its cost?",
+      "answer": "When activating the second effect of <<12992>>, since you must send Wyrm-Type monsters to the Graveyard for the cost, you cannot use a Wyrm-Type Token.",
       "cards": [],
-      "cardIds": [
-        "12992"
-      ],
+      "cardIds": [],
       "questionCardIds": [],
       "keywords": [],
-      "text": "「<<12992>>」の効果を発動する際に、墓地へ送るモンスターとして、幻竜族のモンスタートークンを選べますか?\n「<<12992>>」の『●手札及び自分フィールドの表側表示モンスターの中から、幻竜族モンスターを任意の数だけ墓地へ送って発動できる。自分は墓地へ送ったモンスターの数+1枚をデッキからドローする』効果を発動する際に、コストとして墓地へ送る幻竜族モンスターとして、「幻煌龍トークン」等の幻竜族のモンスタートークンを選ぶ事はできますか?\n「<<12992>>」の効果を発動する際に、墓地へ送るモンスターとして、幻竜族のモンスタートークンを選べますか?\n「<<12992>>」の『自分は墓地へ送ったモンスターの数+1枚をデッキからドローする』効果を発動する際に、コストとして、モンスターゾーンの表側表示モンスターを墓地へ送る場合には、幻竜族のモンスタートークンを選ぶ事はできません。",
+      "text": "When activating the second effect of <<12992>>, can I send a Wyrm-Type Token, such as a <<12942>> Token, to the Graveyard for its cost?\nWhen activating the second effect of <<12992>>, can I send a Wyrm-Type Token, such as a <…\nWhen activating the second effect of <<12992>>, since you must send Wyrm-Type monsters to the Graveyard for the cost, you cannot use a Wyrm-Type Token.",
       "sourceId": "20593",
       "sourceName": "YGOResources DB",
       "sourceUrl": "https://db.ygoresources.com/data/qa/20593",
-      "questionLocale": "ja",
-      "detailedQuestionLocale": "ja",
-      "answerLocale": "ja",
+      "questionLocale": "en",
+      "detailedQuestionLocale": "en",
+      "answerLocale": "en",
       "questionLocales": {
         "en": {
           "title": "When activating the second effect of <<12992>>, can I send a Wyrm-Type Token, such as a <<12942>> Token, to the Graveyard for its cost?",
           "question": "When activating the second effect of <<12992>>, can I send a Wyrm-Type Token, such as a <<12942>> Token, to the Graveyard for its cost?"
-        },
-        "ja": {
-          "title": "「<<12992>>」の効果を発動する際に、墓地へ送るモンスターとして、幻竜族のモンスタートークンを選べますか?",
-          "question": "「<<12992>>」の『●手札及び自分フィールドの表側表示モンスターの中から、幻竜族モンスターを任意の数だけ墓地へ送って発動できる。自分は墓地へ送ったモンスターの数+1枚をデッキからドローする』効果を発動する際に、コストとして墓地へ送る幻竜族モンスターとして、「幻煌龍トークン」等の幻竜族のモンスタートークンを選ぶ事はできますか?"
         }
       }
     },
@@ -337991,38 +338032,32 @@
     {
       "id": "ygoresources-qa-21684",
       "recordType": "qa",
-      "title": "「<<13572>>」のモンスター効果によって特殊召喚される「星遺物トークン」は、「<<6231>>」が適用された場合、どうなりますか?",
-      "question": "「<<13572>>」のモンスター効果によって特殊召喚される「星遺物トークン」は、「<<6231>>」が適用された場合、どうなりますか?",
-      "rawQuestion": "「<<13572>>」のモンスター効果によって特殊召喚される「星遺物トークン」は、「<<6231>>」が適用された場合、どうなりますか?",
-      "rawDetailedQuestion": "自分の「<<13572>>」の『3:EXデッキからモンスターが特殊召喚された場合に発動する。お互いのフィールドに「星遺物トークン」(機械族・闇・星1・攻/守0)を1体ずつ守備表示で特殊召喚する』モンスター効果が発動し、お互いのモンスターゾーンに「星遺物トークン」が特殊召喚されています。\n\nその後、「<<6231>>」の『フィールド上の全てのモンスターのコントロールは、元々の持ち主に戻る』効果が発動した場合、「星遺物トークン」はどうなりますか?",
-      "answer": "「<<13572>>」の『お互いのフィールドに「星遺物トークン」(機械族・闇・星1・攻/守0)を1体ずつ守備表示で特殊召喚する』モンスター効果によって特殊召喚された「星遺物トークン」の元々の持ち主は、そのモンスター効果を発動したプレイヤーとなります。\n\n質問の状況の場合、自分が「星遺物トークン」の元々の持ち主となりますので、「<<6231>>」の効果が適用された場合、相手のモンスターゾーンに存在する「星遺物トークン」のコントロールが自分へと移ります。",
+      "title": "World Legacy Tokens have been Special Summoned to each player's field by the effect of my…",
+      "question": "World Legacy Tokens have been Special Summoned to each player's field by the effect of my <<13572>>. What happens to the World Legacy Tokens if <<6231>> is activated?",
+      "rawQuestion": "World Legacy Tokens have been Special Summoned to each player's field by the effect of my <<13572>>. What happens to the World Legacy Tokens if <<6231>> is activated?",
+      "rawDetailedQuestion": "World Legacy Tokens have been Special Summoned to each player's field by the effect of my <<13572>>. What happens to the World Legacy Tokens if <<6231>> is activated?",
+      "answer": "The owner of each World Legacy Token is the player who activated the effect of <<13572>>. In this scenario, since the Tokens on each player's field were Special Summoned by the effect of your <<13572>>, you will gain control of the World Legacy Tokens on your opponent's field when the effect of <<6231>> is applied.",
       "cards": [
-        "闇",
+        "星遗物所引导的前路",
         "7"
       ],
       "cardIds": [
-        "6231",
-        "13572",
-        "4341",
+        "14688",
         "6053"
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "「<<13572>>」のモンスター効果によって特殊召喚される「星遺物トークン」は、「<<6231>>」が適用された場合、どうなりますか?\n自分の「<<13572>>」の『3:EXデッキからモンスターが特殊召喚された場合に発動する。お互いのフィールドに「星遺物トークン」(機械族・闇・星1・攻/守0)を1体ずつ守備表示で特殊召喚する』モンスター効果が発動し、お互いのモンスターゾーンに「星遺物トークン」が特殊召喚されています。\n\nその後、「<<6231>>」の『フィールド上の全てのモンスターのコントロールは、元々の持ち主に戻る』効果が発動した場合、「星遺物トークン」はどうなりますか?\n「<<13572>>」のモンスター効果によって特殊召喚される「星遺物トークン」は、「<<6231>>」が適用された場合、どうなりますか?\n「<<13572>>」の『お互いのフィールドに「星遺物トークン」(機械族・闇・星1・攻/守0)を1体ずつ守備表示で特殊召喚する』モンスター効果によって特殊召喚された「星遺物トークン」の元々の持ち主は、そのモンスター効果を発動したプレイヤーとなります。\n\n質問の状況の場合、自分が「星遺物トークン」の元々の持ち主となりますので、「<<6231>>」の効果が適用された場合、相手のモンスターゾーンに存在する「星遺物トークン」のコントロールが自分へと移ります。",
+      "text": "World Legacy Tokens have been Special Summoned to each player's field by the effect of my <<13572>>. What happens to the World Legacy Tokens if <<6231>> is activated?\nWorld Legacy Tokens have been Special Summoned to each player's field by the effect of my…\nThe owner of each World Legacy Token is the player who activated the effect of <<13572>>. In this scenario, since the Tokens on each player's field were Special Summoned by the effect of your <<13572>>, you will gain control of the World Legacy Tokens on your opponent's field when the effect of <<6231>> is applied.",
       "sourceId": "21684",
       "sourceName": "YGOResources DB",
       "sourceUrl": "https://db.ygoresources.com/data/qa/21684",
-      "questionLocale": "ja",
-      "detailedQuestionLocale": "ja",
-      "answerLocale": "ja",
+      "questionLocale": "en",
+      "detailedQuestionLocale": "en",
+      "answerLocale": "en",
       "questionLocales": {
         "en": {
           "title": "World Legacy Tokens have been Special Summoned to each player's field by the effect of my <<13572>>. What happens to the World Legacy Tokens if <<6231>> is activated?",
           "question": "World Legacy Tokens have been Special Summoned to each player's field by the effect of my <<13572>>. What happens to the World Legacy Tokens if <<6231>> is activated?"
-        },
-        "ja": {
-          "title": "「<<13572>>」のモンスター効果によって特殊召喚される「星遺物トークン」は、「<<6231>>」が適用された場合、どうなりますか?",
-          "question": "自分の「<<13572>>」の『3:EXデッキからモンスターが特殊召喚された場合に発動する。お互いのフィールドに「星遺物トークン」(機械族・闇・星1・攻/守0)を1体ずつ守備表示で特殊召喚する』モンスター効果が発動し、お互いのモンスターゾーンに「星遺物トークン」が特殊召喚されています。\n\nその後、「<<6231>>」の『フィールド上の全てのモンスターのコントロールは、元々の持ち主に戻る』効果が発動した場合、「星遺物トークン」はどうなりますか?"
         }
       }
     },
@@ -349362,39 +349397,30 @@
     {
       "id": "ygoresources-qa-22232",
       "recordType": "qa",
-      "title": "「<<14179>>」の効果で特殊召喚された「ローズ・トークン」の元々の持ち主はどちらのプレイヤーですか?",
-      "question": "「<<14179>>」の効果で特殊召喚された「ローズ・トークン」の元々の持ち主はどちらのプレイヤーですか?",
-      "rawQuestion": "「<<14179>>」の効果で特殊召喚された「ローズ・トークン」の元々の持ち主はどちらのプレイヤーですか?",
-      "rawDetailedQuestion": "「<<14179>>」の『1:お互いのフィールドゾーンのカード及び墓地のフィールド魔法カードの数まで、自分・相手フィールドに「ローズ・トークン」(植物族・闇・星2・攻/守800)を守備表示で特殊召喚する』効果によって特殊召喚される「ローズ・トークン」の元々の持ち主はどちらのプレイヤーですか?",
-      "answer": "「<<14179>>」の『1:お互いのフィールドゾーンのカード及び墓地のフィールド魔法カードの数まで、自分・相手フィールドに「ローズ・トークン」(植物族・闇・星2・攻/守800)を守備表示で特殊召喚する』効果によって特殊召喚される「ローズ・トークン」の元々の持ち主は「<<14179>>」の効果を発動したプレイヤーになります。\n\n(「ローズ・トークン」が自分のモンスターゾーン・相手のモンスターゾーンのどちらに特殊召喚された場合でも、「ローズ・トークン」の元々の持ち主は変わりません。)",
+      "title": "Which player is the original owner of Rose Tokens Special Summoned by the effect of <<141…",
+      "question": "Which player is the original owner of Rose Tokens Special Summoned by the effect of <<14179>>?",
+      "rawQuestion": "Which player is the original owner of Rose Tokens Special Summoned by the effect of <<14179>>?",
+      "rawDetailedQuestion": "Which player is the original owner of Rose Tokens Special Summoned by the effect of <<14179>>?",
+      "answer": "Rose Tokens Special Summoned by the effect of <<14179>> are owned by the player who activated the effect of <<14179>>. (It does not matter whether they were Special Summoned to their Monster Zone or their opponent's Monster Zone.)",
       "cards": [
-        "闇",
         "7"
       ],
       "cardIds": [
-        "14179",
-        "4341",
         "6053"
       ],
       "questionCardIds": [],
-      "keywords": [
-        "魔法"
-      ],
-      "text": "「<<14179>>」の効果で特殊召喚された「ローズ・トークン」の元々の持ち主はどちらのプレイヤーですか?\n「<<14179>>」の『1:お互いのフィールドゾーンのカード及び墓地のフィールド魔法カードの数まで、自分・相手フィールドに「ローズ・トークン」(植物族・闇・星2・攻/守800)を守備表示で特殊召喚する』効果によって特殊召喚される「ローズ・トークン」の元々の持ち主はどちらのプレイヤーですか?\n「<<14179>>」の効果で特殊召喚された「ローズ・トークン」の元々の持ち主はどちらのプレイヤーですか?\n「<<14179>>」の『1:お互いのフィールドゾーンのカード及び墓地のフィールド魔法カードの数まで、自分・相手フィールドに「ローズ・トークン」(植物族・闇・星2・攻/守800)を守備表示で特殊召喚する』効果によって特殊召喚される「ローズ・トークン」の元々の持ち主は「<<14179>>」の効果を発動したプレイヤーになります。\n\n(「ローズ・トークン」が自分のモンスターゾーン・相手のモンスターゾーンのどちらに特殊召喚された場合でも、「ローズ・トークン」の元々の持ち主は変わりません。)",
+      "keywords": [],
+      "text": "Which player is the original owner of Rose Tokens Special Summoned by the effect of <<14179>>?\nWhich player is the original owner of Rose Tokens Special Summoned by the effect of <<141…\nRose Tokens Special Summoned by the effect of <<14179>> are owned by the player who activated the effect of <<14179>>. (It does not matter whether they were Special Summoned to their Monster Zone or their opponent's Monster Zone.)",
       "sourceId": "22232",
       "sourceName": "YGOResources DB",
       "sourceUrl": "https://db.ygoresources.com/data/qa/22232",
-      "questionLocale": "ja",
-      "detailedQuestionLocale": "ja",
-      "answerLocale": "ja",
+      "questionLocale": "en",
+      "detailedQuestionLocale": "en",
+      "answerLocale": "en",
       "questionLocales": {
         "en": {
           "title": "Which player is the original owner of Rose Tokens Special Summoned by the effect of <<14179>>?",
           "question": "Which player is the original owner of Rose Tokens Special Summoned by the effect of <<14179>>?"
-        },
-        "ja": {
-          "title": "「<<14179>>」の効果で特殊召喚された「ローズ・トークン」の元々の持ち主はどちらのプレイヤーですか?",
-          "question": "「<<14179>>」の『1:お互いのフィールドゾーンのカード及び墓地のフィールド魔法カードの数まで、自分・相手フィールドに「ローズ・トークン」(植物族・闇・星2・攻/守800)を守備表示で特殊召喚する』効果によって特殊召喚される「ローズ・トークン」の元々の持ち主はどちらのプレイヤーですか?"
         }
       }
     },
@@ -369640,20 +369666,26 @@
     {
       "id": "ygoresources-qa-23206",
       "recordType": "qa",
-      "title": "どのようなモンスターを墓地へ送れば「<<16103>>」を特殊召喚できますか?",
-      "question": "どのようなモンスターを墓地へ送れば「<<16103>>」を特殊召喚できますか?",
-      "rawQuestion": "どのようなモンスターを墓地へ送れば「<<16103>>」を特殊召喚できますか?",
-      "rawDetailedQuestion": "「<<16103>>」を『レベルの差が1となるように自分フィールドからチューナー1体とチューナー以外のモンスター1体を墓地へ送った場合のみ特殊召喚できる』方法によって特殊召喚する場合、どのようなモンスター2体を墓地へ送る必要がありますか?",
-      "answer": "特殊召喚の手順として、レベルの差が1になるようにチューナー1体とチューナー以外のモンスター1体を墓地へ送ります。その墓地へ送るモンスター2体は、レベルを持つ表側表示モンスターである必要があります。したがって、レベルを持たないエクシーズモンスターやリンクモンスター、および裏側守備表示のモンスターを墓地へ送る事はできません。\n\nまた、召喚の手順としてモンスターを墓地へ送る必要がありますので、フィールドを離れることで消滅するモンスタートークンや、自身の『フィールドから離れた場合に持ち主のデッキの一番下に戻る』効果が適用された「<<13254>>」を使用することはできません。加えて、「<<6682>>」などの効果により墓地へ送られるカードが除外される状況でも特殊召喚することはできません。",
-      "cards": [],
+      "title": "どのようなモンスターを墓地へ送れば「<<16103>>」や「<<18828>>」を特殊召喚できますか?",
+      "question": "どのようなモンスターを墓地へ送れば「<<16103>>」や「<<18828>>」を特殊召喚できますか?",
+      "rawQuestion": "どのようなモンスターを墓地へ送れば「<<16103>>」や「<<18828>>」を特殊召喚できますか?",
+      "rawDetailedQuestion": "「<<16103>>」や「<<18828>>」を、そのカードテキストに記載された『レベルの差が1となるように自分フィールドからチューナー1体とチューナー以外のモンスター1体を墓地へ送った場合のみ特殊召喚できる』方法によって特殊召喚する場合、どのようなモンスター2体を墓地へ送る必要がありますか?",
+      "answer": "特殊召喚の手順として、レベルの差が1になるようにチューナー1体とチューナー以外のモンスター1体を墓地へ送ります。その墓地へ送るモンスター2体は、レベルを持つ表側表示モンスターである必要があります。したがって、レベルを持たないエクシーズモンスターやリンクモンスター、および裏側守備表示のモンスターを墓地へ送ることはできません。\n\nまた、召喚の手順としてモンスターを墓地へ送る必要がありますので、フィールドを離れることで消滅するモンスタートークンや、自身の『フィールドから離れた場合に持ち主のデッキの一番下に戻る』効果が適用された「<<13254>>」を使用することはできません。加えて、「<<6682>>」などの効果により墓地へ送られるカードが除外される状況でも特殊召喚することはできません。\n\n「<<16104>>」や「<<16105>>」を、その『レベルの差が7となるように自分フィールドからレベル8以上のチューナー1体とチューナー以外のSモンスター1体を墓地へ送った場合のみ特殊召喚できる』方法で特殊召喚する場合も同様です。",
+      "cards": [
+        "7"
+      ],
       "cardIds": [
         "6682",
         "13254",
-        "16103"
+        "16103",
+        "16104",
+        "16105",
+        "18828",
+        "6053"
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "どのようなモンスターを墓地へ送れば「<<16103>>」を特殊召喚できますか?\n「<<16103>>」を『レベルの差が1となるように自分フィールドからチューナー1体とチューナー以外のモンスター1体を墓地へ送った場合のみ特殊召喚できる』方法によって特殊召喚する場合、どのようなモンスター2体を墓地へ送る必要がありますか?\nどのようなモンスターを墓地へ送れば「<<16103>>」を特殊召喚できますか?\n特殊召喚の手順として、レベルの差が1になるようにチューナー1体とチューナー以外のモンスター1体を墓地へ送ります。その墓地へ送るモンスター2体は、レベルを持つ表側表示モンスターである必要があります。したがって、レベルを持たないエクシーズモンスターやリンクモンスター、および裏側守備表示のモンスターを墓地へ送る事はできません。\n\nまた、召喚の手順としてモンスターを墓地へ送る必要がありますので、フィールドを離れることで消滅するモンスタートークンや、自身の『フィールドから離れた場合に持ち主のデッキの一番下に戻る』効果が適用された「<<13254>>」を使用することはできません。加えて、「<<6682>>」などの効果により墓地へ送られるカードが除外される状況でも特殊召喚することはできません。",
+      "text": "どのようなモンスターを墓地へ送れば「<<16103>>」や「<<18828>>」を特殊召喚できますか?\n「<<16103>>」や「<<18828>>」を、そのカードテキストに記載された『レベルの差が1となるように自分フィールドからチューナー1体とチューナー以外のモンスター1体を墓地へ送った場合のみ特殊召喚できる』方法によって特殊召喚する場合、どのようなモンスター2体を墓地へ送る必要がありますか?\nどのようなモンスターを墓地へ送れば「<<16103>>」や「<<18828>>」を特殊召喚できますか?\n特殊召喚の手順として、レベルの差が1になるようにチューナー1体とチューナー以外のモンスター1体を墓地へ送ります。その墓地へ送るモンスター2体は、レベルを持つ表側表示モンスターである必要があります。したがって、レベルを持たないエクシーズモンスターやリンクモンスター、および裏側守備表示のモンスターを墓地へ送ることはできません。\n\nまた、召喚の手順としてモンスターを墓地へ送る必要がありますので、フィールドを離れることで消滅するモンスタートークンや、自身の『フィールドから離れた場合に持ち主のデッキの一番下に戻る』効果が適用された「<<13254>>」を使用することはできません。加えて、「<<6682>>」などの効果により墓地へ送られるカードが除外される状況でも特殊召喚することはできません。\n\n「<<16104>>」や「<<16105>>」を、その『レベルの差が7となるように自分フィールドからレベル8以上のチューナー1体とチューナー以外のSモンスター1体を墓地へ送った場合のみ特殊召喚できる』方法で特殊召喚する場合も同様です。",
       "sourceId": "23206",
       "sourceName": "YGOResources DB",
       "sourceUrl": "https://db.ygoresources.com/data/qa/23206",
@@ -369666,8 +369698,8 @@
           "question": "What kind of monsters can I send to the Graveyard to Special Summon <<16103>>?"
         },
         "ja": {
-          "title": "どのようなモンスターを墓地へ送れば「<<16103>>」を特殊召喚できますか?",
-          "question": "「<<16103>>」を『レベルの差が1となるように自分フィールドからチューナー1体とチューナー以外のモンスター1体を墓地へ送った場合のみ特殊召喚できる』方法によって特殊召喚する場合、どのようなモンスター2体を墓地へ送る必要がありますか?"
+          "title": "どのようなモンスターを墓地へ送れば「<<16103>>」や「<<18828>>」を特殊召喚できますか?",
+          "question": "「<<16103>>」や「<<18828>>」を、そのカードテキストに記載された『レベルの差が1となるように自分フィールドからチューナー1体とチューナー以外のモンスター1体を墓地へ送った場合のみ特殊召喚できる』方法によって特殊召喚する場合、どのようなモンスター2体を墓地へ送る必要がありますか?"
         }
       }
     },
@@ -385565,22 +385597,26 @@
     {
       "id": "ygoresources-qa-24215",
       "recordType": "qa",
-      "title": "相手の「<<14741>>」の効果で特殊召喚された「原始生命態トークン」と自分の幻想魔族モンスターをリリースして「<<21936>>」を特殊召喚できますか?",
-      "question": "相手の「<<14741>>」の効果で特殊召喚された「原始生命態トークン」と自分の幻想魔族モンスターをリリースして「<<21936>>」を特殊召喚できますか?",
-      "rawQuestion": "相手の「<<14741>>」の効果で特殊召喚された「原始生命態トークン」と自分の幻想魔族モンスターをリリースして「<<21936>>」を特殊召喚できますか?",
+      "title": "相手の「<<14741>>」の効果で特殊召喚された「原始生命態トークン」は、「<<21936>>」の『元々の持ち主が相手である表側表示モンスター1体をリリースし』でリリースできま…",
+      "question": "相手の「<<14741>>」の効果で特殊召喚された「原始生命態トークン」は、「<<21936>>」の『元々の持ち主が相手である表側表示モンスター1体をリリースし』でリリースできますか?",
+      "rawQuestion": "相手の「<<14741>>」の効果で特殊召喚された「原始生命態トークン」は、「<<21936>>」の『元々の持ち主が相手である表側表示モンスター1体をリリースし』でリリースできますか?",
       "rawDetailedQuestion": "相手の「<<14741>>」の効果で特殊召喚された「原始生命態トークン」と自分の幻想魔族モンスターをリリースして自分は「<<21936>>」を特殊召喚できますか?",
-      "answer": "特殊召喚できます。\n\n「原始生命態トークン」の元々の持ち主は、「<<14741>>」の効果を発動したプレイヤーです。",
+      "answer": "特殊召喚できます。\n\n「原始生命態トークン」の元々の持ち主は、「<<14741>>」の効果を発動したプレイヤーです。\n\n以下のような、相手フィールドにモンスタートークンを特殊召喚する効果についても同様に、モンスタートークンの元々の持ち主は、その特殊召喚する効果を発動したプレイヤーとなります。\n「<<13572>>」3\n「<<13686>>」3\n「<<14179>>」1\n「<<5738>>」1",
       "cards": [
         "7"
       ],
       "cardIds": [
+        "5738",
+        "13572",
+        "13686",
+        "14179",
         "14741",
         "21936",
         "6053"
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "相手の「<<14741>>」の効果で特殊召喚された「原始生命態トークン」と自分の幻想魔族モンスターをリリースして「<<21936>>」を特殊召喚できますか?\n相手の「<<14741>>」の効果で特殊召喚された「原始生命態トークン」と自分の幻想魔族モンスターをリリースして自分は「<<21936>>」を特殊召喚できますか?\n相手の「<<14741>>」の効果で特殊召喚された「原始生命態トークン」と自分の幻想魔族モンスターをリリースして「<<21936>>」を特殊召喚できますか?\n特殊召喚できます。\n\n「原始生命態トークン」の元々の持ち主は、「<<14741>>」の効果を発動したプレイヤーです。",
+      "text": "相手の「<<14741>>」の効果で特殊召喚された「原始生命態トークン」は、「<<21936>>」の『元々の持ち主が相手である表側表示モンスター1体をリリースし』でリリースできますか?\n相手の「<<14741>>」の効果で特殊召喚された「原始生命態トークン」と自分の幻想魔族モンスターをリリースして自分は「<<21936>>」を特殊召喚できますか?\n相手の「<<14741>>」の効果で特殊召喚された「原始生命態トークン」は、「<<21936>>」の『元々の持ち主が相手である表側表示モンスター1体をリリースし』でリリースできま…\n特殊召喚できます。\n\n「原始生命態トークン」の元々の持ち主は、「<<14741>>」の効果を発動したプレイヤーです。\n\n以下のような、相手フィールドにモンスタートークンを特殊召喚する効果についても同様に、モンスタートークンの元々の持ち主は、その特殊召喚する効果を発動したプレイヤーとなります。\n「<<13572>>」3\n「<<13686>>」3\n「<<14179>>」1\n「<<5738>>」1",
       "sourceId": "24215",
       "sourceName": "YGOResources DB",
       "sourceUrl": "https://db.ygoresources.com/data/qa/24215",
@@ -385589,7 +385625,7 @@
       "answerLocale": "ja",
       "questionLocales": {
         "ja": {
-          "title": "相手の「<<14741>>」の効果で特殊召喚された「原始生命態トークン」と自分の幻想魔族モンスターをリリースして「<<21936>>」を特殊召喚できますか?",
+          "title": "相手の「<<14741>>」の効果で特殊召喚された「原始生命態トークン」は、「<<21936>>」の『元々の持ち主が相手である表側表示モンスター1体をリリースし』でリリースできますか?",
           "question": "相手の「<<14741>>」の効果で特殊召喚された「原始生命態トークン」と自分の幻想魔族モンスターをリリースして自分は「<<21936>>」を特殊召喚できますか?"
         }
       }
@@ -388507,25 +388543,43 @@
     {
       "id": "ygoresources-qa-24412",
       "recordType": "qa",
-      "title": "「<<22692>>」や「<<21058>>」の効果の処理時に「<<23549>>」の効果を適用した場合、どうなりますか?",
-      "question": "「<<22692>>」や「<<21058>>」の効果の処理時に「<<23549>>」の効果を適用した場合、どうなりますか?",
-      "rawQuestion": "「<<22692>>」や「<<21058>>」の効果の処理時に「<<23549>>」の効果を適用した場合、どうなりますか?",
-      "rawDetailedQuestion": "相手が以下のカードを発動した処理時に、自分が「<<23549>>」の『●デッキからカードを手札に加える効果を含む、相手が発動した効果の処理時に、その効果を「自分は1枚ドローする」にできる』効果を適用した場合、どうなりますか?\n\n(A)「<<22692>>」\n\n(B)「<<21058>>」",
-      "answer": "どちらの効果も『自分は1枚ドローする』に変更され、「<<22692>>」や「<<21058>>」のそれぞれの1に記載されている処理は何も行われません。\n\n(A)の場合、デッキに元々のカード名が「<<4041>>」や「<<4766>>」となるモンスターの有無は考慮しません。\n\n(B)の場合、「<<21058>>」を発動した時点では、どちらの『●』効果を適用するのかは相手に何も伝えませんので、元々『●自分は800ダメージを受ける。その後、自分の手札・墓地から「巳剣」モンスター1体を特殊召喚できる。この効果で特殊召喚したモンスターは直接攻撃できない』処理のみを行おうとして発動したとしても、「<<23549>>」の効果によって変更されることになります。\n(爬虫類族モンスターをリリースして発動した場合も同様です。)",
+      "title": "「<<22692>>」「<<21058>>」「<<23870>>」を発動した処理時に「<<23549>>」の効果を適用する場合、どうなりますか?",
+      "question": "「<<22692>>」「<<21058>>」「<<23870>>」を発動した処理時に「<<23549>>」の効果を適用する場合、どうなりますか?",
+      "rawQuestion": "「<<22692>>」「<<21058>>」「<<23870>>」を発動した処理時に「<<23549>>」の効果を適用する場合、どうなりますか?",
+      "rawDetailedQuestion": "相手が以下のカードを発動した処理時に、自分が「<<23549>>」の『●デッキからカードを手札に加える効果を含む、相手が発動した効果の処理時に、その効果を「自分は1枚ドローする」にできる』効果を適用する場合、どうなりますか?\n\n(A)「<<22692>>」\n\n(B)「<<21058>>」\n\n(C)「<<23870>>」",
+      "answer": "いずれの効果も『自分は1枚ドローする』に変更され、「<<22692>>」や「<<21058>>」「<<23870>>」のそれぞれの1に記載されている処理は何も行われません。\n\n\n(A)の場合、デッキに元々のカード名が「<<4041>>」や「<<4766>>」となるモンスターの有無は考慮しません。\n\n\n(B)の場合、「<<21058>>」を発動した時点では、どちらの『●』効果を適用するのかは相手に何も伝えませんので、元々『●自分は800ダメージを受ける。その後、自分の手札・墓地から「巳剣」モンスター1体を特殊召喚できる。この効果で特殊召喚したモンスターは直接攻撃できない』処理のみを行おうとして発動したとしても、「<<23549>>」の効果によって変更されることになります。\n(爬虫類族モンスターをリリースして発動した場合も同様です。)\n\n\n(C)の場合、「<<23870>>」の処理時に、相手が1の処理を行いたいかどうかは不明のまま、自分は「<<23549>>」の効果を適用するかを決めます。\n(自分が「<<23549>>」の効果を適用しない、と決めたのであれば、それを相手に伝えた後に、相手が1の処理を行うかどうかを決めます。)\n\nつまり、相手のデッキに「白鴉」モンスターが1体も存在しない場合に相手が「<<23870>>」を発動した処理時でも、相手がカードをドローできる状態であれば、自分は「<<23549>>」の効果を適用できます。\n\nなお、「<<23549>>」の効果を適用した場合、「<<23870>>」は墓地に送られます。(効果によって墓地へ送られた扱いにはなりません。)\n\n例として、相手が以下のカードを発動した処理時にも同様に、相手が1の処理を行いたいかどうかは不明のまま、自分は「<<23549>>」の効果を適用するかを決めます。\n「<<10418>>」\n「<<16405>>」\n「<<21468>>」\n「<<20798>>」\n「<<19385>>」\n「<<13092>>」\n「<<16298>>」\n「<<15748>>」\n「<<17169>>」\n「<<18204>>」\n「<<12687>>」\n「<<12586>>」\n「<<21385>>」\n「<<21195>>」\n「<<12851>>」\n「<<21830>>」\n「<<23175>>」",
       "cards": [
         "7"
       ],
       "cardIds": [
         "4041",
         "4766",
+        "10418",
+        "12586",
+        "12687",
+        "12851",
+        "13092",
+        "15748",
+        "16298",
+        "16405",
+        "17169",
+        "18204",
+        "19385",
+        "20798",
         "21058",
+        "21195",
+        "21385",
+        "21468",
+        "21830",
         "22692",
+        "23175",
         "23549",
+        "23870",
         "6053"
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "「<<22692>>」や「<<21058>>」の効果の処理時に「<<23549>>」の効果を適用した場合、どうなりますか?\n相手が以下のカードを発動した処理時に、自分が「<<23549>>」の『●デッキからカードを手札に加える効果を含む、相手が発動した効果の処理時に、その効果を「自分は1枚ドローする」にできる』効果を適用した場合、どうなりますか?\n\n(A)「<<22692>>」\n\n(B)「<<21058>>」\n「<<22692>>」や「<<21058>>」の効果の処理時に「<<23549>>」の効果を適用した場合、どうなりますか?\nどちらの効果も『自分は1枚ドローする』に変更され、「<<22692>>」や「<<21058>>」のそれぞれの1に記載されている処理は何も行われません。\n\n(A)の場合、デッキに元々のカード名が「<<4041>>」や「<<4766>>」となるモンスターの有無は考慮しません。\n\n(B)の場合、「<<21058>>」を発動した時点では、どちらの『●』効果を適用するのかは相手に何も伝えませんので、元々『●自分は800ダメージを受ける。その後、自分の手札・墓地から「巳剣」モンスター1体を特殊召喚できる。この効果で特殊召喚したモンスターは直接攻撃できない』処理のみを行おうとして発動したとしても、「<<23549>>」の効果によって変更されることになります。\n(爬虫類族モンスターをリリースして発動した場合も同様です。)",
+      "text": "「<<22692>>」「<<21058>>」「<<23870>>」を発動した処理時に「<<23549>>」の効果を適用する場合、どうなりますか?\n相手が以下のカードを発動した処理時に、自分が「<<23549>>」の『●デッキからカードを手札に加える効果を含む、相手が発動した効果の処理時に、その効果を「自分は1枚ドローする」にできる』効果を適用する場合、どうなりますか?\n\n(A)「<<22692>>」\n\n(B)「<<21058>>」\n\n(C)「<<23870>>」\n「<<22692>>」「<<21058>>」「<<23870>>」を発動した処理時に「<<23549>>」の効果を適用する場合、どうなりますか?\nいずれの効果も『自分は1枚ドローする』に変更され、「<<22692>>」や「<<21058>>」「<<23870>>」のそれぞれの1に記載されている処理は何も行われません。\n\n\n(A)の場合、デッキに元々のカード名が「<<4041>>」や「<<4766>>」となるモンスターの有無は考慮しません。\n\n\n(B)の場合、「<<21058>>」を発動した時点では、どちらの『●』効果を適用するのかは相手に何も伝えませんので、元々『●自分は800ダメージを受ける。その後、自分の手札・墓地から「巳剣」モンスター1体を特殊召喚できる。この効果で特殊召喚したモンスターは直接攻撃できない』処理のみを行おうとして発動したとしても、「<<23549>>」の効果によって変更されることになります。\n(爬虫類族モンスターをリリースして発動した場合も同様です。)\n\n\n(C)の場合、「<<23870>>」の処理時に、相手が1の処理を行いたいかどうかは不明のまま、自分は「<<23549>>」の効果を適用するかを決めます。\n(自分が「<<23549>>」の効果を適用しない、と決めたのであれば、それを相手に伝えた後に、相手が1の処理を行うかどうかを決めます。)\n\nつまり、相手のデッキに「白鴉」モンスターが1体も存在しない場合に相手が「<<23870>>」を発動した処理時でも、相手がカードをドローできる状態であれば、自分は「<<23549>>」の効果を適用できます。\n\nなお、「<<23549>>」の効果を適用した場合、「<<23870>>」は墓地に送られます。(効果によって墓地へ送られた扱いにはなりません。)\n\n例として、相手が以下のカードを発動した処理時にも同様に、相手が1の処理を行いたいかどうかは不明のまま、自分は「<<23549>>」の効果を適用するかを決めます。\n「<<10418>>」\n「<<16405>>」\n「<<21468>>」\n「<<20798>>」\n「<<19385>>」\n「<<13092>>」\n「<<16298>>」\n「<<15748>>」\n「<<17169>>」\n「<<18204>>」\n「<<12687>>」\n「<<12586>>」\n「<<21385>>」\n「<<21195>>」\n「<<12851>>」\n「<<21830>>」\n「<<23175>>」",
       "sourceId": "24412",
       "sourceName": "YGOResources DB",
       "sourceUrl": "https://db.ygoresources.com/data/qa/24412",
@@ -388538,8 +388592,8 @@
           "question": "What happens if my opponent resolves the effect of each of the following, and I choose to apply <<23549>>'s『you can make that effect become \"Draw 1 card\"』effect?\nA: <<22692>>\nB: <<21058>>"
         },
         "ja": {
-          "title": "「<<22692>>」や「<<21058>>」の効果の処理時に「<<23549>>」の効果を適用した場合、どうなりますか?",
-          "question": "相手が以下のカードを発動した処理時に、自分が「<<23549>>」の『●デッキからカードを手札に加える効果を含む、相手が発動した効果の処理時に、その効果を「自分は1枚ドローする」にできる』効果を適用した場合、どうなりますか?\n\n(A)「<<22692>>」\n\n(B)「<<21058>>」"
+          "title": "「<<22692>>」「<<21058>>」「<<23870>>」を発動した処理時に「<<23549>>」の効果を適用する場合、どうなりますか?",
+          "question": "相手が以下のカードを発動した処理時に、自分が「<<23549>>」の『●デッキからカードを手札に加える効果を含む、相手が発動した効果の処理時に、その効果を「自分は1枚ドローする」にできる』効果を適用する場合、どうなりますか?\n\n(A)「<<22692>>」\n\n(B)「<<21058>>」\n\n(C)「<<23870>>」"
         }
       }
     },
@@ -411436,7 +411490,7 @@
       "keywords": [
         "魔法"
       ],
-      "text": "白鴉の騎士アン FAQ 2\n【2の効果について】\nモンスターゾーンで発動できる誘発即時効果です。\n処理時に、『そのモンスターを永続魔法カード扱いで元々の持ち主の魔法&罠ゾーンに表側表示で置き』の処理を行い、置く処理に成功した場合、『自分の手札・墓地から「<<23822>>」以外の「白鴉」モンスター1体を特殊召喚する』処理を行います。\n置く処理と特殊召喚する処理は同時に行われる扱いです。"
+      "text": "白鴉の騎士アン FAQ 2\n【2の効果について】\nモンスターゾーンで発動できる誘発即時効果です。\n処理時に、『そのモンスターを永続魔法カード扱いで元々の持ち主の魔法&罠ゾーンに表側表示で置き』の処理を行い、置く処理に成功した場合、『自分の手札・墓地から「<<23822>>」以外の「白鴉」モンスター1体を特殊召喚する』処理を行います。\n置く処理と特殊召喚する処理は同時に行われる扱いです。\n処理時に、対象のモンスターが裏側守備表示になっている場合や、相手のモンスターゾーンにコントロールが移っている場合でも、処理はテキスト通りに行われます。(対象のカードを元々の持ち主の魔法&罠ゾーンに表側表示で置き、特殊召喚する処理を行います。)"
     },
     {
       "id": "card-faq-21037-1",
@@ -413017,7 +413071,7 @@
       "keywords": [
         "魔法"
       ],
-      "text": "灯火の見習い魔導士 FAQ 2\n【2の効果について】\nモンスターゾーンで適用する永続効果です。\n自分のモンスターゾーンの他の魔法使い族モンスターか融合モンスターが戦闘・効果で破壊される際に適用できます。ただし、自分のモンスターゾーンの他の魔法使い族モンスターか融合モンスターと同時に自分フィールドの表側表示の魔法カードが破壊されようとしている場合、代わりに墓地へ送る魔法カードとして、同時に破壊されようとしているその魔法カードを選ぶことはできません。\n該当のモンスターが複数体同時に効果で破壊される場合でも、その複数体が破壊される代わりに魔法カード1枚を墓地へ送ることができます。"
+      "text": "灯火の見習い魔導士 FAQ 2\n【2の効果について】\nモンスターゾーンで適用する永続効果です。\n自分のモンスターゾーンの他の魔法使い族モンスターか融合モンスターが戦闘・効果で破壊される際に適用できます。ただし、自分のモンスターゾーンの他の魔法使い族モンスターか融合モンスターと同時に自分フィールドの表側表示の魔法カードが破壊されようとしている場合、代わりに墓地へ送る魔法カードとして、同時に破壊されようとしているその魔法カードを選ぶことはできません。\n該当のモンスターが複数体同時に効果で破壊される場合でも、その複数体が破壊される代わりに魔法カード1枚を墓地へ送ることができます。\nこの効果を適用する際に墓地へ送るカードとして、その同一チェーン上で発動された通常魔法カードや速攻魔法カードなど、発動後に墓地へ送られるカードを選ぶこともできます。"
     },
     {
       "id": "card-faq-24072-0.5",
@@ -462893,7 +462947,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "道化の一座 ドリッシュ FAQ 2.5\n【2つ目の『●』の効果について】\n自分または相手の内、どちらか一方の手札が0枚の場合でも発動できます。(その場合、処理時に手札があるプレイヤーは処理を行います。)\nお互いの手札が0枚の場合は発動できません。\n処理時に、『お互いは自身の手札を全てデッキに戻す』処理を行います。デッキに戻すことに成功したプレイヤーがいる場合、その後、そのプレイヤーは『自身が戻した数だけドローする』処理を行います。\n手札をデッキに戻す処理とドローする処理は同時に行われません。"
+      "text": "道化の一座 ドリッシュ FAQ 2.5\n【2つ目の『●』の効果について】\n自分または相手の内、どちらか一方の手札が0枚の場合でも発動できます。(その場合、処理時に手札があるプレイヤーは処理を行います。)\nお互いの手札が0枚の場合は発動できません。\nいずれかのプレイヤーのデッキが0枚の状況でも発動できます。\n処理時に、『お互いは自身の手札を全てデッキに戻す』処理を行います。デッキに戻すことに成功したプレイヤーがいる場合、その後、そのプレイヤーは『自身が戻した数だけドローする』処理を行います。\n手札をデッキに戻す処理とドローする処理は同時に行われません。"
     },
     {
       "id": "card-faq-23025-1",
@@ -498937,7 +498991,7 @@
       "keywords": [
         "魔法"
       ],
-      "text": "白鴉の森の女主人ディアベルゼ FAQ 1\n【1の効果について】\nモンスターゾーンで発動できる誘発効果です。\nダメージステップでも発動できます。\n処理時に、『自分フィールドのモンスターを任意の数だけ選び、永続魔法カード扱いで元々の持ち主の魔法&罠ゾーンに表側表示で置く』処理を行います。表側表示で置く処理に成功した場合、その後、『自分フィールドの魔法・罠カードの数までフィールドのカードを手札に戻す』処理を行うことができます。\n表側表示で置く処理と手札に戻す処理を両方行う場合、それらは同時に行われません。\nこのカード自身や裏側守備表示のモンスターを選ぶこともできます。裏側守備表示モンスターを選んだ場合、そのモンスターを表側表示にして魔法&罠ゾーンに置きます。"
+      "text": "白鴉の森の女主人ディアベルゼ FAQ 1\n【1の効果について】\nモンスターゾーンで発動できる誘発効果です。\nダメージステップでも発動できます。\n処理時に、『自分フィールドのモンスターを任意の数だけ選び、永続魔法カード扱いで元々の持ち主の魔法&罠ゾーンに表側表示で置く』処理を行います。表側表示で置く処理に成功した場合、その後、『自分フィールドの魔法・罠カードの数までフィールドのカードを手札に戻す』処理を行うことができます。\n表側表示で置く処理と手札に戻す処理を両方行う場合、それらは同時に行われません。\nこのカード自身や裏側守備表示のモンスターを選ぶこともできます。裏側守備表示モンスターを選んだ場合、そのモンスターを表側表示にして魔法&罠ゾーンに置きます。\nこの効果で手札に戻すカードを選ぶ場合、発動後に墓地へ送られる「<<4909>>」「<<5400>>」などの魔法・罠カードを選ぶことはできません。また、発動後に墓地へ送らずセットされる「<<13024>>」などの罠カードを選ぶこともできません。"
     },
     {
       "id": "card-faq-23845-2",
@@ -517757,7 +517811,7 @@
       "keywords": [
         "魔法"
       ],
-      "text": "神霊の来臨 FAQ 1\n【1の効果について】\nこのカードの発動時の効果です。\n自分のモンスターゾーンまたは魔法&罠ゾーンに表側表示で存在する融合・シンクロ・エクシーズ・リンクモンスターカード1枚を対象として発動します。\n処理時に、『そのカードをEXデッキに戻す』処理を行います。エクストラデッキに戻すことに成功した場合、その後、『戻したカードと同じ種類(融合・S・X・L)の「マギストス」モンスター1体をEXデッキから特殊召喚』する処理を行うことができます。\nエクストラデッキに戻す処理と特殊召喚する処理を両方行う場合、それらは同時に行われません。\n処理時に、融合/ペンデュラムモンスターカード、シンクロ/ペンデュラムモンスターカード、エクシーズ/ペンデュラムモンスターカードをエクストラデッキに戻した場合でも、『戻したカードと同じ種類(融合・S・X・L)の「マギストス」モンスター1体をEXデッキから特殊召喚』できます。\n処理時に、融合/ペンデュラムモンスターカード、シンクロ/ペンデュラムモンスターカード、エクシーズ/ペンデュラムモンスターカードをエクストラデッキに戻した場合でも、『戻したカードと同じ種類(融合・S・X・L)の「マギストス」モンスター1体をEXデッキから特殊召喚』できます。"
+      "text": "神霊の来臨 FAQ 1\n【1の効果について】\nこのカードの発動時の効果です。\n自分のモンスターゾーンまたは魔法&罠ゾーンに表側表示で存在する融合・シンクロ・エクシーズ・リンクモンスターカード1枚を対象として発動します。\n処理時に、『そのカードをEXデッキに戻す』処理を行います。エクストラデッキに戻すことに成功した場合、その後、『戻したカードと同じ種類(融合・S・X・L)の「マギストス」モンスター1体をEXデッキから特殊召喚』する処理を行うことができます。\nエクストラデッキに戻す処理と特殊召喚する処理を両方行う場合、それらは同時に行われません。\n処理時に、融合/ペンデュラムモンスターカード、シンクロ/ペンデュラムモンスターカード、エクシーズ/ペンデュラムモンスターカードをエクストラデッキに戻した場合でも、『戻したカードと同じ種類(融合・S・X・L)の「マギストス」モンスター1体をEXデッキから特殊召喚』できます。"
     },
     {
       "id": "card-faq-24074-2",
@@ -528577,7 +528631,7 @@
       "keywords": [
         "魔法"
       ],
-      "text": "聖魔の賢王エンディミオン FAQ 0.5\n【『このカードは通常召喚できない。「<<24077>>」は1ターンに1度、自分フィールドの表側表示の魔法カード1枚を除外した場合のみ手札・EXデッキから特殊召喚できる』について】\n効果として扱いません。手札またはエクストラデッキのこのモンスターの特殊召喚の手順です。\nこの方法による特殊召喚を行う際にチェーンブロックは作られません。\n自分フィールドの表側表示の魔法カード1枚を除外したのち特殊召喚を行います。(これらは同時に行われません。)\nこの特殊召喚のために除外したカードは、効果によって除外されたカードとして扱われません。\n原則としてこの方法によってのみ特殊召喚できます。この方法で特殊召喚された後にモンスターゾーンを離れている場合でも、他のカードの効果で特殊召喚することはできません。\nこの方法による特殊召喚が無効になった場合、このターンもう一度この方法で特殊召喚できます。"
+      "text": "聖魔の賢王エンディミオン FAQ 0.5\n【『このカードは通常召喚できない。「<<24077>>」は1ターンに1度、自分フィールドの表側表示の魔法カード1枚を除外した場合のみ手札・EXデッキから特殊召喚できる』について】\n効果として扱いません。手札またはエクストラデッキのこのモンスターの特殊召喚の手順です。\nこの方法による特殊召喚を行う際にチェーンブロックは作られません。\n自分フィールドの表側表示の魔法カード1枚を除外したのち特殊召喚を行います。(これらは同時に行われません。)\n魔法カードとして扱われている、魔法&罠ゾーンに表側表示で存在するモンスターカードを除外することもできます。(ペンデュラムゾーンのモンスターカードも除外できます。)\nこの特殊召喚のために除外したカードは、効果によって除外されたカードとして扱われません。\n原則としてこの方法によってのみ特殊召喚できます。この方法で特殊召喚された後にモンスターゾーンを離れている場合でも、他のカードの効果で特殊召喚することはできません。\nこの方法による特殊召喚が無効になった場合、このターンもう一度この方法で特殊召喚できます。"
     },
     {
       "id": "card-faq-24077-0.75",
@@ -528627,8 +528681,10 @@
         "24077"
       ],
       "questionCardIds": [],
-      "keywords": [],
-      "text": "聖魔の賢王エンディミオン Pendulum FAQ 1\n【1のペンデュラム効果について】\nペンデュラムゾーンで適用するチェーンブロックの作られない効果です。"
+      "keywords": [
+        "魔法"
+      ],
+      "text": "聖魔の賢王エンディミオン Pendulum FAQ 1\n【1のペンデュラム効果について】\nペンデュラムゾーンで適用するチェーンブロックの作られない効果です。\nこのカードがペンデュラムゾーンに表側表示で存在する状況で、自分か相手が魔法カードの効果を発動し、その処理が行われた場合、そのチェーンブロックの処理の後、ただちにこのカードに魔力カウンターが置かれます。"
     },
     {
       "id": "card-faq-24077-pendulum-2",
@@ -535991,7 +536047,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "被封印的艾克佐迪亚 FAQ 0.5\n【『このカードと「<<4025>>」「<<4026>>」「<<4023>>」「<<4024>>」が手札に全て揃った時、自分はデュエルに勝利する』について】\n効果として扱いません。このカードによって定められた勝利条件です。\nこの方法で勝利する際にチェーンブロックは作られません。"
+      "text": "被封印的艾克佐迪亚 FAQ 0.5\n【『このカードと「<<4025>>」「<<4026>>」「<<4023>>」「<<4024>>」が手札に全て揃った時、自分はデュエルに勝利する』について】\n効果として扱いません。このカードによって定められた勝利条件です。\nこの方法で勝利する際にチェーンブロックは作られません。\n5枚のカードが揃った時、それをお互いに確認して勝利します。"
     },
     {
       "id": "card-faq-23565-1",
@@ -842700,6 +842756,109 @@
       "questionCardIds": [],
       "keywords": [],
       "text": "7 FAQ 0\n3枚ドローする効果は、「<<6053>>」が3枚揃った時に適用され、ドローを行う事ができます。\nドローできる枚数は3枚のみで、それぞれの効果によって合計9枚ドローする事はありません。"
+    },
+    {
+      "id": "ygoresources-qa-24441",
+      "recordType": "qa",
+      "title": "1ターンに1度しか発動できないモンスター効果を発動した後、そのモンスターのコントロールが相手に移った場合、相手はそのモンスター効果を発動できますか?",
+      "question": "1ターンに1度しか発動できないモンスター効果を発動した後、そのモンスターのコントロールが相手に移った場合、相手はそのモンスター効果を発動できますか?",
+      "rawQuestion": "1ターンに1度しか発動できないモンスター効果を発動した後、そのモンスターのコントロールが相手に移った場合、相手はそのモンスター効果を発動できますか?",
+      "rawDetailedQuestion": "以下の効果を自分が発動した後、そのモンスターのコントロールが相手に移っている場合、そのターン相手はその効果を発動できますか?\n\n(A)「<<14114>>」の『3:相手の効果が発動した時、このカードのヴァレルカウンターを1つ取り除いて発動できる。その発動を無効にする』効果\n\n(B)「<<12870>>」の『1:1ターンに1度、相手フィールドの表側表示モンスター1体を対象として発動できる。そのモンスターに捕食カウンターを1つ置く。捕食カウンターが置かれたレベル2以上のモンスターのレベルは1になる。この効果は相手ターンでも発動できる』効果\n\n(C)「<<17037>>」の1",
+      "answer": "(A)ヴァレルカウンターが残っていれば発動できます。(なお、そのターン中に相手が既に「<<14114>>」の3の効果を発動している場合は発動できません。)\n「<<14114>>」の『このカード名の3の効果は1ターンに1度しか使用できない』のように、カード名を指定して使用可能な回数を制限するテキストの場合、その制限は各プレイヤー毎に適用されます。よって質問の状況のように、同一の「<<14114>>」の効果であっても、そのプレイヤーがそのターン中に「<<14114>>」の3の効果を使用していないのであれば、その効果を発動することができます。\n\n(B)発動できません。\n「<<12870>>」の『1:1ターンに1度、相手フィールドの表側表示モンスター1体を対象として発動できる』のようにカード名を指定せずに発動可能な回数を制限するテキストの場合、その制限は各カード毎に適用されます。よって質問の状況のように、「<<12870>>」のコントロールが変更された場合であっても、その「<<12870>>」がモンスターゾーンに表側表示で存在する限り、どちらのプレイヤーもそのターン中に再度その効果を発動することはできません。\n\n(C)発動できます。その際、既に自分が選択した『●』と同じ『●』を選択することもできます。(なお、相手が既に「<<17037>>」の1の効果を発動している場合、その際に選択された『●』を選択して発動することはできません。)\n「<<17037>>」の『このカード名の以下の効果はそれぞれ1ターンに1度しか選択できない』のように、カード名を指定して各効果の選択可能な回数を制限するテキストの場合、その制限は各プレイヤー毎に適用されます。よって質問の状況のように、同一の「<<17037>>」の効果であっても、そのプレイヤーがそのターン中に選択していない効果を選択して発動するのであれば、「<<17037>>」の1の効果を発動することができます。",
+      "cards": [
+        "無効",
+        "7"
+      ],
+      "cardIds": [
+        "12870",
+        "14114",
+        "17037",
+        "5362",
+        "6053"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "1ターンに1度しか発動できないモンスター効果を発動した後、そのモンスターのコントロールが相手に移った場合、相手はそのモンスター効果を発動できますか?\n以下の効果を自分が発動した後、そのモンスターのコントロールが相手に移っている場合、そのターン相手はその効果を発動できますか?\n\n(A)「<<14114>>」の『3:相手の効果が発動した時、このカードのヴァレルカウンターを1つ取り除いて発動できる。その発動を無効にする』効果\n\n(B)「<<12870>>」の『1:1ターンに1度、相手フィールドの表側表示モンスター1体を対象として発動できる。そのモンスターに捕食カウンターを1つ置く。捕食カウンターが置かれたレベル2以上のモンスターのレベルは1になる。この効果は相手ターンでも発動できる』効果\n\n(C)「<<17037>>」の1\n1ターンに1度しか発動できないモンスター効果を発動した後、そのモンスターのコントロールが相手に移った場合、相手はそのモンスター効果を発動できますか?\n(A)ヴァレルカウンターが残っていれば発動できます。(なお、そのターン中に相手が既に「<<14114>>」の3の効果を発動している場合は発動できません。)\n「<<14114>>」の『このカード名の3の効果は1ターンに1度しか使用できない』のように、カード名を指定して使用可能な回数を制限するテキストの場合、その制限は各プレイヤー毎に適用されます。よって質問の状況のように、同一の「<<14114>>」の効果であっても、そのプレイヤーがそのターン中に「<<14114>>」の3の効果を使用していないのであれば、その効果を発動することができます。\n\n(B)発動できません。\n「<<12870>>」の『1:1ターンに1度、相手フィールドの表側表示モンスター1体を対象として発動できる』のようにカード名を指定せずに発動可能な回数を制限するテキストの場合、その制限は各カード毎に適用されます。よって質問の状況のように、「<<12870>>」のコントロールが変更された場合であっても、その「<<12870>>」がモンスターゾーンに表側表示で存在する限り、どちらのプレイヤーもそのターン中に再度その効果を発動することはできません。\n\n(C)発動できます。その際、既に自分が選択した『●』と同じ『●』を選択することもできます。(なお、相手が既に「<<17037>>」の1の効果を発動している場合、その際に選択された『●』を選択して発動することはできません。)\n「<<17037>>」の『このカード名の以下の効果はそれぞれ1ターンに1度しか選択できない』のように、カード名を指定して各効果の選択可能な回数を制限するテキストの場合、その制限は各プレイヤー毎に適用されます。よって質問の状況のように、同一の「<<17037>>」の効果であっても、そのプレイヤーがそのターン中に選択していない効果を選択して発動するのであれば、「<<17037>>」の1の効果を発動することができます。",
+      "sourceId": "24441",
+      "sourceName": "YGOResources DB",
+      "sourceUrl": "https://db.ygoresources.com/data/qa/24441",
+      "questionLocale": "ja",
+      "detailedQuestionLocale": "ja",
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "1ターンに1度しか発動できないモンスター効果を発動した後、そのモンスターのコントロールが相手に移った場合、相手はそのモンスター効果を発動できますか?",
+          "question": "以下の効果を自分が発動した後、そのモンスターのコントロールが相手に移っている場合、そのターン相手はその効果を発動できますか?\n\n(A)「<<14114>>」の『3:相手の効果が発動した時、このカードのヴァレルカウンターを1つ取り除いて発動できる。その発動を無効にする』効果\n\n(B)「<<12870>>」の『1:1ターンに1度、相手フィールドの表側表示モンスター1体を対象として発動できる。そのモンスターに捕食カウンターを1つ置く。捕食カウンターが置かれたレベル2以上のモンスターのレベルは1になる。この効果は相手ターンでも発動できる』効果\n\n(C)「<<17037>>」の1"
+        }
+      }
+    },
+    {
+      "id": "ygoresources-qa-24442",
+      "recordType": "qa",
+      "title": "「<<16552>>」の2の効果を適用し、モンスターを1体もリリースせずに「<<18828>>」の『1』の効果を発動できますか?",
+      "question": "「<<16552>>」の2の効果を適用し、モンスターを1体もリリースせずに「<<18828>>」の『1』の効果を発動できますか?",
+      "rawQuestion": "「<<16552>>」の2の効果を適用し、モンスターを1体もリリースせずに「<<18828>>」の『1』の効果を発動できますか?",
+      "rawDetailedQuestion": "「<<18828>>」の『1:このカードと自分の手札・フィールドのレベル8の「ベアルクティ」モンスター1体をリリースして発動できる』効果を発動する際に、墓地に存在する「<<16552>>」の『2:自分が「ベアルクティ」、「ドライトロン」モンスターの効果を発動するためにモンスターをリリースする場合、代わりに墓地のこのカードを除外できる』効果を適用できますか?",
+      "answer": "できます。\n\nその場合、1枚の「<<16552>>」の『2』の効果を適用することで、モンスターを1体もリリースせずに「<<18828>>」の『1』の効果を発動できます。\n\n(なお、コストとしてリリースするモンスター2体のうち、1体だけを通常通りにリリースし、もう1体のリリースのみに「<<16552>>」の2の効果を適用することはできません。)",
+      "cards": [],
+      "cardIds": [
+        "16552",
+        "18828"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "「<<16552>>」の2の効果を適用し、モンスターを1体もリリースせずに「<<18828>>」の『1』の効果を発動できますか?\n「<<18828>>」の『1:このカードと自分の手札・フィールドのレベル8の「ベアルクティ」モンスター1体をリリースして発動できる』効果を発動する際に、墓地に存在する「<<16552>>」の『2:自分が「ベアルクティ」、「ドライトロン」モンスターの効果を発動するためにモンスターをリリースする場合、代わりに墓地のこのカードを除外できる』効果を適用できますか?\n「<<16552>>」の2の効果を適用し、モンスターを1体もリリースせずに「<<18828>>」の『1』の効果を発動できますか?\nできます。\n\nその場合、1枚の「<<16552>>」の『2』の効果を適用することで、モンスターを1体もリリースせずに「<<18828>>」の『1』の効果を発動できます。\n\n(なお、コストとしてリリースするモンスター2体のうち、1体だけを通常通りにリリースし、もう1体のリリースのみに「<<16552>>」の2の効果を適用することはできません。)",
+      "sourceId": "24442",
+      "sourceName": "YGOResources DB",
+      "sourceUrl": "https://db.ygoresources.com/data/qa/24442",
+      "questionLocale": "ja",
+      "detailedQuestionLocale": "ja",
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "「<<16552>>」の2の効果を適用し、モンスターを1体もリリースせずに「<<18828>>」の『1』の効果を発動できますか?",
+          "question": "「<<18828>>」の『1:このカードと自分の手札・フィールドのレベル8の「ベアルクティ」モンスター1体をリリースして発動できる』効果を発動する際に、墓地に存在する「<<16552>>」の『2:自分が「ベアルクティ」、「ドライトロン」モンスターの効果を発動するためにモンスターをリリースする場合、代わりに墓地のこのカードを除外できる』効果を適用できますか?"
+        }
+      }
+    },
+    {
+      "id": "ygoresources-qa-24443",
+      "recordType": "qa",
+      "title": "必ず発動する誘発即時効果を含む、複数の効果を同一チェーン上で発動したい場合、どのようにチェーンを組みますか?",
+      "question": "必ず発動する誘発即時効果を含む、複数の効果を同一チェーン上で発動したい場合、どのようにチェーンを組みますか?",
+      "rawQuestion": "必ず発動する誘発即時効果を含む、複数の効果を同一チェーン上で発動したい場合、どのようにチェーンを組みますか?",
+      "rawDetailedQuestion": "自分フィールドに「<<10041>>」、相手フィールドに「<<10041>>」2体と「<<16386>>」が存在します。\nこの状況で自分や相手の「<<10041>>」を対象として、自分が以下のカードの効果を発動した場合、どのような順番でチェーンを組めますか?\n\n(A)自分や相手の「<<10041>>」を対象に「<<5544>>」を発動した場合\n\n(B)お互いの「<<10041>>」を対象に自分が「<<15085>>」の効果を発動した場合\n\n(C)「<<21355>>」を素材に含めて「<<21359>>」を融合召喚し、自分や相手の「<<10041>>」1体または複数体を対象に「<<21359>>」の1の効果を発動した場合",
+      "answer": "(A)チェーン2で自分や相手の「<<10041>>」の効果が必ず発動します。\n次に、相手は「<<16386>>」の2の効果を発動できますが、発動する場合、直接チェーンした「<<10041>>」の効果の発動が無効になり破壊されます。\n\n(B)ターンプレイヤーから順に、チェーン2で自分の「<<10041>>」、チェーン3で相手の「<<10041>>」の効果が発動します。\n次に、チェーン4で相手は「<<16386>>」の2の効果を発動できますが、発動する場合、直接チェーンしたチェーン3の「<<10041>>」の効果の発動が無効になり破壊されます。\n\n(C)まず、「<<21355>>」の2の効果と「<<21359>>」の1の効果を発動するかどうかを決めます。\nその後、「<<10041>>」が対象となっているため、対象となった「<<10041>>」の効果を発動します。(お互いの「<<10041>>」が対象となっている場合、ターンプレイヤーから順に発動します。相手の「<<10041>>」2体が対象となっている場合、相手は任意の順番でチェーンを組んで2体の「<<10041>>」の効果を発動します。)\nそれぞれの「<<10041>>」の効果が発動した後、チェーンして「<<16386>>」の2の効果を発動できますが、発動する場合、直接チェーンした「<<10041>>」の効果の発動が無効になり破壊されます。\n\nまた、必ず発動する誘発即時効果を持つモンスターの例として、以下が挙げられます。\n「<<11066>>」",
+      "cards": [
+        "無効",
+        "融合"
+      ],
+      "cardIds": [
+        "5544",
+        "10041",
+        "11066",
+        "15085",
+        "16386",
+        "21355",
+        "21359",
+        "5362",
+        "4837"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "必ず発動する誘発即時効果を含む、複数の効果を同一チェーン上で発動したい場合、どのようにチェーンを組みますか?\n自分フィールドに「<<10041>>」、相手フィールドに「<<10041>>」2体と「<<16386>>」が存在します。\nこの状況で自分や相手の「<<10041>>」を対象として、自分が以下のカードの効果を発動した場合、どのような順番でチェーンを組めますか?\n\n(A)自分や相手の「<<10041>>」を対象に「<<5544>>」を発動した場合\n\n(B)お互いの「<<10041>>」を対象に自分が「<<15085>>」の効果を発動した場合\n\n(C)「<<21355>>」を素材に含めて「<<21359>>」を融合召喚し、自分や相手の「<<10041>>」1体または複数体を対象に「<<21359>>」の1の効果を発動した場合\n必ず発動する誘発即時効果を含む、複数の効果を同一チェーン上で発動したい場合、どのようにチェーンを組みますか?\n(A)チェーン2で自分や相手の「<<10041>>」の効果が必ず発動します。\n次に、相手は「<<16386>>」の2の効果を発動できますが、発動する場合、直接チェーンした「<<10041>>」の効果の発動が無効になり破壊されます。\n\n(B)ターンプレイヤーから順に、チェーン2で自分の「<<10041>>」、チェーン3で相手の「<<10041>>」の効果が発動します。\n次に、チェーン4で相手は「<<16386>>」の2の効果を発動できますが、発動する場合、直接チェーンしたチェーン3の「<<10041>>」の効果の発動が無効になり破壊されます。\n\n(C)まず、「<<21355>>」の2の効果と「<<21359>>」の1の効果を発動するかどうかを決めます。\nその後、「<<10041>>」が対象となっているため、対象となった「<<10041>>」の効果を発動します。(お互いの「<<10041>>」が対象となっている場合、ターンプレイヤーから順に発動します。相手の「<<10041>>」2体が対象となっている場合、相手は任意の順番でチェーンを組んで2体の「<<10041>>」の効果を発動します。)\nそれぞれの「<<10041>>」の効果が発動した後、チェーンして「<<16386>>」の2の効果を発動できますが、発動する場合、直接チェーンした「<<10041>>」の効果の発動が無効になり破壊されます。\n\nまた、必ず発動する誘発即時効果を持つモンスターの例として、以下が挙げられます。\n「<<11066>>」",
+      "sourceId": "24443",
+      "sourceName": "YGOResources DB",
+      "sourceUrl": "https://db.ygoresources.com/data/qa/24443",
+      "questionLocale": "ja",
+      "detailedQuestionLocale": "ja",
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "必ず発動する誘発即時効果を含む、複数の効果を同一チェーン上で発動したい場合、どのようにチェーンを組みますか?",
+          "question": "自分フィールドに「<<10041>>」、相手フィールドに「<<10041>>」2体と「<<16386>>」が存在します。\nこの状況で自分や相手の「<<10041>>」を対象として、自分が以下のカードの効果を発動した場合、どのような順番でチェーンを組めますか?\n\n(A)自分や相手の「<<10041>>」を対象に「<<5544>>」を発動した場合\n\n(B)お互いの「<<10041>>」を対象に自分が「<<15085>>」の効果を発動した場合\n\n(C)「<<21355>>」を素材に含めて「<<21359>>」を融合召喚し、自分や相手の「<<10041>>」1体または複数体を対象に「<<21359>>」の1の効果を発動した場合"
+        }
+      }
     }
   ]
 }
