@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T11:09:26.097Z",
-  "sourceRevision": "33591",
+  "generatedAt": "2026-12-12T11:25:13.902Z",
+  "sourceRevision": "33601",
   "complete": true,
   "cardCount": 14452,
   "linkedCardCount": 8709,
   "qaCount": 11393,
-  "relationCount": 36500,
+  "relationCount": 36501,
   "records": [
     {
       "cardId": "4007",
@@ -87095,7 +87095,8 @@
         "12624",
         "21244",
         "21245",
-        "24388"
+        "24388",
+        "24412"
       ]
     },
     {
