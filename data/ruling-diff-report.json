@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T11:26:22.810Z",
-  "sourceRevision": "33601",
+  "generatedAt": "2026-12-13T09:19:55.061Z",
+  "sourceRevision": "33607",
   "sourceFreshness": "fresh",
-  "newItems": 0,
-  "changedItems": 8,
-  "removedItems": 0,
-  "unchangedItems": 52249,
+  "newItems": 1,
+  "changedItems": 4,
+  "removedItems": 1,
+  "unchangedItems": 52252,
   "conflictCount": 0,
-  "totalVersions": 79411,
+  "totalVersions": 79416,
   "currentItems": 52257
 }

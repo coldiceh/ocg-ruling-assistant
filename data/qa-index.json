@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T11:25:13.902Z",
+  "generatedAt": "2026-12-13T09:18:32.669Z",
   "records": [
     {
       "id": "ygoresources-qa-24345",
@@ -5087,7 +5087,7 @@
       "question": "自身のみの攻撃力・守備力を変化させる効果の適用後、そのモンスターの効果が無効化された場合、攻撃力・守備力はどうなりますか?",
       "rawQuestion": "自身のみの攻撃力・守備力を変化させる効果の適用後、そのモンスターの効果が無効化された場合、攻撃力・守備力はどうなりますか?",
       "rawDetailedQuestion": "「<<12321>>」の『1:1ターンに1度、このカード以外のモンスターの効果が発動した時に発動できる。その発動を無効にし破壊する。この効果でモンスターを破壊した場合、このカードの攻撃力はターン終了時まで、この効果で破壊したモンスターの元々の攻撃力分アップする』効果によって、モンスター効果の発動を無効にし、自身の攻撃力がアップしています。\n\nこの状況で、「<<12321>>」を対象として「<<13631>>」を発動し、「<<12321>>」のモンスター効果が無効になった場合、アップしていた攻撃力はどうなりますか?",
-      "answer": "攻撃力をアップする効果の適用はなくなります。\n\n攻撃力・守備力を増減させるモンスター効果のうち自身にのみ適用可能な効果は、適用されているモンスターの効果が無効化された際に適用がなくなり、攻撃力が戻ります。上記の「<<12321>>」の1の効果はこれに該当します。\nまた、このままターンが終了し「<<13631>>」の効果の適用がなくなったとしても、自身の効果で攻撃力がアップしていた状態には戻りません。\n\n例として、以下のモンスター効果が無効化された場合にも同様に、自身の攻撃力・守備力を変化させる効果の適用はなくなりますので、カードに記載されている数値に戻ります。(攻撃力?のモンスターの攻撃力は0になります。)\n効果モンスター\n「<<12901>>」\n「<<7346>>」\n「<<6939>>」\n「<<6821>>」\n「<<11562>>」\n「<<12564>>」\n「<<13351>>」\n「<<13305>>」\n「<<10116>>」\n「<<9993>>」\n「<<7546>>」\n「<<11821>>」\n「<<12360>>」\n「<<13199>>」\n「<<13685>>」\n「<<12483>>」\n「<<11605>>」\n「<<7991>>」\n「<<12440>>」\n「<<8616>>」\n「<<9711>>」\n「<<15709>>」\n「<<12413>>」\n「<<17651>>」\n「<<5806>>」\n「<<12407>>」\n「<<15315>>」\n「<<5030>>」\n「<<11788>>」\n「<<12110>>」\n「<<11769>>」\n\n融合モンスター\n「<<20212>>」\n「<<14952>>」\n「<<20213>>」\n「<<7403>>」\n「<<13358>>」\n「<<13922>>」\n「<<8866>>」\n「<<11717>>」\n\nシンクロモンスター\n「<<22550>>」\n「<<12162>>」\n「<<11721>>」\n「<<12055>>」\n「<<12448>>」\n「<<10789>>」\n\nエクシーズモンスター\n「<<21381>>」\n「<<10466>>」\n「<<10531>>」\n「<<11570>>」\n「<<12533>>」\n「<<12163>>」\n「<<11320>>」\n「<<9656>>」\n「<<11122>>」\n「<<12544>>」\n「<<10171>>」\n「<<19185>>」\n\nリンクモンスター\n「<<15032>>」\n「<<14496>>」\n「<<13370>>」\n「<<13755>>」\n「<<21190>>」",
+      "answer": "攻撃力をアップする効果の適用はなくなります。\n\n攻撃力・守備力を増減させるモンスター効果のうち自身にのみ適用可能な効果は、適用されているモンスターの効果が無効化された際に適用がなくなり、攻撃力が戻ります。上記の「<<12321>>」の1の効果はこれに該当します。\nまた、このままターンが終了し「<<13631>>」の効果の適用がなくなったとしても、自身の効果で攻撃力がアップしていた状態には戻りません。\n\n例として、以下のモンスター効果が無効化された場合にも同様に、自身の攻撃力・守備力を変化させる効果の適用はなくなりますので、カードに記載されている数値に戻ります。(攻撃力?のモンスターの攻撃力は0になります。)\n効果モンスター\n「<<23544>>」\n「<<12901>>」2\n「<<7346>>」\n「<<6200>>」\n「<<6939>>」\n「<<6821>>」\n「<<11562>>」\n「<<12564>>」\n「<<13351>>」\n「<<13305>>」\n「<<10116>>」\n「<<9993>>」\n「<<7546>>」\n「<<11821>>」\n「<<12360>>」\n「<<13199>>」\n「<<13685>>」\n「<<12483>>」\n「<<11605>>」\n「<<7991>>」\n「<<12440>>」\n「<<8616>>」\n「<<9711>>」\n「<<15709>>」\n「<<12413>>」\n「<<17651>>」\n「<<5806>>」\n「<<12407>>」\n「<<15315>>」\n「<<5030>>」\n「<<11769>>」\n\nペンデュラムモンスター\n「<<11788>>」\n「<<12110>>」\n「<<24077>>」\n\n融合モンスター\n「<<20212>>」\n「<<14952>>」\n「<<20213>>」\n「<<7403>>」\n「<<13358>>」\n「<<13922>>」\n「<<8866>>」\n「<<11717>>」\n\nシンクロモンスター\n「<<22550>>」\n「<<12162>>」\n「<<11721>>」\n「<<12055>>」\n「<<12448>>」\n「<<10789>>」\n\nエクシーズモンスター\n「<<21381>>」\n「<<10466>>」\n「<<10531>>」\n「<<11570>>」\n「<<12533>>」\n「<<12163>>」\n「<<11320>>」\n「<<9656>>」\n「<<11122>>」\n「<<12544>>」\n「<<10171>>」\n「<<19185>>」\n\nリンクモンスター\n「<<15032>>」\n「<<14496>>」\n「<<13370>>」\n「<<13755>>」\n「<<21190>>」",
       "cards": [
         "無効",
         "融合",
@@ -5096,6 +5096,7 @@
       "cardIds": [
         "5030",
         "5806",
+        "6200",
         "6821",
         "6939",
         "7346",
@@ -5158,13 +5159,15 @@
         "21190",
         "21381",
         "22550",
+        "23544",
+        "24077",
         "5362",
         "4837",
         "6053"
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "自身のみの攻撃力・守備力を変化させる効果の適用後、そのモンスターの効果が無効化された場合、攻撃力・守備力はどうなりますか?\n「<<12321>>」の『1:1ターンに1度、このカード以外のモンスターの効果が発動した時に発動できる。その発動を無効にし破壊する。この効果でモンスターを破壊した場合、このカードの攻撃力はターン終了時まで、この効果で破壊したモンスターの元々の攻撃力分アップする』効果によって、モンスター効果の発動を無効にし、自身の攻撃力がアップしています。\n\nこの状況で、「<<12321>>」を対象として「<<13631>>」を発動し、「<<12321>>」のモンスター効果が無効になった場合、アップしていた攻撃力はどうなりますか?\n自身のみの攻撃力・守備力を変化させる効果の適用後、そのモンスターの効果が無効化された場合、攻撃力・守備力はどうなりますか?\n攻撃力をアップする効果の適用はなくなります。\n\n攻撃力・守備力を増減させるモンスター効果のうち自身にのみ適用可能な効果は、適用されているモンスターの効果が無効化された際に適用がなくなり、攻撃力が戻ります。上記の「<<12321>>」の1の効果はこれに該当します。\nまた、このままターンが終了し「<<13631>>」の効果の適用がなくなったとしても、自身の効果で攻撃力がアップしていた状態には戻りません。\n\n例として、以下のモンスター効果が無効化された場合にも同様に、自身の攻撃力・守備力を変化させる効果の適用はなくなりますので、カードに記載されている数値に戻ります。(攻撃力?のモンスターの攻撃力は0になります。)\n効果モンスター\n「<<12901>>」\n「<<7346>>」\n「<<6939>>」\n「<<6821>>」\n「<<11562>>」\n「<<12564>>」\n「<<13351>>」\n「<<13305>>」\n「<<10116>>」\n「<<9993>>」\n「<<7546>>」\n「<<11821>>」\n「<<12360>>」\n「<<13199>>」\n「<<13685>>」\n「<<12483>>」\n「<<11605>>」\n「<<7991>>」\n「<<12440>>」\n「<<8616>>」\n「<<9711>>」\n「<<15709>>」\n「<<12413>>」\n「<<17651>>」\n「<<5806>>」\n「<<12407>>」\n「<<15315>>」\n「<<5030>>」\n「<<11788>>」\n「<<12110>>」\n「<<11769>>」\n\n融合モンスター\n「<<20212>>」\n「<<14952>>」\n「<<20213>>」\n「<<7403>>」\n「<<13358>>」\n「<<13922>>」\n「<<8866>>」\n「<<11717>>」\n\nシンクロモンスター\n「<<22550>>」\n「<<12162>>」\n「<<11721>>」\n「<<12055>>」\n「<<12448>>」\n「<<10789>>」\n\nエクシーズモンスター\n「<<21381>>」\n「<<10466>>」\n「<<10531>>」\n「<<11570>>」\n「<<12533>>」\n「<<12163>>」\n「<<11320>>」\n「<<9656>>」\n「<<11122>>」\n「<<12544>>」\n「<<10171>>」\n「<<19185>>」\n\nリンクモンスター\n「<<15032>>」\n「<<14496>>」\n「<<13370>>」\n「<<13755>>」\n「<<21190>>」",
+      "text": "自身のみの攻撃力・守備力を変化させる効果の適用後、そのモンスターの効果が無効化された場合、攻撃力・守備力はどうなりますか?\n「<<12321>>」の『1:1ターンに1度、このカード以外のモンスターの効果が発動した時に発動できる。その発動を無効にし破壊する。この効果でモンスターを破壊した場合、このカードの攻撃力はターン終了時まで、この効果で破壊したモンスターの元々の攻撃力分アップする』効果によって、モンスター効果の発動を無効にし、自身の攻撃力がアップしています。\n\nこの状況で、「<<12321>>」を対象として「<<13631>>」を発動し、「<<12321>>」のモンスター効果が無効になった場合、アップしていた攻撃力はどうなりますか?\n自身のみの攻撃力・守備力を変化させる効果の適用後、そのモンスターの効果が無効化された場合、攻撃力・守備力はどうなりますか?\n攻撃力をアップする効果の適用はなくなります。\n\n攻撃力・守備力を増減させるモンスター効果のうち自身にのみ適用可能な効果は、適用されているモンスターの効果が無効化された際に適用がなくなり、攻撃力が戻ります。上記の「<<12321>>」の1の効果はこれに該当します。\nまた、このままターンが終了し「<<13631>>」の効果の適用がなくなったとしても、自身の効果で攻撃力がアップしていた状態には戻りません。\n\n例として、以下のモンスター効果が無効化された場合にも同様に、自身の攻撃力・守備力を変化させる効果の適用はなくなりますので、カードに記載されている数値に戻ります。(攻撃力?のモンスターの攻撃力は0になります。)\n効果モンスター\n「<<23544>>」\n「<<12901>>」2\n「<<7346>>」\n「<<6200>>」\n「<<6939>>」\n「<<6821>>」\n「<<11562>>」\n「<<12564>>」\n「<<13351>>」\n「<<13305>>」\n「<<10116>>」\n「<<9993>>」\n「<<7546>>」\n「<<11821>>」\n「<<12360>>」\n「<<13199>>」\n「<<13685>>」\n「<<12483>>」\n「<<11605>>」\n「<<7991>>」\n「<<12440>>」\n「<<8616>>」\n「<<9711>>」\n「<<15709>>」\n「<<12413>>」\n「<<17651>>」\n「<<5806>>」\n「<<12407>>」\n「<<15315>>」\n「<<5030>>」\n「<<11769>>」\n\nペンデュラムモンスター\n「<<11788>>」\n「<<12110>>」\n「<<24077>>」\n\n融合モンスター\n「<<20212>>」\n「<<14952>>」\n「<<20213>>」\n「<<7403>>」\n「<<13358>>」\n「<<13922>>」\n「<<8866>>」\n「<<11717>>」\n\nシンクロモンスター\n「<<22550>>」\n「<<12162>>」\n「<<11721>>」\n「<<12055>>」\n「<<12448>>」\n「<<10789>>」\n\nエクシーズモンスター\n「<<21381>>」\n「<<10466>>」\n「<<10531>>」\n「<<11570>>」\n「<<12533>>」\n「<<12163>>」\n「<<11320>>」\n「<<9656>>」\n「<<11122>>」\n「<<12544>>」\n「<<10171>>」\n「<<19185>>」\n\nリンクモンスター\n「<<15032>>」\n「<<14496>>」\n「<<13370>>」\n「<<13755>>」\n「<<21190>>」",
       "sourceId": "18191",
       "sourceName": "YGOResources DB",
       "sourceUrl": "https://db.ygoresources.com/data/qa/18191",
@@ -123034,7 +123037,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/138",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "When I activate <<5350>>, can I send Pendulum Monsters in my Pendulum Zone, or Pendulum Monsters treated as Equip Spell Cards to the Graveyard?",
+          "question": "When I activate <<5350>>, can I send Pendulum Monsters in my Pendulum Zone, or Pendulum Monsters treated as Equip Spell Cards to the Graveyard?"
+        },
+        "ja": {
+          "title": "「<<5350>>」を発動する際に、魔法カード扱いのペンデュラムモンスターを墓地へ送れますか?",
+          "question": "「<<5350>>」を発動する際に墓地へ送る魔法・罠カードとして、ペンデュラムゾーンに魔法カード扱いで存在するペンデュラムモンスターや魔法&罠ゾーンに装備魔法カード扱いで存在するペンデュラムモンスターを選ぶ事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-139",
@@ -125348,7 +125361,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/245",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If I control my opponent's \"roid\" monster because of <<5162>>, if that monster is destroyed by battle and sent to the Graveyard, can I activate the effect of my <<6745>>?",
+          "question": "If I control my opponent's \"roid\" monster because of <<5162>>, if that monster is destroyed by battle and sent to the Graveyard, can I activate the effect of my <<6745>>?"
+        },
+        "ja": {
+          "title": "元々の持ち主が相手の「ロイド」と名のついたモンスターが自分フィールドにて戦闘で破壊された場合、「<<6745>>」の効果を発動できますか?",
+          "question": "「<<5162>>」の効果によってコントロールを得ている、元々の持ち主が相手の「ロイド」と名のついたモンスターが、自分フィールドにて戦闘で破壊され墓地へ送られた時に、「<<6745>>」の効果を発動する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-247",
@@ -126573,7 +126596,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/6070",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "自分のフィールドにモンスターが存在しない時に「<<5099>>」を発動する事ができますか?",
+          "question": "「<<5099>>」のテキストに『自分のモンスターの代わりに』との記載がありますが、このカードを自分のフィールド上にモンスターが存在しない時に発動する事ができますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-6071",
@@ -128284,7 +128313,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/6164",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If a monster equipped with <<4663>> is affected by <<4993>>, what will its ATK be?",
+          "question": "If my monster equipped with my <<4663>> is affected by my opponent's <<4993>>, what will its ATK be?"
+        },
+        "ja": {
+          "title": "「<<4663>>」を装備したモンスターが「<<4993>>」の効果を受ける場合、その攻撃力はどのように変化しますか?",
+          "question": "相手フィールド上にが「<<4993>>」が表側表示で存在する時に、自分の「<<4663>>」を装備したモンスターが戦闘を行う場合、その攻撃力はどのように変化しますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-6165",
@@ -129123,7 +129162,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/6232",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If the only monster on my field is in the Extra Monster Zone, can I activate <<4962>>?",
+          "question": "If the only monster on my field is in the Extra Monster Zone, can I activate <<4962>>?"
+        },
+        "ja": {
+          "title": "エクストラモンスターゾーンにのみ自分のモンスターが存在する場合、「<<4962>>」を発動できますか?",
+          "question": "エクストラモンスターゾーンにのみ自分のモンスターが存在する場合、「<<4962>>」を発動する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-6233",
@@ -131558,7 +131607,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/6489",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "When a card is Set in my Spell & Trap Zone, I activate the effect of a <<13130>> in my Graveyard. If my opponent chains <<5008>>, what happens?",
+          "question": "When a card is Set in my Spell & Trap Zone, I activate the effect of a <<13130>> in my Graveyard. If my opponent chains <<5008>>, what happens?"
+        },
+        "ja": {
+          "title": "「<<13130>>」のモンスター効果の発動にチェーンして、「<<5008>>」が発動した場合、処理はどうなりますか?",
+          "question": "自分が魔法・罠カードを自分フィールドにセットした際に、自分の墓地の「<<13130>>」の『1:このカードが墓地に存在し、自分フィールドに魔法・罠カードがセットされた場合に発動できる。墓地のこのカードを自分のPゾーンに置く』モンスター効果を発動しました。\n\nその発動にチェーンして、相手が「<<5008>>」を発動し、『1:このカードが魔法&罠ゾーンに存在する限り、お互いに魔法カードはセットしなければ発動できず、セットしたプレイヤーから見て次の自分ターンが来るまで発動できない』効果が適用された場合、処理はどうなりますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-6490",
@@ -132275,7 +132334,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/6630",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If <<7074>> is destroyed by battle with <<5242>>, can <<7074>> be placed face-up in the Spell & Trap Zone as a Continuous Spell Card?",
+          "question": "If <<7074>> is destroyed by battle with <<5242>>, can <<7074>> be placed face-up in the Spell & Trap Zone as a Continuous Spell Card?"
+        },
+        "ja": {
+          "title": "「<<7074>>」が「<<5242>>」との戦闘によって破壊される場合、魔法&罠ゾーンに永続魔法カードとして置けますか?",
+          "question": "「<<7074>>」等が、「<<5242>>」との戦闘によって破壊される場合、「<<7074>>」等の『このカードがモンスターカードゾーン上で破壊された場合、墓地へ送らずに永続魔法カード扱いとして自分の魔法&罠カードゾーンに表側表示で置く事ができる』効果を適用する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-6633",
@@ -133565,7 +133634,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/6788",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "<<4937>> is face-up in the Field Zone. If <<5355>> was activated by targeting <<12705>>, can I then activate the effect of <<12705>> that destroys a card on the field?",
+          "question": "<<4937>> is face-up in the Field Zone. If <<5355>> was activated by targeting <<12705>>, can I then activate the effect of <<12705>> that destroys a card on the field?"
+        },
+        "ja": {
+          "title": "「<<5355>>」と「<<4937>>」の効果が適用されている「<<12705>>」は、フィールドのカードを破壊するモンスター効果を発動できますか?",
+          "question": "自分のフィールドゾーンに「<<4937>>」が存在し、『フィールド上に表側表示で存在する闇属性モンスターの攻撃力は500ポイントアップし、守備力は400ポイントダウンする』効果が適用されています。\n\n自分のモンスターゾーンに表側表示の「<<12705>>」が存在し、「<<5355>>」の『1:フィールドの表側表示モンスター1体を対象として発動できる。そのモンスターの元々の攻撃力はターン終了時まで半分になる』効果も適用されている場合、その、「<<12705>>」の『2:このカードの攻撃力が元々の攻撃力と異なる場合、フィールドのカード1枚を対象として発動できる。そのカードを破壊し、このカードの攻撃力は元々の数値になる。この効果は相手ターンでも発動できる』モンスター効果を発動する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-6806",
@@ -133619,7 +133698,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/6807",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "Can I activate <<5152>> while I have no cards in my hand? Also, if I chain <<5544>> to my own <<5152>>, so that I end up with no cards in my hand, how does <<5152>> resolve?",
+          "question": "Can I activate <<5152>> while I have no cards in my hand? Also, if I chain <<5544>> to my own <<5152>>, so that I end up with no cards in my hand, how does <<5152>> resolve?"
+        },
+        "ja": {
+          "title": "手札が0枚の場合、「<<5152>>」の処理はどうなりますか?",
+          "question": "自分の手札が0枚の場合、「<<5152>>」を発動する事はできますか?\n\nまた、自分の「<<5152>>」の発動にチェーンして、自分が「<<5544>>」を発動し、自分の手札が0枚になった場合、効果処理はどうなりますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-6809",
@@ -136106,7 +136195,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/7045",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "「<<7380>>」の効果は、どのタイミングから適用されますか?",
+          "question": "「<<7380>>」のバトルフェイズ中にモンスターが表側攻撃表示になる効果は、どのタイミングから適用されますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-7047",
@@ -145327,7 +145422,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/8112",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "<<13686>> is face-up in my Field Zone, but <<4960>> is face-up in my opponent's Spell & Trap Zone, and its effect that negates all Spell Card effects on the field is applying. In this situation, if I Tribute a monster to Tribute Summon <<6114>>, and use its effect to destroy <<4960>>, will the effect of <<13686>> Special Summon Shadow Tokens during the End Phase?",
+          "question": "<<13686>> is face-up in my Field Zone, but <<4960>> is face-up in my opponent's Spell & Trap Zone, and its effect that negates all Spell Card effects on the field is applying. In this situation, if I Tribute a monster to Tribute Summon <<6114>>, and use its effect to destroy <<4960>>, will the effect of <<13686>> Special Summon Shadow Tokens during the End Phase?"
+        },
+        "ja": {
+          "title": "「<<13686>>」と「<<4960>>」の適用中にモンスターがリリースされているターン、エンドフェイズの処理はどうなりますか?",
+          "question": "自分のフィールドゾーンに「<<13686>>」が表側表示で存在し、また、相手の魔法&罠ゾーンには「<<4960>>」が表側表示で存在し、『1:このカードが魔法&罠ゾーンに存在する限り、フィールドの全ての魔法カードの効果は無効化される』効果が適用されています。\n\nこの状況で、自分はモンスター1体をリリースして、「<<6114>>」をアドバンス召喚し、『1:このカードがアドバンス召喚に成功した時、フィールドの魔法・罠カードを2枚まで対象として発動できる。そのカードを破壊する』モンスター効果によって、相手の「<<4960>>」を破壊した場合、エンドフェイズに発動する「<<13686>>」の『3:自分・相手のエンドフェイズに発動する。このターンにこのカードが表側表示で存在する状態でリリースされたモンスターの数まで、ターンプレイヤーのフィールドに「シャドウトークン」(悪魔族・闇・星3・攻/守1000)を可能な限り守備表示で特殊召喚する』効果の処理はどうなりますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-8114",
@@ -146390,7 +146495,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/8167",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "「<<4998>>」が、エンドフェイズ時に裏側表示になっている場合、自身を墓地へ送る効果が発動しますか?",
+          "question": "フィールド上に特殊召喚した「<<4998>>」が、エンドフェイズ時に裏側表示で存在する場合、自身を墓地へ送る効果は発動しますか?\nまた、エンドフェイズ時に発動した「<<4998>>」の効果にチェーンをして、「<<7752>>」等を発動し、効果を処理する際に、「<<4998>>」が裏側表示になった場合、自身の効果によって墓地へ送られますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-8168",
@@ -148776,7 +148887,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/8380",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If <<5098>> is revealed as the top card of the Deck by the effect of <<6660>>, can its effect be activated?",
+          "question": "If <<5098>> is revealed as the top card of the Deck by the effect of <<6660>>, can its effect be activated?"
+        },
+        "ja": {
+          "title": "「<<6660>>」の効果で確認したカードが「<<5098>>」だった場合、その効果を発動できますか?",
+          "question": "「<<6660>>」の効果によって確認した自分のデッキの一番上のカードが「<<5098>>」だった場合、その効果を発動する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-8381",
@@ -150353,7 +150474,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/8465",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "「<<6682>>」の発動にチェーンをして、「<<5399>>」を発動し、無効にして破壊する事はできますか?",
+          "question": "「<<6682>>」の「<<6646>>」を特殊召喚する効果は、効果処理を行う際に発動したプレイヤーの任意で適用できる効果ですが、発動時に「<<6646>>」を特殊召喚するかどうかがわからない「<<6682>>」の発動にチェーンをして、「<<5399>>」の効果を発動する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-8471",
@@ -155582,7 +155709,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/9002",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If I activate the effect of <<12770>> that equips an Equip Spell Card from my hand, Deck, or Graveyard to it, can I equip <<5211>>?",
+          "question": "If I activate the effect of <<12770>> that equips an Equip Spell Card from my hand, Deck, or Graveyard to it, can I equip <<5211>>?"
+        },
+        "ja": {
+          "title": "「<<12770>>」のモンスター効果によって、「<<5211>>」を装備できますか?",
+          "question": "「<<12770>>」の『2:1ターンに1度、手札から魔法カード1枚を捨てて発動できる。自分の手札・デッキ・墓地から装備魔法カード1枚を選んでこのカードに装備する。この効果で装備された装備魔法カードはエンドフェイズに持ち主の手札に戻る』モンスター効果によって、「<<5211>>」を装備する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-9006",
@@ -162601,7 +162738,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/9670",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "While the effect of <<5533>> is applying, or if the effect of my opponent's <<5248>> is applying, can I activate the effect of <<8732>>?",
+          "question": "While the effect of <<5533>> is applying, or if the effect of my opponent's <<5248>> is applying, can I activate the effect of <<8732>>?"
+        },
+        "ja": {
+          "title": "「霊滅術師カイクウ」のモンスター効果や「<<5533>>」の適用中に、「<<8732>>」のモンスター効果を発動できますか?",
+          "question": "相手のモンスターゾーンに表側表示で存在する「<<5248>>」の『このカードがフィールド上に表側表示で存在する限り、相手はお互いの墓地のカードをゲームから除外できない』モンスター効果、または、相手のフィールドゾーンに表側表示で存在する「<<5533>>」の『2:このカードがフィールドゾーンに存在する限り、お互いに墓地のカードを除外できず、墓地のカードへ及ぶ効果は無効化され、適用されない』効果が適用されています。\n\nこの状況で、自分はシンクロ召喚に成功した「<<8732>>」の『1:このカードがS召喚に成功した時に発動できる。相手の手札・フィールド・墓地のカードをそれぞれ1枚まで選んで除外できる』モンスター効果を発動する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-9671",
@@ -173882,7 +174029,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/10972",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If the Fusion Summon is not performed when resolving <<4837>>, can <<11275>> be activated during that turn?",
+          "question": "I activate <<4837>>, and my opponent chains <<5005>>. The effect of <<5005>> destroys a Fusion Material monster on my side of the field, resulting in me being unable to Fusion Summon. During this turn, can I still activate <<11275>>?"
+        },
+        "ja": {
+          "title": "「<<4837>>」の効果処理で融合召喚が行われなかった場合、そのターンに「<<11275>>」を発動できますか?",
+          "question": "自分の発動した「<<4837>>」にチェーンして相手が「<<5005>>」を発動しました。  「<<5005>>」の効果によって、自分フィールドのモンスターが破壊された事によって、自分の手札・フィールドに融合素材モンスターとなる一組が揃っていない状態となった場合、「<<4837>>」の効果処理にて融合召喚は行われませんが、その後、同一ターンにて自分は「<<11275>>」を発動する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-10973",
@@ -181972,7 +182129,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/11855",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "「<<5343>>」の処理時にドラゴン族モンスターが存在しない場合、魔法・罠カードを破壊する事はできますか?",
+          "question": "「<<5343>>」の発動にチェーンをして「<<5544>>」等を発動し、フィールド上に存在するレベル5以上のドラゴン族モンスターを破壊した場合、『フィールド上の魔法・罠カードを全て破壊する』効果は適用されますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-11856",
@@ -183215,7 +183378,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/12005",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "Can the effect of <<9891>> be negated by <<5269>>?",
+          "question": "I control <<9894>> which is equipped with <<9891>>. If I activate the effect of <<9891>> by sending it to the Graveyard, will that effect be negated by the effect of <<5269>>?"
+        },
+        "ja": {
+          "title": "「<<5269>>」の効果で「<<9891>>」の効果を無効化できますか?",
+          "question": "フィールド上に表側表示の「<<5269>>」が存在している時に、「<<9894>>」に装備カード扱いとして装備されている「<<9891>>」の『装備カード扱いとして装備されているこのカードを墓地へ送る事で、フィールド上のカード1枚を選択して破壊する。』効果を無効にする事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-12006",
@@ -185632,7 +185805,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/12312",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "When my opponent activates <<11809>> as a Spell Card in their Pendulum Zone, can I chain <<5232>>? Also, when my opponent activates the Pendulum Effect of their <<11809>>, can I chain <<5232>>?",
+          "question": "When my opponent activates <<11809>> as a Spell Card in their Pendulum Zone, can I chain <<5232>>? Also, when my opponent activates the Pendulum Effect of their <<11809>>, can I chain <<5232>>?"
+        },
+        "ja": {
+          "title": "相手の「<<11809>>」のペンデュラムゾーンへの発動にチェーンして自分は「<<5232>>」を発動できますか?",
+          "question": "相手が「<<11809>>」をペンデュラムゾーンに魔法カードとして発動した際に、チェーンして自分は「<<5232>>」を発動する事はできますか?\n\nまた、相手の「<<11809>>」の『1:1ターンに1度、もう片方の自分のPゾーンにカードが存在する場合に発動できる。そのカードを破壊し、そのカードの同名カード1枚をデッキから手札に加える』ペンデュラム効果の発動にチェーンして自分は「<<5232>>」を発動する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-12313",
@@ -187676,7 +187859,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/12437",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "During my opponent's End Phase, the effect of my <<5289>> activates and resolves. Afterward, if my opponent activates <<5740>>, what happens?",
+          "question": "During my opponent's End Phase, the effect of my <<5289>> activates and resolves. Afterward, if my opponent activates <<5740>>, what happens?"
+        },
+        "ja": {
+          "title": "相手ターンのエンドフェイズに発動した「<<5289>>」のモンスター効果の適用後に、「<<5740>>」が発動し、モンスター効果が無効になった場合、処理はどうなりますか?",
+          "question": "自分の「<<5289>>」の『2:このカードの1の効果を適用した相手ターンのエンドフェイズに発動する。次の自分ターン中、以下を適用する』モンスター効果が適用されています。\n\nその後、相手が「<<5740>>」を発動し、『1:このカードが魔法&罠ゾーンに存在する限り、フィールドの全ての表側表示モンスターの効果は無効化される』効果が適用された場合、「<<5289>>」の効果はどうなりますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-12443",
@@ -191643,7 +191836,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/12674",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "「<<10457>>」の効果の対象となっている「<<5323>>」が効果を発動した場合、どうなりますか?",
+          "question": "「<<10457>>」の効果が適用されている「<<5323>>」が効果を発動した場合、自身がコストとしてリリースされ、フィールド上から離れてしまいますが、発動した「<<5323>>」の効果は無効化されますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-12677",
@@ -194084,7 +194283,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/12812",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "Is it possible to treat <<5409>> as 2 Tributes while <<5740>> applies?",
+          "question": "Is it possible to treat a face-up <<5409>> as 2 Tributes for the Tribute Summon of a LIGHT monster while the effect of <<5740>> applies?\n\nWhat happens if <<5409>> is in face-down Defense Position?"
+        },
+        "ja": {
+          "title": "「<<5740>>」適用中に「<<5409>>」をモンスター2体分としてリリースする事はできますか?",
+          "question": "「<<5740>>」の効果適用中にて、光属性モンスターのアドバンス召喚の際にモンスターをリリースする場合、「<<5409>>」をモンスター2体分としてリリースする事はできますか?\n\nまた、「<<5409>>」が裏側表示で存在する場合はどうですか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-12813",
@@ -212054,7 +212263,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/13854",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "While the effect of <<9778>> is applying, if <<4921>> is destroyed by battle and sent to the Graveyard, how will its effect resolve?",
+          "question": "While the effect of <<9778>> is applying, if <<4921>> is destroyed by battle and sent to the Graveyard, how will its effect resolve?"
+        },
+        "ja": {
+          "title": "「<<9778>>」の適用中に、「<<4921>>」が戦闘で破壊された場合、特殊召喚できますか?",
+          "question": "「<<9778>>」の適用中に、「<<4921>>」が戦闘で破壊され墓地へ送られた場合、『このカードが戦闘によって破壊され墓地へ送られた時、相手ライフに500ポイントダメージを与える。さらに自分のデッキから「<<4921>>」を任意の数だけ表側攻撃表示で特殊召喚する事ができる』効果処理はどうなりますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-13855",
@@ -215948,7 +216167,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/14081",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "An <<9439>> attacks a face-down <<5035>>, which is destroyed by battle. After damage calculation, the effect of <<5035>> is activated, and control of <<9439>> is switched to the opponent. What happens regarding the effect of <<9439>> to draw 1 card?",
+          "question": "An <<9439>> attacks a face-down <<5035>>, which is destroyed by battle. After damage calculation, the effect of <<5035>> is activated, and control of <<9439>> is switched to the opponent. What happens regarding the effect of <<9439>> to draw 1 card?"
+        },
+        "ja": {
+          "title": "「<<9439>>」が「X・E・N・O」と戦闘を行い、相手にコントロールが移る場合、効果処理はどうなりますか?",
+          "question": "「<<9439>>」が裏側守備表示の「<<5035>>」を攻撃し、その戦闘で破壊しました。\n\nその場合、ダメージ計算後に、「<<5035>>」の効果が発動し、その「<<9439>>」のコントロールが相手に移る場合、『1:このカードが戦闘で相手モンスターを破壊した場合に発動する。自分はデッキから1枚ドローする』効果はどうなりますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-14082",
@@ -216189,7 +216418,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/14092",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If a face-down <<9205>> is destroyed and banished by <<4963>>, can the effect of <<9205>> be activated?",
+          "question": "If a face-down <<9205>> is destroyed and banished by <<4963>>, can the effect of <<9205>> be activated?"
+        },
+        "ja": {
+          "title": "裏側守備表示の「<<9205>>」が「<<4963>>」の効果で破壊されて除外された場合、効果を発動できますか?",
+          "question": "裏側守備表示で存在する「<<9205>>」が「<<4963>>」の効果によって破壊されて除外された場合、『フィールド上に存在するこのカードがゲームから除外された時、相手フィールド上に表側表示で存在するカード1枚を選択して破壊する事ができる』効果を発動する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-14093",
@@ -223295,7 +223534,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/14554",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If you activate <<10099>>, during the turn it was Set, while <<5231>> is applying, which effect allows you to activate it?",
+          "question": "This turn, I Set <<10099>> to my Spell & Trap Zone. If the effect of <<5231>> is applying when I successfully Xyz Summon a monster to my side of the field, can I apply either the effect of <<10099>> or <<5231>> to activate <<10099>> at this time?"
+        },
+        "ja": {
+          "title": "「<<5231>>」の適用中、「<<10099>>」をセットしたターンに発動する場合どちらの効果で発動しますか?",
+          "question": "自分の魔法&罠ゾーンには、この自分のターンにセットされた「<<10099>>」が存在しています。\n\nこの状況にて、モンスターのエクシーズ召喚に成功した時に「<<10099>>」を発動する場合、「<<5231>>」の『1:自分は罠カード1枚をセットしたターンに発動できる』効果と、「<<10099>>」の『その特殊召喚がエクシーズ召喚だった場合、このカードはセットしたターンに発動できる』効果のどちらによって発動した事になりますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-14556",
@@ -223768,7 +224017,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/14575",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If <<6682>> or <<8028>> are applying when <<5360>> resolves, how is its effect applied?",
+          "question": "If <<6682>> or <<8028>> are applying when <<5360>> resolves, how is its effect applied?"
+        },
+        "ja": {
+          "title": "「<<5360>>」の効果処理によって、デッキと墓地を入れ替える際に、「<<6682>>」や「<<8028>>」の効果が適用されている場合、処理はどうなりますか?",
+          "question": "「<<5360>>」の『1:お互いの墓地のカードがそれぞれ15枚以上の場合に1000LPを払って発動できる。お互いのプレイヤーは、それぞれ自分のデッキと墓地のカードを全て入れ替え、その後デッキをシャッフルする』効果の処理が行われる際、「<<6682>>」や「<<8028>>」の効果が適用されている場合、処理はどうなりますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-14577",
@@ -228960,7 +229219,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/14897",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "While you control a <<5125>> that you activated, the Monster Effect of <<11679>> was activated, and you drew 2 cards.  In this case, how much LP is gained by the effect of <<5125>>?",
+          "question": "While you control a <<5125>> that you activated, the Monster Effect of <<11679>> was activated, and you drew 2 cards.\n\nIn this case, how much LP is gained by the effect of <<5125>>?"
+        },
+        "ja": {
+          "title": "「<<11679>>」のモンスター効果によって、2枚ドローした場合、自分は「<<5125>>」でライフポイントをいくつ回復できますか?",
+          "question": "自分の発動した「<<5125>>」が表側表示で存在する状況にて、「<<11679>>」の『1:このカード以外の自分フィールドの表側表示モンスターが相手モンスターの攻撃または相手の効果で破壊された場合に発動できる。自分フィールドの「EM」モンスターの数だけ自分はデッキからドローする』モンスター効果を発動し、カードを2枚ドローしました。\n\nこの場合、「<<5125>>」の効果によって回復するライフポイントはいくつですか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-14898",
@@ -242827,7 +243096,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/15782",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If my opponent has 0 cards in their Deck, can I activate <<11864>>? Also, if I activate <<11864>>, but my opponent chains <<5405>> so that they have 0 cards in their Deck when <<11864>> resolves, how is its effect applied?",
+          "question": "If my opponent has 0 cards in their Deck, can I activate <<11864>>? Also, if I activate <<11864>>, but my opponent chains <<5405>> so that they have 0 cards in their Deck when <<11864>> resolves, how is its effect applied?"
+        },
+        "ja": {
+          "title": "相手のデッキが0枚の時に「<<11864>>」を発動できますか?",
+          "question": "相手のデッキが0枚の時に「<<11864>>」を発動する事はできますか?\n\nまた、自分の「<<11864>>」の発動にチェーンして、相手が「<<5405>>」を発動し、効果処理時に相手のデッキが0枚になっている場合、処理はどうなりますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-15784",
@@ -248999,7 +249278,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/16171",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "While the effect of <<5026>> is applying, will the effects of <<5069>> be applied?",
+          "question": "While the effect of <<5026>> is applying, will the effects of <<5069>> be applied?"
+        },
+        "ja": {
+          "title": "「<<5026>>」の効果が適用されている場合、「<<5069>>」の効果は適用されますか?",
+          "question": "「<<5026>>」の『このカードがフィールド上に表側表示で存在する限り、フィールドは「<<4340>>」になる』効果が適用されている場合、「<<5069>>」の『1:このカードがモンスターゾーンに存在し、フィールドに「<<4340>>」が存在する限り、このカードは魔法カードの効果を受けない』効果と、『2:このカードがモンスターゾーンに存在し、フィールドに「<<4340>>」が存在する限り、このカードは攻撃対象にされない。(この効果が適用されたモンスターしか自分フィールドに存在しない状態での相手の攻撃は自分への直接攻撃になる』効果は適用されますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-16172",
@@ -254207,7 +254496,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/16538",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "Can <<5362>> be activated in a chain to the activation of the effect of <<11984>>?",
+          "question": "Can <<5362>> be activated in a chain to the activation of the effect of <<11984>>?"
+        },
+        "ja": {
+          "title": "「<<11984>>」の効果の発動にチェーンして「<<5362>>」を発動できますか?",
+          "question": "「<<11984>>」の効果の発動にチェーンして「<<5362>>」を発動する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-16545",
@@ -266171,7 +266470,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/17419",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "The Pendulum Effect of your <<12144>> is being applied.  In this case, if you activate <<5133>>, does the opponent no longer have to discard a card from their hand for the effect of <<5133>>?",
+          "question": "The Pendulum Effect of your <<12144>> is being applied.\n\nIn this case, if you activate <<5133>>, does the opponent no longer have to discard a card from their hand for the effect of <<5133>>?"
+        },
+        "ja": {
+          "title": "「<<12144>>」のペンデュラム効果が適用されている時に「<<5133>>」を発動した場合、相手は手札を捨てる必要がなくなりますか?",
+          "question": "自分の「<<12144>>」の『●自分はカウンター罠カードを発動するために捨てる手札が必要なくなる』ペンデュラム効果が適用されています。\n\nこの状況で、自分が「<<5133>>」を発動した場合に、『相手は手札から魔法カード1枚を捨ててこのカードの効果を無効にする事ができる』効果によって、相手は手札を捨てる必要がなくなりますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-17420",
@@ -277087,7 +277396,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/18280",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "ペンデュラムゾーンの「<<12301>>」が相手の「<<5290>>」の効果で破壊された場合、ダメージはどうなりますか?",
+          "question": "自分のペンデュラムゾーンに「<<12301>>」が存在し、『1:自分フィールドに「アモルファージ」モンスターが存在する限り、お互いが受ける効果ダメージは0になる』ペンデュラム効果が適用されています。\n\nこの状況で、相手が「<<5290>>」を発動し、『相手フィールド上に表側表示で存在する魔法カードを全て破壊し、破壊した魔法カードの数×500ポイントダメージを相手ライフに与える』処理が行われた場合、ダメージの処理はどうなりますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-18282",
@@ -281153,56 +281468,66 @@
     {
       "id": "ygoresources-qa-18559",
       "recordType": "qa",
-      "title": "「<<12373>>」で攻撃を行った際に、戦闘の巻き戻しが発生し、攻撃を取り止めた場合、自身のモンスター効果で守備表示になりますか?",
-      "question": "「<<12373>>」で攻撃を行った際に、戦闘の巻き戻しが発生し、攻撃を取り止めた場合、自身のモンスター効果で守備表示になりますか?",
-      "rawQuestion": "「<<12373>>」で攻撃を行った際に、戦闘の巻き戻しが発生し、攻撃を取り止めた場合、自身のモンスター効果で守備表示になりますか?",
-      "rawDetailedQuestion": "自分が「<<12373>>」で攻撃を宣言した際に相手が「<<4989>>」を発動し、新たなモンスターを特殊召喚しました。\nその際に、戦闘の巻き戻しによって、「<<12373>>」の攻撃を取りやめました。\n\nそのターンのバトルフェイズ終了時に、「<<12373>>」の『2:このカードは攻撃した場合、バトルフェイズ終了時に守備表示になる』モンスター効果は適用されますか?",
-      "answer": "「<<12373>>」が攻撃を行った際に、戦闘の巻き戻しが発生し、攻撃を取り止めた場合には、そのターンのバトルフェイズ終了時に、「<<12373>>」は守備表示にはなりません。",
-      "cards": [
-        "7"
-      ],
-      "cardIds": [
-        "4989",
-        "12373",
-        "6053"
-      ],
-      "questionCardIds": [],
-      "keywords": [],
-      "text": "「<<12373>>」で攻撃を行った際に、戦闘の巻き戻しが発生し、攻撃を取り止めた場合、自身のモンスター効果で守備表示になりますか?\n自分が「<<12373>>」で攻撃を宣言した際に相手が「<<4989>>」を発動し、新たなモンスターを特殊召喚しました。\nその際に、戦闘の巻き戻しによって、「<<12373>>」の攻撃を取りやめました。\n\nそのターンのバトルフェイズ終了時に、「<<12373>>」の『2:このカードは攻撃した場合、バトルフェイズ終了時に守備表示になる』モンスター効果は適用されますか?\n「<<12373>>」で攻撃を行った際に、戦闘の巻き戻しが発生し、攻撃を取り止めた場合、自身のモンスター効果で守備表示になりますか?\n「<<12373>>」が攻撃を行った際に、戦闘の巻き戻しが発生し、攻撃を取り止めた場合には、そのターンのバトルフェイズ終了時に、「<<12373>>」は守備表示にはなりません。",
-      "sourceId": "18559",
-      "sourceName": "YGOResources DB",
-      "sourceUrl": "https://db.ygoresources.com/data/qa/18559",
-      "questionLocale": "ja",
-      "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
-    },
-    {
-      "id": "ygoresources-qa-18560",
-      "recordType": "qa",
-      "title": "「<<12373>>」の攻撃が「<<5124>>」の効果で無効になった場合、自身のモンスター効果で守備表示になりますか?",
-      "question": "「<<12373>>」の攻撃が「<<5124>>」の効果で無効になった場合、自身のモンスター効果で守備表示になりますか?",
-      "rawQuestion": "「<<12373>>」の攻撃が「<<5124>>」の効果で無効になった場合、自身のモンスター効果で守備表示になりますか?",
-      "rawDetailedQuestion": "自分が「<<12373>>」で攻撃を宣言した際に相手が「<<5124>>」を発動し、その効果によって、「<<12373>>」の攻撃が無効になりました。\n\nそのターンのバトルフェイズ終了時に、「<<12373>>」の『2:このカードは攻撃した場合、バトルフェイズ終了時に守備表示になる』モンスター効果は適用されますか?",
-      "answer": "「<<12373>>」の攻撃が「<<5124>>」の効果で無効になった場合には、そのターンのバトルフェイズ終了時に、「<<12373>>」は守備表示にはなりません。",
+      "title": "「<<5145>>」や「<<5334>>」で攻撃を行った際に、戦闘の巻き戻しにより攻撃を取り止めた場合や、その攻撃が無効になった場合、守備表示になりますか?",
+      "question": "「<<5145>>」や「<<5334>>」で攻撃を行った際に、戦闘の巻き戻しにより攻撃を取り止めた場合や、その攻撃が無効になった場合、守備表示になりますか?",
+      "rawQuestion": "「<<5145>>」や「<<5334>>」で攻撃を行った際に、戦闘の巻き戻しにより攻撃を取り止めた場合や、その攻撃が無効になった場合、守備表示になりますか?",
+      "rawDetailedQuestion": "(A)自分の「<<5145>>」の攻撃宣言時に相手がカードの効果を発動し、新たなモンスターを特殊召喚しましたので攻撃を取り止めた場合、『2:このカードは攻撃した場合、バトルフェイズ終了時に守備表示になる』効果により守備表示になりますか?\n\n(B)自分の「<<5334>>」の攻撃宣言時に相手がカードの効果を発動し、新たなモンスターを特殊召喚したので攻撃を取り止めた場合、『2:このカードは攻撃した場合、ダメージステップ終了時に守備表示になる』効果により守備表示になりますか?\n\n(C)自分の「<<5145>>」の攻撃宣言時に相手が「<<5124>>」を発動したことによって、その攻撃が無効になった場合、2の効果により守備表示になりますか?",
+      "answer": "いずれの場合でも守備表示にはなりません。\n\n以下のモンスターの場合も同様です。\n\n攻撃したバトルフェイズ終了時に守備表示になるモンスターの例\n「<<12373>>」\n「<<9452>>」\n「<<9878>>」\n「<<7295>>」\n「<<6418>>」\n「<<10170>>」\n「<<7606>>」\n「<<7842>>」\n「<<7883>>」\n「<<5586>>」\n「<<5478>>」\n「<<8700>>」\n「<<6421>>」\n「<<8116>>」\n「<<6753>>」\n「<<7339>>」\n「<<7590>>」\n「<<13884>>」\n「<<8912>>」\n「<<11122>>」\n「<<11320>>」\n\n攻撃したダメージステップ終了時に守備表示になるモンスターの例\n「<<6547>>」\n「<<6738>>」\n「<<10038>>」\n「<<9087>>」\n「<<9883>>」\n「<<7176>>」\n「<<12510>>」\n「<<8480>>」の効果が適用されている状態で攻撃したモンスター",
       "cards": [
         "無効",
         "7"
       ],
       "cardIds": [
         "5124",
+        "5145",
+        "5334",
+        "5478",
+        "5586",
+        "6418",
+        "6421",
+        "6547",
+        "6738",
+        "6753",
+        "7176",
+        "7295",
+        "7339",
+        "7590",
+        "7606",
+        "7842",
+        "7883",
+        "8116",
+        "8480",
+        "8700",
+        "8912",
+        "9087",
+        "9452",
+        "9878",
+        "9883",
+        "10038",
+        "10170",
+        "11122",
+        "11320",
         "12373",
+        "12510",
+        "13884",
         "5362",
         "6053"
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "「<<12373>>」の攻撃が「<<5124>>」の効果で無効になった場合、自身のモンスター効果で守備表示になりますか?\n自分が「<<12373>>」で攻撃を宣言した際に相手が「<<5124>>」を発動し、その効果によって、「<<12373>>」の攻撃が無効になりました。\n\nそのターンのバトルフェイズ終了時に、「<<12373>>」の『2:このカードは攻撃した場合、バトルフェイズ終了時に守備表示になる』モンスター効果は適用されますか?\n「<<12373>>」の攻撃が「<<5124>>」の効果で無効になった場合、自身のモンスター効果で守備表示になりますか?\n「<<12373>>」の攻撃が「<<5124>>」の効果で無効になった場合には、そのターンのバトルフェイズ終了時に、「<<12373>>」は守備表示にはなりません。",
-      "sourceId": "18560",
+      "text": "「<<5145>>」や「<<5334>>」で攻撃を行った際に、戦闘の巻き戻しにより攻撃を取り止めた場合や、その攻撃が無効になった場合、守備表示になりますか?\n(A)自分の「<<5145>>」の攻撃宣言時に相手がカードの効果を発動し、新たなモンスターを特殊召喚しましたので攻撃を取り止めた場合、『2:このカードは攻撃した場合、バトルフェイズ終了時に守備表示になる』効果により守備表示になりますか?\n\n(B)自分の「<<5334>>」の攻撃宣言時に相手がカードの効果を発動し、新たなモンスターを特殊召喚したので攻撃を取り止めた場合、『2:このカードは攻撃した場合、ダメージステップ終了時に守備表示になる』効果により守備表示になりますか?\n\n(C)自分の「<<5145>>」の攻撃宣言時に相手が「<<5124>>」を発動したことによって、その攻撃が無効になった場合、2の効果により守備表示になりますか?\n「<<5145>>」や「<<5334>>」で攻撃を行った際に、戦闘の巻き戻しにより攻撃を取り止めた場合や、その攻撃が無効になった場合、守備表示になりますか?\nいずれの場合でも守備表示にはなりません。\n\n以下のモンスターの場合も同様です。\n\n攻撃したバトルフェイズ終了時に守備表示になるモンスターの例\n「<<12373>>」\n「<<9452>>」\n「<<9878>>」\n「<<7295>>」\n「<<6418>>」\n「<<10170>>」\n「<<7606>>」\n「<<7842>>」\n「<<7883>>」\n「<<5586>>」\n「<<5478>>」\n「<<8700>>」\n「<<6421>>」\n「<<8116>>」\n「<<6753>>」\n「<<7339>>」\n「<<7590>>」\n「<<13884>>」\n「<<8912>>」\n「<<11122>>」\n「<<11320>>」\n\n攻撃したダメージステップ終了時に守備表示になるモンスターの例\n「<<6547>>」\n「<<6738>>」\n「<<10038>>」\n「<<9087>>」\n「<<9883>>」\n「<<7176>>」\n「<<12510>>」\n「<<8480>>」の効果が適用されている状態で攻撃したモンスター",
+      "sourceId": "18559",
       "sourceName": "YGOResources DB",
-      "sourceUrl": "https://db.ygoresources.com/data/qa/18560",
+      "sourceUrl": "https://db.ygoresources.com/data/qa/18559",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "「<<5145>>」や「<<5334>>」で攻撃を行った際に、戦闘の巻き戻しにより攻撃を取り止めた場合や、その攻撃が無効になった場合、守備表示になりますか?",
+          "question": "(A)自分の「<<5145>>」の攻撃宣言時に相手がカードの効果を発動し、新たなモンスターを特殊召喚しましたので攻撃を取り止めた場合、『2:このカードは攻撃した場合、バトルフェイズ終了時に守備表示になる』効果により守備表示になりますか?\n\n(B)自分の「<<5334>>」の攻撃宣言時に相手がカードの効果を発動し、新たなモンスターを特殊召喚したので攻撃を取り止めた場合、『2:このカードは攻撃した場合、ダメージステップ終了時に守備表示になる』効果により守備表示になりますか?\n\n(C)自分の「<<5145>>」の攻撃宣言時に相手が「<<5124>>」を発動したことによって、その攻撃が無効になった場合、2の効果により守備表示になりますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-18561",
@@ -701501,7 +701826,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "パワー・オブ・ザ・デュエリスト FAQ 1.75\n【3つ目の『●』の処理について】\n処理時に、このカードを除くフィールドに表側表示で存在するカードを2枚選びます。1枚だけを選ぶことや、発動したこのカードを選ぶことはできません。(フィールドにこのカード以外の表側表示カードが2枚以上存在しない場合には、属性を4つ宣言してこのカードを発動することはできません。)\n処理時に、このカードを除くフィールドに表側表示で存在するカードが1枚以下の場合、処理は何も行われません。(1枚も選びません。)"
+      "text": "パワー・オブ・ザ・デュエリスト FAQ 1.75\n【3つ目の『●』の処理について】\n処理時に、このカードを除くフィールドに表側表示で存在するカードを2枚選びます。1枚だけを選ぶことや、発動したこのカードを選ぶことはできません。(フィールドにこのカード以外の表側表示カードが2枚以上存在しない場合には、属性を4つ宣言してこのカードを発動することはできません。)\n処理時に、このカードを除くフィールドに表側表示で存在するカードが1枚以下の場合、処理は何も行われません。(1枚も選びません。)\n効果を持たないモンスターや、既に効果が無効化されている効果モンスターを選ぶことはできません。"
     },
     {
       "id": "card-faq-13431-1",
@@ -805157,7 +805482,24 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "大いなる三賢者 FAQ 2\n【2の効果について】\nモンスターゾーンで発動できる起動効果です。\n【2の効果について】\nモンスターゾーンで発動できる誘発即時効果です。"
+      "text": "大いなる三賢者 FAQ 2\n【2の効果について】\nモンスターゾーンで発動できる起動効果です。"
+    },
+    {
+      "id": "card-faq-24075-3",
+      "recordType": "card-faq",
+      "title": "大いなる三賢者 FAQ 3",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "大いなる三賢者"
+      ],
+      "cardIds": [
+        "24075"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "大いなる三賢者 FAQ 3\n【3の効果について】\nモンスターゾーンで発動できる誘発即時効果です。"
     },
     {
       "id": "card-faq-22733-1",
