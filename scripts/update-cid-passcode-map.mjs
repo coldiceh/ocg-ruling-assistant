@@ -8,10 +8,13 @@
 // 2. Rebuild only when that pool is not the one the file was checked against, or data/cards.json has CIDs the
 //    file has not looked at yet (--force: always).
 // 3. Inputs: ygocdb cards.json (--ygocdb: the sync's Baige download; downloaded here when it is missing),
-//    yaml-yugi cards.json at the commit the file already records, and MyCard's zh-CN cards.cdb at the live
-//    engine's database commit, fetched with git from code.moenext.com like the engine build does.
-//    When the live engine carries MyCard's pre-release cards (versions.prerelease), their databases are fetched
-//    at that commit too and merged the way the engine build merges them (scripts/lib/engine-card-pool.mjs).
+//    yaml-yugi cards.json at the commit the file already records, and the live engine's card databases:
+//    MyCard's zh-CN cards.cdb and, when the engine carries MyCard's pre-release cards (versions.prerelease),
+//    the pre-release databases, merged the way the engine build merges them (scripts/lib/engine-card-pool.mjs).
+//    They are read from the engine repository on GitHub at the commit the live engine was built from
+//    (/health build.commit; scripts/lib/engine-repo-pool.mjs). Only when that cannot be used (the reason is
+//    reported) are they fetched with git from code.moenext.com at the commits /health names, like the engine
+//    build does; that server refuses GitHub's runners on some days (HTTP 403).
 // 4. The rebuilt map may only add entries. An existing CID whose passcode would change, or that would no longer
 //    be mapped, stops the step without writing (a person decides). The file is written only when something
 //    other than the download metadata (dates, checksums) changed.
@@ -20,7 +23,8 @@
 // GitHub error annotations and in the step summary; the sync workflow runs this with continue-on-error, so a
 // failure here never stops the data sync.
 //
-// Offline inputs (tests, or a manual run): --health-file, --engine-cdb, --prerelease-dir, --yaml-yugi, --today.
+// Offline inputs (tests, or a manual run): --health-file, --engine-repo-dir (a checkout of the engine repository
+// at the build commit), --engine-cdb, --prerelease-dir, --yaml-yugi, --today.
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -32,6 +36,7 @@ import {
   samePool, serializeCidPasscodeMap, unseenCids,
 } from "./lib/cid-passcode-map.mjs";
 import { readEnginePool } from "./lib/engine-card-pool.mjs";
+import { ENGINE_REPO, applyPoolPatch, enginePoolFromRepo } from "./lib/engine-repo-pool.mjs";
 
 const HERE = resolve(new URL(".", import.meta.url).pathname, "..");
 export const DATABASE_REPO = "https://code.moenext.com/mycard/ygopro-database";
@@ -45,7 +50,9 @@ class StepError extends Error {
   }
 }
 
+let maxAttempts = 3;   // tests set this to 1 (options.attempts), so that a failure does not wait
 async function retry(what, attempts, fn) {
+  attempts = Math.min(attempts, maxAttempts);
   for (let n = 1; ; n += 1) {
     try {
       return await fn();
@@ -57,7 +64,7 @@ async function retry(what, attempts, fn) {
   }
 }
 
-async function liveVersions({ engineUrl, healthFile }) {
+async function liveHealth({ engineUrl, healthFile }) {
   let health;
   if (healthFile) health = JSON.parse(readFileSync(healthFile, "utf8"));
   else {
@@ -82,7 +89,15 @@ async function liveVersions({ engineUrl, healthFile }) {
       throw new StepError("engine_health_invalid", `the engine's /health has no full commit for ${key}`);
     }
   }
-  return versions;
+  return health;
+}
+
+// A file of the engine repository at one commit, from GitHub (public, needs no token).
+async function fetchEngineRepoFile(commit, path) {
+  const response = await fetch(`https://raw.githubusercontent.com/${ENGINE_REPO}/${commit}/${path}`,
+    { redirect: "follow", signal: AbortSignal.timeout(180_000) });
+  if (!response.ok) throw new Error(`HTTP ${response.status} for ${path}`);
+  return Buffer.from(await response.arrayBuffer());
 }
 
 function fetchDatabase(commit, dir) {
@@ -127,6 +142,42 @@ async function download(url, file) {
 const sha256 = (buf) => createHash("sha256").update(buf).digest("hex");
 const nonEmpty = (path) => Boolean(path) && existsSync(path) && statSync(path).size > 0;
 
+// The live engine's card databases: { cdbPath, prereleaseDir, patch, source }. Files given offline are used as
+// they are. Otherwise the engine repository on GitHub at the commit the live engine was built from; when that
+// cannot be used, MyCard's repositories at the commits /health names (source.fallbackReason says why).
+async function enginePool({ health, options, work }) {
+  const versions = health.versions;
+  const mycard = { database: options.mycardFetch?.database || fetchDatabase,
+    prerelease: options.mycardFetch?.prerelease || fetchPrerelease };
+  const mycardPrerelease = () => retry("prerelease_database_fetch", 3,
+    async () => mycard.prerelease(versions.prerelease, join(work, `pre-${Date.now()}`)));
+  if (nonEmpty(options.engineCdbPath)) {
+    return { cdbPath: options.engineCdbPath, patch: null, source: { from: "offline" },
+      prereleaseDir: !versions.prerelease ? null : options.prereleaseDir || await mycardPrerelease() };
+  }
+  let fallbackReason;
+  try {
+    const read = options.engineRepoRead
+      || (options.engineRepoDir ? async (path) => readFileSync(join(options.engineRepoDir, path))
+        : (path) => retry("engine_repo_download", 3, () => fetchEngineRepoFile(health.build.commit, path)));
+    const got = await enginePoolFromRepo({ health, read, dir: join(work, `repo-${Date.now()}`) });
+    return { cdbPath: got.cdbPath, prereleaseDir: got.prereleaseDir, patch: got.patch,
+      source: { from: "engine_repo", repo: ENGINE_REPO, commit: got.commit } };
+  } catch (error) {
+    fallbackReason = error.message;
+    console.error(`the engine repository's archives could not be used (${fallbackReason}); fetching from MyCard's repositories`);
+  }
+  try {
+    const cdbPath = await retry("engine_database_fetch", 3,
+      async () => mycard.database(versions.database, join(work, `db-${Date.now()}`)));
+    return { cdbPath, patch: null, prereleaseDir: versions.prerelease ? await mycardPrerelease() : null,
+      source: { from: "mycard", fallbackReason } };
+  } catch (error) {
+    throw new StepError(error.code || "engine_database_fetch_failed",
+      `${error.message}; before that, the engine repository's archives could not be used: ${fallbackReason}`);
+  }
+}
+
 export async function updateCidPasscodeMap(options) {
   const { mapPath, cardsPath, force = false, dryRun = false, work } = options;
   const today = options.today || new Date().toISOString().slice(0, 10);
@@ -138,7 +189,9 @@ export async function updateCidPasscodeMap(options) {
   const cardsFile = JSON.parse(readFileSync(cardsPath, "utf8"));
   const cids = (Array.isArray(cardsFile) ? cardsFile : cardsFile.records).map((r) => r.id);
 
-  const versions = await liveVersions(options);
+  maxAttempts = options.attempts ?? 3;
+  const health = await liveHealth(options);
+  const versions = health.versions;
   const poolChanged = !samePool(before.checked_against, versions);
   const unseen = unseenCids(cids, before);
   const report = { live: checkedAgainstText(versions), recorded: before.checked_against, poolChanged,
@@ -163,11 +216,9 @@ export async function updateCidPasscodeMap(options) {
       && sha256(readFileSync(yamlYugiPath)) !== recordedYaml.sha256) {
     throw new StepError("yaml_yugi_checksum_mismatch", `yaml-yugi cards.json at ${yamlYugiCommit.slice(0, 7)} is not the file the map recorded`);
   }
-  const cdbPath = nonEmpty(options.engineCdbPath) ? options.engineCdbPath
-    : await retry("engine_database_fetch", 3, async () => fetchDatabase(versions.database, join(work, `db-${Date.now()}`)));
-  const prereleaseDir = !versions.prerelease ? null : options.prereleaseDir
-    || await retry("prerelease_database_fetch", 3, async () => fetchPrerelease(versions.prerelease, join(work, `pre-${Date.now()}`)));
-  const engineCards = readEnginePool(cdbPath, prereleaseDir);
+  const pool = await enginePool({ health, options, work });
+  report.poolSource = pool.source;
+  const engineCards = applyPoolPatch(readEnginePool(pool.cdbPath, pool.prereleaseDir), pool.patch);
   // a truncated or wrong file must not shrink the map (the real pool has some 15,000 cards)
   const minPoolCards = options.minPoolCards ?? 10_000;
   if (engineCards.size < minPoolCards) {
@@ -199,7 +250,7 @@ export async function updateCidPasscodeMap(options) {
   return { ...report, result: "written", addedEntries: diff.added };
 }
 
-function summaryLines(outcome, error) {
+export function summaryLines(outcome, error) {
   if (error) {
     return ["### 引擎卡号对照表：自动重建失败", "", `- 原因（${error.code || "error"}）：${error.message}`,
       "- 对照表没有改动；数据同步照常进行。", ...(error.report ? [`- 线上卡池：${error.report.live}`] : []), ""];
@@ -210,7 +261,13 @@ function summaryLines(outcome, error) {
     would_write: "（试运行）会写入新的对照表",
     written: "已重建并写入，随本次同步提交",
   }[outcome.result];
+  const source = outcome.poolSource;
+  const from = !source ? null
+    : source.from === "engine_repo" ? `引擎仓库 ${source.repo} 在 GitHub 上的源码包（提交 ${source.commit.slice(0, 7)}）`
+      : source.from === "mycard" ? `萌卡仓库 code.moenext.com（引擎仓库的源码包没用上：${source.fallbackReason}）`
+        : "本地给定的文件";
   return ["### 引擎卡号对照表", "", `- ${what}`, `- 线上卡池：${outcome.live}`, `- 表里记的：${outcome.recorded}`,
+    ...(from ? [`- 卡库来源：${from}`] : []),
     ...(outcome.unseenCids ? [`- data/cards.json 里对照表还没见过的卡片编号：${outcome.unseenCids} 个`] : []),
     ...(outcome.added !== undefined ? [`- 新增条目 ${outcome.added} 个；原有条目改动 0、删除 0`] : []), ""];
 }
@@ -219,6 +276,7 @@ async function main() {
   const { values: args } = parseArgs({ options: {
     ygocdb: { type: "string" }, "engine-url": { type: "string" }, "health-file": { type: "string" },
     "engine-cdb": { type: "string" }, "prerelease-dir": { type: "string" }, "yaml-yugi": { type: "string" }, "yaml-yugi-commit": { type: "string" },
+    "engine-repo-dir": { type: "string" },
     today: { type: "string" }, force: { type: "boolean", default: false }, "dry-run": { type: "boolean", default: false },
     cards: { type: "string", default: join(HERE, "data", "cards.json") },
     map: { type: "string", default: join(HERE, "data", "engine-repro", "cid-passcode-map.json") },
@@ -229,6 +287,7 @@ async function main() {
     outcome = await updateCidPasscodeMap({ mapPath: args.map, cardsPath: args.cards, force: args.force,
       dryRun: args["dry-run"], work, today: args.today, ygocdbPath: args.ygocdb, healthFile: args["health-file"],
       engineUrl: args["engine-url"] ?? process.env.ENGINE_REPRO_URL, engineCdbPath: args["engine-cdb"], prereleaseDir: args["prerelease-dir"],
+      engineRepoDir: args["engine-repo-dir"],
       yamlYugiPath: args["yaml-yugi"], yamlYugiCommit: args["yaml-yugi-commit"] });
     console.log(JSON.stringify(outcome, null, 1));
   } catch (error) {

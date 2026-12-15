@@ -114,8 +114,10 @@ export function buildCidPasscodeMap({ cids, ygocdb, yamlYugi, engineCards }) {
 
 // ---- the file: which engine card pool it was checked against, layout, and what a rebuild changed ----
 
-// The keys of an engine build's versions (ocg-sim-core build/out/manifest.json, or the engine service's
+// The keys of an engine build's versions (the engine's build/out/manifest.json, or the engine service's
 // GET /health "versions") that identify its card pool, in the order checked_against lists them.
+// The engine is github.com/coldiceh/ocg-ruling-engine; files written before 2026-12-16 name it by the
+// repository the engine service started in, "ocg-sim-core card pool (...)", and are read the same way.
 export const POOL_VERSION_KEYS = Object.freeze(["core", "scripts", "scripts_888", "prerelease", "database"]);
 const HEX = /^[0-9a-f]{7,40}$/u;
 
@@ -126,12 +128,12 @@ export function poolPins(versions) {
 }
 
 export function checkedAgainstText(versions) {
-  return `ocg-sim-core card pool (${poolPins(versions)})`;
+  return `ocg-ruling-engine card pool (${poolPins(versions)})`;
 }
 
 // The pins a file's checked_against names, as { core: "ba5fb41", ... }; null when it names none.
 export function parseCheckedAgainst(text) {
-  const inner = /^ocg-sim-core card pool \(([^)]*)\)$/u.exec(String(text || ""))?.[1];
+  const inner = /^(?:ocg-ruling-engine|ocg-sim-core) card pool \(([^)]*)\)$/u.exec(String(text || ""))?.[1];
   if (!inner) return null;
   const words = inner.trim().split(/\s+/u);
   if (words.length % 2) return null;
