@@ -70,7 +70,6 @@
   "git": {
     "deploymentEnabled": {
       "main": true,
-      "engine-repro-stage2": true,
       "*": false
     }
   }
