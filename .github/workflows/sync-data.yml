@@ -120,8 +120,11 @@ jobs:
       # data/cards.json gains cards the map has not seen, rebuild the map here so new cards are not left at
       # "没有卡号"; the rebuilt map is committed with the rest of this sync. The step only adds entries; any
       # failure leaves the map unchanged, shows as a failed step with an error annotation and never stops
-      # the data sync. ENGINE_REPRO_URL is the engine address the Vercel backend uses (its /health needs no
-      # secret); it is a secret here only to keep the address out of this public repository.
+      # the data sync. The engine's card databases are read from that repository on GitHub, at the commit the
+      # live engine was built from; MyCard's server (code.moenext.com, which refuses GitHub's runners on some
+      # days) is asked only when that cannot be used. ENGINE_REPRO_URL is the engine address the Vercel
+      # backend uses (its /health needs no secret); it is a secret here only to keep the address out of this
+      # public repository.
       - name: Rebuild the engine card-number map when the live engine's card pool changed
         id: cid_map
         if: steps.restore.outputs.resumed != 'true'

@@ -6,37 +6,23 @@
 
 Author: [おmaginai on Bilibili](https://space.bilibili.com/398617002). If it helps, please follow on Bilibili and star the project ⭐
 
-Analyze Yu-Gi-Oh! ruling questions with card text and sources you can inspect. The OCG assistant and TCG public preview have separate demos, with cited evidence and conditions that still need review.
-
-It is not an official KONAMI project and does not replace an event judge.
-
-## TCG public preview
-
-- [Try it now](https://tcg-ruling-assistant.vercel.app/): English by default, with Chinese and Japanese available. Your language choice is remembered.
-- Describe the full game state, Chain, and interaction; inspect the card text, analysis, and cited sources.
-- TCG and OCG have separate demos. OCG precedents are explicitly labeled and are not presented as direct official TCG rulings.
-- This early preview can make mistakes or miss conditions. The hosted service has a shared daily usage limit; available models are shown in each demo.
-
-[TCG preview overview and feedback guide](docs/tcg-public-preview.md)
-
-## What it can do
-
-- Analyze questions about card activation, Chains, effect resolution, timing, replacement effects, and related interactions.
-- Confirm the cards and card text involved, then let you correct or add anything uncertain.
-- Let you choose the ruling model and reasoning level.
-- Present a conclusion, reasoning, cited sources, and anything that still needs confirmation.
-- Download the collected evidence without requesting a ruling, so you can ask another AI yourself.
-- Provide an unconfirmed analysis from complete effect text supplied by the user when a new card is not yet in the database.
+Ask a Yu-Gi-Oh! ruling question. The assistant looks up card text, official Q&A and rule materials first, then gives a conclusion, its reasoning and the sources it cites. It is not an official KONAMI project and does not replace an event judge.
 
 ## How to use it
 
-1. Enter the complete question, including the game state, sequence of actions, and the ruling point you want to confirm.
-2. Check the identified cards and card text. Add or correct the full effect text if something is missing or a new card is not yet available.
-3. Choose a ruling model and reasoning level, then start the analysis.
-4. Read the conclusion, reasoning, and cited evidence, and open the sources when you need to verify the original text.
-5. If you only need the materials, download the collected evidence and use it with another AI of your choice.
+1. Describe the game state, the sequence of actions and the point you want confirmed.
+2. Check the identified cards and card text. If a new card is not in the database yet, paste its full effect text.
+3. Choose a model and reasoning level, then start. Only need the materials? Download the collected evidence and take it to another AI.
 
-AI can misread rules, miss conditions, or reach an incorrect conclusion, so answers are not guaranteed to be correct. Check the displayed evidence, and rely on official materials and the judge on site for tournament decisions.
+## How it works
+
+It confirms the cards involved, finds evidence in card data, official Q&A, FAQs and rule materials, and then the model you chose answers from your question and that evidence, with citations.
+
+OCG answers end with an experimental "ygopro engine reproduction" section: the situation is actually run in a YGOPro engine, and the result is for reference only. That engine has a batch of bugs fixed against official Q&A; see [ocg-ruling-engine](https://github.com/coldiceh/ocg-ruling-engine).
+
+## TCG public preview
+
+[Try it now](https://tcg-ruling-assistant.vercel.app/): English by default, with Chinese and Japanese available. It is a separate site from the OCG assistant; OCG precedents are labeled as such and are not presented as official TCG rulings. The hosted service shares a daily usage limit. [Overview and feedback guide](docs/tcg-public-preview.md)
 
 ## Public API (for bots)
 
@@ -61,7 +47,7 @@ print(r.json()["shortAnswer"])
 
 ## OCG evaluation: a fixed set of 50 questions
 
-These results apply only to this OCG question set. They are not TCG accuracy figures or a guarantee of correctness on other questions.
+These results apply only to this OCG question set, not to TCG or to other questions.
 
 | Model | Answer mode | Accuracy | Mean time (s) | Median answer time (s) | P95 answer time (s) | Average per question (USD) |
 |---|---|---:|---:|---:|---:|---:|
@@ -74,7 +60,7 @@ These results apply only to this OCG question set. They are not TCG accuracy fig
 
 [Full questions and answers](https://coldiceh.github.io/ocg-ruling-assistant/assets/benchmarks/ocg-50-20260924.html)
 
-## Data and reference sources
+## Data sources
 
 - [Official Yu-Gi-Oh! OCG Card Database and Q&A](https://www.db.yugioh-card.com/yugiohdb/)
 - Publicly accessible card text, FAQs, rulebooks, and rule-learning materials
@@ -85,4 +71,4 @@ You may use and modify the code for free, and run your own deployment with your 
 
 ## Disclaimer
 
-This is not an official KONAMI project. Its analysis may contain errors, omissions, or incorrect conclusions. For tournaments, local events, and official events, follow the official rules, the official database, the event organizer, and the judges on site.
+AI can misread rules, miss conditions, or reach a wrong conclusion, so check the evidence shown. For tournaments, local events and official events, follow the official rules, the official database, the event organizer and the judges on site.

@@ -1,5 +1,7 @@
 # OCG 引擎连接
 
+**现状（2026-12）**：主回答后面的「ygopro 引擎复现」段调用的引擎服务，源码在 [ocg-ruling-engine](https://github.com/coldiceh/ocg-ruling-engine)：萌卡正式服卡池加先行卡，带对照官方问答做的修复，每天跟萌卡上游同步，`main` 更新后自动部署。下文较早的记录把它写作 ocg-sim-core（引擎服务最初在那个仓库里，接口相同）。引擎卡号对照表每天从 ocg-ruling-engine 仓库读线上那一版的卡库（见 `scripts/update-cid-passcode-map.mjs`）。
+
 本仓库保留独立 OCG sidecar 的 HTTP 客户端和本地启动脚本。引擎核心、卡片脚本和资源快照由 [ocg-sim-core](https://github.com/coldiceh/ocg-sim-core) 维护。
 
 当前公开问答通过资料检索和最终模型生成回答，不调用模拟器、形式引擎或 Legacy Lua 旁路。配置 `OCG_ENGINE_URL` 或 `RAG_AUTO_ENGINE_SIMULATION` 不会改变这一公开路径。以下说明用于连接和检查独立 sidecar，不代表正式裁定能力验收。
