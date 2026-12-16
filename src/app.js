@@ -86,8 +86,7 @@ Object.assign(uiTranslations.en, {
   "未读取": "Unavailable", "暂不可用": "Unavailable",
   "在 GitHub 反馈这个回答": "Report this answer on GitHub", "暂无卡图": "No card image",
   "用户提供文本": "User-provided text", "本地数据库": "Local database",
-  "先行卡": "Pre-release card", "萌卡先行卡资料（非官方）": "MyCard pre-release data (unofficial)",
-  "先行卡文本（非官方）": "Pre-release card text (unofficial)",
+  "先行卡": "Pre-release card", "萌卡先行卡": "MyCard pre-release card",
   "暂未读取到效果文本。": "Card text is unavailable.", "卡片文本 / FAQ / 相关资料": "Card text / FAQ / related sources",
   "已有资料可供分析，但部分条件仍需核对": "Available sources support analysis, but some conditions need review",
   "缺少作出判断所需的场景或卡片资料": "The scenario or card information is incomplete",
@@ -119,8 +118,7 @@ Object.assign(uiTranslations.ja, {
   "未读取": "取得不可", "暂不可用": "利用できません",
   "在 GitHub 反馈这个回答": "この回答を GitHub で報告", "暂无卡图": "カード画像なし",
   "用户提供文本": "ユーザー提供のテキスト", "本地数据库": "ローカルデータベース",
-  "先行卡": "先行カード", "萌卡先行卡资料（非官方）": "MyCard 先行カード資料（非公式）",
-  "先行卡文本（非官方）": "先行カードのテキスト（非公式）",
+  "先行卡": "先行カード", "萌卡先行卡": "MyCard 先行カード",
   "暂未读取到效果文本。": "カードテキストを取得できません。", "卡片文本 / FAQ / 相关资料": "カードテキスト / FAQ / 関連資料",
   "已有资料可供分析，但部分条件仍需核对": "資料に基づいて分析できますが、一部の条件は確認が必要です",
   "缺少作出判断所需的场景或卡片资料": "判断に必要な状況またはカード資料が不足しています",
@@ -2219,7 +2217,7 @@ function ragEvidenceLabel(type) {
   if (type === "card_text") return "卡片文本";
   if (type === "baige_card_text") return "百鸽卡片文本";
   if (type === "user_provided_text") return "用户提供文本";
-  if (type === "prerelease_card_text") return "先行卡文本（非官方）";
+  if (type === "prerelease_card_text") return "卡片文本";
   if (type === "rulebook") return "规则书资料";
   if (type === "operation_check") return "逐步证据判读";
   if (type === "formal_engine_proof") return "形式规则验证";
@@ -5742,7 +5740,7 @@ function renderCardDetail(card, detail, status) {
   const effect = cleanDisplayText(detail?.effectText || card.effectText || tr("暂未读取到效果文本。"));
   const sourceUrl = detail?.sourceUrl || card.sourceUrl || "";
   const suppliedTextLabel = card.source === "user_provided_text" ? "用户提供文本"
-    : card.source === "mycard_prerelease" ? "萌卡先行卡资料（非官方）" : "";
+    : card.source === "mycard_prerelease" ? "萌卡先行卡" : "";
   const sourceLabel = suppliedTextLabel
     || detail?.sourceLabel || card.sourceLabel || (card.source === "baige" ? "百鸽" : "本地数据库");
 
@@ -6272,7 +6270,6 @@ function formatRiskFlag(flag) {
     no_official_direct_qa: "没有命中官方直接 Q&A，以下为未确认分析。",
     no_retrieved_evidence: "当前没有检索到可用资料。",
     user_provided_text_not_official: "使用了用户提供文本，不能视作官方资料。",
-    prerelease_card_text_not_official: "使用了萌卡的先行卡中文资料，不是官方文本。",
     official_confirmed_requires_direct_evidence: "缺少官方直接依据，不能标记为官方确认。",
     card_text_grounding_only: "主要依据卡片文本，仍需官方资料复核。",
     card_text_only: "目前只有卡片文本，没有直接 Q&A。",

@@ -1,6 +1,7 @@
 import { renderReadableData } from './readableEvidenceText.mjs';
 import { evidenceBucketsToList } from "./ragEvidenceRetriever.mjs";
 import { EVIDENCE_STATUS_INSTRUCTION, evidenceSupplementEnabled } from "./evidenceStatusProtocol.mjs";
+import { presentPrereleaseCards } from "./prereleaseCards.mjs";
 
 export const OCG_RULE_SOURCE_POLICY = "OCG Rule（ocg-rule）是本站认可的权威规则整理，可与官方规则资料同等作为规则分析依据，不因 community_reference 标签降为仅供辅助。核对原文的适用条件、例外及更新时间；具体卡片 Q&A 与一般规则表面冲突时，先区分适用范围。保留 OCG Rule 的真实出处，不称其为 KONAMI 发布或本题官方直接 Q&A。";
 
@@ -104,7 +105,11 @@ export function buildRagRulingPromptBundle({
 } = {}) {
   const traceLineage = typeof lineageTraceSink === "function";
   const warnings = [];
-  const promptSafeEvidence = normalizePromptEvidenceSafety(evidence);
+  // A pre-release card (prereleaseCards.mjs) is listed among the confirmed cards with its text, like a card of
+  // the official list, and is not among the unplaced names. Whether an official Q&A answers the question
+  // directly is still decided from the resolution as it came (below), where the card has no official record.
+  const presented = presentPrereleaseCards(cardResolution, evidence);
+  const promptSafeEvidence = normalizePromptEvidenceSafety(presented.evidence);
   const maxPromptChars = readNumber(env.RAG_MAX_PROMPT_CHARS, 36000);
   const hasReferenceCharLimit = Object.hasOwn(env, "RAG_MAX_PROMPT_REFERENCE_CHARS")
     && String(env.RAG_MAX_PROMPT_REFERENCE_CHARS || "").trim() !== "";
@@ -158,7 +163,7 @@ export function buildRagRulingPromptBundle({
   const evidencePayload = prepareEvidenceForPrompt(promptSafeEvidence, limits, warnings, {
     authoritativeDirectId: authoritativeDirect?.id || null,
     focusCardIds,
-    resolvedCards: cardResolution.resolvedCards || [],
+    resolvedCards: presented.cardResolution.resolvedCards || [],
     lineageTraceSink,
   });
   if (traceLineage) {
@@ -177,8 +182,8 @@ export function buildRagRulingPromptBundle({
   const ruleQueryPlanDiagnostics = buildRuleQueryPlanDiagnostics(promptSafeEvidence.ruleSearchQueries);
   const payload = {
     userQuery: String(userQuery || ""),
-    resolvedCards: summarizeCards(cardResolution.resolvedCards || []),
-    unresolvedMentions: cardResolution.unresolvedMentions || [],
+    resolvedCards: summarizeCards(presented.cardResolution.resolvedCards || []),
+    unresolvedMentions: presented.cardResolution.unresolvedMentions || [],
     ambiguousMentions: cardResolution.ambiguousMentions || [],
     decisionChecklist: [...GENERIC_DECISION_CHECKLIST],
     decisionPlan: ruleQueryPlanDiagnostics.map(({ subclaim, checkpoint }) => ({

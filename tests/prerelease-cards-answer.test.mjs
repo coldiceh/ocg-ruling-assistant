@@ -1,14 +1,16 @@
 // Pre-release cards in the main answer (backend/prereleaseCards.mjs): a card MyCard carries before its release is
-// recognised by its exact name, its text reaches the final model marked as MyCard's unofficial translation, and
-// the name is not sent to candidate confirmation or to any similar-name search. No model or network is used.
+// recognised by its exact name, reaches the final model as a confirmed card with its text like any other card,
+// and its name is not sent to candidate confirmation or to any similar-name search. No model or network is used.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { clearBaigeSearchCache } from "../backend/baigeCardProvider.mjs";
 import {
-  PRERELEASE_EVIDENCE_TYPE, PRERELEASE_TEXT_SOURCE, applyPrereleaseCards, findPrereleaseCard, loadPrereleaseCards,
-  prereleaseCardKind, prereleaseCardNotice, prereleaseCardText, prereleaseCardsEnabled, prereleaseCardsInAnswer,
+  PRERELEASE_EVIDENCE_TYPE, PRERELEASE_TEXT_SOURCE, applyPrereleaseCards, findPrereleaseCard, isPrereleaseMention,
+  loadPrereleaseCards, prereleaseCardKind, prereleaseCardText, prereleaseCardsEnabled, prereleaseDisplayCards,
+  presentPrereleaseCards,
 } from "../backend/prereleaseCards.mjs";
+import { buildRagRulingPromptBundle } from "../backend/ragRulingPrompt.mjs";
 import { answerRagRulingQuestion, finalizePreparedRagRulingQuestion, startCardNameExtraction } from "../backend/ragRulingPipeline.mjs";
 
 // A small list: invented cards, in the shape scripts/lib/prerelease-cards.mjs writes.
@@ -44,7 +46,7 @@ test("a name is one card of the list only when it is exactly that card's name", 
   assert.equal(findPrereleaseCard("未发售·甲 龙", null), null);
 });
 
-test("the text given to the final model starts with the card's printed data", () => {
+test("the card text for the search-planning steps and the page starts with the card's printed data", () => {
   assert.equal(prereleaseCardText(ALPHA), `卡片资料：效果怪兽，地属性，幻想魔族，等级8，攻击力0，守备力3000\n${ALPHA.text}`);
   assert.equal(prereleaseCardText(ZERO).split("\n")[0], "卡片资料：效果/调整怪兽，暗属性，恶魔族，等级2，攻击力?，守备力0");
   assert.equal(prereleaseCardText(LINK).split("\n")[0], "卡片资料：效果/连接怪兽，光属性，魔法师族，连接3（连接标记：左下、下、右下），攻击力2500");
@@ -65,8 +67,10 @@ test("marking: an unplaced name that is a pre-release card and no official card"
     unresolvedMentions: [mention("未发售甲龙"), mention("查不到的名字"), mention("同名先行卡"), mention("正式卡的别名"),
       mention("未发售速攻", { groupMentionProposal: true }), mention("未发售陷阱", { describedCard: { cardKind: "trap" } })] };
   const marked = applyPrereleaseCards(resolution, { prereleaseCards: LIST, catalogCards: CATALOG });
+  // the mark is the card's record from the list
   assert.deepEqual(marked.unresolvedMentions[0], { ...mention("未发售甲龙"), reason: "prerelease_card_not_in_official_data",
-    source: "prerelease_card_list", prereleaseCard: { code: ALPHA.code, name: ALPHA.name } });
+    source: "prerelease_card_list", prereleaseCard: ALPHA });
+  assert.notEqual(marked.unresolvedMentions[0].prereleaseCard, ALPHA, "a copy");
   // not on the list; two cards of that name; a name an official card has; a group; a described card: untouched
   assert.deepEqual(marked.unresolvedMentions.slice(1), resolution.unresolvedMentions.slice(1));
   // a name the main answer found several official cards for is not looked up
@@ -75,7 +79,7 @@ test("marking: an unplaced name that is a pre-release card and no official card"
     official: false, code: ALPHA.code }]);
   // a second pass (a frozen resolution's own mentions) marks again without a second text
   const again = applyPrereleaseCards({ ...marked, unresolvedMentions: [mention("未发售·甲 龙")] }, { prereleaseCards: LIST, catalogCards: CATALOG });
-  assert.deepEqual(again.unresolvedMentions[0].prereleaseCard, { code: ALPHA.code, name: ALPHA.name });
+  assert.deepEqual(again.unresolvedMentions[0].prereleaseCard, ALPHA);
   assert.equal(again.userProvidedCardTexts.length, 1);
   assert.equal(applyPrereleaseCards(marked, { prereleaseCards: LIST, catalogCards: CATALOG }), marked, "nothing new: the same object");
 });
@@ -102,21 +106,59 @@ test("the switch and the real list", () => {
   }
 });
 
-test("the note at the end of the answer names the cards answered from MyCard's text", () => {
-  const resolution = { unresolvedMentions: [{ input: "未发售甲龙", prereleaseCard: { code: ALPHA.code, name: ALPHA.name } },
-    { input: "正式卡零", prereleaseCard: { code: ZERO.code, name: ZERO.name } }, { input: "别的名字" }] };
-  const item = (name, type = PRERELEASE_EVIDENCE_TYPE) => ({ id: `user-card-text-${name}`, type });
-  // only a card whose text the final model was given
-  assert.deepEqual(prereleaseCardsInAnswer(resolution, [item("未发售甲龙"), item("正式卡零", "user_provided_text")]),
-    [{ input: "未发售甲龙", name: ALPHA.name }]);
-  assert.deepEqual(prereleaseCardsInAnswer(resolution, []), []);
-  const one = [{ name: ALPHA.name }], two = [{ name: ALPHA.name }, { name: ZERO.name }];
-  assert.equal(prereleaseCardNotice([], "zh-CN"), "");
-  assert.equal(prereleaseCardNotice(one), "先行卡：「未发售·甲 龙」还没有发售，官方数据库里没有这张卡。本次按萌卡的中文卡文分析，不是官方文本，正式发售后可能有出入。");
-  assert.match(prereleaseCardNotice(two), /^先行卡：「未发售·甲 龙」、「正式卡·零」还没有发售，官方数据库里没有这些卡。/u);
-  assert.match(prereleaseCardNotice(one, "en"), /^Pre-release card: "未发售·甲 龙" is not in the official database yet\. This answer uses MyCard's Chinese text for it, which is not official text/u);
-  assert.match(prereleaseCardNotice(two, "en"), /^Pre-release cards: .* are not in the official database yet\. .* for them,/u);
-  assert.match(prereleaseCardNotice(one, "ja"), /^先行カード：「未发售·甲 龙」は公式データベースにまだありません。.*公式テキストではなく/u);
+test("to the final model a pre-release card is a confirmed card with its text, like a card of the official list", () => {
+  const marked = (card, input = card.name) => ({ input, reason: "prerelease_card_not_in_official_data", source: "prerelease_card_list",
+    prereleaseCard: { ...card } });
+  const official = { id: "980001", name: "正式卡", effectText: "①：贯通。" };
+  const text = (card) => ({ id: `user-card-text-${card.code}`, type: PRERELEASE_EVIDENCE_TYPE, title: `${card.name} 的卡片文本`,
+    cards: [card.name], text: prereleaseCardText(card) });
+  const pasted = { id: "user-card-text-x", type: "user_provided_text", title: "别的卡 的用户提供文本", cards: ["别的卡"], text: "①：用户贴的。" };
+  const resolution = { resolvedCards: [official], ambiguousMentions: [],
+    unresolvedMentions: [marked(ALPHA, "未发售甲龙"), { input: "查不到的名字", reason: "model_candidate_not_found" }, marked(LINK),
+      marked(ALPHA, "未发售·甲 龙"), { input: "旧记录", prereleaseCard: { code: 1, name: "没有卡文的标记" } }] };
+  const evidence = { cardTexts: [], userProvidedCardTexts: [text(ALPHA), pasted, text(LINK)] };
+  const shown = presentPrereleaseCards(resolution, evidence);
+  // each card once, after the official cards; a mark without the card's text is not one
+  assert.deepEqual(shown.cardResolution.resolvedCards, [official,
+    { id: "", name: ALPHA.name, cnName: ALPHA.name, aliases: [ALPHA.name], input: "未发售甲龙", cardType: "monster", typeLine: "效果怪兽",
+      resolutionSource: "query", attribute: "地", race: "幻想魔", atk: 0, def: 3000, level: 8, rank: null, link: null, effectText: ALPHA.text },
+    { id: "", name: LINK.name, cnName: LINK.name, aliases: [LINK.name], input: LINK.name, cardType: "monster",
+      typeLine: "效果/连接怪兽（连接标记：左下、下、右下）", resolutionSource: "query", attribute: "光", race: "魔法师", atk: 2500, def: null,
+      level: null, rank: null, link: 3, effectText: LINK.text }]);
+  assert.deepEqual(shown.cardResolution.unresolvedMentions.map((item) => item.input), ["查不到的名字", "旧记录"]);
+  // the copy of the text among the supplied card texts is left out; what the user pasted stays
+  assert.deepEqual(shown.evidence.userProvidedCardTexts, [pasted]);
+  assert.deepEqual([isPrereleaseMention(marked(ALPHA)), isPrereleaseMention({ input: "旧记录", prereleaseCard: { code: 1, name: "x" } }),
+    isPrereleaseMention({ input: "x" }), isPrereleaseMention(null)], [true, false, false, false]);
+  // a spell, a Pendulum scale
+  const more = presentPrereleaseCards({ unresolvedMentions: [marked(QUICK), marked({ ...ALPHA, name: "灵摆", types: ["怪兽", "效果", "灵摆"], scale: 9 })] }, {});
+  assert.deepEqual(more.cardResolution.resolvedCards.map((card) => [card.cardType, card.typeLine, card.pendulumScale]),
+    [["spell", "速攻魔法", undefined], ["monster", "效果/灵摆怪兽", 9]]);
+  // nothing marked: the same objects
+  const plain = { resolvedCards: [official], unresolvedMentions: [{ input: "查不到的名字" }] };
+  const same = presentPrereleaseCards(plain, evidence);
+  assert.equal(same.cardResolution, plain);
+  assert.equal(same.evidence, evidence);
+
+  // the final prompt: among resolvedCards with its text, not among unresolvedMentions, and nothing calls it unofficial
+  const bundle = buildRagRulingPromptBundle({ userQuery: "未发售甲龙和正式卡的效果怎么处理？", evidence, env: {},
+    cardResolution: { ...resolution, unresolvedMentions: resolution.unresolvedMentions.slice(0, 4) } });
+  const payload = bundle.promptPayload;
+  assert.deepEqual(payload.resolvedCards.map((card) => [card.name, card.resolutionSource, card.effectText]),
+    [["正式卡", "", "①：贯通。"], [ALPHA.name, "query", ALPHA.text], [LINK.name, "query", LINK.text]]);
+  assert.deepEqual(payload.unresolvedMentions.map((item) => item.input), ["查不到的名字"]);
+  assert.deepEqual(payload.evidence.userProvidedCardTexts.map((item) => item.id), ["user-card-text-x"]);
+  assert.deepEqual(bundle.allowedEvidenceIds, ["user-card-text-x"]);
+  const data = bundle.prompt.slice(bundle.prompt.indexOf("本次用户问题、卡片原文与检索资料如下"));
+  assert.doesNotMatch(data, /非官方|先行|prerelease|mycard/iu);
+});
+
+test("the page's card list shows a pre-release card after the official cards", () => {
+  const resolution = { unresolvedMentions: [{ input: "未发售甲龙", prereleaseCard: { ...ALPHA } }, { input: "未发售·甲 龙", prereleaseCard: { ...ALPHA } },
+    { input: "别的名字" }] };
+  assert.deepEqual(prereleaseDisplayCards(resolution), [{ id: "", cardId: "", name: ALPHA.name, cnName: ALPHA.name, jaName: "", enName: "",
+    cardType: "先行卡", effectText: prereleaseCardText(ALPHA), source: PRERELEASE_TEXT_SOURCE, sourceLabel: "萌卡先行卡", aliases: [ALPHA.name] }]);
+  assert.deepEqual(prereleaseDisplayCards({}), []);
 });
 
 // ---- the model-owned mention set, as in production: card-name model -> marking -> candidate confirmation ----
@@ -150,8 +192,8 @@ test("a pre-release card the model named is marked: no candidate search and no s
   assert.equal(result.candidateConfirmation.modelCallCount, 0);
   assert.deepEqual(result.cardResolution.resolvedCards, []);
   const [pending] = result.cardResolution.unresolvedMentions;
-  assert.deepEqual([pending.input, pending.reason, pending.prereleaseCard], ["未发售甲龙", "prerelease_card_not_in_official_data",
-    { code: ALPHA.code, name: ALPHA.name }]);
+  assert.deepEqual([pending.input, pending.reason, pending.source, pending.prereleaseCard],
+    ["未发售甲龙", "prerelease_card_not_in_official_data", "prerelease_card_list", ALPHA]);
   assert.equal(pending.identitySelectionOwner, undefined, "candidate confirmation does not own it");
   assert.deepEqual(result.cardResolution.userProvidedCardTexts.map((item) => [item.name, item.source]), [[ALPHA.name, PRERELEASE_TEXT_SOURCE]]);
 });
@@ -210,7 +252,7 @@ test("PRERELEASE_CARDS_ENABLED uses the list of the data folder", async (t) => {
   const { result, tasks, requests } = await extract({ question: `${card.name}的效果怎么处理？`, mentions: [named(card.name)],
     prereleaseCards: undefined, env: { ...modelEnv, PRERELEASE_CARDS_ENABLED: "true" }, catalog: [OFFICIAL] });
   assert.deepEqual([tasks.length, requests.length], [1, 0]);
-  assert.deepEqual(result.cardResolution.unresolvedMentions[0].prereleaseCard, { code: card.code, name: card.name });
+  assert.deepEqual(result.cardResolution.unresolvedMentions[0].prereleaseCard, card);
   assert.equal(result.cardResolution.userProvidedCardTexts[0].text, prereleaseCardText(card));
 });
 
@@ -218,100 +260,115 @@ test("PRERELEASE_CARDS_ENABLED uses the list of the data folder", async (t) => {
 
 const cloudEnv = { ...modelEnv, RAG_EVIDENCE_PIPELINE: "cloud_evidence_v1", GEMINI_RULE_QA_ENABLED: "true" };
 
-test("production path: the text reaches the final prompt under its own title, and the answer says whose text it is", async () => {
+test("production path: the final model gets the card as a confirmed card, and the answer adds nothing about it", async () => {
   const { result } = await extract({ question: "正式卡·零和正式卡同时在场，未发售甲龙的①效果还能发动吗？",
     mentions: [named("正式卡·零"), named("正式卡"), named("未发售甲龙")] });
-  let seen = null;
-  const prepared = await answerRagRulingQuestion({ question: result.query, preloadedAssets: { data: result.data }, env: cloudEnv,
-    preloadedCardNameExtraction: result, prepareForContinuation: true, prereleaseCards: LIST,
-    cardModelInvoker: () => { throw new Error("must reuse the preloaded extraction"); },
-    fetchImpl: () => { throw new Error("no name may be searched for"); },
-    geminiEvidenceProvider: { async retrieve({ cardResolution, retrievedEvidence, packEvidence }) {
-      seen = { cardResolution, retrievedEvidence };
-      const evidence = { cardTexts: retrievedEvidence.cardTexts, userProvidedCardTexts: retrievedEvidence.userProvidedCardTexts, cardResolution };
-      return { evidence, packing: packEvidence(evidence), telemetry: {} };
-    } },
-    cloudBudget: { snapshot: () => ({ calls: [] }) } });
-  assert.equal(prepared.status, "evidence_prepared");
-  // the official card whose name the pre-release card's name starts with is itself; it does not swallow the mention
-  assert.deepEqual(seen.cardResolution.resolvedCards.map((card) => card.id), ["980001"]);
-  assert.deepEqual(seen.cardResolution.unresolvedMentions.map((item) => [item.input, item.prereleaseCard.code]),
-    [["正式卡·零", ZERO.code], ["未发售甲龙", ALPHA.code]]);
-  assert.deepEqual(seen.retrievedEvidence.userProvidedCardTexts.map((item) => ({ id: item.id, type: item.type, title: item.title,
-    source: item.source, official: item.official, recordType: item.recordType, sourceAuthority: item.sourceAuthority, text: item.text })), [
-    { id: "user-card-text-正式卡零", type: PRERELEASE_EVIDENCE_TYPE, title: "正式卡·零 的先行卡文本（萌卡中文资料，非官方）", source: PRERELEASE_TEXT_SOURCE,
-      official: false, recordType: "prerelease-card-text", sourceAuthority: "unofficial_prerelease_text", text: prereleaseCardText(ZERO) },
-    { id: "user-card-text-未发售甲龙", type: PRERELEASE_EVIDENCE_TYPE, title: "未发售·甲 龙 的先行卡文本（萌卡中文资料，非官方）", source: PRERELEASE_TEXT_SOURCE,
-      official: false, recordType: "prerelease-card-text", sourceAuthority: "unofficial_prerelease_text", text: prereleaseCardText(ALPHA) }]);
-  assert.ok(seen.retrievedEvidence.retrievalWarnings.includes("prerelease_card_text_not_official"));
-  assert.ok(!seen.retrievedEvidence.retrievalWarnings.includes("user_provided_text_not_official"));
-  const prompt = prepared.continuation.promptBundle.prompt;
-  assert.match(prompt, /未发售·甲 龙 的先行卡文本（萌卡中文资料，非官方）/u);
-  assert.match(prompt, /卡片资料：效果怪兽，地属性，幻想魔族，等级8，攻击力0，守备力3000/u);
-  assert.match(prompt, /unofficial_prerelease_text/u);
-  assert.doesNotMatch(prompt, /未发售·甲 龙 的用户提供文本/u);
+  // the evidence a provider hands back: with the supplied card texts as it got them, or (as the production packer
+  // does) the evidence of the prompt it built
+  for (const returns of ["as received", "as packed"]) {
+    let seen = null;
+    const prepared = await answerRagRulingQuestion({ question: result.query, preloadedAssets: { data: result.data }, env: cloudEnv,
+      preloadedCardNameExtraction: result, prepareForContinuation: true, prereleaseCards: LIST,
+      cardModelInvoker: () => { throw new Error("must reuse the preloaded extraction"); },
+      fetchImpl: () => { throw new Error("no name may be searched for"); },
+      geminiEvidenceProvider: { async retrieve({ cardResolution, retrievedEvidence, packEvidence }) {
+        seen = { cardResolution, retrievedEvidence };
+        const evidence = { cardTexts: retrievedEvidence.cardTexts, userProvidedCardTexts: retrievedEvidence.userProvidedCardTexts };
+        const packing = packEvidence(evidence);
+        return { evidence: { ...(returns === "as packed" ? packing.modelEvidence : evidence), cardResolution }, packing, telemetry: {} };
+      } },
+      cloudBudget: { snapshot: () => ({ calls: [] }) } });
+    assert.equal(prepared.status, "evidence_prepared", returns);
+    // inside the pipeline: the official card whose name the pre-release card's name starts with is itself and does
+    // not swallow the mention; the steps that plan the search get the card's text, titled as a card text
+    assert.deepEqual(seen.cardResolution.resolvedCards.map((card) => card.id), ["980001"]);
+    assert.deepEqual(seen.cardResolution.unresolvedMentions.map((item) => [item.input, item.prereleaseCard.code]),
+      [["正式卡·零", ZERO.code], ["未发售甲龙", ALPHA.code]]);
+    assert.deepEqual(seen.retrievedEvidence.userProvidedCardTexts.map((item) => ({ id: item.id, type: item.type, title: item.title,
+      source: item.source, recordType: item.recordType, sourceTier: item.sourceTier, sourceAuthority: item.sourceAuthority, text: item.text })), [
+      { id: "user-card-text-正式卡零", type: PRERELEASE_EVIDENCE_TYPE, title: "正式卡·零 的卡片文本", source: PRERELEASE_TEXT_SOURCE,
+        recordType: "card-text", sourceTier: "S1_CARD_TEXT", sourceAuthority: "card_text_mirror", text: prereleaseCardText(ZERO) },
+      { id: "user-card-text-未发售甲龙", type: PRERELEASE_EVIDENCE_TYPE, title: "未发售·甲 龙 的卡片文本", source: PRERELEASE_TEXT_SOURCE,
+        recordType: "card-text", sourceTier: "S1_CARD_TEXT", sourceAuthority: "card_text_mirror", text: prereleaseCardText(ALPHA) }]);
+    assert.deepEqual(seen.retrievedEvidence.retrievalWarnings.filter((warning) => /prerelease|user_provided/u.test(warning)), []);
 
-  const answer = await finalizePreparedRagRulingQuestion({ continuation: JSON.parse(JSON.stringify(prepared.continuation)),
-    env: { RAG_MODEL_PROVIDER: "mock" }, modelInvoker: async () => "模型写的裁定。",
-    fetchImpl: async () => { throw new Error("network is not allowed in this test"); } });
-  assert.equal(answer.shortAnswer, "模型写的裁定。\n\n先行卡：「正式卡·零」、「未发售·甲 龙」还没有发售，官方数据库里没有这些卡。"
-    + "本次按萌卡的中文卡文分析，不是官方文本，正式发售后可能有出入。");
-  assert.doesNotMatch(answer.shortAnswer, /尚未确认|卡片身份待确认/u);
-  assert.deepEqual(answer.missingInfo || [], []);
-  assert.deepEqual(answer.resolvedCards.map((card) => [card.name, card.source || "", card.cardType, card.sourceLabel || ""]), [
-    ["正式卡", "", "monster", ""],
-    ["正式卡·零", PRERELEASE_TEXT_SOURCE, "先行卡", "萌卡先行卡资料（非官方）"],
-    ["未发售·甲 龙", PRERELEASE_TEXT_SOURCE, "先行卡", "萌卡先行卡资料（非官方）"]]);
-  assert.deepEqual(answer.usedEvidence.filter((item) => item.type === PRERELEASE_EVIDENCE_TYPE).map((item) => item.title).sort(),
-    ["未发售·甲 龙 的先行卡文本（萌卡中文资料，非官方）", "正式卡·零 的先行卡文本（萌卡中文资料，非官方）"]);
-  assert.deepEqual(answer.debug.unresolvedMentions.map((item) => item.prereleaseCard.name), [ZERO.name, ALPHA.name]);
+    // the final prompt: three confirmed cards with their texts, no unplaced name, no supplied-text entry
+    const payload = prepared.continuation.promptBundle.promptPayload;
+    assert.deepEqual(payload.resolvedCards.map((card) => [card.name, card.effectText]),
+      [["正式卡", OFFICIAL.effectText], [ZERO.name, ZERO.text], [ALPHA.name, ALPHA.text]]);
+    assert.deepEqual(payload.unresolvedMentions, []);
+    assert.deepEqual(payload.evidence.userProvidedCardTexts, []);
+    const data = prepared.continuation.promptBundle.prompt.slice(prepared.continuation.promptBundle.prompt.indexOf("本次用户问题、卡片原文与检索资料如下"));
+    assert.match(data, /这个卡名的①的效果1回合只能使用1次。/u);
+    assert.doesNotMatch(data, /非官方|先行|prerelease|mycard|用户提供文本/iu);
+
+    const answer = await finalizePreparedRagRulingQuestion({ continuation: JSON.parse(JSON.stringify(prepared.continuation)),
+      env: { RAG_MODEL_PROVIDER: "mock" }, modelInvoker: async () => "模型写的裁定。",
+      fetchImpl: async () => { throw new Error("network is not allowed in this test"); } });
+    // the answer is the model's text and nothing else: no note about the card, no request for its name
+    assert.equal(answer.shortAnswer, "模型写的裁定。", returns);
+    assert.deepEqual(answer.missingInfo || [], []);
+    assert.deepEqual(answer.resolvedCards.map((card) => [card.name, card.source || "", card.cardType, card.sourceLabel || ""]), [
+      ["正式卡", "", "monster", ""],
+      ["正式卡·零", PRERELEASE_TEXT_SOURCE, "先行卡", "萌卡先行卡"],
+      ["未发售·甲 龙", PRERELEASE_TEXT_SOURCE, "先行卡", "萌卡先行卡"]], returns);
+    assert.deepEqual(answer.usedEvidence.filter((item) => item.type === PRERELEASE_EVIDENCE_TYPE), []);
+    // the record of the request still says which names were pre-release cards
+    assert.deepEqual(answer.debug.unresolvedMentions.map((item) => [item.source, item.prereleaseCard.name]),
+      [["prerelease_card_list", ZERO.name], ["prerelease_card_list", ALPHA.name]]);
+  }
 });
 
-test("a pre-release card whose text did not reach the final model is still a name to ask about", async () => {
-  const answer = await finalizePreparedRagRulingQuestion({
+test("a mark without the card's text (a request prepared before this version) is still a name to ask about", async () => {
+  const finalize = (mention) => finalizePreparedRagRulingQuestion({
     continuation: { schemaVersion: 1, mode: "rag_baseline", evidence: { userProvidedCardTexts: [] },
       promptBundle: { prompt: "saved prompt", modelEvidence: {}, allowedEvidenceIds: [] },
-      cardResolution: { resolvedCards: [], unresolvedMentions: [{ input: "未发售甲龙", prereleaseCard: { code: ALPHA.code, name: ALPHA.name } }] } },
+      cardResolution: { resolvedCards: [], unresolvedMentions: [mention] } },
     env: { RAG_MODEL_PROVIDER: "mock" }, modelInvoker: async () => "模型写的裁定。",
     fetchImpl: async () => { throw new Error("network is not allowed in this test"); } });
-  assert.match(answer.shortAnswer, /卡片身份待确认：\n- 「未发售甲龙」尚未确认。/u);
-  assert.doesNotMatch(answer.shortAnswer, /先行卡：/u);
+  const old = await finalize({ input: "未发售甲龙", prereleaseCard: { code: ALPHA.code, name: ALPHA.name } });
+  assert.match(old.shortAnswer, /卡片身份待确认：\n- 「未发售甲龙」尚未确认。/u);
+  assert.equal((await finalize({ input: "未发售甲龙", prereleaseCard: { ...ALPHA } })).shortAnswer, "模型写的裁定。");
 });
 
 // ---- without a card-name model: the question's own quoted names ----
 
 test("without the card-name model a quoted pre-release name is recognised the same way, and nothing is searched for", async () => {
   const fetched = [];
+  let prompt = "";
   const run = (extra) => answerRagRulingQuestion({ question: "「未发售·甲 龙」的①效果特殊召唤后，被「正式卡」攻击会怎样？",
     cards: CATALOG, records: [], qaRecords: [], env: { RAG_LIVE_OFFICIAL_QA: "false" },
     fetchImpl: async (url) => { fetched.push(decodeURIComponent(String(url))); throw new Error("network is off"); },
-    modelInvoker: async () => "模型写的裁定。", ...extra });
+    modelInvoker: async (input) => { prompt = input.prompt; return "模型写的裁定。"; }, ...extra });
   const answer = await run({ prereleaseCards: LIST });
   assert.deepEqual(fetched.filter((url) => url.includes("未发售")), []);
-  assert.match(answer.shortAnswer, /先行卡：「未发售·甲 龙」还没有发售/u);
-  assert.doesNotMatch(answer.shortAnswer, /尚未确认/u);
-  assert.ok(answer.resolvedCards.some((card) => card.name === ALPHA.name && card.source === PRERELEASE_TEXT_SOURCE
-    && card.effectText === prereleaseCardText(ALPHA)));
-  assert.ok(answer.debug.retrievalWarnings.includes("prerelease_card_text_not_official"));
+  assert.equal(answer.shortAnswer, "模型写的裁定。");
+  const data = prompt.slice(prompt.indexOf("本次用户问题、卡片原文与检索资料如下"));
+  assert.match(data, /name: 未发售·甲 龙[\s\S]*effectText: 这个卡名的①的效果1回合只能使用1次。/u);
+  assert.match(data, /unresolvedMentions: \[\]/u);
+  assert.doesNotMatch(data, /非官方|先行|prerelease|mycard|用户提供文本/iu);
+  assert.deepEqual(answer.resolvedCards.map((card) => [card.name, card.source || ""]), [["正式卡", ""], [ALPHA.name, PRERELEASE_TEXT_SOURCE]]);
+  assert.equal(answer.resolvedCards[1].effectText, prereleaseCardText(ALPHA));
+  assert.deepEqual(answer.debug.retrievalWarnings.filter((warning) => /prerelease|user_provided/u.test(warning)), []);
 
   // the list off: the name is searched for and stays a name to ask about, as before
   fetched.length = 0;
   const before = await run({});
   assert.ok(fetched.some((url) => url.includes("未发售")));
   assert.match(before.shortAnswer, /「未发售·甲 龙」尚未确认。/u);
-  assert.doesNotMatch(before.shortAnswer, /先行卡：/u);
 });
 
 // ---- the page ----
 
-test("the page shows a pre-release card from the answer's own text, under its own labels, and looks no card up by its name", () => {
+test("the page shows a pre-release card from the answer's own text and looks no card up by its name", () => {
   const app = readFileSync(new URL("../src/app.js", import.meta.url), "utf8");
   // the same source and type the backend writes
   assert.ok(app.includes(`card.source === "user_provided_text" || card.source === "${PRERELEASE_TEXT_SOURCE}"`), "no card lookup for it");
-  assert.ok(app.includes(`if (type === "${PRERELEASE_EVIDENCE_TYPE}") return "先行卡文本（非官方）";`));
-  assert.ok(app.includes(`card.source === "${PRERELEASE_TEXT_SOURCE}" ? "萌卡先行卡资料（非官方）"`));
-  for (const label of ["先行卡", "萌卡先行卡资料（非官方）", "先行卡文本（非官方）"]) {
+  assert.ok(app.includes(`if (type === "${PRERELEASE_EVIDENCE_TYPE}") return "卡片文本";`));
+  assert.ok(app.includes(`card.source === "${PRERELEASE_TEXT_SOURCE}" ? "萌卡先行卡"`));
+  for (const label of ["先行卡", "萌卡先行卡"]) {
     assert.equal(app.split(`"${label}": "`).length - 1, 2, `${label}: an English and a Japanese wording`);
   }
-  assert.ok(app.includes("prerelease_card_text_not_official: "));
+  // nothing on the page calls the card's text unofficial
+  assert.doesNotMatch(app, /先行卡[^"\n]*非官方|prerelease_card_text_not_official/u);
 });

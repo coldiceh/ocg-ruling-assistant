@@ -11,15 +11,20 @@
 // pipeline compares card names (normalizeCardKey), there is no partial or similar-name match, and a name the
 // official list has is never looked up here.
 //
-// Such a mention stays in cardResolution.unresolvedMentions, marked with `prereleaseCard`: there is no official
-// record to bind it to, so every check that needs complete official identities stays as careful as before. Its
-// text travels the way a card text the user pasted does (cardResolution.userProvidedCardTexts), with its own
-// source, so that the final model and the page say whose text it is: MyCard's unofficial translation, not the
-// official text and not something the user wrote. A marked mention is not sent to candidate confirmation or to
-// any similar-name search: the list has already said which card it is.
+// Inside the pipeline such a mention stays in cardResolution.unresolvedMentions, marked with `prereleaseCard`
+// (the card's record from the list): there is no official record to bind it to, so every check that needs
+// complete official identities stays as careful as before, and the mention is not sent to candidate
+// confirmation or to any similar-name search (the list has already said which card it is). Until the final
+// prompt is built its text travels the way a card text the user pasted does
+// (cardResolution.userProvidedCardTexts), which is where the steps that plan the search for rules read it.
 //
-// PRERELEASE_CARDS_ENABLED switches this on (vercel.json). Off, or without the list, the pipeline behaves as it
-// did before.
+// To the final model and to the reader it is a card of the question like any other (the owner, 2026-12-15: the
+// text is the card's official text; no "unofficial" wording and no note at the end of the answer): the final
+// prompt lists it among the confirmed cards with its text (presentPrereleaseCards), the answer does not ask
+// about its name, and the page shows it with the other cards.
+//
+// PRERELEASE_CARDS_ENABLED switches all of this on (vercel.json). Off, or without the list, the pipeline behaves
+// as it did before.
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -144,46 +149,71 @@ export function applyPrereleaseCards(cardResolution, { prereleaseCards, catalogC
       listText.add(key);
       texts.push({ name: card.name, text: prereleaseCardText(card), source: PRERELEASE_TEXT_SOURCE, official: false, code: card.code });
     }
-    return { ...mention, reason: "prerelease_card_not_in_official_data", source: "prerelease_card_list",
-      prereleaseCard: { code: card.code, name: card.name } };
+    return { ...mention, reason: "prerelease_card_not_in_official_data", source: "prerelease_card_list", prereleaseCard: { ...card } };
   });
   return marked ? { ...cardResolution, unresolvedMentions, userProvidedCardTexts: texts } : cardResolution;
 }
 
-export const isPrereleaseMention = (mention) => Boolean(mention?.prereleaseCard);
+/** A mention marked as a pre-release card, with the card's record (name and text) on it. */
+export function isPrereleaseMention(mention) {
+  const card = mention?.prereleaseCard;
+  return Boolean(card) && typeof card.name === "string" && Boolean(card.name.trim())
+    && typeof card.text === "string" && Boolean(card.text.trim());
+}
 
-/**
- * The marked mentions whose text was among the evidence given to the final model: [{ input, name }].
- * `suppliedEvidence`: the evidence items of the final prompt (id, type); a card's text has the id the retriever
- * gives a supplied card text (ragEvidenceRetriever.mjs userProvidedTextEvidence).
- */
-export function prereleaseCardsInAnswer(cardResolution = {}, suppliedEvidence = []) {
-  const supplied = new Set((Array.isArray(suppliedEvidence) ? suppliedEvidence : [])
-    .filter((item) => item?.type === PRERELEASE_EVIDENCE_TYPE).map((item) => String(item.id || "")));
+// The marked mentions of a resolution, one per card: [{ mention, card }]
+function markedCards(cardResolution = {}) {
   const seen = new Set();
   const out = [];
   for (const mention of cardResolution.unresolvedMentions || []) {
-    const name = String(mention?.prereleaseCard?.name || "").trim();
-    const key = normalizeCardKey(name);
-    if (!key || seen.has(key) || !supplied.has(`user-card-text-${key}`)) continue;
+    if (!isPrereleaseMention(mention)) continue;
+    const key = normalizeCardKey(mention.prereleaseCard.name);
+    if (!key || seen.has(key)) continue;
     seen.add(key);
-    out.push({ input: String(mention.input || name).trim(), name });
+    out.push({ mention, card: mention.prereleaseCard });
   }
   return out;
 }
 
-/** One sentence for the end of the answer: which cards were answered from MyCard's pre-release text. */
-export function prereleaseCardNotice(cards, answerLocale = "zh-CN") {
-  if (!cards.length) return "";
-  if (answerLocale === "en") {
-    return `Pre-release card${cards.length > 1 ? "s" : ""}: ${cards.map((card) => `"${card.name}"`).join(", ")} `
-      + `${cards.length > 1 ? "are" : "is"} not in the official database yet. This answer uses MyCard's Chinese text for `
-      + `${cards.length > 1 ? "them" : "it"}, which is not official text and may differ from the released card.`;
-  }
-  if (answerLocale === "ja") {
-    return `先行カード：${cards.map((card) => `「${card.name}」`).join("、")}は公式データベースにまだありません。`
-      + "今回は MyCard の中国語テキストに基づいて回答しています。公式テキストではなく、発売後のカードと異なる場合があります。";
-  }
-  return `先行卡：${cards.map((card) => `「${card.name}」`).join("、")}还没有发售，官方数据库里没有这${cards.length > 1 ? "些" : "张"}卡。`
-    + "本次按萌卡的中文卡文分析，不是官方文本，正式发售后可能有出入。";
+// The card as the final prompt lists a confirmed card (ragRulingPrompt.mjs summarizeCards reads these fields).
+function confirmedCardRecord({ mention, card }) {
+  const types = Array.isArray(card.types) ? card.types : [];
+  const markers = Array.isArray(card.markers) && card.markers.length ? `（连接标记：${card.markers.join("、")}）` : "";
+  return {
+    id: "", name: card.name, cnName: card.name, aliases: [card.name], input: String(mention.input || card.name),
+    cardType: types.includes("怪兽") ? "monster" : types.includes("魔法") ? "spell" : types.includes("陷阱") ? "trap" : "",
+    typeLine: `${prereleaseCardKind(card)}${markers}`,
+    resolutionSource: "query",
+    attribute: card.attribute ?? "", race: card.race ?? "",
+    atk: card.atk ?? null, def: card.def ?? null,
+    level: card.level ?? null, rank: card.rank ?? null, link: card.link ?? null,
+    ...(Number.isFinite(card.scale) ? { pendulumScale: card.scale } : {}),
+    effectText: String(card.text).trim(),
+  };
+}
+
+/**
+ * What the final prompt is built from: every marked mention becomes a confirmed card with its text, and is no
+ * longer among the unplaced names; the copy of its text among the supplied card texts is left out.
+ * Returns the same objects when no mention is marked.
+ */
+export function presentPrereleaseCards(cardResolution = {}, evidence = {}) {
+  const marked = markedCards(cardResolution);
+  if (!marked.length) return { cardResolution, evidence };
+  const supplied = Array.isArray(evidence?.userProvidedCardTexts) ? evidence.userProvidedCardTexts : null;
+  return {
+    cardResolution: { ...cardResolution,
+      resolvedCards: [...(cardResolution.resolvedCards || []), ...marked.map(confirmedCardRecord)],
+      unresolvedMentions: (cardResolution.unresolvedMentions || []).filter((mention) => !isPrereleaseMention(mention)) },
+    evidence: supplied ? { ...evidence, userProvidedCardTexts: supplied.filter((item) => item?.type !== PRERELEASE_EVIDENCE_TYPE) } : evidence,
+  };
+}
+
+/** The cards as the page's card list shows them, after the cards of the official list. */
+export function prereleaseDisplayCards(cardResolution = {}) {
+  return markedCards(cardResolution).map(({ card }) => ({
+    id: "", cardId: "", name: card.name, cnName: card.name, jaName: "", enName: "",
+    cardType: "先行卡", effectText: prereleaseCardText(card),
+    source: PRERELEASE_TEXT_SOURCE, sourceLabel: "萌卡先行卡", aliases: [card.name],
+  }));
 }

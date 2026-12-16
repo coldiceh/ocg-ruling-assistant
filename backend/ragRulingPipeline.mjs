@@ -5,8 +5,8 @@ import { buildCardNicknameReferences, applyCardNicknameResolution } from './ragC
 import { loadCardNicknameData } from './ragCardNicknameData.mjs';
 import {CARD_CANDIDATE_CONFIRMATION_LIMITS, confirmPendingCardCandidates} from './ragCardCandidateConfirmation.mjs';
 import {findDescribedCardCandidates} from './ragDescribedCardCandidates.mjs';
-import { PRERELEASE_EVIDENCE_TYPE, PRERELEASE_TEXT_SOURCE, applyPrereleaseCards, loadPrereleaseCards,
-  prereleaseCardNotice, prereleaseCardsEnabled, prereleaseCardsInAnswer } from './prereleaseCards.mjs';
+import { PRERELEASE_EVIDENCE_TYPE, applyPrereleaseCards, isPrereleaseMention, loadPrereleaseCards,
+  prereleaseCardsEnabled, prereleaseDisplayCards } from './prereleaseCards.mjs';
 import {
   loadRagData,
   loadPreparedRagCardData,
@@ -561,6 +561,7 @@ async function finalizePreparedRagRulingQuestionCore({
     ? continuation.displayCards
     : dedupeCards([
       ...(effectiveCardResolution.resolvedCards || []),
+      ...prereleaseDisplayCards(effectiveCardResolution),
       ...userProvidedCards(evidence.userProvidedCardTexts || []),
     ]);
   const frozenCardResolutionRejections = Array.isArray(continuation.frozenCardResolutionRejections)
@@ -577,14 +578,9 @@ async function finalizePreparedRagRulingQuestionCore({
     + supplementRetrievalCostCny;
   const finalModelCostUsd = (firstModelResult.estimatedCostUsd || 0) + (supplementModelCall?.estimatedCostUsd || 0)
     + supplementRetrievalCostUsd;
-  // A pre-release card whose text the final model was given is not a name to ask the player about: the answer
-  // says instead whose text it was answered from.
-  const answeredPrereleaseCards = prereleaseCardsInAnswer(effectiveCardResolution, displayedEvidence);
-  const identityClarifications = pendingCardIdentityLines(effectiveCardResolution, continuation.answerLocale,
-    answeredPrereleaseCards);
+  const identityClarifications = pendingCardIdentityLines(effectiveCardResolution, continuation.answerLocale);
   const interpretedCards = confirmedCardIdentityLine(effectiveCardResolution, continuation.answerLocale);
-  const displayedAnswer = [normalized.shortAnswer, interpretedCards,
-    prereleaseCardNotice(answeredPrereleaseCards, continuation.answerLocale)].filter(Boolean).join("\n\n");
+  const displayedAnswer = interpretedCards ? `${normalized.shortAnswer}\n\n${interpretedCards}` : normalized.shortAnswer;
 
   return {
     mode: continuation.mode || (cloudEvidence ? "cloud_evidence_v1" : "rag_baseline"),
@@ -765,10 +761,9 @@ function confirmedCardIdentityLine(cardResolution = {}, answerLocale = "zh-CN") 
   return `${prefix}：${[...new Set(labels)].join('、')}。`;
 }
 
-function pendingCardIdentityLines(cardResolution, answerLocale = "zh-CN", answeredPrereleaseCards = []) {
+function pendingCardIdentityLines(cardResolution, answerLocale = "zh-CN") {
   // Render the final identity owner's pending records. Exact duplicates are
   // combined for display only; candidates never become confirmed identities.
-  const answered = new Set(answeredPrereleaseCards.map((card) => normalizeCardKey(card.name)));
   const pending = new Map();
   for (const mention of [
     ...(cardResolution.unresolvedMentions || []),
@@ -776,7 +771,8 @@ function pendingCardIdentityLines(cardResolution, answerLocale = "zh-CN", answer
   ]) {
     const input = String(mention?.input || mention?.originalText || "").trim();
     if (!input) continue;
-    if (mention.prereleaseCard && answered.has(normalizeCardKey(mention.prereleaseCard.name))) continue;
+    // a pre-release card was given to the final model as a confirmed card with its text (prereleaseCards.mjs)
+    if (isPrereleaseMention(mention)) continue;
     const candidates = pending.get(input) || new Set();
     for (const candidate of mention.candidateCards || []) {
       const name = String(candidate?.name || "").trim();
@@ -1290,6 +1286,7 @@ async function answerRagRulingQuestionInternal({
     finalPromptSha256 = sha256Text(promptBundle.prompt);
     displayCards = dedupeCards([
       ...(effectiveCardResolution.resolvedCards || []),
+      ...prereleaseDisplayCards(effectiveCardResolution),
       ...userProvidedCards(evidence.userProvidedCardTexts || []),
     ]);
     promptStage.end();
@@ -1611,18 +1608,18 @@ function dedupeCards(cards) {
 }
 
 function userProvidedCards(items) {
-  return (items || []).map((item) => ({
+  // (a pre-release card's text among them is not the user's: prereleaseDisplayCards shows that card)
+  return (items || []).filter((item) => item?.type !== PRERELEASE_EVIDENCE_TYPE).map((item) => ({
     id: item.id || "",
     cardId: "",
     name: (item.cards || [])[0] || item.name || "",
     cnName: (item.cards || [])[0] || item.name || "",
     jaName: "",
     enName: "",
-    // a pre-release card from the list (prereleaseCards.mjs) is shown with its own source, not as the user's text
-    cardType: item.type === PRERELEASE_EVIDENCE_TYPE ? "先行卡" : "用户提供文本",
+    cardType: "用户提供文本",
     effectText: item.text || "",
-    source: item.type === PRERELEASE_EVIDENCE_TYPE ? PRERELEASE_TEXT_SOURCE : "user_provided_text",
-    sourceLabel: item.type === PRERELEASE_EVIDENCE_TYPE ? "萌卡先行卡资料（非官方）" : "用户提供文本",
+    source: "user_provided_text",
+    sourceLabel: "用户提供文本",
     official: false,
     aliases: (item.cards || []).filter(Boolean),
   })).filter((card) => card.name && card.effectText);

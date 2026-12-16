@@ -4,8 +4,8 @@
 // The official data (data/cards.json, synchronized from the official database) only has released cards.
 // MyCard carries cards before their release, under temporary numbers and with its own Chinese translation,
 // and the engine (github.com/coldiceh/ocg-ruling-engine) runs them. This list is taken from the same card
-// pool the live engine runs, so that a question naming such a card gets the card's text (marked as
-// unofficial) instead of "card not found".
+// pool the live engine runs, so that a question naming such a card is answered from the card's text instead of
+// "card not found".
 //
 // A card of the list: a card of the pool under one of MyCard's temporary numbers (PRERELEASE_MIN_CODE and
 // above) that is not another card's alternative artwork, not a token, and that no CID of

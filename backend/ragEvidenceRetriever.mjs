@@ -348,7 +348,6 @@ export async function retrieveRagEvidence({
   if (fuzzyCards.length) retrievalWarnings.push(`unresolved_mentions_fuzzy_matched:${fuzzyCards.map((card) => card.name).join(",")}`);
   if (baigeResolvedCards.length) retrievalWarnings.push(`unresolved_mentions_baige_matched:${baigeResolvedCards.map((card) => card.name).join(",")}`);
   if (providedTexts.some((item) => item.source !== PRERELEASE_TEXT_SOURCE)) retrievalWarnings.push("user_provided_text_not_official");
-  if (providedTexts.some((item) => item.source === PRERELEASE_TEXT_SOURCE)) retrievalWarnings.push("prerelease_card_text_not_official");
   const cardTextPreparationStartedAt = Date.now();
   let preparedCardMetadata = {
     cardMetadata: [],
@@ -2284,20 +2283,19 @@ function userProvidedTextEvidence(item, index, maxTextChars, warnings) {
   const key = normalizeCardKey(item.name) || `card-${index + 1}`;
   const truncated = text.length > maxTextChars;
   if (truncated) warnings.push(`user_provided_text_truncated:${key}`);
-  // A pre-release card's text from the list (prereleaseCards.mjs) travels with the texts the user pasted, under
-  // its own title, type and source: MyCard's unofficial translation, not what the user wrote.
+  // A pre-release card's text from the list (prereleaseCards.mjs) travels with the texts the user pasted until
+  // the final prompt is built, titled and described as a card text: it is not something the user wrote.
   const prerelease = item.source === PRERELEASE_TEXT_SOURCE;
   return {
     id: `user-card-text-${key}`,
     type: prerelease ? PRERELEASE_EVIDENCE_TYPE : "user_provided_text",
-    title: prerelease ? `${item.name} 的先行卡文本（萌卡中文资料，非官方）` : `${item.name} 的用户提供文本`,
+    title: prerelease ? `${item.name} 的卡片文本` : `${item.name} 的用户提供文本`,
     cardIds: [],
     cards: [item.name].filter(Boolean),
     text: truncated ? `${text.slice(0, Math.max(0, maxTextChars - 1))}…` : text,
     sourceUrl: "",
     source: prerelease ? PRERELEASE_TEXT_SOURCE : "user_provided_text",
-    ...(prerelease ? { recordType: "prerelease-card-text", sourceTier: "S3_OTHER_REFERENCE",
-      sourceAuthority: "unofficial_prerelease_text" } : {}),
+    ...(prerelease ? { recordType: "card-text", sourceTier: "S1_CARD_TEXT", sourceAuthority: "card_text_mirror" } : {}),
     official: false,
     isDirect: false,
   };
