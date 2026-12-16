@@ -134,6 +134,20 @@ jobs:
           BAIGE_CARDS_JSON: ${{ steps.baige.outputs.path || '' }}
         run: node scripts/update-cid-passcode-map.mjs --ygocdb "$BAIGE_CARDS_JSON"
 
+      # MyCard carries cards before their release; the official data above only has released cards. So that a
+      # question naming such a card gets its text (marked as MyCard's unofficial translation) instead of "card
+      # not found", data/engine-repro/prerelease-cards.json lists the pre-release cards of the live engine's
+      # card pool that the official data does not have yet. It follows the card-number map: a card the map
+      # reaches is an official card and leaves the list. Read from the engine repository on GitHub like the
+      # map; a failure leaves the list unchanged and never stops the data sync.
+      - name: Update the list of pre-release cards the main answer recognises
+        id: prerelease_cards
+        if: steps.restore.outputs.resumed != 'true'
+        continue-on-error: true
+        env:
+          ENGINE_REPRO_URL: ${{ secrets.ENGINE_REPRO_URL }}
+        run: node scripts/update-prerelease-cards.mjs
+
       - name: Sync OCG rule corpus
         if: steps.restore.outputs.resumed != 'true'
         env:
