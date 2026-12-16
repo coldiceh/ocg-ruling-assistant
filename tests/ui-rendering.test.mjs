@@ -353,7 +353,9 @@ test("public ruling model selector renders measured latency and explicit fallbac
       windowSize: 20,
     },
   });
-  assert.equal(latencyNode.textContent, "最近 7 次成功回答：平均 1 分 23 秒（最多统计 20 次）。");
+  // No "(up to N)" any more (2026-12-16); the halves keep no-break spaces so the line wraps after the colon only.
+  assert.equal(latencyNode.textContent, "最近\u00a07\u00a0次成功回答：平均\u00a01\u00a0分\u00a023\u00a0秒。");
+  assert.doesNotMatch(latencyNode.textContent, /最多统计/u);
 
   render({ answerLatency: { status: "no_samples" } });
   assert.equal(latencyNode.textContent, "暂无该模型的成功回答耗时样本。");
@@ -729,8 +731,9 @@ test("backend answers bypass persistent browser cache and bust static assets", a
     readFile(new URL("../config.json", import.meta.url), "utf8"),
   ]);
   const config = JSON.parse(configText.replace(/^\uFEFF/u, ""));
-  assert.match(html, /src\/app\.js\?v=20261207-question-history-1/u);
-  assert.match(html, /src\/styles\.css\?v=20261207-question-history-1/u);
+  assert.match(html, /src\/app\.js\?v=20261216-v6-ui/u);
+  assert.match(html, /src\/styles\.css\?v=20261216-v6-ui/u);
+  assert.match(html, /src\/layout\.js\?v=20261216-v6-ui/u);
   assert.equal(config.answerApiUrl, "https://ocg-ruling-assistant.vercel.app/api/answer");
   assert.match(app, /cache: "no-store"/u);
   assert.doesNotMatch(app, /backendAnswerCacheTtlMs|buildBackendCacheKey|readCachedBackendAnswer|writeCachedBackendAnswer|ocg-ruling-answer:v/u);

@@ -41,6 +41,9 @@ test("生成答案 after the preparation expired asks for a new 查询 instead o
 });
 
 test("the prepare-only button is secondary to 查询", () => {
-  assert.match(css, /\.prepare-only-button \{\n  min-height: 36px;\n  padding: 6px 10px;\n  font-size: 13px;\n  font-weight: 600;/u);
+  // page design of 2026-12-16: 查询 is the only filled button; the prepare-only buttons have one faint line
+  assert.match(css, /\.text-button \{\n  border: 1px solid var\(--hair-faint\);\n  border-radius: 0;\n  background: transparent;/u);
+  assert.match(css, /\.prepare-only-button \{\n  min-height: 44px;\n  padding: 0 11px;\n  font-size: 14px;\n  font-weight: 400;/u);
+  assert.match(css, /\.primary-button \{[^}]*background: var\(--ink\);/u);
   assert.doesNotMatch(css, /\.primary-button,\n  \.prepare-only-button \{\n    width: 100%;/u, "not a full-width twin of 查询 on phones");
 });

@@ -16,259 +16,292 @@
       property="og:description"
       content="结合卡片文本、公开规则资料与官方 Q&amp;A，分析游戏王 OCG 裁定问题。"
     />
-    <link rel="stylesheet" href="src/styles.css?v=20261207-question-history-1" />
+    <link rel="preload" href="assets/fonts/noto-serif-sc-ui.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="src/styles.css?v=20261216-v6-ui" />
   </head>
   <body class="theme-night">
     <div class="page-background" aria-hidden="true"></div>
     <div class="app-shell">
       <header class="topbar">
         <div class="brand-block">
-          <p class="eyebrow">卡片文本 / Q&amp;A / FAQ</p>
-          <h1>游戏王 OCG AI裁定</h1>
-        </div>
-        <div class="status-cluster" aria-label="页面状态与主题设置">
-          <label class="locale-picker" for="localeSelect">
-            <span class="sr-only">显示语言</span>
-            <svg class="locale-picker-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <circle cx="12" cy="12" r="8.5" />
-              <path d="M3.5 12h17M12 3.5c2.3 2.2 3.5 5 3.5 8.5S14.3 18.3 12 20.5M12 3.5C9.7 5.7 8.5 8.5 8.5 12s1.2 6.3 3.5 8.5" />
-            </svg>
-            <select id="localeSelect" aria-label="显示语言">
-              <option value="zh-CN">中文</option>
-              <option value="en">English</option>
-              <option value="ja">日本語</option>
-            </select>
-            <svg class="locale-picker-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="m4 6 4 4 4-4" />
-            </svg>
-          </label>
+          <span class="brand-game" id="brandGame">游戏王 OCG</span>
+          <h1 id="brandTitle">AI 裁定</h1>
+          <span class="brand-tag" id="brandTag">卡片文本 / Q&amp;A / FAQ</span>
           <span class="status-badge deployment-label" id="deploymentLabel" hidden></span>
-          <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换白天或黑夜主题">白天模式</button>
+        </div>
+        <div class="topbar-tools">
+          <div class="project-links">
+            <a class="project-link" id="bilibiliLink" href="https://space.bilibili.com/398617002" target="_blank" rel="noopener noreferrer" title="bilibili：关注 おmaginai" aria-label="bilibili：关注 おmaginai"><span class="link-icon link-icon-bilibili" aria-hidden="true"></span><span>bilibili</span></a>
+            <a class="project-link" id="starLink" href="https://github.com/coldiceh/ocg-ruling-assistant" target="_blank" rel="noopener noreferrer" title="Star：给项目点个 Star" aria-label="Star：给项目点个 Star"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.2-4.1 5.8-.8z" /></svg><span>Star</span></a>
+          </div>
+          <div class="locale-switch" role="group" aria-label="语言 / Language / 言語">
+            <svg class="locale-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6" /><path d="M3.4 12h17.2M12 3.4c2.5 2.3 3.8 5.2 3.8 8.6s-1.3 6.3-3.8 8.6c-2.5-2.3-3.8-5.2-3.8-8.6S9.5 5.7 12 3.4z" /></svg>
+            <button class="locale-button" type="button" data-locale="zh-CN" lang="zh-CN" aria-pressed="true">中文</button>
+            <button class="locale-button" type="button" data-locale="en" lang="en" aria-pressed="false">English</button>
+            <button class="locale-button" type="button" data-locale="ja" lang="ja" aria-pressed="false">日本語</button>
+          </div>
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换到白天模式"><svg class="theme-icon theme-icon-moon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></svg><svg class="theme-icon theme-icon-sun" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg><span class="theme-toggle-text" id="themeToggleText">白天</span></button>
         </div>
       </header>
 
-      <p class="project-support">
-        <span id="projectSupportText">觉得好用？求关注作者 B 站、求给项目点个 Star，也欢迎分享给朋友。</span>
-        <a href="https://space.bilibili.com/398617002" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">＋</span> <span id="projectFollowText">B 站关注 おmaginai</span></a>
-        <a href="https://github.com/coldiceh/ocg-ruling-assistant" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">☆</span> <span id="projectStarText">给项目 Star</span></a>
-      </p>
-
       <main class="workspace">
+        <div class="haze" aria-hidden="true"><div class="haze-layer"></div></div>
+
         <section class="ask-panel" aria-labelledby="askTitle">
-          <div class="panel-head">
-            <div>
-              <h2 id="askTitle">输入问题</h2>
-              <p>输入卡片、场面、连锁和需要判断的处理节点。</p>
+          <h2 class="row-label" id="askTitle">问题</h2>
+          <div class="row-body">
+            <div class="ask-guide">
+              <label class="ask-hint" for="questionInput" id="askHint">输入卡片、场面、连锁和需要判断的处理节点。</label>
+              <button class="clear-button" id="clearButton" type="button">清空</button>
             </div>
-            <button class="icon-button ghost" id="clearButton" type="button" aria-label="清空" title="清空">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
-              </svg>
-            </button>
+            <textarea id="questionInput" rows="3" spellcheck="false" placeholder="输入需要分析的 OCG 裁定问题..."></textarea>
+            <div class="ask-options">
+              <label class="model-tier-label" for="rulingModelSelect">
+                <span class="option-label" id="rulingModelLabel">裁定模型</span>
+                <span class="select-wrap">
+                  <select id="rulingModelSelect" aria-describedby="rulingModelStatus rulingModelLatency" disabled>
+                    <option value="bai-astra-low" selected>正在读取可用模型…</option>
+                  </select>
+                  <svg class="select-chevron" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6" /></svg>
+                </span>
+              </label>
+              <label class="model-tier-label evidence-selector-label" for="evidenceSelector">
+                <span class="option-label" id="evidenceSelectorLabel">准备证据</span>
+                <span class="select-wrap">
+                  <select id="evidenceSelector">
+                    <!-- 2026-10-16: Luna selection (b.ai relay) is the default again; Decisions (official API) stays selectable. -->
+                    <option id="evidenceSelectorDefault" value="luna" selected>Luna（默认）</option>
+                    <option id="evidenceSelectorDecisions" value="decisions">Decisions</option>
+                  </select>
+                  <svg class="select-chevron" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6" /></svg>
+                </span>
+              </label>
+            </div>
+            <small class="model-status" id="rulingModelStatus" hidden></small>
+            <div class="actions">
+              <div class="flow-cell">
+                <p class="model-strip" aria-live="polite"><span id="flowLabel">裁定流程</span><strong id="modelStatusText">准备就绪</strong></p>
+                <small id="rulingModelLatency" class="model-latency" aria-live="polite">正在读取平均出答案时间</small>
+              </div>
+              <div class="judge-actions">
+                <button class="text-button prepare-only-button" id="engineOnlyButton" type="button">仅引擎复现</button>
+                <button class="text-button prepare-only-button" id="prepareEvidenceButton" type="button">仅准备证据包</button>
+                <button class="primary-button" id="analyzeButton" type="button"><span id="analyzeButtonText">查询</span></button>
+              </div>
+            </div>
+            <details class="pipeline-debug-toggle" id="pipelineDebugToggle" hidden>
+              <summary>调试</summary>
+              <p>当前默认使用 RAG baseline；legacy / fastjudge 仅保留为内部显式 API mode。</p>
+            </details>
           </div>
+        </section>
 
-          <textarea id="questionInput" spellcheck="false" placeholder="输入需要分析的 OCG 裁定问题..."></textarea>
-
-          <div class="actions">
-            <label class="model-tier-label" for="rulingModelSelect">
-              <span>裁定模型</span>
-              <select id="rulingModelSelect" aria-describedby="rulingModelStatus rulingModelLatency" disabled>
-                <option value="bai-astra-low" selected>正在读取可用模型…</option>
-              </select>
-              <small id="rulingModelStatus" hidden></small>
-              <small id="rulingModelLatency" class="model-latency" aria-live="polite">正在读取平均出答案时间</small>
-            </label>
-            <label class="model-tier-label evidence-selector-label" for="evidenceSelector">
-              <span id="evidenceSelectorLabel">准备证据</span>
-              <select id="evidenceSelector">
-                <!-- 2026-10-16: Luna selection (b.ai relay) is the default again; Decisions (official API) stays selectable. -->
-                <option id="evidenceSelectorDefault" value="luna" selected>Luna（默认）</option>
-                <option id="evidenceSelectorDecisions" value="decisions">Decisions</option>
-              </select>
-            </label>
-            <div class="model-strip" aria-live="polite">
-              <span>裁定流程</span>
-              <strong id="modelStatusText">准备就绪</strong>
-            </div>
-            <div class="judge-actions">
-              <button class="text-button prepare-only-button" id="engineOnlyButton" type="button">仅引擎复现</button>
-              <button class="text-button prepare-only-button" id="prepareEvidenceButton" type="button">仅准备证据包</button>
-              <button class="primary-button" id="analyzeButton" type="button">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M8 5h8M6 12h12M9 19h6" />
-                </svg>
-                <span id="analyzeButtonText">查询</span>
-              </button>
-            </div>
-          </div>
-
-          <section class="evidence-package-panel" id="evidencePackagePanel" aria-labelledby="evidencePackageTitle" hidden>
-            <div>
-              <strong id="evidencePackageTitle">证据包已准备</strong>
-              <p id="evidencePackageStatus">可下载本题提交给最终裁定模型的实际材料。</p>
-            </div>
-            <button class="text-button" id="evidencePackageDownload" type="button">下载证据包</button>
-            <button class="text-button" id="evidenceDiagnosticsDownload" type="button" hidden>下载诊断</button>
-          </section>
-
-          <details class="pipeline-debug-toggle" id="pipelineDebugToggle" hidden>
-            <summary>调试</summary>
-            <p>当前默认使用 RAG baseline；legacy / fastjudge 仅保留为内部显式 API mode。</p>
-          </details>
-
-          <div class="result-grid" id="resultGrid" hidden>
-            <section class="result-block verdict-block" aria-labelledby="verdictTitle">
-              <div class="block-title">
-                <span>裁定结论</span>
-                <strong id="confidenceText">未分析</strong>
+        <div class="result-grid" id="resultGrid" hidden>
+          <div class="result-block verdict-block">
+            <div class="result-row rag-row" id="ragRow">
+              <div class="row-head">
+                <h2 class="row-label" id="ragLabel">资料分析</h2>
+                <p class="row-status" id="confidenceText">未分析</p>
               </div>
-              <h3 id="verdictTitle"></h3>
-              <small id="answerLocaleStatus" class="answer-locale-status" hidden></small>
-              <p class="basis-text" id="rulingBasisText"></p>
-              <div id="verdictBody"></div>
-              <div class="sub-answers" id="subAnswersPanel" hidden></div>
-              <p class="answer-support" id="answerSupport" hidden>
-                <span id="answerSupportFollow">觉得有用求关注作者 B 站</span>
-                <a href="https://space.bilibili.com/398617002" target="_blank" rel="noopener noreferrer">@おmaginai</a>
-                <span id="answerSupportStar">，也求给项目点个 Star：</span>
-                <a href="https://github.com/coldiceh/ocg-ruling-assistant" target="_blank" rel="noopener noreferrer">github.com/coldiceh/ocg-ruling-assistant</a>
-              </p>
-            </section>
-
-            <section class="result-block reason-block" aria-labelledby="stepsTitle">
-              <div class="block-title">
-                <span id="stepsTitle">理由</span>
-                <strong class="pipeline-elapsed" id="pipelineElapsedText" aria-live="polite"></strong>
-              </div>
-              <div class="pipeline-timing" id="pipelineTimingPanel" hidden>
-                <ol class="progress-steps" id="pipelineStageList" aria-label="裁定流程阶段"></ol>
-              </div>
-              <ol id="stepsList"></ol>
-            </section>
-
-            <section class="result-block simulation-panel" id="simulationPanel" aria-labelledby="simulationTitle" hidden>
-              <div class="block-title">
-                <span id="simulationTitle">模拟器验证</span>
-                <strong id="simulationStatus"></strong>
-              </div>
-              <p id="simulationSummary"></p>
-              <ul id="simulationDetails"></ul>
-            </section>
-
-            <section class="result-block card-panel" id="cardPanel" aria-labelledby="cardsTitle" hidden>
-              <div class="block-title">
-                <span id="cardsTitle">相关卡片</span>
-                <strong id="cardStatus"></strong>
-              </div>
-              <div class="card-tabs" id="cardTabs"></div>
-              <div class="card-preview" id="cardPreview" hidden>
-                <div class="card-image-box">
-                  <img id="cardImage" alt="" loading="lazy" />
-                  <p class="card-image-placeholder" id="cardImagePlaceholder" hidden>暂无卡图</p>
+              <div class="row-body">
+                <h3 class="row-title" id="verdictTitle"></h3>
+                <div class="row-text" id="ragConclusion" hidden></div>
+                <div class="row-text" id="verdictBody"></div>
+                <div class="sub-answers" id="subAnswersPanel" hidden></div>
+                <div class="pipeline-timing" id="pipelineTimingPanel" hidden>
+                  <ol class="progress-steps" id="pipelineStageList" aria-label="裁定流程阶段"></ol>
+                  <p class="pipeline-elapsed" id="pipelineElapsedText" aria-live="polite"></p>
                 </div>
-                <div class="card-detail">
-                  <h3 id="cardName"></h3>
-                  <p id="cardMeta"></p>
-                  <p class="card-effect" id="cardEffect"></p>
-                  <a id="cardSourceLink" href="#" target="_blank" rel="noreferrer">在百鸽打开</a>
+                <p class="row-note" id="resultNote" hidden></p>
+                <p class="row-meta" id="ragMeta"><span class="basis-label" id="basisLabel">依据</span><span class="basis-text" id="rulingBasisText"></span></p>
+                <p class="answer-support" id="answerSupport" hidden>
+                  <span id="answerSupportFollow">觉得有用求关注作者 B 站</span>
+                  <a href="https://space.bilibili.com/398617002" target="_blank" rel="noopener noreferrer">@おmaginai</a>
+                  <span id="answerSupportStar">，也求给项目点个 Star：</span>
+                  <a href="https://github.com/coldiceh/ocg-ruling-assistant" target="_blank" rel="noopener noreferrer">github.com/coldiceh/ocg-ruling-assistant</a>
+                </p>
+              </div>
+            </div>
+
+            <div class="result-row engine-row" id="engineRow" hidden>
+              <div class="row-head">
+                <h2 class="row-label" id="engineLabel">引擎复现</h2>
+                <p class="row-status" id="engineStatus"></p>
+              </div>
+              <div class="row-body">
+                <div class="row-text" id="engineConclusion"></div>
+                <p class="row-note" id="engineNote" hidden></p>
+                <p class="row-meta" id="engineMeta"></p>
+              </div>
+            </div>
+
+            <div class="result-row risk-block" id="riskRow" hidden>
+              <div class="row-head"><h2 class="row-label" id="questionsTitle">风险提示</h2></div>
+              <div class="row-body"><ul class="risk-list" id="questionsList"></ul></div>
+            </div>
+
+            <div class="more" id="moreRow" hidden>
+              <h2 class="row-label more-label" id="moreLabel">详情</h2>
+              <details class="more-item" id="reasonDetails">
+                <summary>
+                  <span class="summary-closed"><span class="summary-text" id="reasonSummaryText">理由与引用</span><svg class="chevron" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6" /></svg></span>
+                  <span class="summary-open"><span class="summary-title" id="reasonOpenTitle">理由与引用</span><span class="summary-collapse"><span class="collapse-text">收起</span><svg class="chevron is-up" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6" /></svg></span></span>
+                </summary>
+                <div class="more-body">
+                  <div class="row-text answer-rest" id="ragRest"></div>
+                  <section class="reason-block" aria-labelledby="stepsTitle">
+                    <h3 id="stepsTitle">理由</h3>
+                    <ol id="stepsList"></ol>
+                  </section>
+                  <section class="timing-block" id="timingBlock" aria-labelledby="timingTitle" hidden>
+                    <h3 id="timingTitle">用时</h3>
+                  </section>
+                  <p class="answer-locale-status" id="answerLocaleStatus" hidden></p>
                 </div>
-              </div>
-            </section>
+              </details>
+              <details class="more-item" id="engineDetails">
+                <summary>
+                  <span class="summary-closed"><span class="summary-text" id="engineSummaryText">引擎实际情况</span><svg class="chevron" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6" /></svg></span>
+                  <span class="summary-open"><span class="summary-title" id="engineOpenTitle">引擎里的实际情况</span><span class="summary-collapse"><span class="collapse-text">收起</span><svg class="chevron is-up" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6" /></svg></span></span>
+                </summary>
+                <div class="more-body">
+                  <div class="row-text engine-rest" id="engineRest"></div>
+                  <section class="simulation-panel" id="simulationPanel" aria-labelledby="simulationTitle" hidden>
+                    <h3 id="simulationTitle">模拟器验证</h3>
+                    <p class="simulation-status" id="simulationStatus"></p>
+                    <p id="simulationSummary"></p>
+                    <ul id="simulationDetails"></ul>
+                  </section>
+                </div>
+              </details>
+              <details class="more-item" id="cardDetails">
+                <summary>
+                  <span class="summary-closed"><span class="summary-text" id="cardSummaryText">相关卡片</span><span class="summary-count" id="cardCount"></span><svg class="chevron" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6" /></svg></span>
+                  <span class="summary-open"><span class="summary-title" id="cardOpenTitle">相关卡片</span><span class="summary-collapse"><span class="collapse-text">收起</span><svg class="chevron is-up" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6" /></svg></span></span>
+                </summary>
+                <div class="more-body">
+                  <section class="card-panel" id="cardPanel" aria-labelledby="cardsTitle" hidden>
+                    <h3 class="sr-only" id="cardsTitle">相关卡片</h3>
+                    <p class="card-status" id="cardStatus"></p>
+                    <div class="card-tabs" id="cardTabs"></div>
+                    <div class="card-preview" id="cardPreview" hidden>
+                      <div class="card-image-box">
+                        <img id="cardImage" alt="" loading="lazy" />
+                        <p class="card-image-placeholder" id="cardImagePlaceholder" hidden>暂无卡图</p>
+                      </div>
+                      <div class="card-detail">
+                        <h4 id="cardName"></h4>
+                        <p id="cardMeta"></p>
+                        <p class="card-effect" id="cardEffect"></p>
+                        <a id="cardSourceLink" href="#" target="_blank" rel="noreferrer">在百鸽打开</a>
+                      </div>
+                    </div>
+                  </section>
+                </div>
+              </details>
+              <details class="more-item" id="sourceDetails">
+                <summary>
+                  <span class="summary-closed"><span class="summary-text" id="sourceSummaryText">资料来源</span><span class="summary-count" id="sourceCount"></span><svg class="chevron" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6" /></svg></span>
+                  <span class="summary-open"><span class="summary-title" id="sourceOpenTitle">资料来源</span><span class="summary-collapse"><span class="collapse-text">收起</span><svg class="chevron is-up" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6" /></svg></span></span>
+                </summary>
+                <div class="more-body">
+                  <section class="evidence-package-panel" id="evidencePackagePanel" aria-labelledby="evidencePackageTitle" hidden>
+                    <h3 class="sr-only" id="evidencePackageTitle">证据包已准备</h3>
+                    <p id="evidencePackageStatus">可下载本题提交给最终裁定模型的实际材料。</p>
+                    <button class="text-button link-button" id="evidencePackageDownload" type="button">下载证据包</button>
+                    <button class="text-button link-button" id="evidenceDiagnosticsDownload" type="button" hidden>下载诊断</button>
+                  </section>
+                  <section class="source-trace" aria-labelledby="sourcesTitle">
+                    <h3 id="sourcesTitle">资料来源</h3>
+                    <div id="sourcesList"></div>
+                  </section>
+                </div>
+              </details>
+            </div>
 
-            <section class="result-block source-trace" aria-labelledby="sourcesTitle">
-              <div class="block-title"><span id="sourcesTitle">资料来源</span></div>
-              <div id="sourcesList"></div>
-            </section>
-
-            <section class="result-block risk-block" aria-labelledby="questionsTitle">
-              <div class="block-title">
-                <span id="questionsTitle">风险提示</span>
-              </div>
-              <ul id="questionsList"></ul>
-            </section>
-
-            <details class="result-block parser-debug" id="parserDebugPanel" hidden>
+            <details class="parser-debug" id="parserDebugPanel" hidden>
               <summary>DEBUG TRACE</summary>
               <pre id="parserDebugOutput"></pre>
             </details>
           </div>
+        </div>
 
+        <footer class="site-footer">
           <section class="budget-panel" id="budgetPanel" aria-labelledby="budgetTitle">
-            <div>
             <p class="budget-label" id="budgetTitle">最终裁定今日额度</p>
-            </div>
-            <p id="budgetHint">每日北京时间 0 点更新。</p>
             <div class="budget-buckets" id="budgetBucketList" aria-label="分模型今日用量"></div>
+            <p id="budgetHint">每日北京时间 0 点更新。</p>
           </section>
 
-          <section class="admin-lab" id="adminLabPanel" aria-labelledby="adminLabTitle" hidden>
-            <div class="admin-lab-head">
-              <div>
-                <p class="eyebrow">管理员专用</p>
-                <h2 id="adminLabTitle">后台管理</h2>
-                <p>地址中的 <code>admin=1</code> 只负责显示本区域，并不代表已经登录。</p>
+            <section class="admin-lab" id="adminLabPanel" aria-labelledby="adminLabTitle" hidden>
+              <div class="admin-lab-head">
+                <div>
+                  <p class="eyebrow">管理员专用</p>
+                  <h2 id="adminLabTitle">后台管理</h2>
+                  <p>地址中的 <code>admin=1</code> 只负责显示本区域，并不代表已经登录。</p>
+                </div>
+                <div class="admin-session-actions">
+                  <span class="admin-session-badge" id="adminSessionBadge">未登录</span>
+                  <button class="text-button" id="adminLogoutButton" type="button" hidden>退出</button>
+                </div>
               </div>
-              <div class="admin-session-actions">
-                <span class="admin-session-badge" id="adminSessionBadge">未登录</span>
-                <button class="text-button" id="adminLogoutButton" type="button" hidden>退出</button>
+
+              <form class="admin-login" id="adminLoginForm">
+                <label for="adminPasswordInput">管理员密码</label>
+                <div class="admin-login-row">
+                  <input id="adminPasswordInput" type="password" autocomplete="current-password" required />
+                  <button class="primary-button" id="adminLoginButton" type="submit">登录后台管理</button>
+                </div>
+                <p class="admin-status" id="adminLoginStatus" role="status">正在确认登录状态…</p>
+              </form>
+
+              <div id="adminLabWorkspace" hidden>
+                <section class="admin-lab-section" aria-labelledby="adminRiskControlTitle">
+                  <div class="admin-section-head">
+                    <div>
+                      <h3 id="adminRiskControlTitle">公开问答风控</h3>
+                      <p>查看公开问答风控状态，必要时解除风控。</p>
+                    </div>
+                    <button class="danger-outline-button" id="adminRiskControlUnlockButton" type="button" aria-describedby="adminRiskControlDetails adminRiskControlActionStatus" disabled>解除风控</button>
+                  </div>
+                  <div class="admin-risk-control-status" id="adminRiskControlStatus" role="status" aria-live="polite" aria-atomic="true">
+                    <strong id="adminRiskControlState">尚未读取</strong>
+                    <p id="adminRiskControlDetails">登录后读取公开问答风控状态。</p>
+                  </div>
+                  <p class="admin-status" id="adminRiskControlActionStatus" role="status" aria-live="polite"></p>
+                </section>
+
+                <section class="admin-lab-section" aria-labelledby="adminBudgetTitle">
+                  <div class="admin-section-head">
+                    <div>
+                      <h3 id="adminBudgetTitle">今日公开问答额度</h3>
+                      <p>封顶 GPT 的今日额度，或重置今日公开问答额度。</p>
+                    </div>
+                  </div>
+                  <div class="admin-budget-pools" id="adminBudgetPools">
+                    <p>登录后读取今日额度。</p>
+                  </div>
+                  <div class="admin-session-actions admin-budget-actions">
+                    <button class="text-button" id="budgetCapButton" type="button" hidden>今日 GPT 额度封顶</button>
+                    <button class="text-button" id="budgetResetButton" type="button" hidden>重置今日公开问答额度</button>
+                  </div>
+                  <p class="admin-status" id="adminBudgetActionStatus" role="status" aria-live="polite"></p>
+                </section>
+
+                <section class="admin-lab-section" aria-labelledby="adminQuestionHistoryTitle">
+                  <div class="admin-section-head">
+                    <div>
+                      <h3 id="adminQuestionHistoryTitle">后台历史提问</h3>
+                      <p id="adminQuestionHistoryStatus">显示最近保存的公开问答记录。</p>
+                    </div>
+                    <button class="text-button" id="adminQuestionHistoryRefreshButton" type="button">刷新</button>
+                  </div>
+                  <ol class="admin-history-list admin-question-history-list" id="adminQuestionHistoryList"></ol>
+                  <button class="text-button admin-question-history-older" id="adminQuestionHistoryOlderButton" type="button" hidden>显示更早的提问</button>
+                </section>
               </div>
-            </div>
+            </section>
 
-            <form class="admin-login" id="adminLoginForm">
-              <label for="adminPasswordInput">管理员密码</label>
-              <div class="admin-login-row">
-                <input id="adminPasswordInput" type="password" autocomplete="current-password" required />
-                <button class="primary-button" id="adminLoginButton" type="submit">登录后台管理</button>
-              </div>
-              <p class="admin-status" id="adminLoginStatus" role="status">正在确认登录状态…</p>
-            </form>
-
-            <div id="adminLabWorkspace" hidden>
-              <section class="admin-lab-section" aria-labelledby="adminRiskControlTitle">
-                <div class="admin-section-head">
-                  <div>
-                    <h3 id="adminRiskControlTitle">公开问答风控</h3>
-                    <p>查看公开问答风控状态，必要时解除风控。</p>
-                  </div>
-                  <button class="danger-outline-button" id="adminRiskControlUnlockButton" type="button" aria-describedby="adminRiskControlDetails adminRiskControlActionStatus" disabled>解除风控</button>
-                </div>
-                <div class="admin-risk-control-status" id="adminRiskControlStatus" role="status" aria-live="polite" aria-atomic="true">
-                  <strong id="adminRiskControlState">尚未读取</strong>
-                  <p id="adminRiskControlDetails">登录后读取公开问答风控状态。</p>
-                </div>
-                <p class="admin-status" id="adminRiskControlActionStatus" role="status" aria-live="polite"></p>
-              </section>
-
-              <section class="admin-lab-section" aria-labelledby="adminBudgetTitle">
-                <div class="admin-section-head">
-                  <div>
-                    <h3 id="adminBudgetTitle">今日公开问答额度</h3>
-                    <p>封顶 GPT 的今日额度，或重置今日公开问答额度。</p>
-                  </div>
-                </div>
-                <div class="admin-budget-pools" id="adminBudgetPools">
-                  <p>登录后读取今日额度。</p>
-                </div>
-                <div class="admin-session-actions admin-budget-actions">
-                  <button class="text-button" id="budgetCapButton" type="button" hidden>今日 GPT 额度封顶</button>
-                  <button class="text-button" id="budgetResetButton" type="button" hidden>重置今日公开问答额度</button>
-                </div>
-                <p class="admin-status" id="adminBudgetActionStatus" role="status" aria-live="polite"></p>
-              </section>
-
-              <section class="admin-lab-section" aria-labelledby="adminQuestionHistoryTitle">
-                <div class="admin-section-head">
-                  <div>
-                    <h3 id="adminQuestionHistoryTitle">后台历史提问</h3>
-                    <p id="adminQuestionHistoryStatus">显示最近保存的公开问答记录。</p>
-                  </div>
-                  <button class="text-button" id="adminQuestionHistoryRefreshButton" type="button">刷新</button>
-                </div>
-                <ol class="admin-history-list admin-question-history-list" id="adminQuestionHistoryList"></ol>
-                <button class="text-button admin-question-history-older" id="adminQuestionHistoryOlderButton" type="button" hidden>显示更早的提问</button>
-              </section>
-            </div>
-          </section>
           <section class="disclaimer-panel" aria-labelledby="disclaimerTitle">
             <h2 id="disclaimerTitle">免责声明</h2>
             <p>
@@ -276,10 +309,11 @@
               正式比赛请以官方规则、官方数据库和现场裁判判断为准。
             </p>
           </section>
-        </section>
+        </footer>
       </main>
     </div>
 
-    <script src="src/app.js?v=20261207-question-history-1"></script>
+    <script src="src/app.js?v=20261216-v6-ui"></script>
+    <script src="src/layout.js?v=20261216-v6-ui"></script>
   </body>
 </html>
