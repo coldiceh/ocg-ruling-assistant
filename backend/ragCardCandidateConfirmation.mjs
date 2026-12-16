@@ -14,11 +14,15 @@ export async function confirmPendingCardCandidates({userQuery, cardResolution, c
   confirmationAlreadyAttempted = false} = {}) {
   const startedAt = Date.now();
   const pending = new Map();
-  const mark = mention => ({...mention, identitySelectionOwner: 'model_candidate_confirmation'});
+  // A mention marked as a pre-release card (prereleaseCards.mjs) is not pending: the list has said which card
+  // it is, and no official record could be selected for it. It is neither searched nor shown to the selector.
+  const mark = mention => (mention?.prereleaseCard ? mention
+    : {...mention, identitySelectionOwner: 'model_candidate_confirmation'});
   const resolution = {...cardResolution,
     unresolvedMentions: (cardResolution.unresolvedMentions || []).map(mark),
     ambiguousMentions: (cardResolution.ambiguousMentions || []).map(mark)};
   for (const mention of [...resolution.unresolvedMentions, ...resolution.ambiguousMentions]) {
+    if (mention?.prereleaseCard) continue;
     const key = normalizeCardKey(mention.input);
     if (key && !pending.has(key)) pending.set(key, mention);
   }

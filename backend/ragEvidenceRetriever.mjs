@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { searchCards } from "./baigeCardProvider.mjs";
 import { createLocalCardDataProvider } from "./cardDataProvider.mjs";
 import { normalizeCardKey } from "./ragCardExtractor.mjs";
+import { PRERELEASE_EVIDENCE_TYPE, PRERELEASE_TEXT_SOURCE } from "./prereleaseCards.mjs";
 import { hasSourceBoundNicknameIdentity } from './ragCardNicknames.mjs';
 import {
   classifyOfficialQaQuestionType,
@@ -173,11 +174,15 @@ export async function retrieveRagEvidence({
   const unresolvedResolutionCandidates = unresolvedMentions
     .filter((mention) => mention.identitySelectionOwner === 'model_candidate_confirmation'
       || !parentheticalAliasKeys.has(normalizeCardKey(mention?.input)));
+  // A mention marked as a pre-release card (prereleaseCards.mjs) is that card: no similar official name is
+  // looked for, here or at Baige. Its text is among providedTexts.
   const fuzzyCards = resolveUnresolvedMentionCards(unresolvedResolutionCandidates
-    .filter(mention => !Array.isArray(mention.canonicalNames) && mention.identitySelectionOwner !== 'model_candidate_confirmation'), cardProvider, limits, retrievalWarnings);
+    .filter(mention => !Array.isArray(mention.canonicalNames) && mention.identitySelectionOwner !== 'model_candidate_confirmation'
+      && !mention.prereleaseCard), cardProvider, limits, retrievalWarnings);
   const providedNameKeys = new Set(providedTexts.map((item) => normalizeCardKey(item.name)).filter(Boolean));
   const unresolvedForBaige = unresolvedResolutionCandidates
-    .filter(mention => !Array.isArray(mention.canonicalNames) && mention.identitySelectionOwner !== 'model_candidate_confirmation')
+    .filter(mention => !Array.isArray(mention.canonicalNames) && mention.identitySelectionOwner !== 'model_candidate_confirmation'
+      && !mention.prereleaseCard)
     .filter((mention) => !providedNameKeys.has(normalizeCardKey(mention.input)));
   // A local short-name or locale gap can produce several fragment candidates
   // even though an external card index has one exact primary-name match. Keep
@@ -342,7 +347,7 @@ export async function retrieveRagEvidence({
   if (parentheticalAliasKeys.size) retrievalWarnings.push(`parenthetical_alias_mentions_collapsed:${parentheticalAliasKeys.size}`);
   if (fuzzyCards.length) retrievalWarnings.push(`unresolved_mentions_fuzzy_matched:${fuzzyCards.map((card) => card.name).join(",")}`);
   if (baigeResolvedCards.length) retrievalWarnings.push(`unresolved_mentions_baige_matched:${baigeResolvedCards.map((card) => card.name).join(",")}`);
-  if (providedTexts.length) retrievalWarnings.push("user_provided_text_not_official");
+  if (providedTexts.some((item) => item.source !== PRERELEASE_TEXT_SOURCE)) retrievalWarnings.push("user_provided_text_not_official");
   const cardTextPreparationStartedAt = Date.now();
   let preparedCardMetadata = {
     cardMetadata: [],
@@ -2278,15 +2283,19 @@ function userProvidedTextEvidence(item, index, maxTextChars, warnings) {
   const key = normalizeCardKey(item.name) || `card-${index + 1}`;
   const truncated = text.length > maxTextChars;
   if (truncated) warnings.push(`user_provided_text_truncated:${key}`);
+  // A pre-release card's text from the list (prereleaseCards.mjs) travels with the texts the user pasted until
+  // the final prompt is built, titled and described as a card text: it is not something the user wrote.
+  const prerelease = item.source === PRERELEASE_TEXT_SOURCE;
   return {
     id: `user-card-text-${key}`,
-    type: "user_provided_text",
-    title: `${item.name} 的用户提供文本`,
+    type: prerelease ? PRERELEASE_EVIDENCE_TYPE : "user_provided_text",
+    title: prerelease ? `${item.name} 的卡片文本` : `${item.name} 的用户提供文本`,
     cardIds: [],
     cards: [item.name].filter(Boolean),
     text: truncated ? `${text.slice(0, Math.max(0, maxTextChars - 1))}…` : text,
     sourceUrl: "",
-    source: "user_provided_text",
+    source: prerelease ? PRERELEASE_TEXT_SOURCE : "user_provided_text",
+    ...(prerelease ? { recordType: "card-text", sourceTier: "S1_CARD_TEXT", sourceAuthority: "card_text_mirror" } : {}),
     official: false,
     isDirect: false,
   };
@@ -6220,6 +6229,8 @@ function retrievedCardMatchesMention(mention, cards) {
   // The confirmation stage already removed its selected mentions. Remaining
   // owned records are explicit non-selections, not another local matching task.
   if (mention?.identitySelectionOwner === 'model_candidate_confirmation') return false;
+  // A pre-release card is no official card, whatever official name its own name contains.
+  if (mention?.prereleaseCard) return false;
   const mentionKey = normalizeCardKey(mention?.input);
   if (!mentionKey) return false;
   return (cards || []).some((card) => {
@@ -6451,7 +6462,7 @@ function normalizeUserProvidedCardTexts(items, limits) {
     .map((item) => ({
       name: String(item?.name || "").trim(),
       text: String(item?.text || "").trim(),
-      source: "user_provided_text",
+      source: item?.source === PRERELEASE_TEXT_SOURCE ? PRERELEASE_TEXT_SOURCE : "user_provided_text",
       official: false,
     }))
     .filter((item) => item.name && item.text), (item) => normalizeCardKey(item.name));

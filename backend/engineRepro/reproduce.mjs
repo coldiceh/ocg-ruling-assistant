@@ -55,8 +55,12 @@ export function identityFromCardResolution(cardResolution = {}, groupMentions = 
   }
   return {
     resolved: [...byCid.values()],
-    unresolved: [...(cardResolution.unresolvedMentions || []), ...(cardResolution.ambiguousMentions || [])]
-      .map((m) => ({ input: m.input, reason: m.reason || null })),
+    // `ambiguous`: the main answer found several cards for the name and bound none of them.
+    // `libraryName`: the main answer knows the name as a pre-release card (prereleaseCards.mjs); this is the
+    // card's name as MyCard's database writes it, which the engine's library is asked for.
+    unresolved: [...(cardResolution.unresolvedMentions || []).map((m) => ({ input: m.input, reason: m.reason || null,
+      ...(typeof m.prereleaseCard?.name === "string" && m.prereleaseCard.name ? { libraryName: m.prereleaseCard.name } : {}) })),
+      ...(cardResolution.ambiguousMentions || []).map((m) => ({ input: m.input, reason: m.reason || null, ambiguous: true }))],
     groupMentions: Array.isArray(groupMentions) ? groupMentions : [],
   };
 }
@@ -778,10 +782,15 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
   // 不适用 / no_card_mentioned). A name the main answer's resolution could not place goes to the planner as it
   // was written: the planner may refer to the card it is sure of by its official name, and says so in its
   // assumptions (until then one such name ended the whole reproduction as 未复现 / identity).
-  const needsExamples = !identity.resolved.length;
-  const unresolvedNames = [...new Set(identity.unresolved.map((m) => m.input).filter(Boolean))];
-  if (needsExamples && !unresolvedNames.length) record.cardless = true;
-  if (unresolvedNames.length) record.unresolvedNames = unresolvedNames;
+  //
+  // Before anything is planned, such a name is first looked up in the engine's own card library by that exact
+  // name (2026-12-16), when the main answer's card list has no card of that name at all and the main answer did
+  // not find several candidates for it. A name that is exactly one card this engine can run becomes a card of
+  // the question like the others: the planner gets its printed data and the engine's text from the start.
+  // MyCard's pre-release cards are such cards: the engine carries them, the main answer's list only has released
+  // cards. Until then the planner got the bare name, and the card's text only one failed plan later.
+  const unplacedNames = [...new Set(identity.unresolved.map((m) => m.input).filter(Boolean))];
+  if (unplacedNames.length) record.unresolvedNames = unplacedNames;
   const unmapped = identity.resolved.filter((c) => !cidMap[c.cid]);
   if (unmapped.length) {
     const names = unmapped.map((c) => `CID ${c.cid}（${cardsById.get(c.cid)?.name || "?"}）无卡号`);
@@ -794,7 +803,47 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
 
   // planner context: engine facts by passcode + the main answer's card text by CID
   const mapped = identity.resolved.map((c) => cidMap[c.cid]);
-  let codes = mapped;
+  // the name asked for -> how the question wrote it. A name the main answer knows as a pre-release card is asked
+  // for as MyCard's database writes it (the library only finds a name written exactly its way), then as written.
+  const askedNames = new Map();
+  for (const m of identity.unresolved) {
+    if (!m?.input || m.ambiguous === true || (catalog && catalog.find(m.input).length)) continue;
+    for (const name of new Set([m.libraryName, m.input].filter(Boolean))) {
+      if (!askedNames.has(name)) askedNames.set(name, new Set());
+      askedNames.get(name).add(m.input);
+    }
+  }
+  const libraryCards = [];            // [{ written: [names], code, text }], one entry per card
+  const alsoWritten = new Map();      // index in identity.resolved -> names that turned out to be that card
+  if (askedNames.size) {
+    let found = [];
+    try {
+      found = (await enginePhase(() => beforeLimit(lookUpCardNames([...askedNames.keys()], { catalog: null, cidMap, engine })))).cards;
+    } catch (error) {
+      if (isTimeLimit(error)) throw error;
+      // the names stay unplaced, as before this lookup
+    }
+    const placed = new Set();
+    for (const card of found) {
+      for (const written of askedNames.get(card.written) || []) {
+        if (placed.has(written)) continue;   // found under the library's name already
+        placed.add(written);
+        const known = mapped.indexOf(card.code);
+        const same = libraryCards.find((entry) => entry.code === card.code);
+        if (known >= 0) alsoWritten.set(known, [...(alsoWritten.get(known) || []), written]);
+        else if (same) same.written.push(written);
+        else libraryCards.push({ written: [written], code: card.code, text: card.text });
+      }
+    }
+  }
+  const placedNames = new Set([...libraryCards.flatMap((card) => card.written), ...[...alsoWritten.values()].flat()]);
+  const needsExamples = !identity.resolved.length && !libraryCards.length;
+  const unresolvedNames = unplacedNames.filter((name) => !placedNames.has(name));
+  if (needsExamples && !unresolvedNames.length) record.cardless = true;
+  if (unresolvedNames.length) record.unresolvedNames = unresolvedNames;
+  else delete record.unresolvedNames;
+  // the cards found in the engine's library by name follow the main answer's cards
+  let codes = [...mapped, ...libraryCards.map((card) => card.code)];
   // the example cards go to the planner only when the question itself names no card it can use
   let [factsResponse, relatedResponse, toolCards, mechanismCards] = await enginePhase(() => Promise.all([
     codes.length ? engine("cards", { codes }) : { cards: [] }, codes.length ? engine("related", { codes }) : { related: [] },
@@ -803,7 +852,7 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
   // the pre-release code of the same card that has one (its "twin"). That code is the one that runs.
   const twins = factsResponse.cards.map((f) => (f?.exists && f.script === null && Number.isSafeInteger(f.twin) ? f.twin : null));
   if (twins.some((twin) => twin !== null)) {
-    codes = mapped.map((code, i) => twins[i] ?? code);
+    codes = codes.map((code, i) => twins[i] ?? code);
     [factsResponse, relatedResponse] = await enginePhase(() => Promise.all([
       engine("cards", { codes }), engine("related", { codes })]));
   }
@@ -831,10 +880,18 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
   }
   const cards = identity.resolved.map((c, i) => {
     const raw = cardsById.get(c.cid) || {};
-    return { code: codes[i], cid: c.cid, engineName: facts[i].name, engine: facts[i], mentionedAs: c.mentionedAs,
+    return { code: codes[i], cid: c.cid, engineName: facts[i].name, engine: facts[i],
+      mentionedAs: alsoWritten.has(i) ? [...(c.mentionedAs || []), ...alsoWritten.get(i)] : c.mentionedAs,
       effectText: raw.effectText || "", pendulumEffectText: raw.pendulumEffectText || "" };
   });
-  record.cards = cards.map((c, i) => ({ code: c.code, cid: c.cid, engineName: c.engineName, mentionedAs: c.mentionedAs,
+  // a card from the engine's library has no entry in the main answer's card list: its text is the engine's
+  libraryCards.forEach((card, j) => {
+    const i = identity.resolved.length + j;
+    cards.push({ code: codes[i], cid: null, engineName: facts[i].name, engine: facts[i], mentionedAs: card.written,
+      effectText: String(card.text || "").replace(/\s*\r?\n\s*/gu, " ").trim(), pendulumEffectText: "", fromEngineLibrary: true });
+  });
+  record.cards = cards.map((c, i) => ({ code: c.code, ...(c.fromEngineLibrary ? { fromEngineLibrary: true } : { cid: c.cid }),
+    engineName: c.engineName, mentionedAs: c.mentionedAs,
     ...(typeof facts[i].script === "string" ? { script: facts[i].script } : {}),
     ...(twins[i] !== null ? { twinOf: mapped[i] } : {}) }));
   const relatedCards = relatedResponse.related;

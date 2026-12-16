@@ -5,6 +5,8 @@ import { buildCardNicknameReferences, applyCardNicknameResolution } from './ragC
 import { loadCardNicknameData } from './ragCardNicknameData.mjs';
 import {CARD_CANDIDATE_CONFIRMATION_LIMITS, confirmPendingCardCandidates} from './ragCardCandidateConfirmation.mjs';
 import {findDescribedCardCandidates} from './ragDescribedCardCandidates.mjs';
+import { PRERELEASE_EVIDENCE_TYPE, applyPrereleaseCards, isPrereleaseMention, loadPrereleaseCards,
+  prereleaseCardsEnabled, prereleaseDisplayCards } from './prereleaseCards.mjs';
 import {
   loadRagData,
   loadPreparedRagCardData,
@@ -107,6 +109,7 @@ export function startCardNameExtraction({
   now,
   signal,
   loadPreparedData = loadPreparedRagCardData,
+  prereleaseCards,
 } = {}) {
   const startedAt = Date.now();
   const query = String(question || "").trim();
@@ -133,7 +136,7 @@ export function startCardNameExtraction({
     });
     const extractionMs = elapsedMs(modelStartedAt);
     const confirmed = await resolveExtractedCardNames({query, data, cardNameModel, ...prepared,
-      dataRevision, env, modelInvoker: cardModelInvoker, fetchImpl, dryRun, now, signal});
+      dataRevision, env, modelInvoker: cardModelInvoker, fetchImpl, dryRun, now, signal, prereleaseCards});
     cardNameModel = mergeCardNameSelectionTelemetry(cardNameModel, confirmed.selectionModel);
     return {
       data, dataRevision, query,
@@ -179,7 +182,7 @@ function buildCardNameReferences(localCardResolution, cards = []) {
 }
 
 async function resolveExtractedCardNames({query, data, cardNameModel, localCardResolution,
-  cardNicknameReferences, ...options}) {
+  cardNicknameReferences, prereleaseCards, ...options}) {
   const base = cardNameModel.typedMentionSetProvided === true || (cardNameModel.candidates || []).length
     ? extractRagCards(query, {cards: data.cards || [], modelCardNameCandidates: cardNameModel.candidates || [],
       ...(cardNameModel.typedMentionSetProvided === true ? {mentionSetSource: 'typed_model'} : {})})
@@ -187,14 +190,24 @@ async function resolveExtractedCardNames({query, data, cardNameModel, localCardR
   const described = addDescribedCardProposals(applyCardNicknameResolution(base, {
     query, cards: data.cards || [], references: cardNicknameReferences,
   }), cardNameModel.describedCards, data.cards || []);
-  const cardResolution = addUnreferencedGroupMentionProposals(described, {
+  // A pending name that is a pre-release card is marked here and gets its text from the list; candidate
+  // confirmation below leaves a marked mention alone.
+  const cardResolution = withPrereleaseCards(addUnreferencedGroupMentionProposals(described, {
     query, cards: data.cards || [],
     groupMentions: cardNameModel.typedMentionSetProvided === true ? cardNameModel.groupMentions : [],
     referencedInputs: [...buildCardNameReferences(localCardResolution, data.cards || []),
       ...(cardNicknameReferences || [])].map(reference => reference.input),
-  });
+  }), {cards: data.cards || [], env: options.env, prereleaseCards});
   return withdrawUnselectedGroupMentionProposals(
     await confirmPendingCardCandidates({userQuery: query, cardResolution, cards: data.cards || [], ...options}));
+}
+
+// Pre-release cards (prereleaseCards.mjs): cards MyCard carries before their release, which the official card
+// list does not have. On with PRERELEASE_CARDS_ENABLED; a caller's own list is used as given.
+function withPrereleaseCards(cardResolution, {cards = [], env = {}, prereleaseCards} = {}) {
+  const list = Array.isArray(prereleaseCards) ? prereleaseCards
+    : prereleaseCardsEnabled(env) ? loadPrereleaseCards() : null;
+  return list?.length ? applyPrereleaseCards(cardResolution, {prereleaseCards: list, catalogCards: cards}) : cardResolution;
 }
 
 // The extractor classifies each surface as a card or a group, and only sees the
@@ -548,6 +561,7 @@ async function finalizePreparedRagRulingQuestionCore({
     ? continuation.displayCards
     : dedupeCards([
       ...(effectiveCardResolution.resolvedCards || []),
+      ...prereleaseDisplayCards(effectiveCardResolution),
       ...userProvidedCards(evidence.userProvidedCardTexts || []),
     ]);
   const frozenCardResolutionRejections = Array.isArray(continuation.frozenCardResolutionRejections)
@@ -757,6 +771,8 @@ function pendingCardIdentityLines(cardResolution, answerLocale = "zh-CN") {
   ]) {
     const input = String(mention?.input || mention?.originalText || "").trim();
     if (!input) continue;
+    // a pre-release card was given to the final model as a confirmed card with its text (prereleaseCards.mjs)
+    if (isPrereleaseMention(mention)) continue;
     const candidates = pending.get(input) || new Set();
     for (const candidate of mention.candidateCards || []) {
       const name = String(candidate?.name || "").trim();
@@ -909,6 +925,7 @@ async function answerRagRulingQuestionInternal({
   progress,
   onCardTextsReady,
   onEvidencePrepared,
+  prereleaseCards,
 } = {}) {
   const pipelineStartedAt = Date.now();
   const timingsMs = {};
@@ -1032,7 +1049,8 @@ async function answerRagRulingQuestionInternal({
     const confirmed = earlyUsable && early.cardResolution && early.candidateConfirmation
       ? {cardResolution: early.cardResolution, candidateConfirmation: early.candidateConfirmation}
       : await resolveExtractedCardNames({query, data, cardNameModel, localCardResolution, cardNicknameReferences,
-        dataRevision, env, modelInvoker: cardModelInvoker, fetchImpl, dryRun, now, signal, confirmationAlreadyAttempted});
+        dataRevision, env, modelInvoker: cardModelInvoker, fetchImpl, dryRun, now, signal, confirmationAlreadyAttempted,
+        prereleaseCards});
     cardNameModel = mergeCardNameSelectionTelemetry(cardNameModel, confirmed.selectionModel);
     candidateConfirmation = confirmed.candidateConfirmation;
     identitySelectionUsed = identitySelectionUsed || candidateConfirmation.modelCallCount > 0;
@@ -1046,12 +1064,13 @@ async function answerRagRulingQuestionInternal({
     });
     frozenCardResolutionRejections = trustedFrozenCardResolution?.rejectedResolvedCards || [];
     cardResolution = trustedFrozenCardResolution
-      ? {
+      // the frozen mentions are another run's: a pre-release card among them is marked again
+      ? withPrereleaseCards({
           ...extractedCardResolution,
           resolvedCards: trustedFrozenCardResolution.resolvedCards,
           unresolvedMentions: trustedFrozenCardResolution.unresolvedMentions,
           ambiguousMentions: trustedFrozenCardResolution.ambiguousMentions,
-        }
+        }, {cards: data.cards || [], env, prereleaseCards})
       : extractedCardResolution;
     timingsMs.auxiliaryExtractionModels = elapsedMs(auxiliaryExtractionStartedAt);
     if (earlyCardNameExtraction?.reused) {
@@ -1267,6 +1286,7 @@ async function answerRagRulingQuestionInternal({
     finalPromptSha256 = sha256Text(promptBundle.prompt);
     displayCards = dedupeCards([
       ...(effectiveCardResolution.resolvedCards || []),
+      ...prereleaseDisplayCards(effectiveCardResolution),
       ...userProvidedCards(evidence.userProvidedCardTexts || []),
     ]);
     promptStage.end();
@@ -1434,6 +1454,8 @@ function appendTypedCardInterfaceGaps(cardResolution = {}, invalidTypedMentions 
 }
 
 function cardMatchesMention(mention, cards) {
+  // a pre-release card is no official card, whatever official name its own name contains
+  if (mention?.prereleaseCard) return false;
   const mentionKey = normalizeCardKey(mention?.input);
   if (!mentionKey) return false;
   return (cards || []).some((card) => {
@@ -1586,7 +1608,8 @@ function dedupeCards(cards) {
 }
 
 function userProvidedCards(items) {
-  return (items || []).map((item) => ({
+  // (a pre-release card's text among them is not the user's: prereleaseDisplayCards shows that card)
+  return (items || []).filter((item) => item?.type !== PRERELEASE_EVIDENCE_TYPE).map((item) => ({
     id: item.id || "",
     cardId: "",
     name: (item.cards || [])[0] || item.name || "",

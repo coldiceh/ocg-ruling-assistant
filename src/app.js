@@ -86,6 +86,7 @@ Object.assign(uiTranslations.en, {
   "未读取": "Unavailable", "暂不可用": "Unavailable",
   "在 GitHub 反馈这个回答": "Report this answer on GitHub", "暂无卡图": "No card image",
   "用户提供文本": "User-provided text", "本地数据库": "Local database",
+  "先行卡": "Pre-release card", "萌卡先行卡": "MyCard pre-release card",
   "暂未读取到效果文本。": "Card text is unavailable.", "卡片文本 / FAQ / 相关资料": "Card text / FAQ / related sources",
   "已有资料可供分析，但部分条件仍需核对": "Available sources support analysis, but some conditions need review",
   "缺少作出判断所需的场景或卡片资料": "The scenario or card information is incomplete",
@@ -117,6 +118,7 @@ Object.assign(uiTranslations.ja, {
   "未读取": "取得不可", "暂不可用": "利用できません",
   "在 GitHub 反馈这个回答": "この回答を GitHub で報告", "暂无卡图": "カード画像なし",
   "用户提供文本": "ユーザー提供のテキスト", "本地数据库": "ローカルデータベース",
+  "先行卡": "先行カード", "萌卡先行卡": "MyCard 先行カード",
   "暂未读取到效果文本。": "カードテキストを取得できません。", "卡片文本 / FAQ / 相关资料": "カードテキスト / FAQ / 関連資料",
   "已有资料可供分析，但部分条件仍需核对": "資料に基づいて分析できますが、一部の条件は確認が必要です",
   "缺少作出判断所需的场景或卡片资料": "判断に必要な状況またはカード資料が不足しています",
@@ -2215,6 +2217,7 @@ function ragEvidenceLabel(type) {
   if (type === "card_text") return "卡片文本";
   if (type === "baige_card_text") return "百鸽卡片文本";
   if (type === "user_provided_text") return "用户提供文本";
+  if (type === "prerelease_card_text") return "卡片文本";
   if (type === "rulebook") return "规则书资料";
   if (type === "operation_check") return "逐步证据判读";
   if (type === "formal_engine_proof") return "形式规则验证";
@@ -2901,7 +2904,9 @@ function selectCard(index) {
 async function loadCardDetail(card) {
   const key = card.passcode || card.id || card.name;
   if (cardDetailsCache.has(key)) return cardDetailsCache.get(key);
-  if (card.source === "user_provided_text") {
+  // A pre-release card (source "mycard_prerelease") is in no card database yet: like a text the user pasted, it
+  // is shown from the text the answer carries, and no card is looked up by its name.
+  if (card.source === "user_provided_text" || card.source === "mycard_prerelease") {
     cardDetailsCache.set(key, null);
     return null;
   }
@@ -5734,9 +5739,10 @@ function renderCardDetail(card, detail, status) {
   const aliases = detail?.names?.filter((item) => item && item !== name).slice(0, 3) || [card.jaName, card.enName].filter(Boolean);
   const effect = cleanDisplayText(detail?.effectText || card.effectText || tr("暂未读取到效果文本。"));
   const sourceUrl = detail?.sourceUrl || card.sourceUrl || "";
-  const sourceLabel = card.source === "user_provided_text"
-    ? "用户提供文本"
-    : detail?.sourceLabel || card.sourceLabel || (card.source === "baige" ? "百鸽" : "本地数据库");
+  const suppliedTextLabel = card.source === "user_provided_text" ? "用户提供文本"
+    : card.source === "mycard_prerelease" ? "萌卡先行卡" : "";
+  const sourceLabel = suppliedTextLabel
+    || detail?.sourceLabel || card.sourceLabel || (card.source === "baige" ? "百鸽" : "本地数据库");
 
   ui.cardName.textContent = name;
   ui.cardMeta.textContent = [detail?.meta || card.cardType, aliases.length ? aliases.join(" / ") : ""].filter(Boolean).join(" · ");
@@ -5748,12 +5754,13 @@ function renderCardDetail(card, detail, status) {
     ui.cardSourceLink.removeAttribute("aria-disabled");
   } else {
     ui.cardSourceLink.removeAttribute("href");
-    ui.cardSourceLink.hidden = sourceLabel !== "用户提供文本";
+    ui.cardSourceLink.hidden = !suppliedTextLabel;
     ui.cardSourceLink.setAttribute("aria-disabled", "true");
   }
   ui.cardStatus.textContent = card.source === "user_provided_text"
     ? "用户提供文本"
-    : status === "loading" ? "读取资料中" : `${visibleCards.length} 张`;
+    : card.source === "mycard_prerelease" ? tr("先行卡")
+      : status === "loading" ? "读取资料中" : `${visibleCards.length} 张`;
 
   const imageCandidates = detail?.imageCandidates?.length ? detail.imageCandidates : buildLocalImageCandidates(card);
   setCardImage(imageCandidates, name);
