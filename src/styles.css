@@ -1177,6 +1177,7 @@ html:lang(ja) #engineOpenTitle {
   position: relative;
   display: flex;
   flex: 0 0 auto;
+  align-self: flex-start;
   align-items: center;
   justify-content: center;
   width: 96px;
