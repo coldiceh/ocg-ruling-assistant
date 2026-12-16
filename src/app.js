@@ -130,6 +130,33 @@ Object.assign(uiTranslations.ja, {
   "模型能力接口不可用；默认 GPT-6 Astra low 尚未确认可用。": "モデルの利用状況を確認できません。既定の GPT-6 Astra low は利用可能か確認できていません。",
   "规则书资料": "ルールブック", "逐步证据判读": "根拠の分析", "形式规则验证": "形式ルールの確認", "相关资料": "関連資料",
 });
+// Page layout of 2026-12-16 (index.html, layout.js): header, the result rows and the 详情 toggles.
+// The engine statuses are the section's own first line (backend/engineRepro/concise.mjs); the section's
+// text itself is Chinese and is shown as it is.
+Object.assign(uiTranslations.en, {
+  "游戏王 OCG": "Yu-Gi-Oh! OCG", "AI 裁定": "AI Rulings", "卡片文本 / Q&A / FAQ": "Card text / Q&A / FAQ",
+  "bilibili：关注 おmaginai": "bilibili: follow おmaginai", "Star：给项目点个 Star": "Star: star the project on GitHub",
+  "白天": "Light mode", "黑夜": "Dark mode", "切换到白天模式": "Switch to light mode", "切换到黑夜模式": "Switch to dark mode",
+  "生成答案": "Generate the answer", "资料分析": "Analysis", "引擎复现": "Engine replay", "详情": "Details",
+  "理由与引用": "Reasoning & citations", "引擎实际情况": "Engine details", "引擎里的实际情况": "Engine details",
+  "收起": "Collapse", "依据": "Based on", "用时": "Time taken",
+  "已复现": "Reproduced", "部分复现": "Partly reproduced", "未得出结果": "No result", "未复现": "Not reproduced",
+  "不适用": "Not applicable", "仅确认卡片状态": "Card state only", "未完成": "Not finished",
+  "ygopro（MyCard 版核心），实验性功能。": "ygopro (MyCard core), experimental.",
+  "ygopro 只显示它运行的结果，卡片脚本可能有 bug，不代表官方裁定。": "ygopro only shows what it ran; card scripts may have bugs, and this is not an official ruling.",
+});
+Object.assign(uiTranslations.ja, {
+  "游戏王 OCG": "遊戯王 OCG", "AI 裁定": "AI 裁定", "卡片文本 / Q&A / FAQ": "カードテキスト / Q&A / FAQ",
+  "bilibili：关注 おmaginai": "bilibili：おmaginai をフォロー", "Star：给项目点个 Star": "Star：GitHub でプロジェクトに Star",
+  "白天": "ライトモード", "黑夜": "ダークモード", "切换到白天模式": "ライトモードに切り替え", "切换到黑夜模式": "ダークモードに切り替え",
+  "生成答案": "回答を生成", "资料分析": "資料分析", "引擎复现": "エンジン再現", "详情": "詳細",
+  "理由与引用": "理由と引用", "引擎实际情况": "エンジンの詳細", "引擎里的实际情况": "エンジンの詳細",
+  "收起": "閉じる", "依据": "根拠", "用时": "所要時間",
+  "已复现": "再現済み", "部分复现": "一部再現", "未得出结果": "結果なし", "未复现": "未再現",
+  "不适用": "対象外", "仅确认卡片状态": "カード状態のみ", "未完成": "未完了",
+  "ygopro（MyCard 版核心），实验性功能。": "ygopro（MyCard 版コア）、実験的機能。",
+  "ygopro 只显示它运行的结果，卡片脚本可能有 bug，不代表官方裁定。": "ygopro は実行結果を示すだけで、カードスクリプトに不具合がある可能性があり、公式裁定ではありません。",
+});
 let selectedUiLocale = "zh-CN";
 let lastModelStatusText = "准备就绪";
 let lastPublicBudgetStatus = null;
@@ -142,25 +169,36 @@ function readInitialLocale() {
 function applyUiLocale(locale) {
   selectedUiLocale = supportedLocales.includes(locale) ? locale : "zh-CN";
   document.documentElement.lang = selectedUiLocale;
-  if (ui.localeSelect) ui.localeSelect.value = selectedUiLocale;
+  // The three language buttons are written in their own language, so a reader who cannot read the
+  // current page language still finds theirs; the current one is marked pressed.
+  for (const button of ui.localeButtons || []) {
+    button.setAttribute("aria-pressed", String(button.dataset.locale === selectedUiLocale));
+  }
   const staticLabels = {
-    "#projectSupportText": "觉得好用？求关注作者 B 站、求给项目点个 Star，也欢迎分享给朋友。",
-    "#projectFollowText": "B 站关注 おmaginai",
-    "#projectStarText": "给项目 Star",
+    "#brandGame": "游戏王 OCG", "#brandTitle": "AI 裁定", "#brandTag": "卡片文本 / Q&A / FAQ",
     "#answerSupportFollow": "觉得有用求关注作者 B 站",
     "#answerSupportStar": "，也求给项目点个 Star：",
-    ".brand-block h1": "游戏王 OCG AI裁定",
-    "#askTitle": "输入问题", ".panel-head p": "输入卡片、场面、连锁和需要判断的处理节点。",
-    ".model-tier-label span": "裁定模型", ".model-strip span": "裁定流程",
+    "#askTitle": "问题", "#askHint": "输入卡片、场面、连锁和需要判断的处理节点。", "#clearButton": "清空",
+    "#rulingModelLabel": "裁定模型", "#flowLabel": "裁定流程",
     "#evidenceSelectorLabel": "准备证据", "#evidenceSelectorDefault": "Luna（默认）",
     "#prepareEvidenceButton": "仅准备证据包", "#engineOnlyButton": "仅引擎复现", "#evidencePackageTitle": "证据包已准备",
-    "#evidencePackageDownload": "下载证据包", "#evidenceDiagnosticsDownload": "下载诊断", ".verdict-block .block-title span": "裁定结论",
-    "#sourcesTitle": "资料来源", "#questionsTitle": "风险提示", "#cardsTitle": "相关卡片",
+    "#evidencePackageDownload": "下载证据包", "#evidenceDiagnosticsDownload": "下载诊断",
+    "#ragLabel": "资料分析", "#engineLabel": "引擎复现", "#questionsTitle": "风险提示", "#moreLabel": "详情",
+    "#reasonSummaryText": "理由与引用", "#reasonOpenTitle": "理由与引用",
+    "#engineSummaryText": "引擎实际情况", "#engineOpenTitle": "引擎里的实际情况",
+    "#cardSummaryText": "相关卡片", "#cardOpenTitle": "相关卡片", "#cardsTitle": "相关卡片",
+    "#sourceSummaryText": "资料来源", "#sourceOpenTitle": "资料来源", "#sourcesTitle": "资料来源",
+    "#basisLabel": "依据", "#timingTitle": "用时",
     "#budgetTitle": "最终裁定今日额度", "#disclaimerTitle": "免责声明",
     "#simulationTitle": "模拟器验证", "#cardImagePlaceholder": "暂无卡图",
   };
   for (const [selector, original] of Object.entries(staticLabels)) {
     const node = document.querySelector(selector); if (node) node.textContent = tr(original);
+  }
+  for (const node of document.querySelectorAll(".collapse-text")) node.textContent = tr("收起");
+  for (const [selector, original] of [["#bilibiliLink", "bilibili：关注 おmaginai"], ["#starLink", "Star：给项目点个 Star"]]) {
+    const link = document.querySelector(selector);
+    if (link) { link.title = tr(original); link.setAttribute("aria-label", tr(original)); }
   }
   if (ui.questionInput) ui.questionInput.placeholder = selectedUiLocale === "en"
     ? "Enter an OCG ruling question…" : selectedUiLocale === "ja"
@@ -170,15 +208,14 @@ function applyUiLocale(locale) {
     ui.clearButton.title = tr("清空");
     ui.clearButton.setAttribute("aria-label", tr("清空"));
   }
-  if (ui.localeSelect) ui.localeSelect.setAttribute("aria-label", lt("显示语言", "Display language", "表示言語"));
-  if (ui.themeToggle) ui.themeToggle.setAttribute("aria-label", lt("切换白天或黑夜主题", "Toggle light or dark theme", "明暗テーマを切り替え"));
   const disclaimer = document.querySelector(".disclaimer-panel p");
   if (disclaimer) disclaimer.textContent = lt(
     "本项目不是 KONAMI 官方项目，分析结果不代表官方裁定。AI 生成内容和规则检索可能存在错误；正式比赛请以官方规则、官方数据库和现场裁判判断为准。",
     "This is not an official KONAMI project. Its analysis is not an official ruling. AI answers and retrieved rules may contain errors. For tournaments, follow official rules, the official database, and the judge on site.",
     "本プロジェクトは KONAMI の公式サービスではなく、分析結果は公式裁定ではありません。AI の回答やルール検索には誤りがあり得ます。大会では公式ルール、公式データベース、現地のジャッジの判断を優先してください。",
   );
-  if (ui.analyzeButtonText) ui.analyzeButtonText.textContent = tr(ui.analyzeButton?.getAttribute("aria-busy") === "true" ? "查询中…" : "查询");
+  if (ui.analyzeButtonText) ui.analyzeButtonText.textContent = tr(ui.analyzeButton?.getAttribute("aria-busy") === "true" ? "查询中…"
+    : preparedOnlyResult ? "生成答案" : "查询");
   if (ui.stepsTitle) ui.stepsTitle.textContent = tr("理由");
   if (ui.budgetHint) ui.budgetHint.textContent = tr("每日北京时间 0 点更新。");
   if (ui.deploymentLabel) ui.deploymentLabel.textContent = tr(appConfig.deploymentLabel);
@@ -264,7 +301,7 @@ const ui = {
   cardEffect: document.querySelector("#cardEffect"),
   cardSourceLink: document.querySelector("#cardSourceLink"),
   themeToggle: document.querySelector("#themeToggle"),
-  localeSelect: document.querySelector("#localeSelect"),
+  localeButtons: [...document.querySelectorAll(".locale-button[data-locale]")],
   budgetPanel: document.querySelector("#budgetPanel"),
   budgetHint: document.querySelector("#budgetHint"),
   budgetBucketList: document.querySelector("#budgetBucketList"),
@@ -614,10 +651,14 @@ function renderSelectedRulingModelLatency(selected) {
   const latency = selected?.answerLatency;
   let message = "平均出答案时间暂不可用。";
   if (latency?.status === "available") {
+    // The window size ("up to N answers") is not printed (2026-12-16). Each half keeps its spaces unbreakable,
+    // and styles.css sets word-break: keep-all here, so a narrow column wraps only after the colon.
+    const keep = (text) => text.replace(/ /gu, " ");
+    const average = keep(formatPublicAnswerLatency(latency.averageMs));
     message = lt(
-      `最近 ${latency.sampleCount} 次成功回答：平均 ${formatPublicAnswerLatency(latency.averageMs)}（最多统计 ${latency.windowSize} 次）。`,
-      `Average ${formatPublicAnswerLatency(latency.averageMs)} over the last ${latency.sampleCount} successful answers (up to ${latency.windowSize}).`,
-      `直近 ${latency.sampleCount} 件の成功回答の平均：${formatPublicAnswerLatency(latency.averageMs)}（最大 ${latency.windowSize} 件）。`,
+      `${keep(`最近 ${latency.sampleCount} 次成功回答`)}：平均 ${average}。`,
+      `${keep(`Last ${latency.sampleCount} successful answers:`)} ${average} on average.`,
+      `${keep(`直近 ${latency.sampleCount} 件の成功回答`)}：平均 ${average}。`,
     );
   } else if (latency?.status === "no_samples") {
     message = "暂无该模型的成功回答耗时样本。";
@@ -1656,9 +1697,9 @@ function renderPreparedOnly(prepared, { question = "", requestedRulingVersion = 
   const evidenceCount = Array.isArray(prepared?.evidencePreview) ? prepared.evidencePreview.length : 0;
   clearElement(ui.verdictBody);
   appendText(ui.verdictBody, "p", lt(
-    `本题的证据已准备好${evidenceCount ? `（${evidenceCount} 条资料，见下方）` : ""}。需要答案时点“生成答案”：只调用最终裁定模型，不会重新检索；准备好的证据保留 15 分钟。证据包可以用上方按钮下载。`,
-    `The evidence for this question is ready${evidenceCount ? ` (${evidenceCount} sources, listed below)` : ""}. Press “Generate the answer” to call only the final ruling model; nothing is retrieved again. The prepared evidence is kept for 15 minutes. The evidence package can be downloaded with the button above.`,
-    `この問題の証拠を準備しました${evidenceCount ? `（資料 ${evidenceCount} 件、下に表示）` : ""}。回答が必要なら「回答を生成」を押してください。最終裁定モデルだけを呼び出し、再検索はしません。準備した証拠は 15 分間保持されます。証拠パッケージは上のボタンでダウンロードできます。`,
+    `本题的证据已准备好${evidenceCount ? `（${evidenceCount} 条资料，见下方）` : ""}。需要答案时点“生成答案”：只调用最终裁定模型，不会重新检索；准备好的证据保留 15 分钟。证据包在下方“资料来源”里下载。`,
+    `The evidence for this question is ready${evidenceCount ? ` (${evidenceCount} sources, listed below)` : ""}. Press “Generate the answer” to call only the final ruling model; nothing is retrieved again. The prepared evidence is kept for 15 minutes. The evidence package can be downloaded under “Sources” below.`,
+    `この問題の証拠を準備しました${evidenceCount ? `（資料 ${evidenceCount} 件、下に表示）` : ""}。回答が必要なら「回答を生成」を押してください。最終裁定モデルだけを呼び出し、再検索はしません。準備した証拠は 15 分間保持されます。証拠パッケージは下の「参照資料」からダウンロードできます。`,
   ));
   appendPreparedContinueButton(prepared, { question, requestedRulingVersion });
   renderSubAnswers([]);
@@ -1673,8 +1714,10 @@ function renderPreparedOnly(prepared, { question = "", requestedRulingVersion = 
 // 生成答案 under a prepared result: the final model's answer for the same preparation (continuePreparedAnswer).
 function appendPreparedContinueButton(prepared, { question = "", requestedRulingVersion = selectedRulingVersion } = {}) {
   if (!prepared?.preparationId) return;
+  // engineRepro: the 仅引擎复现 section (layout.js shows it in the 引擎复现 row); null for 仅准备证据包.
   preparedOnlyResult = { preparationId: prepared.preparationId, question: String(question || "").trim(),
-    requestedRulingVersion, progress: prepared.progress || null, evidencePreview: prepared.evidencePreview || [] };
+    requestedRulingVersion, progress: prepared.progress || null, evidencePreview: prepared.evidencePreview || [],
+    engineRepro: prepared.engineRepro || null };
   const button = appendText(ui.verdictBody, "button", lt("生成答案", "Generate the answer", "回答を生成"));
   button.type = "button";
   button.className = "primary-button prepared-continue-button";
@@ -2615,7 +2658,9 @@ function setQueryPending(isPending) {
     ui.evidenceSelector.setAttribute("aria-disabled", String(Boolean(isPending)));
   }
   syncRulingVersionButtons(Boolean(isPending));
-  if (ui.analyzeButtonText) ui.analyzeButtonText.textContent = tr(isPending ? "查询中…" : "查询");
+  // After 仅准备证据包 / 仅引擎复现 the main button finalizes that preparation (init); editing the question
+  // forgets it (scheduleAnalysis), and the button reads 查询 again.
+  if (ui.analyzeButtonText) ui.analyzeButtonText.textContent = tr(isPending ? "查询中…" : preparedOnlyResult ? "生成答案" : "查询");
 }
 
 function syncRulingVersionButtons(isPending = false) {
@@ -7258,7 +7303,7 @@ async function init() {
   }).catch(() => null);
   if (adminUiEnabled) await initializeAdminLab();
 
-  ui.analyzeButton.addEventListener("click", () => analyzeQuestion());
+  ui.analyzeButton.addEventListener("click", () => (preparedOnlyResult ? continuePreparedAnswer() : analyzeQuestion()));
   ui.prepareEvidenceButton?.addEventListener("click", () => analyzeQuestion({ prepareOnly: true }));
   ui.engineOnlyButton?.addEventListener("click", () => analyzeQuestion({ prepareOnly: true, engineOnly: true }));
   ui.evidencePackageDownload?.addEventListener("click", downloadPreparedEvidencePackage);
@@ -7279,10 +7324,12 @@ async function init() {
       // Theme persistence is optional.
     }
   });
-  ui.localeSelect?.addEventListener("change", () => {
-    applyUiLocale(ui.localeSelect.value);
-    try { localStorage.setItem(localeStorageKey, selectedUiLocale); } catch { /* Optional preference. */ }
-  });
+  for (const button of ui.localeButtons) {
+    button.addEventListener("click", () => {
+      applyUiLocale(button.dataset.locale);
+      try { localStorage.setItem(localeStorageKey, selectedUiLocale); } catch { /* Optional preference. */ }
+    });
+  }
   ui.rulingModelSelect?.addEventListener("change", () => {
     selectRulingModelProfile(ui.rulingModelSelect.value);
   });
@@ -7377,5 +7424,12 @@ function applyTheme(theme) {
   const normalized = theme === "night" ? "night" : "day";
   document.body.classList.toggle("theme-night", normalized === "night");
   document.body.classList.toggle("theme-day", normalized !== "night");
-  if (ui.themeToggle) ui.themeToggle.textContent = tr(normalized === "night" ? "白天模式" : "黑夜模式");
+  if (!ui.themeToggle) return;
+  // The button names the theme it switches to. Its moon / sun icon follows the body class (styles.css);
+  // on phones only the icon shows, so the accessible name says the whole action.
+  const label = ui.themeToggle.querySelector(".theme-toggle-text");
+  const text = tr(normalized === "night" ? "白天" : "黑夜");
+  if (label) label.textContent = text;
+  else ui.themeToggle.textContent = text;
+  ui.themeToggle.setAttribute("aria-label", tr(normalized === "night" ? "切换到白天模式" : "切换到黑夜模式"));
 }

@@ -1,4 +1,5 @@
-Copyright (c) 2012, Carrois Type Design, Ralph du Carrois (www.carrois.com post@carrois.com), with Reserved Font Name 'Share'
+Noto Serif CJK (subsets noto-serif-sc-ui.woff2 and noto-serif-jp-ui.woff2: only the characters of the page's headings)
+© 2017-2023 Adobe (http://www.adobe.com/).
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
