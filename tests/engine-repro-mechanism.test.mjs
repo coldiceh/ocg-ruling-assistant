@@ -188,7 +188,7 @@ test("a name the main answer could not place that is a card of the engine's libr
   assert.match(calls[0].input, /## 没能确认身份的名称\n\["兔子"\]\n/u);
   assert.equal(record.summary.status, "已复现");
   assert.deepEqual(record.subQuestions[0].branches[0].scenario.players[0].hand, [ASH, PRE], "its card number is allowed in the plan");
-  assert.match(sectionOf(record), /「皮呐·噗尼克」用的是萌卡超先行（先行卡）脚本，可能和正式版不同。/u);
+  assert.doesNotMatch(sectionOf(record), /先行|正式版/u, "the section adds no sentence about the pre-release script");
   // the related cards of its text are asked for together with the other cards'
   assert.deepEqual(log.find((call) => call.op === "related").body.codes, [ASH, PRE]);
 

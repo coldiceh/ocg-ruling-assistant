@@ -95,7 +95,7 @@ test("已复现: two sub-questions, one core auto-activation; board, assumptions
   assertConcise(text);
 });
 
-test("已复现 on a pre-release script: the section says which named cards used one", () => {
+test("已复现 on a pre-release script: the full replay records it, the short section says nothing about it", () => {
   const idle = decision(3, "idle", 0, [{ id: 0, cmd: "activate", card: SPELL, name: "测试融合魔法", controller: 0, from: "hand" }]);
   const record = finished({
     cards: cards.map((card) => (card.code === SPELL ? { ...card, script: "prerelease", twinOf: 9100001 }
@@ -107,8 +107,11 @@ test("已复现 on a pre-release script: the section says which named cards used
   });
   assert.equal(record.summary.status, "已复现");
   assert.match(record.rendered, /先行卡脚本：「测试融合魔法」\(9000001\) 用的是萌卡超先行脚本（正式卡号 9100001 萌卡还没有脚本）。/u);
+  assert.deepEqual(engineReproDigest(record).prereleaseCards, ["测试融合魔法"]);
   const paragraphs = engineReproConciseText(engineReproDigest(record)).split("\n\n");
-  assert.deepEqual(paragraphs.slice(-2), ["「测试融合魔法」用的是萌卡超先行（先行卡）脚本，可能和正式版不同。", CONCISE_DISCLAIMER]);
+  // 2026-12-15: the sentence "…用的是萌卡超先行（先行卡）脚本，可能和正式版不同。" is gone
+  assert.equal(paragraphs.at(-1), CONCISE_DISCLAIMER);
+  assert.doesNotMatch(paragraphs.join("\n\n"), /先行|正式版/u);
   assertConcise(paragraphs.join("\n\n"));
 });
 

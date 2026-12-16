@@ -252,7 +252,7 @@ export function engineReproDigest(record = {}) {
     ...(subQuestions.some((sq) => sq.branches.some((branch) => branch.ok && branch.reviewed === false))
       ? { unreviewed: subQuestions.flatMap((sq) => sq.branches.filter((branch) => branch.ok && branch.reviewed === false).map((branch) => branch.label)) }
       : {}),
-    // named cards that ran on a MyCard pre-release ("超先行") script
+    // named cards that ran on a MyCard pre-release ("超先行") script (a record; the section does not print it)
     prereleaseCards: [...new Set((record.cards || []).filter((card) => card?.script === "prerelease")
       .map((card) => card?.engineName).filter((name) => typeof name === "string" && name.trim()).map((name) => name.trim()))],
   };
@@ -482,8 +482,8 @@ export function engineReproConciseText(digest, { officialQaMatches = [] } = {}) 
   if (limited) lines.push(limited);
   const officialQaLine = officialQaLineApplies(digest) ? officialQaExactLine(officialQaMatches) : "";
   if (officialQaLine) lines.push(officialQaLine);
-  const prerelease = cleanTexts(digest.prereleaseCards);
-  if (prerelease.length) lines.push(`${prerelease.map((name) => `「${name}」`).join("、")}用的是萌卡超先行（先行卡）脚本，可能和正式版不同。`);
+  // (2026-12-15, the owner: no sentence about a card running on MyCard's pre-release script. The full replay
+  // still records which script ran, aggregate.mjs; digest.prereleaseCards keeps the names.)
   lines.push(CONCISE_DISCLAIMER);
   return lines.join("\n\n");
 }
