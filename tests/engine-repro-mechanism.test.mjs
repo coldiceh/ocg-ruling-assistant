@@ -164,6 +164,67 @@ test("a name the main answer could not place goes to the planner; a card without
   assert.deepEqual(unmapped.preStatus.unmapped, ["灰流丽"]);
 });
 
+test("a name the main answer could not place that is a card of the engine's library is a card of the question", async () => {
+  // MyCard's pre-release cards: the engine carries them, the main answer's card list (released cards) does not
+  const PRE = 101308014;
+  const library = { names: { "皮呐·噗尼克": [PRE], 两张卡同名: [701, 702], 没脚本的卡: [600], 灰流丽的别称: [ASH] },
+    cards: { [PRE]: fact(PRE, { name: "皮呐·噗尼克", script: "prerelease", level: 8, atk: 0, def: 3000, attribute: "地", race: "幻想魔",
+      text: "这个卡名的①的效果1回合只能使用1次。\r\n①：这张卡在手卡·墓地存在的场合才能发动。" }),
+    701: fact(701, { name: "两张卡同名" }), 702: fact(702, { name: "两张卡同名" }), 600: fact(600, { name: "没脚本的卡", script: null }) } };
+  const catalog = cardCatalog([{ id: "12950", name: "灰流うらら", cnName: "灰流丽" }, { id: "77", name: "主回答卡表里有的名字" }], normalizeCardKey);
+  const unresolved = (...names) => ({ ...ashIdentity, unresolved: names.map((item) => (typeof item === "string" ? { input: item, reason: "not_found" } : item)) });
+
+  const calls = [], log = [];
+  const record = await run({ plan: planOf([branch("b1", { scenario: { first_player: 0, players: [{ hand: [ASH, PRE] }, {}] } })]) },
+    { identity: unresolved("皮呐·噗尼克", "兔子"), engine: scripted({ ...library, log }), catalog, calls });
+  // asked once, before the plan, by the exact name; what the library does not have stays an unplaced name
+  assert.deepEqual(log[0], { op: "names", body: { names: ["皮呐·噗尼克", "兔子"] } });
+  assert.deepEqual(record.unresolvedNames, ["兔子"]);
+  assert.deepEqual(record.cards, [{ code: ASH, cid: "12950", engineName: "灰流丽", mentionedAs: ["灰流丽"], script: "stable" },
+    { code: PRE, fromEngineLibrary: true, engineName: "皮呐·噗尼克", mentionedAs: ["皮呐·噗尼克"], script: "prerelease" }]);
+  // the planner has the card with its printed data and the engine's text from the first plan on
+  const section = calls[0].input.slice(calls[0].input.indexOf("## 题目中的卡（身份已确认）"), calls[0].input.indexOf("## 没能确认身份的名称"));
+  assert.match(section, /\{"code":101308014,"name":"皮呐·噗尼克","mentioned_as":\["皮呐·噗尼克"\],"types":\["怪兽","效果"\],"level":8,"atk":0,"def":3000,"attribute":"地","race":"幻想魔","card_text":"这个卡名的①的效果1回合只能使用1次。 ①：这张卡在手卡·墓地存在的场合才能发动。"\}/u);
+  assert.match(calls[0].input, /## 没能确认身份的名称\n\["兔子"\]\n/u);
+  assert.equal(record.summary.status, "已复现");
+  assert.deepEqual(record.subQuestions[0].branches[0].scenario.players[0].hand, [ASH, PRE], "its card number is allowed in the plan");
+  assert.match(sectionOf(record), /「皮呐·噗尼克」用的是萌卡超先行（先行卡）脚本，可能和正式版不同。/u);
+  // the related cards of its text are asked for together with the other cards'
+  assert.deepEqual(log.find((call) => call.op === "related").body.codes, [ASH, PRE]);
+
+  // only that card in the question: it is a question with a card, the example cards are not offered
+  const alone = [];
+  const only = await run({ plan: planOf([branch("b1", { scenario: { first_player: 0, players: [{ hand: [PRE] }, {}] } })]) },
+    { identity: { resolved: [], unresolved: [{ input: "皮呐·噗尼克" }], groupMentions: [] }, engine: scripted(library), catalog, cidMap: {}, calls: alone });
+  assert.equal(only.unresolvedNames, undefined);
+  assert.equal(only.cardless, undefined);
+  assert.doesNotMatch(alone[0].input, /## 机制示例卡|## 没能确认身份的名称/u);
+
+  // names that are left as they were: several cards for the main answer, a name its card list has, two library
+  // cards of that name, a card without a script
+  const kept = [];
+  const untouched = await run({ plan: planOf([branch("b1")]) }, { identity: unresolved({ input: "皮呐·噗尼克", reason: "several", ambiguous: true },
+    "主回答卡表里有的名字", "两张卡同名", "没脚本的卡"), engine: scripted({ ...library, log: kept }), catalog });
+  assert.deepEqual(kept[0], { op: "names", body: { names: ["两张卡同名", "没脚本的卡"] } }, "the first two names are not asked of the library");
+  assert.deepEqual(untouched.unresolvedNames, ["皮呐·噗尼克", "主回答卡表里有的名字", "两张卡同名", "没脚本的卡"]);
+  assert.equal(untouched.cards.length, 1);
+
+  // a name that is one of the main answer's own cards in the library is that card, not a second one
+  const twice = [];
+  const same = await run({ plan: planOf([branch("b1")]) }, { identity: unresolved("灰流丽的别称"), engine: scripted(library), catalog, calls: twice });
+  assert.deepEqual(same.cards, [{ code: ASH, cid: "12950", engineName: "灰流丽", mentionedAs: ["灰流丽", "灰流丽的别称"], script: "stable" }]);
+  assert.equal(same.unresolvedNames, undefined);
+  assert.match(twice[0].input, /"mentioned_as":\["灰流丽","灰流丽的别称"\]/u);
+
+  // the library does not answer: the names stay unplaced and the reproduction goes on as before
+  let failed = false;
+  const down = scripted(library);
+  const flaky = async (op, body) => { if (op === "names" && !failed) { failed = true; throw new Error("engine_http_503"); } return down(op, body); };
+  const after = await run({ plan: planOf([branch("b1")]) }, { identity: unresolved("皮呐·噗尼克"), engine: flaky, catalog });
+  assert.deepEqual(after.unresolvedNames, ["皮呐·噗尼克"]);
+  assert.equal(after.summary.status, "已复现");
+});
+
 test("cards written by name: every card position, looked up exactly, never guessed", async () => {
   const written = planOf([{ id: "b1", scenario: { first_player: 0, players: [
     { hand: ["甲", 1, "12"], deck: ["乙"], extra: ["丙"], grave: ["甲"], removed: [{ code: "丁", position: "faceup" }],
