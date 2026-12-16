@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "status": "synced-with-warnings",
-  "generatedAt": "2026-12-15T15:46:55.939Z",
+  "generatedAt": "2026-12-16T09:41:54.246Z",
   "freshnessDays": 7,
   "sourceFreshness": "fresh",
-  "previousSourceRevision": "33619",
-  "sourceRevision": "33625",
+  "previousSourceRevision": "33625",
+  "sourceRevision": "33628",
   "pendingQaIds": [],
-  "lastSuccessfulSyncAt": "2026-12-15T15:46:55.939Z",
+  "lastSuccessfulSyncAt": "2026-12-16T09:41:54.246Z",
   "lastFailedSyncAt": null,
   "syncFailureCount": 0,
   "aliasWarnings": [],
@@ -18,10 +18,10 @@
   "parseFailedCount": 0,
   "contentQualityWarningCount": 0,
   "dataQualityWarningCount": 0,
-  "newItems": 2,
+  "newItems": 1,
   "changedItems": 3,
-  "removedItems": 3,
-  "qaDetailCursor": 4717,
+  "removedItems": 1,
+  "qaDetailCursor": 4781,
   "qaDiscoveryCardCount": 14452,
   "qaDiscoveryQaCount": 11390,
   "qaDiscoveryComplete": true,
@@ -49,33 +49,19 @@
     }
   ],
   "warnings": [
-    "Q&A 18399 was removed upstream (404)",
     "Q&A 12400 was removed upstream (404)",
     "Q&A 13922 was removed upstream (404)"
   ],
   "sourceSyncWarnings": [],
   "sourceRetirementWarnings": [
-    "Q&A 18399 was removed upstream (404)",
     "Q&A 12400 was removed upstream (404)",
     "Q&A 13922 was removed upstream (404)"
   ],
-  "sourceRetirementWarningCount": 3,
+  "sourceRetirementWarningCount": 2,
   "changedPaths": [
-    "/data/card/5924",
-    "/data/card/6980",
-    "/data/card/8213",
-    "/data/card/8648",
-    "/data/card/8649",
-    "/data/card/8759",
-    "/data/card/8979",
-    "/data/card/11246",
-    "/data/card/11331",
-    "/data/card/12276",
-    "/data/idx/card",
-    "/data/idx/qa",
-    "/data/meta/index",
-    "/data/meta/recent",
-    "/data/qa/9009",
-    "/data/qa/18399"
+    "/data/card/6765",
+    "/data/card/10041",
+    "/data/card/14442",
+    "/data/card/24079"
   ]
 }
