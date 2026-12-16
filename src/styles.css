@@ -254,7 +254,21 @@ button:disabled {
   text-decoration: none;
 }
 
-.project-link:hover > span {
+/* The bilibili icon is the file assets/icons/bilibili.svg: any single-colour SVG put there (the platform's
+   own icon, for one) is drawn in the text colour, at 22px. */
+.link-icon {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  background-color: currentColor;
+}
+
+.link-icon-bilibili {
+  -webkit-mask: url("../assets/icons/bilibili.svg") center / contain no-repeat;
+  mask: url("../assets/icons/bilibili.svg") center / contain no-repeat;
+}
+
+.project-link:hover > span:not(.link-icon) {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
