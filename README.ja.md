@@ -1,8 +1,8 @@
-# 遊戯王 OCG / TCG 裁定アシスタント
+# 遊戯王 OCG 裁定アシスタント
 
 [中文](README.md) | [English](README.en.md) | [日本語](README.ja.md)
 
-[TCG を試す（既定は英語）](https://tcg-ruling-assistant.vercel.app/) · [OCG を使う](https://coldiceh.github.io/ocg-ruling-assistant/) · [問題を報告する](https://github.com/coldiceh/ocg-ruling-assistant/issues)
+[オンラインで使う](https://coldiceh.github.io/ocg-ruling-assistant/) · [問題を報告する](https://github.com/coldiceh/ocg-ruling-assistant/issues)
 
 作者：Bilibili の [おmaginai](https://space.bilibili.com/398617002)。役に立ったら Bilibili のフォローとプロジェクトへの Star をお願いします ⭐
 
@@ -12,21 +12,18 @@
 
 1. 盤面、操作の順番、確認したい点を書きます。
 2. 認識されたカードとカードテキストを確認します。新しいカードが未収録の場合は、効果テキスト全文を貼り付けます。
-3. モデルと思考レベルを選んで分析を始めます。資料だけが必要な場合は、整理された証拠だけをダウンロードして別の AI に渡せます。
+3. モデルと思考レベルを選んで分析を始めます。資料だけが必要な場合は、整理された証拠だけをダウンロードして別の AI に渡せます。エンジンの実行結果だけを見たい場合は「エンジン再現のみ」を押します。
+4. 回答ごとに専用のリンク（アドレス欄の `?a=…`）が付きます。再読み込みしても消えず、ほかの人にもそのまま送れます。保存期間は 30 日です。
 
 ## 仕組み
 
 質問に含まれるカードを確認し、カード資料、公式 Q&A、FAQ、ルール資料から根拠を探します。そのうえで、選択したモデルが質問と根拠をもとに回答し、参照元を付けます。
 
-OCG 版の回答の末尾には、実験的な「ygopro エンジン再現」の欄があります。質問の盤面を YGOPro エンジンで実際に動かした結果で、参考情報です。このエンジンは公式 Q&A と照らし合わせて不具合を修正したものです：[ocg-ruling-engine](https://github.com/coldiceh/ocg-ruling-engine)。
-
-## TCG 公開試用版
-
-[今すぐ試す](https://tcg-ruling-assistant.vercel.app/)：既定は英語で、日本語・中国語にも切り替えられます。OCG 版とは別のサイトです。OCG の先例を参照する場合は明示し、TCG の公式裁定としては扱いません。公開サービスの1日あたり利用枠は共通です。[紹介とフィードバック方法（英語）](docs/tcg-public-preview.md)
+回答の末尾には、実験的な「ygopro エンジン再現」の欄があります。質問の盤面を YGOPro エンジンで実際に動かした結果で、参考情報です。このエンジンは公式 Q&A と照らし合わせて不具合を修正したものです：[ocg-ruling-engine](https://github.com/coldiceh/ocg-ruling-engine)。
 
 ## 公開 API（bot から直接呼び出せます）
 
-bot などのプログラムから OCG 版を直接呼び出せます。申請は不要です：
+bot などのプログラムから直接呼び出せます。申請は不要です：
 
 ```bash
 curl -sS --max-time 300 -X POST https://ocg-ruling-assistant.vercel.app/api/answer \
@@ -47,7 +44,7 @@ print(r.json()["shortAnswer"])
 
 ## OCG の固定50問による評価
 
-この OCG 問題セットだけの結果です。TCG や他の問題での正答率を示すものではありません。
+この OCG 問題セットだけの結果です。他の問題での正答率を示すものではありません。
 
 | モデル | 回答方式 | 正答率 | 平均所要時間（秒） | 回答時間の中央値（秒） | 回答時間のP95（秒） | 1問あたりの平均（USD） |
 |---|---|---:|---:|---:|---:|---:|

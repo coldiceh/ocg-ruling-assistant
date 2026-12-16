@@ -1,8 +1,8 @@
-# 游戏王 OCG / TCG 裁定助手 · Yu-Gi-Oh! Ruling Assistant
+# 游戏王 OCG 裁定助手 · Yu-Gi-Oh! OCG Ruling Assistant
 
 [中文](README.md) | [English](README.en.md) | [日本語](README.ja.md)
 
-[试玩 TCG（默认英文）](https://tcg-ruling-assistant.vercel.app/) · [使用 OCG](https://coldiceh.github.io/ocg-ruling-assistant/) · [问题反馈](https://github.com/coldiceh/ocg-ruling-assistant/issues)
+[在线使用](https://coldiceh.github.io/ocg-ruling-assistant/) · [问题反馈](https://github.com/coldiceh/ocg-ruling-assistant/issues)
 
 作者：B站 [おmaginai](https://space.bilibili.com/398617002)。觉得有用求关注 B 站，也求给项目点个 Star ⭐
 
@@ -12,21 +12,18 @@
 
 1. 写清场面、操作顺序和要确认的点。
 2. 核对识别出的卡片和卡文；新卡还没收录时，粘贴完整效果文本。
-3. 选模型和思考档位，开始分析。只要资料的话，可以只下载整理好的证据，交给别的 AI。
+3. 选模型和思考档位，开始分析。只要资料的话，可以只下载整理好的证据，交给别的 AI；只想看引擎跑一遍的结果，点「仅引擎复现」。
+4. 每个回答都有自己的链接（地址栏里的 `?a=…`），刷新不会丢，也可以直接发给别人看，保存 30 天。
 
 ## 怎么工作
 
 先确认问题涉及的卡，再从卡片资料、官方 Q&A、FAQ 和规则资料里找依据，最后由你选的模型结合原题和依据作答，并附上引用来源。
 
-OCG 版的回答后面还有一段「ygopro 引擎复现」（实验性）：把题目的局面放进 YGOPro 引擎实际跑一遍，结果只作参考。用的引擎对照官方问答修过一批 bug，见 [ocg-ruling-engine](https://github.com/coldiceh/ocg-ruling-engine)。
-
-## TCG 公开试用版
-
-[立即试玩](https://tcg-ruling-assistant.vercel.app/)：默认英文，可切换中文或日文。它和 OCG 版是两个独立站点；引用 OCG 先例时会标明，不当作 TCG 官方裁定。公开服务共用每日额度。[介绍与反馈方式（English）](docs/tcg-public-preview.md)
+回答后面还有一段「ygopro 引擎复现」（实验性）：把题目的局面放进 YGOPro 引擎实际跑一遍，结果只作参考。用的引擎对照官方问答修过一批 bug，见 [ocg-ruling-engine](https://github.com/coldiceh/ocg-ruling-engine)。
 
 ## 公开接口（bot 可直接调用）
 
-QQ 机器人等程序可以直接调用 OCG 版的接口，不需要申请：
+QQ 机器人等程序可以直接调用接口，不需要申请：
 
 ```bash
 curl -sS --max-time 300 -X POST https://ocg-ruling-assistant.vercel.app/api/answer \
@@ -47,7 +44,7 @@ print(r.json()["shortAnswer"])
 
 ## OCG 固定 50 题测试
 
-只对应这组 OCG 题目，不代表 TCG 或其他问题的准确率。
+只对应这组 OCG 题目，不代表其他问题的准确率。
 
 | 模型 | 回答方式 | 正确率 | 平均耗时（秒） | 回答中位数（秒） | 回答P95（秒） | 每题平均（USD） |
 |---|---|---:|---:|---:|---:|---:|
