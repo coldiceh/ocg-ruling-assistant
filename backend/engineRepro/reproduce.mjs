@@ -55,8 +55,11 @@ export function identityFromCardResolution(cardResolution = {}, groupMentions = 
   }
   return {
     resolved: [...byCid.values()],
-    // `ambiguous`: the main answer found several cards for the name and bound none of them
-    unresolved: [...(cardResolution.unresolvedMentions || []).map((m) => ({ input: m.input, reason: m.reason || null })),
+    // `ambiguous`: the main answer found several cards for the name and bound none of them.
+    // `libraryName`: the main answer knows the name as a pre-release card (prereleaseCards.mjs); this is the
+    // card's name as MyCard's database writes it, which the engine's library is asked for.
+    unresolved: [...(cardResolution.unresolvedMentions || []).map((m) => ({ input: m.input, reason: m.reason || null,
+      ...(typeof m.prereleaseCard?.name === "string" && m.prereleaseCard.name ? { libraryName: m.prereleaseCard.name } : {}) })),
       ...(cardResolution.ambiguousMentions || []).map((m) => ({ input: m.input, reason: m.reason || null, ambiguous: true }))],
     groupMentions: Array.isArray(groupMentions) ? groupMentions : [],
   };
@@ -800,24 +803,37 @@ export async function runEngineReproduction({ question, identity, cardsById, cid
 
   // planner context: engine facts by passcode + the main answer's card text by CID
   const mapped = identity.resolved.map((c) => cidMap[c.cid]);
-  const askedNames = [...new Set(identity.unresolved.filter((m) => m?.input && m.ambiguous !== true
-    && !(catalog && catalog.find(m.input).length)).map((m) => m.input))];
+  // the name asked for -> how the question wrote it. A name the main answer knows as a pre-release card is asked
+  // for as MyCard's database writes it (the library only finds a name written exactly its way), then as written.
+  const askedNames = new Map();
+  for (const m of identity.unresolved) {
+    if (!m?.input || m.ambiguous === true || (catalog && catalog.find(m.input).length)) continue;
+    for (const name of new Set([m.libraryName, m.input].filter(Boolean))) {
+      if (!askedNames.has(name)) askedNames.set(name, new Set());
+      askedNames.get(name).add(m.input);
+    }
+  }
   const libraryCards = [];            // [{ written: [names], code, text }], one entry per card
   const alsoWritten = new Map();      // index in identity.resolved -> names that turned out to be that card
-  if (askedNames.length) {
+  if (askedNames.size) {
     let found = [];
     try {
-      found = (await enginePhase(() => beforeLimit(lookUpCardNames(askedNames, { catalog: null, cidMap, engine })))).cards;
+      found = (await enginePhase(() => beforeLimit(lookUpCardNames([...askedNames.keys()], { catalog: null, cidMap, engine })))).cards;
     } catch (error) {
       if (isTimeLimit(error)) throw error;
       // the names stay unplaced, as before this lookup
     }
+    const placed = new Set();
     for (const card of found) {
-      const known = mapped.indexOf(card.code);
-      const same = libraryCards.find((entry) => entry.code === card.code);
-      if (known >= 0) alsoWritten.set(known, [...(alsoWritten.get(known) || []), card.written]);
-      else if (same) same.written.push(card.written);
-      else libraryCards.push({ written: [card.written], code: card.code, text: card.text });
+      for (const written of askedNames.get(card.written) || []) {
+        if (placed.has(written)) continue;   // found under the library's name already
+        placed.add(written);
+        const known = mapped.indexOf(card.code);
+        const same = libraryCards.find((entry) => entry.code === card.code);
+        if (known >= 0) alsoWritten.set(known, [...(alsoWritten.get(known) || []), written]);
+        else if (same) same.written.push(written);
+        else libraryCards.push({ written: [written], code: card.code, text: card.text });
+      }
     }
   }
   const placedNames = new Set([...libraryCards.flatMap((card) => card.written), ...[...alsoWritten.values()].flat()]);

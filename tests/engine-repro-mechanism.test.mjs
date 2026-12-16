@@ -9,7 +9,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { MECHANISM_CARD_CODES, PLANNER_INSTRUCTIONS, REASON_CODES, TOOL_CARD_CODES } from "../backend/engineRepro/plannerPrompt.mjs";
-import { NO_CHECK_POINT, cardCatalog, planCardNames, pointsAtSomething, runEngineReproduction, withCardNumbers } from "../backend/engineRepro/reproduce.mjs";
+import { NO_CHECK_POINT, cardCatalog, identityFromCardResolution, planCardNames, pointsAtSomething, runEngineReproduction, withCardNumbers } from "../backend/engineRepro/reproduce.mjs";
 import { preparePlannerContext } from "../backend/engineRepro/plannerContext.mjs";
 import { engineReproConciseText, engineReproDigest } from "../backend/engineRepro/concise.mjs";
 import { normalizeCardKey } from "../backend/ragCardExtractor.mjs";
@@ -215,6 +215,22 @@ test("a name the main answer could not place that is a card of the engine's libr
   assert.deepEqual(same.cards, [{ code: ASH, cid: "12950", engineName: "灰流丽", mentionedAs: ["灰流丽", "灰流丽的别称"], script: "stable" }]);
   assert.equal(same.unresolvedNames, undefined);
   assert.match(twice[0].input, /"mentioned_as":\["灰流丽","灰流丽的别称"\]/u);
+
+  // a name the main answer knows as a pre-release card: the library is asked for the card's own name first (it
+  // only finds a name written exactly its way), and the card is shown under what the question wrote
+  const spaced = { names: { "羊魔 颂神羔羊": [PRE] }, cards: { [PRE]: fact(PRE, { name: "羊魔 颂神羔羊", script: "prerelease", text: "①：效果。" }) } };
+  const identity = identityFromCardResolution({ resolvedCards: [], ambiguousMentions: [{ input: "两个候选" }],
+    unresolvedMentions: [{ input: "羊魔颂神羔羊", reason: "prerelease_card_not_in_official_data", prereleaseCard: { code: PRE, name: "羊魔 颂神羔羊" } },
+      { input: "别的名字", reason: "model_candidate_not_found" }] });
+  assert.deepEqual(identity.unresolved, [{ input: "羊魔颂神羔羊", reason: "prerelease_card_not_in_official_data", libraryName: "羊魔 颂神羔羊" },
+    { input: "别的名字", reason: "model_candidate_not_found" }, { input: "两个候选", reason: null, ambiguous: true }]);
+  const asked = [], listed = [];
+  const fromList = await run({ plan: planOf([branch("b1", { scenario: { first_player: 0, players: [{ hand: [PRE] }, {}] } })]) },
+    { identity, engine: scripted({ ...spaced, log: asked }), catalog, cidMap: {}, calls: listed });
+  assert.deepEqual(asked[0], { op: "names", body: { names: ["羊魔 颂神羔羊", "羊魔颂神羔羊", "别的名字"] } });
+  assert.deepEqual(fromList.cards, [{ code: PRE, fromEngineLibrary: true, engineName: "羊魔 颂神羔羊", mentionedAs: ["羊魔颂神羔羊"], script: "prerelease" }]);
+  assert.deepEqual(fromList.unresolvedNames, ["别的名字", "两个候选"]);
+  assert.match(listed[0].input, /"name":"羊魔 颂神羔羊","mentioned_as":\["羊魔颂神羔羊"\]/u);
 
   // the library does not answer: the names stay unplaced and the reproduction goes on as before
   let failed = false;
