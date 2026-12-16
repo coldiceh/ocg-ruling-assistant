@@ -26,6 +26,8 @@ export async function preparePublicAnswer({
   signal?.throwIfAborted();
   const measuredProgress = progress.complete();
   const preparationId = await store.create({
+    // Kept with the answer's link (api/answer.js); never sent to a model from here.
+    question: typeof payload?.question === "string" ? payload.question : "",
     continuation: result.answer.continuation,
     rulingVersion: result.answer.rulingVersion,
     profileId: result.latency.profileId,

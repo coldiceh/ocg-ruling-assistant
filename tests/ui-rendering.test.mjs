@@ -731,9 +731,9 @@ test("backend answers bypass persistent browser cache and bust static assets", a
     readFile(new URL("../config.json", import.meta.url), "utf8"),
   ]);
   const config = JSON.parse(configText.replace(/^\uFEFF/u, ""));
-  assert.match(html, /src\/app\.js\?v=20261216-v6-ui/u);
-  assert.match(html, /src\/styles\.css\?v=20261216-v6-ui/u);
-  assert.match(html, /src\/layout\.js\?v=20261216-v6-ui/u);
+  assert.match(html, /src\/app\.js\?v=20261216-answer-links/u);
+  assert.match(html, /src\/styles\.css\?v=20261216-answer-links/u);
+  assert.match(html, /src\/layout\.js\?v=20261216-answer-links/u);
   assert.equal(config.answerApiUrl, "https://ocg-ruling-assistant.vercel.app/api/answer");
   assert.match(app, /cache: "no-store"/u);
   assert.doesNotMatch(app, /backendAnswerCacheTtlMs|buildBackendCacheKey|readCachedBackendAnswer|writeCachedBackendAnswer|ocg-ruling-answer:v/u);
@@ -1961,7 +1961,7 @@ test("renderBackendAnswer formats markdown safely and presents titled source lin
     const tr = value => value, lt = (zh) => zh, localeNames = {}, supportedLocales = ["zh-CN", "en", "ja"];
     const debugUiEnabled = false;
     const noop = () => {};
-    const completePendingStages = noop, renderAnswerVersion = noop, renderEngineSimulation = noop;
+    const completePendingStages = noop, renderAnswerVersion = noop, renderEngineSimulation = noop, syncAnswerLink = noop;
     const renderCards = noop, pendingModelCardNames = noop, renderSubAnswers = noop, renderParserDebug = noop, renderFeedbackPanel = noop;
     const updateModelStatus = noop, renderBudgetStatus = noop, loadBudgetStatus = noop;
     const modelProviderLabel = noop, modelStatusFromAnswer = noop, basisFromBackendMode = noop;
@@ -2086,7 +2086,7 @@ test("engine reproduction: short section in the answer text, full replay collaps
     const tr = value => value, lt = (zh) => zh, localeNames = {}, supportedLocales = ["zh-CN", "en", "ja"];
     const debugUiEnabled = false;
     const noop = () => {};
-    const completePendingStages = noop, renderAnswerVersion = noop, renderEngineSimulation = noop;
+    const completePendingStages = noop, renderAnswerVersion = noop, renderEngineSimulation = noop, syncAnswerLink = noop;
     const renderCards = noop, pendingModelCardNames = noop, renderSubAnswers = noop, renderParserDebug = noop, renderFeedbackPanel = noop;
     const updateModelStatus = noop, renderBudgetStatus = noop, loadBudgetStatus = noop;
     const modelProviderLabel = noop, modelStatusFromAnswer = noop, basisFromBackendMode = noop;

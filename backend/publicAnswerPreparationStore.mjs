@@ -49,6 +49,44 @@ export function isPublicPreparationId(value) {
   return typeof value === "string" && /^[0-9a-f]{64}$/u.test(value);
 }
 
+// Answer links (?a=<id> on the page): a finished answer is kept under its own random id so the page
+// can show it again after a refresh, or to whoever opens the link. Reading one calls no model.
+const SHARE_PREFIX = "public-answer-share:v1:";
+export const PUBLIC_ANSWER_SHARE_DEFAULT_TTL_DAYS = 30;
+// A record past this size is not kept: that answer is still shown, only without a link.
+export const PUBLIC_ANSWER_SHARE_MAX_BYTES = 900_000;
+const SHARE_QUESTION_MAX_CHARACTERS = 12_000;
+// The debug fields the page shows (model name, unresolved card names, total time). Everything else under
+// debug stays out of a link, request diagnostics and costs included.
+const SHARE_DEBUG_KEYS = ["providerUsed", "modelUsed", "modelName", "dryRun", "unresolvedMentions",
+  "ambiguousMentions", "modelCardNameCandidates", "timingsMs"];
+
+export function isPublicAnswerShareId(value) {
+  return typeof value === "string" && /^[A-Za-z0-9_-]{16}$/u.test(value);
+}
+
+export function publicAnswerShareTtlSeconds(env = {}) {
+  const days = Number(env.PUBLIC_ANSWER_SHARE_TTL_DAYS);
+  const bounded = Number.isInteger(days) && days >= 1 && days <= 365 ? days : PUBLIC_ANSWER_SHARE_DEFAULT_TTL_DAYS;
+  return bounded * 24 * 60 * 60;
+}
+
+// What a link keeps: the question, the answer as the page renders it (without the downloadable
+// evidence package and without internal debug fields) and the stage timings.
+export function publicAnswerShareRecord({ question, answer, progress = null, createdAt }) {
+  const { evidencePackage: _package, debug, shareId: _shareId, ...shown } = answer || {};
+  const keptDebug = debug && typeof debug === "object"
+    ? Object.fromEntries(SHARE_DEBUG_KEYS.filter((key) => Object.hasOwn(debug, key)).map((key) => [key, debug[key]]))
+    : {};
+  return {
+    version: 1,
+    createdAt,
+    question: Array.from(typeof question === "string" ? question : "").slice(0, SHARE_QUESTION_MAX_CHARACTERS).join(""),
+    answer: { ...shown, ...(Object.keys(keptDebug).length ? { debug: keptDebug } : {}) },
+    ...(progress && typeof progress === "object" ? { progress } : {}),
+  };
+}
+
 export function createPublicAnswerPreparationStore({ env = process.env, fetchImpl = globalThis.fetch } = {}) {
   const url = String(env.UPSTASH_REDIS_REST_URL || env.KV_REST_API_URL || env.REDIS_REST_API_URL || "").trim();
   const token = String(env.UPSTASH_REDIS_REST_TOKEN || env.KV_REST_API_TOKEN || env.REDIS_REST_API_TOKEN || "").trim();
@@ -59,6 +97,9 @@ export function createPublicAnswerPreparationStore({ env = process.env, fetchImp
     return PREFIX + createHash("sha256").update(id).digest("hex");
   };
   const sourceKey = (id) => SOURCE_PREFIX + createHash("sha256").update(id).digest("hex");
+  // Keys hold a hash of the link id, so a listing of the database does not reveal working links.
+  const shareKey = (id) => SHARE_PREFIX + createHash("sha256").update(id).digest("hex");
+  const shareTtlSeconds = publicAnswerShareTtlSeconds(env);
   const translationKey = (identity) => createHash("sha256").update(JSON.stringify(identity)).digest("hex");
   async function command(args) {
     // No automatic transport retry: an acknowledged claim is required before
@@ -83,6 +124,20 @@ export function createPublicAnswerPreparationStore({ env = process.env, fetchImp
     return result;
   }
   return {
+    // Returns the new link id, or null when the record is too large or the write was not confirmed.
+    async saveAnswerShare(record) {
+      const serialized = JSON.stringify(record);
+      if (Buffer.byteLength(serialized, "utf8") > PUBLIC_ANSWER_SHARE_MAX_BYTES) return null;
+      const id = randomBytes(12).toString("base64url");
+      const result = await command(["SET", shareKey(id), serialized, "EX", shareTtlSeconds, "NX"]);
+      return result === "OK" ? id : null;
+    },
+    async readAnswerShare(id) {
+      if (!isPublicAnswerShareId(id)) throw preparationError("无效的回答链接", "invalid_answer_share_id", 400);
+      const raw = await command(["GET", shareKey(id)]);
+      if (typeof raw !== "string") throw preparationError("回答链接已过期或不存在", "answer_share_missing", 410);
+      return JSON.parse(raw);
+    },
     async saveSourceSnapshot(id, sources) {
       if (!isPublicPreparationId(id)) throw preparationError("无效的来源凭证", "invalid_source_snapshot_id", 400);
       const selected = (Array.isArray(sources) ? sources : []).filter((item) =>

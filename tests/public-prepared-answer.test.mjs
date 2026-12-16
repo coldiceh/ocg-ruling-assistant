@@ -6,6 +6,7 @@ import {
   createPublicAnswerPreparationStore,
   PUBLIC_PREPARATION_RUNNING_TTL_SECONDS,
   PUBLIC_PREPARATION_TTL_SECONDS,
+  publicAnswerShareTtlSeconds,
 } from "../backend/publicAnswerPreparationStore.mjs";
 import { preparePublicAnswer, finalizePublicAnswer, preparedAnswerProgress } from "../backend/publicPreparedAnswerService.mjs";
 import { createPublicAnswerProgress } from "../backend/publicAnswerProgress.mjs";
@@ -29,7 +30,9 @@ function redisFixture({ loseCompletionAckOnce = false } = {}) {
     const args = JSON.parse(options.body); commands.push(args);
     let result;
     if (args[0] === "SET") {
-      assert.deepEqual(args.slice(3), ["EX", PUBLIC_PREPARATION_TTL_SECONDS, "NX"]);
+      // A finished answer is also kept under its link (?a=<id>) for publicAnswerShareTtlSeconds.
+      const ttl = args[1].startsWith("public-answer-share:v1:") ? publicAnswerShareTtlSeconds(env) : PUBLIC_PREPARATION_TTL_SECONDS;
+      assert.deepEqual(args.slice(3), ["EX", ttl, "NX"]);
       result = values.has(args[1]) ? null : "OK";
       if (result) values.set(args[1], args[2]);
     } else {

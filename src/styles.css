@@ -67,6 +67,8 @@ body.theme-night {
   --hair-strong: rgba(246, 238, 240, 0.6);
   --hair-faint: rgba(246, 238, 240, 0.17);
   --on-ink: #120d17;
+  /* Redeclared here: the :root declaration resolves to the day ink before this block applies. */
+  --warn: var(--ink);
   --sky-ink2: rgba(255, 255, 255, 0.86);
   --sky-hair: rgba(255, 255, 255, 0.58);
   --scrim: rgba(4, 6, 14, 0.66);

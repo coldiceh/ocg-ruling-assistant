@@ -441,6 +441,7 @@ test("a local out-of-scope refusal validates and renders without a finalize requ
     let lastRenderedBackendAnswer;
     const ui = { stepsTitle: {}, stepsList: {} };
     function completePendingStages() {}
+    function syncAnswerLink() {}
     function renderAnswerVersion() {}
     function renderEngineSimulation() {}
     ${renderSource}

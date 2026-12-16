@@ -18,7 +18,7 @@ import {
   sendPublicAnswerEvent,
   wantsPublicAnswerProgress,
 } from "../backend/publicAnswerProgress.mjs";
-import { createPublicAnswerPreparationStore } from "../backend/publicAnswerPreparationStore.mjs";
+import { createPublicAnswerPreparationStore, publicAnswerShareRecord } from "../backend/publicAnswerPreparationStore.mjs";
 import { translatePublicSource } from "../backend/publicSourceTranslation.mjs";
 import { enforcePublicRequestRateLimit } from "../backend/publicRequestRateLimit.mjs";
 import { readQueryAuditRequestContext } from "../backend/publicQueryAudit.mjs";
@@ -51,6 +51,11 @@ return async function handler(request, response) {
   }
 
   if (request.method === "GET") {
+    const shareId = readShareQuery(request);
+    if (shareId !== null) {
+      await respondWithAnswerShare({ response, shareId, env, createStore });
+      return;
+    }
     response.status(200).json(await getPublicAnswerModelInfo({ env }));
     return;
   }
@@ -233,6 +238,15 @@ async function answerInSeparateRequest({ request, response, requestAbort, reques
             }
           } catch { /* The answer remains readable if translation storage is unavailable. */ }
         }
+        // The answer's own link (?a=<id>). Saved before completion so a page that recovers this
+        // answer after a refresh gets the link too. Without storage the answer is shown without one.
+        try {
+          const shareId = await store.saveAnswerShare(publicAnswerShareRecord({
+            question: claim.preparation?.question, answer: result.answer, progress: measured,
+            createdAt: new Date(finalizeCompletedAtMs).toISOString(),
+          }));
+          if (shareId) result.answer.shareId = shareId;
+        } catch { /* A missing link never withholds the answer. */ }
         // A storage acknowledgement failure must not discard a real answer.
         // The record stays running/completed, preventing duplicate generation.
         try {
@@ -358,6 +372,41 @@ async function answerWithProgressStream({
     response.end();
   } finally {
     clearInterval(tickTimer);
+  }
+}
+
+// GET /api/answer?share=<id>: the stored question and answer of one link. Reads storage only.
+function readShareQuery(request) {
+  let value = request?.query?.share;
+  if (value === undefined) {
+    try {
+      value = new URL(String(request?.url || ""), "http://localhost").searchParams.get("share") ?? undefined;
+    } catch {
+      value = undefined;
+    }
+  }
+  if (Array.isArray(value)) value = value[0];
+  return value === undefined || value === null ? null : String(value);
+}
+
+async function respondWithAnswerShare({ response, shareId, env, createStore }) {
+  try {
+    const record = await createStore({ env }).readAnswerShare(shareId);
+    // A record never changes once written; the CDN may serve repeat opens of the same link.
+    response.setHeader("cache-control", "public, max-age=300, s-maxage=86400");
+    response.status(200).json({
+      share: {
+        id: shareId,
+        createdAt: record.createdAt || null,
+        question: typeof record.question === "string" ? record.question : "",
+        answer: presentPublicAnswer({ ...record.answer, shareId }, { channel: "web", env }),
+        ...(record.progress ? { progress: record.progress } : {}),
+      },
+    });
+  } catch (error) {
+    const httpError = publicAnswerHttpError(error);
+    response.setHeader("cache-control", "no-store");
+    response.status(httpError.statusCode).json(httpError.payload);
   }
 }
 

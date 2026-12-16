@@ -274,20 +274,27 @@
     ? toggled.has(record.target)
     : owned.some((node) => node.contains(record.target)));
   new MutationObserver((records) => {
-    if (!records.every(madeByLayout)) arrange();
+    if (records.every(madeByLayout)) return;
+    arrange();
+    sizeQuestionBox();
   }).observe(ui.resultGrid, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["hidden"] });
   arrange();
 
   function growQuestionBox() {
     const box = ui.questionInput;
     if (!box || window.CSS?.supports?.("field-sizing", "content")) return;
-    const grow = () => {
-      box.style.height = "auto";
-      box.style.height = `${box.scrollHeight + 2}px`;
-    };
-    box.addEventListener("input", grow);
-    ui.clearButton?.addEventListener("click", grow);
-    window.addEventListener("resize", grow);
-    grow();
+    box.addEventListener("input", sizeQuestionBox);
+    ui.clearButton?.addEventListener("click", sizeQuestionBox);
+    window.addEventListener("resize", sizeQuestionBox);
+    sizeQuestionBox();
+  }
+
+  // Also run after app.js changes the result area: an answer opened from its link fills the box
+  // itself, which fires no input event.
+  function sizeQuestionBox() {
+    const box = ui.questionInput;
+    if (!box || window.CSS?.supports?.("field-sizing", "content")) return;
+    box.style.height = "auto";
+    box.style.height = `${box.scrollHeight + 2}px`;
   }
 })();

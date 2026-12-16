@@ -912,6 +912,7 @@ async function analyzeQuestion({ prepareOnly = false, engineOnly = false } = {})
   const answerLocale = selectedUiLocale;
   cancelActiveAnalysisRequest();
   clearStoredPublicAnswerPreparationId();
+  syncAnswerLink("");
   const requestId = ++analysisRequestId;
   clearPreparedEvidencePackage();
   preparedOnlyResult = null;
@@ -1091,6 +1092,100 @@ function clearStoredPublicAnswerPreparationId(expectedId = "") {
   } catch {
     // A failed cleanup cannot change the server-side one-request invariant.
   }
+}
+
+// Answer links: the address carries the shown answer's own id (?a=<id>), so a refresh or a shared link
+// shows the same question and answer again (GET <answer api>?share=<id>; no model is called). The id
+// comes with each final answer; the address drops it as soon as the page no longer shows that answer.
+const answerLinkParam = "a";
+
+function normalizeAnswerShareId(value) {
+  const shareId = String(value || "");
+  return /^[A-Za-z0-9_-]{16}$/u.test(shareId) ? shareId : "";
+}
+
+// The raw ?a= value (null when the address has none): a cut-off link still gets an explanation.
+function readAnswerLinkFromAddress() {
+  try {
+    return new URLSearchParams(window.location.search).get(answerLinkParam);
+  } catch {
+    return null;
+  }
+}
+
+function syncAnswerLink(shareId = "") {
+  try {
+    const url = new URL(window.location.href);
+    const id = normalizeAnswerShareId(shareId);
+    if ((url.searchParams.get(answerLinkParam) || "") === id) return;
+    if (id) url.searchParams.set(answerLinkParam, id);
+    else url.searchParams.delete(answerLinkParam);
+    window.history.replaceState(window.history.state, "", url.toString());
+  } catch {
+    // The answer stays on the page; only the address is not updated.
+  }
+}
+
+async function loadAnswerFromLink(shareId) {
+  const requestId = ++analysisRequestId;
+  let statusCode = 0;
+  let payload = null;
+  try {
+    const url = new URL(appConfig.answerApiUrl, window.location.href);
+    url.searchParams.set("share", shareId);
+    const response = await fetch(url.toString());
+    statusCode = response.status;
+    payload = await response.json().catch(() => null);
+  } catch {
+    statusCode = 0;
+  }
+  // Typing or asking while the link loads wins.
+  if (requestId !== analysisRequestId) return;
+  const share = payload?.share;
+  const answer = share?.answer;
+  if (statusCode !== 200 || !answer || typeof answer !== "object" || Array.isArray(answer)) {
+    renderAnswerLinkUnavailable(statusCode);
+    return;
+  }
+  ui.questionInput.value = typeof share.question === "string" ? share.question : "";
+  lastSubmittedQuestion = ui.questionInput.value;
+  showStoredAnswerTimings(share.progress);
+  renderBackendAnswer({ ...answer, shareId });
+}
+
+// A stored answer shows the server's own stage times; nobody waited in this browser.
+function showStoredAnswerTimings(progress) {
+  pendingStageStates = getPendingStages().map(() => ({ status: "waiting", durationMs: null, activeElapsedMs: null }));
+  pendingPipelineStartedAt = null;
+  if (progress && typeof progress === "object") applyPreparedProgress(progress);
+}
+
+function renderAnswerLinkUnavailable(statusCode) {
+  const gone = statusCode === 400 || statusCode === 410;
+  lastRenderedBackendAnswer = null;
+  ui.resultGrid.hidden = false;
+  renderAnswerVersion(null);
+  renderCards([]);
+  renderEngineSimulation(null, null);
+  renderParserDebug(null);
+  renderFeedbackPanel(null);
+  ui.verdictBlock.className = "result-block verdict-block is-risky";
+  ui.confidenceText.textContent = gone
+    ? lt("链接失效", "Link no longer works", "リンク切れ")
+    : lt("暂时打不开", "Can't open now", "今は開けません");
+  ui.verdictTitle.textContent = "";
+  ui.rulingBasisText.textContent = "";
+  ui.verdictBody.textContent = gone
+    ? lt("这个回答的链接已经失效：可能过了保存期，也可能链接没有复制完整。可以在上面重新提问。",
+      "This answer link no longer works: it may have expired, or the link may be incomplete. You can ask the question again above.",
+      "この回答のリンクは無効です。保存期間が過ぎたか、リンクが途中で切れている可能性があります。上で質問し直せます。")
+    : lt("暂时打不开这个回答，请稍后刷新页面再试。",
+      "This answer can't be opened right now. Refresh the page to try again.",
+      "この回答を今は開けません。しばらくしてからページを再読み込みしてください。");
+  renderSubAnswers([]);
+  renderList(ui.stepsList, []);
+  renderList(ui.questionsList, []);
+  renderSources([]);
 }
 
 async function recoverStoredPublicAnswer({
@@ -1814,6 +1909,7 @@ function renderBackendAnswer(answer) {
   ui.stepsTitle.textContent = "理由";
   ui.stepsList.hidden = false;
   lastRenderedBackendAnswer = answer || null;
+  syncAnswerLink(answer?.shareId);
   if (ui.answerLocaleStatus) {
     const locale = supportedLocales.includes(answer?.answerLocale) ? answer.answerLocale : "zh-CN";
     ui.answerLocaleStatus.textContent = `${tr("回答语言")}: ${localeNames[locale]}`;
@@ -7297,10 +7393,18 @@ async function init() {
   updateSourceStatus();
   resetAnalysis();
   applyUiLocale(selectedUiLocale);
-  const recoveryRequestId = analysisRequestId;
-  recoverStoredPublicAnswer().then((recoveredAnswer) => {
-    if (recoveredAnswer && recoveryRequestId === analysisRequestId) renderBackendAnswer(recoveredAnswer);
-  }).catch(() => null);
+  // An answer link in the address comes first; otherwise an answer interrupted by a refresh is looked for.
+  const linkedAnswer = readAnswerLinkFromAddress();
+  if (linkedAnswer !== null && appConfig.answerApiUrl) {
+    const linkedAnswerId = normalizeAnswerShareId(linkedAnswer);
+    if (linkedAnswerId) loadAnswerFromLink(linkedAnswerId).catch(() => null);
+    else renderAnswerLinkUnavailable(400);
+  } else {
+    const recoveryRequestId = analysisRequestId;
+    recoverStoredPublicAnswer().then((recoveredAnswer) => {
+      if (recoveredAnswer && recoveryRequestId === analysisRequestId) renderBackendAnswer(recoveredAnswer);
+    }).catch(() => null);
+  }
   if (adminUiEnabled) await initializeAdminLab();
 
   ui.analyzeButton.addEventListener("click", () => (preparedOnlyResult ? continuePreparedAnswer() : analyzeQuestion()));
@@ -7369,6 +7473,7 @@ function scheduleAnalysis() {
   if (appConfig.answerApiUrl) {
     analysisRequestId += 1;
     resetAnalysis();
+    syncAnswerLink("");
     return;
   }
   analysisTimer = setTimeout(analyzeQuestion, appConfig.answerApiUrl ? 650 : 250);
