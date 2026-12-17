@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T09:41:54.246Z",
+  "generatedAt": "2026-12-17T02:08:40.165Z",
   "records": [
     {
       "id": "ygoresources-qa-24345",
@@ -131604,7 +131604,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/6419",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "Is it possible to activate 2 copies of <<12571>> in the same turn?",
+          "question": "Is it possible to activate 2 copies of <<12571>> in the same turn?"
+        },
+        "ja": {
+          "title": "「<<12571>>」を1ターンに2枚発動できますか?",
+          "question": "「<<12571>>」を1ターンに2枚発動する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-6488",
@@ -132348,7 +132358,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/6627",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "Can <<7123>> be activated if there are no cards on the opponent's field?",
+          "question": "Can I activate <<7123>> if there are no cards on my opponent's field?"
+        },
+        "ja": {
+          "title": "「<<7123>>」は相手フィールドにカードが無い時に発動できますか?",
+          "question": "相手フィールド上にカードが存在しない時に、自分は「<<7123>>」を発動する事ができますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-6629",
@@ -132966,7 +132986,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/6752",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "「<<7136>>」の対象のデュアルモンスターが効果モンスター扱いになった場合でも、効果は適用され続けますか?",
+          "question": "「<<7136>>」の対象として、通常モンスターとして扱われている、「<<7196>>」等のデュアルモンスターを選択した後に、2度目の召喚を行って効果モンスター扱いとなったモンスターが戦闘ダメージを与えた場合、『相手はランダムに手札を2枚捨てる』という効果は発動しますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-6753",
@@ -133626,7 +133652,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/6780",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "Will a monster whose ATK is already 0 be destroyed by <<7164>>'s effect?",
+          "question": "If <<7164>>'s effect places a Venom Counter on a monster on the field whose ATK is already 0, will that monster be destroyed by <<7164>>'s effect? Additionally, if another card effect places a Venom Counter on a monster on the field whose ATK is already 0, will that monster be destroyed by <<7164>>'s effect?"
+        },
+        "ja": {
+          "title": "攻撃力が0のモンスターは「<<7164>>」の効果によって破壊されますか?",
+          "question": "攻撃力が0のモンスターがフィールド上に存在する時に、ヴェノムカウンターが乗った場合、「<<7164>>」の効果によって破壊されますか?\nまた、他のカードの効果によって、フィールド上で攻撃力が0になっているモンスターにヴェノムカウンターが置かれた場合、「<<7164>>」の効果によって破壊されますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-6782",
@@ -133845,7 +133881,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/6809",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "「<<7282>>」等が戦闘によって破壊される場合、特殊召喚する効果を発動できますか?",
+          "question": "「<<7282>>」等が戦闘を行った後に破壊される等してフィールドを離れ、バトルフェイズ終了時にフィールド上に表側表示で存在しない場合、「剣闘獣」と名のついたモンスターをデッキから特殊召喚する効果はを発動する事ができますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-6810",
@@ -134377,7 +134419,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/6830",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If the <<7392>> whose effect sent a card to the Graveyard is flipped face-down or banished, what about the card it sent?",
+          "question": "After sending cards from the Deck to the Graveyard with the effect of my <<7392>>, that same <<7392>> ceases to exist face-up on the field, as it has been flipped face-down or banished. In this case, will the card that was sent to the Graveyard no longer be treated as having been sent by the effect of this particular <<7392>>?"
+        },
+        "ja": {
+          "title": "墓地へカードを送った「<<7392>>」が裏側になったり除外された場合、墓地へ送ったカードはどのように扱われますか?",
+          "question": "「<<7392>>」の効果によってデッキから墓地にカードを送った後に、その効果を発動した「<<7392>>」が、裏側表示になったり除外される事によってフィールド上に表側表示で存在しなくなった場合、墓地に送ったカードは、『このカードの効果で墓地に送った』扱いではなくなりますか?\nその後、再び表側表示になったり特殊召喚された「<<7392>>」の効果で、残りの「封印されし」と名のついたカードが自分の墓地に5種類揃った場合、デュエルに勝利する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-6832",
@@ -134773,7 +134825,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/6873",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "「<<7403>>」を裏側表示にしたり除外した場合、攻撃力はどうなりますか?",
+          "question": "「<<7403>>」の元々の攻撃力が、自身の効果によって融合素材にしたモンスターの数×1000ポイントになっている時に、裏側表示になり、その後リバースした場合、攻撃力の数値はどのようになりますか?\nまた、元々の攻撃力が変化している「<<7403>>」が「<<5560>>」等の効果によって除外され、フィールド上に戻った場合、攻撃力の数値はどのようになりますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-6876",
@@ -135658,7 +135716,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/7000",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "「<<7404>>」自身を生け贄にする事ができますか?",
+          "question": "「<<7404>>」の『いかなる場合による生け贄も行う事ができなくなる』という効果が適用されている場合に、「<<7404>>」をリリースしてアドバンス召喚を行う事ができますか?\nまた、魔法・罠カードの発動コストとして「<<7404>>」自身をリリースできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-7018",
@@ -135886,7 +135950,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/7026",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "デッキが2枚未満の時に「<<7348>>」の効果は発動しますか?",
+          "question": "「<<7348>>」が戦闘によって破壊され墓地へ送られた時に、自分のデッキ枚数が2枚未満の場合、「<<7348>>」の効果は発動し効果処理はされますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-7028",
@@ -136281,7 +136351,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/7044",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If multiple Flip monsters are flipped by the effect of <<7380>>, how will the effects resolve?",
+          "question": "If multiple monsters are changed to Attack Position due to the effect of <<7380>>, are they treated as having changed position at the same time?\nIf Trigger Effects are activated due to the effect of <<7380>>, will they resolve in a Chain?"
+        },
+        "ja": {
+          "title": "「<<7380>>」の効果で複数のリバースモンスターがリバースした場合、どのように効果処理を行いますか?",
+          "question": "「<<7380>>」の効果によって、複数のモンスターの表示形式が攻撃表示に変更される場合、それは同時に表示形式が変更された扱いになりますか?\n「<<7380>>」の効果処理によって、誘発効果が発動する場合、チェーンを組んで処理を行いますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-7045",
@@ -136552,7 +136632,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/7058",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If <<7391>> has 6 or more Crystal Counters on it, and all other Spell & Trap Zones are available, can I activate its effect that places \"Crystal Beast\" monsters in them from my Deck? Also, if <<7391>> has only 1 Crystal Counter on it, but all other Spell & Trap Zones are occupied, can I activate its effect?",
+          "question": "If <<7391>> has 6 or more Crystal Counters on it, and all other Spell & Trap Zones are available, can I activate its effect that places \"Crystal Beast\" monsters in them from my Deck? Also, if <<7391>> has only 1 Crystal Counter on it, but all other Spell & Trap Zones are occupied, can I activate its effect?"
+        },
+        "ja": {
+          "title": "「<<7391>>」に乗っているジェムカウンターの数より魔法&罠ゾーンの空きが少ない場合、効果を発動する事はできますか?",
+          "question": "「<<7391>>」にジェムカウンターが6個以上置かれていて、魔法&罠ゾーンの空きが少ない場合、「<<7391>>」の「宝玉獣」と名のつくカードを永続魔法カード扱いで魔法&罠ゾーンに置く効果を発動する事はできますか?\nまた、ジェムカウンターが1個乗っている「<<7391>>」を含めて、魔法&罠ゾーンに空きがない時に、「<<7391>>」の効果を発動すると、魔法&罠ゾーンに空きが一つできますが、この場合に「<<7391>>」の効果を発動する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-7059",
@@ -137006,7 +137096,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/7105",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "Can <<7233>> be chained when <<5234>> is activated?",
+          "question": "Can <<7233>> be chained when <<5234>> is activated?"
+        },
+        "ja": {
+          "title": "「<<5234>>」の発動にチェーンして「<<7233>>」を発動できますか?",
+          "question": "「<<5234>>」の発動にチェーンして「<<7233>>」の『自分が罠カードを発動した時、手札を1枚捨ててチェーン発動する。チェーン発動した罠カードが墓地へ送られた時、そのカードを手札に戻す』効果を発動する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-7107",
@@ -137069,7 +137169,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/7110",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "「<<7516>>」の効果で、裏側表示の闇属性モンスターを除外した場合、ダメージを与える事はできますか?",
+          "question": "「<<7516>>」の効果によって、裏側表示のモンスターを除外した際に、そのモンスターが闇属性モンスターだった場合、1000ポイントダメージを与える事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-7111",
@@ -138394,7 +138500,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/7306",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "Can I use <<7209>> as a Fusion Material to Fusion Summon <<7806>>?",
+          "question": "When Fusion Summoning <<7806>>, can I use <<7209>> as a \"Neos\" Fusion Material? Also, can I use a \"Neo-Spacian\" monster as a \"Neos\" Fusion Material?\n\n(TL note: This question depends solely on Japanese spelling of the archetypes. \"Neos\"「ネオス」is a sub-string of \"Neospace\"「ネオスペース」. Meanwhile, the \"Neo-Spacian\" monsters use a Latin「N」in their name's baseline text, but the syllabic kana annotation for it is「ネオスペーシアン」\"Neospacian\", which contains \"Neos\"「ネオス」. Look at <<6768>>'s Japanese page if you want an example of that in action.)"
+        },
+        "ja": {
+          "title": "「<<7806>>」を融合召喚する際に「<<7209>>」を融合素材として使用できますか?",
+          "question": "「<<7806>>」を融合召喚する際に、「ネオス」と名の付くモンスターとして「<<7209>>」を、融合素材に使用する事はできますか?\nまた、「N(ネオスペーシアン)」と名の付くモンスターを、「ネオス」と名の付くモンスターとして融合素材に使用する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-7309",
@@ -138518,7 +138634,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/7312",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "Although the player who plays the first turn in a Duel cannot draw that turn, do they still conduct their Draw Phase?",
+          "question": "Although the player who plays the first turn in a Duel cannot draw that turn, do they still conduct their Draw Phase?"
+        },
+        "ja": {
+          "title": "先攻プレイヤーは1ターン目にドローフェイズを行わないのですか?",
+          "question": "先攻プレイヤーは第1ターンにドローを行う事ができませんが、ドローフェイズ自体を行わないのですか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-7313",
@@ -139118,7 +139244,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/7425",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "During my opponent's turn, my <<7247>> is targeted for an attack, and the effect of <<7247>> activates. If I chain <<5124>> to this effect, how does it resolve?",
+          "question": "During my opponent's turn, my <<7247>> is targeted for an attack, and the effect of <<7247>> activates. If I chain <<5124>> to this effect, how does it resolve?"
+        },
+        "ja": {
+          "title": "自分の「<<7247>>」の効果にチェーンして自分が「<<5124>>」を発動した場合、効果処理はどうなりますか?",
+          "question": "相手ターンに、自分の「<<7247>>」が相手モンスターの攻撃対象になり、「<<7247>>」『1:このカードが攻撃対象に選択された場合、自分の墓地のレベル7以上のドラゴン族モンスター1体を対象として発動する。そのモンスターを特殊召喚し、攻撃対象をそのモンスターに移し替えてダメージ計算を行う』効果が発動しました。\n\nその発動した効果にチェーンして、自分が「<<5124>>」を発動した場合、それぞれの効果の処理はどうなりますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-7427",
@@ -139623,7 +139759,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/7455",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "A <<13466>> equipped with <<7346>> is face-up in my opponent's Monster Zone. In this situation, can I Normal Summon a <<7346>> in my hand without Tributing?",
+          "question": "A <<13466>> equipped with <<7346>> is face-up in my opponent's Monster Zone. In this situation, can I Normal Summon a <<7346>> in my hand without Tributing?"
+        },
+        "ja": {
+          "title": "「<<13466>>」が「<<7346>>」を装備カード扱いとして装備している場合、手札の「<<7346>>」をリリースなしで召喚できますか?",
+          "question": "相手のモンスターゾーンに「<<7346>>」を装備カード扱いとして装備した「<<13466>>」が存在し、『3:このカードの効果で装備したモンスターと同名のモンスターは攻撃できず、その効果は無効化される』モンスター効果が適用されています。\n\nこの状況で、自分は手札の「<<7346>>」を『1:このカードはリリースなしで通常召喚できる』方法によって召喚する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-7457",
@@ -141357,7 +141503,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/7675",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "Can the effect of <<7372>> be used when it battles a monster with less than 500 ATK or DEF?",
+          "question": "If my <<7372>> battles an opponent's monster with less than 1500 ATK or DEF, can I activate the effect of <<7372>>?"
+        },
+        "ja": {
+          "title": "「<<7372>>」と戦闘を行うモンスターの攻撃力・守備力が1500未満の場合、そのモンスター効果を発動できますか?",
+          "question": "「<<7372>>」と戦闘を行う相手モンスターの攻撃力、または守備力が1500未満の場合、「<<7372>>」の『このカードの攻撃力・守備力を500ポイントダウンし、戦闘を行う相手モンスターの攻撃力・守備力はエンドフェイズ時まで1500ポイントダウンする』モンスター効果を発動する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-7678",
@@ -141819,7 +141975,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/7736",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "「<<7488>>」が複数枚発動している時、闇属性モンスターをドローした場合、それぞれの効果を発動できますか?",
+          "question": "「<<7488>>」が複数枚発動している時に、闇属性モンスターをドローした場合、それぞれの「<<7488>>」の効果を発動し、デッキからカードを複数枚ドローする事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-7739",
@@ -147630,7 +147792,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/8222",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "Can the effect of <<7466>> be applied when Fusion Summoning using the effect of <<15245>>?",
+          "question": "I successfully activated <<7466>> this turn. If I Fusion Summon 1 Fusion Monster from my Extra Deck using the effect of <<15245>>, can I banish Fusion Material Monsters that are listed on the Fusion Monster Card from my field, Deck, hand, or Graveyard and use them as Fusion Material?"
+        },
+        "ja": {
+          "title": "「<<15245>>」のモンスター効果で融合召喚を行う場合、「<<7466>>」の効果を適用できますか?",
+          "question": "自分が「<<7466>>」を既に発動しているターンです。\n\nこのターンに自分が、「<<15245>>」のモンスター効果で融合召喚を行う場合、『融合モンスターカードによって決められた融合素材モンスターを自分の手札・デッキ・フィールド上・墓地から選んでゲームから除外し、これらを融合素材にできる』効果を適用できますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-8223",
@@ -147656,7 +147828,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/8223",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "「<<8011>>」の効果により攻撃力・守備力が半分になった「<<7371>>」等は効果を発動できますか?",
+          "question": "「<<8011>>」の効果によって、攻撃力・守備力が半分となった「<<7371>>」等は、自身の効果を発動する事ができますか?\nまた、発動できる場合、「<<7371>>」の攻撃力・守備力は下がりますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-8225",
@@ -158291,7 +158469,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/9201",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "Can the effect of <<7548>> be activated while <<6707>> is applying?",
+          "question": "There's a face-up <<6707>> in the opponent's Spell & Trap Zone, and the『Any monster sent to the Graveyard is banished instead』effect is applying.\n\nIn this situation, can I activate the『You can discard any number of cards to the Graveyard, then target the same number of cards your opponent controls; return those cards to the hand』effect of <<7548>>?"
+        },
+        "ja": {
+          "title": "「<<6707>>」の適用中に、「<<7548>>」のモンスター効果を発動できますか?",
+          "question": "相手の魔法&罠ゾーンに「<<6707>>」が表側表示で存在し、『1:このカードが魔法&罠ゾーンに存在する限り、お互いの墓地へ送られるモンスターは墓地へは行かず除外される』効果が適用されています。\n\nこの状況で、自分は「<<7548>>」の『1:手札を任意の枚数墓地へ捨て、捨てた数だけ相手フィールドのカードを対象として発動できる。そのカードを持ち主の手札に戻す』モンスター効果を発動する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-9202",
@@ -163899,7 +164087,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/9801",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "Can I Special Summon a <<7386>> from my hand with its Summoning procedure if the effect of <<11257>> applies?",
+          "question": "My opponent's <<11257>> is face-up in the Extra Monster Zone. In this situation, can I Special Summon a <<7386>> from my hand with its Summoning procedure?"
+        },
+        "ja": {
+          "title": "「<<11257>>」のモンスター効果が適用されている場合、「<<7386>>」を特殊召喚できますか?",
+          "question": "エクストラモンスターゾーンに相手の「<<11257>>」が表側表示で存在し、『2:このカードがモンスターゾーンに存在する限り、その間はお互いに1ターンに1度しかモンスターを特殊召喚できない』モンスター効果が適用されています。\n\nこの状況で、自分は手札の「<<7386>>」を『このカードを手札から出す場合、自分フィールド上に「トーチトークン」(悪魔族・闇・星1・攻/守0)を2体攻撃表示で特殊召喚し、相手フィールド上にこのカードを特殊召喚しなければならない』の方法によって特殊召喚する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-9804",
@@ -170346,7 +170544,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/10492",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If <<7145>> is destroyed by <<5399>>, what happens to its effect?",
+          "question": "I attempt to Special Summon <<7145>> using its effect, but my opponent resolves the『negate the Special Summon』effect of my <<5399>>, and <<7145>> is destroyed. Will the『target 1 \"Six Samurai\" monster in your Graveyard; add that target to your hand』effect of <<7145>> now activate?\n\nSimilarly, if <<5399>> is instead controlled by my opponent, and I use its effect to negate the Special Summon of my <<7145>>, will the destroyed <<7145>>'s effect activate?"
+        },
+        "ja": {
+          "title": "「<<5399>>」の効果によって「<<7145>>」が破壊された場合、3の効果は発動しますか?",
+          "question": "自分の「<<7145>>」が『2:自分フィールドに「六武衆」モンスターが存在する場合、このカードは手札から特殊召喚できる』の方法によって特殊召喚される際に、自分の「<<5399>>」の効果を相手が発動した場合、特殊召喚が無効になって破壊された「<<7145>>」の『3:このカードが相手の効果で破壊された場合、自分の墓地の「六武衆」モンスター1体を対象として発動する。そのモンスターを手札に加える』効果は発動しますか?\n\nまた、同様に相手の「<<5399>>」の効果を自分が発動した場合、特殊召喚が無効になり破壊された「<<7145>>」の3の効果は発動しますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-10493",
@@ -172474,7 +172682,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/10759",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "A <<13254>> that was Special Summoned by its own effect is face-up in my Monster Zone. In this situation, can I Special Summoned a <<7557>> from my hand by its own effect, by banishing that <<13254>>?",
+          "question": "A <<13254>> that was Special Summoned by its own effect is face-up in my Monster Zone. In this situation, can I Special Summoned a <<7557>> from my hand by its own effect, by banishing that <<13254>>?"
+        },
+        "ja": {
+          "title": "手札の「<<7557>>」を特殊召喚する際に、除外するモンスターとして、自身の効果で特殊召喚されている「<<13254>>」を選べますか?",
+          "question": "自身の『1:このカードが手札・墓地に存在する場合、LPを半分払い、自分フィールドのレベル6以下のモンスター1体を対象として発動できる。このカードを特殊召喚する。この効果で特殊召喚したこのカードは、レベルが対象のモンスターのレベル分だけ下がり、フィールドから離れた場合に持ち主のデッキの一番下に戻る』モンスター効果によって特殊召喚されている「<<13254>>」が自分のモンスターゾーンに表側表示で存在しています。\n\nこの状況で、自分は手札の「<<7557>>」を『1:このカードは自分フィールドの表側表示のドラゴン族モンスター1体を除外し、手札から特殊召喚できる』モンスター効果によって特殊召喚する際に、除外するモンスターとして、その「<<13254>>」を選ぶ事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-10760",
@@ -175009,7 +175227,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/11002",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "<<5533>> is is face-up in my opponent's Field Zone. In this situation, if I have an <<7294>> in my Graveyard, will the effect that treats it as a Normal Monster be negated?",
+          "question": "<<5533>> is is face-up in my opponent's Field Zone. In this situation, if I have an <<7294>> in my Graveyard, will the effect that treats it as a Normal Monster be negated?"
+        },
+        "ja": {
+          "title": "「王家の眠る谷-ネクロバレー」が適用されている場合、墓地へ送られたデュアルモンスターは通常モンスターとして扱われなくなりますか?",
+          "question": "相手のフィールドゾーンに「<<5533>>」が表側表示で存在し、『2:このカードがフィールドゾーンに存在する限り、お互いに墓地のカードを除外できず、墓地のカードへ及ぶ効果は無効化され、適用されない』効果が適用されています。\n\nこの状況で、「<<7294>>」が墓地へ送られた場合、『1:このカードはフィールド・墓地に存在する限り、通常モンスターとして扱う』モンスター効果は無効化され、通常モンスターとして扱われなくなりますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-11003",
@@ -177002,7 +177230,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/11264",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "アドバンス召喚した「<<7485>>」をエクシーズ素材とした後に墓地へ送られた場合、ドローする効果は発動しますか?",
+          "question": "フィールド上にアドバンス召喚した「<<7485>>」が、エクシーズ召喚のためのエクシーズ素材として使用された後に墓地へ送られた場合、「<<7485>>」のカードを2枚ドローする効果は発動しますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-11265",
@@ -184974,7 +185208,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/12156",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "There are 2 copies of <<7215>> face-up in my opponent's Monster Zone. In this situation, if I have <<13604>> in my Extra Monster Zone, can I Tribute both of my opponent's monsters to Tribute Summon a Level 7 or higher monster?",
+          "question": "There are 2 copies of <<7215>> face-up in my opponent's Monster Zone. In this situation, if I have <<13604>> in my Extra Monster Zone, can I Tribute both of my opponent's monsters to Tribute Summon a Level 7 or higher monster?"
+        },
+        "ja": {
+          "title": "相手のモンスターゾーンに表側表示のアンデット族モンスターが2体存在する場合、「<<13604>>」のモンスター効果を適用して、アドバンス召喚できますか?",
+          "question": "相手のメインモンスターゾーンに2体の「<<7215>>」が表側表示で存在しています。\n\nこの状況で、エクストラモンスターゾーンに自分の「<<13604>>」が存在する場合、「<<13604>>」の『3:自分がモンスターをアドバンス召喚する場合、自分フィールドのモンスターの代わりに相手フィールドのアンデット族モンスターをリリースできる』モンスター効果を適用し、相手の「<<7215>>」2体をリリースしてレベル7以上のモンスターをアドバンス召喚を行う事ができますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-12158",
@@ -187095,7 +187339,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/12358",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If I activate the effect of my <<7285>>, to which the effect of <<9352>> has been applied, by returning it to my deck, what happens if <<6217>> is used in response?",
+          "question": "I control a <<7285>>, to which <<9352>> has been applied. I then activate the effect of this <<7285>> by returning it to the Deck at the end of the Battle Phase. If <<6217>> resolves in response, will the effect of <<7285>> be negated?"
+        },
+        "ja": {
+          "title": "「<<9352>>」が適用された「<<7285>>」をデッキに戻して効果を発動した時、「<<6217>>」で無効にできますか?",
+          "question": "「<<9352>>」の効果が適用されている「<<7285>>」等が、戦闘を行ったバトルフェイズ終了時に自身をデッキへ戻し、デッキから他の「剣闘獣」と名のついたモンスターを特殊召喚する効果を発動しました。\nその時、「<<7285>>」の効果にチェーンして「<<6217>>」を発動した場合、「<<7285>>」の効果は無効化されますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-12359",
@@ -188183,7 +188437,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/12427",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "「<<7184>>」の直接攻撃に対して「<<9078>>」を発動し、攻撃を無効にできますか?",
+          "question": "「<<7184>>」が直接攻撃を行った際に、相手が「<<9078>>」の効果を発動し、「<<7184>>」の攻撃を無効にしてバトルフェイズを終了する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-12430",
@@ -188470,7 +188730,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/12446",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "「<<7187>>」で「<<6393>>」を特殊召喚した場合、ドローできますか?",
+          "question": "「<<7187>>」の効果によって、「<<6393>>」を特殊召喚した時に、フィールド上と手札に他のカードが存在しない場合、「<<6393>>」の『このカードが召喚・反転召喚・特殊召喚に成功した時に自分のフィールド上と手札に他のカードが無い場合、デッキからカードを2枚ドローする事ができる』効果を発動する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-12449",
@@ -189869,7 +190135,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/12527",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If the Trigger Effect of the <<4507>> that fought <<7284>> is negated and destroyed by <<7763>>, are they treated as having battled?",
+          "question": "A <<7284>> attacked a face-down Defense Position <<4507>>, and damage calculation confirmed that it was destroyed by the battle.\n\nThen, if the Trigger Effect of <<4507>> is negated and destroyed by <<7763>>, at the end of the Battle Phase, can the『At the end of the Battle Phase, if this card battled: You can shuffle this card into the Deck; Special Summon 1 \"Gladiator Beast\" monster from your Deck, except \"<<7284>>\"』effect of <<7284>> be activated?"
+        },
+        "ja": {
+          "title": "「<<7284>>」と戦闘した「<<4507>>」の誘発効果を「<<7763>>」で無効にし破壊した場合、戦闘を行った扱いになりますか?",
+          "question": "「<<7284>>」が裏側守備表示の「<<4507>>」に攻撃を行い、ダメージ計算によって戦闘での破壊が確定しました。\n\nその後、発動した「<<4507>>」の誘発効果を「<<7763>>」の効果によって無効にし破壊した場合、バトルフェイズ終了時に、「<<7284>>」の『このカードをデッキに戻す事で、デッキから「<<7284>>」以外の「剣闘獣」と名のついたモンスター1体を特殊召喚する』効果を発動する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-12528",
@@ -196828,7 +197104,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/12926",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If a player controls <<7484>>, can their opponent Summon <<7484>>?",
+          "question": "If a player controls <<7484>>, can their opponent Summon <<7484>>?"
+        },
+        "ja": {
+          "title": "「<<7484>>」が自分フィールド上に存在する場合、相手は「<<7484>>」を召喚・特殊召喚できますか?",
+          "question": "自分フィールド上に「<<7484>>」が表側表示で存在する場合、相手は「<<7484>>」を召喚や特殊召喚する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-12927",
@@ -199202,7 +199488,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/13054",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "My opponent activates <<7153>>, declaring Spell. When it resolves, if an <<12794>> in my hand is destroyed, can I activate its effect that attaches it as an Xyz Material to a \"Zoodiac\" Xyz Monster on my field?",
+          "question": "My opponent activates <<7153>>, declaring Spell. When it resolves, if an <<12794>> in my hand is destroyed, can I activate its effect that attaches it as an Xyz Material to a \"Zoodiac\" Xyz Monster on my field?"
+        },
+        "ja": {
+          "title": "「<<7153>>」の効果で、手札の「<<12794>>」が破壊された場合、効果を発動できますか?",
+          "question": "相手が魔法カードを宣言して、「<<7153>>」の『1:自分フィールドの攻撃力2500以上の闇属性モンスター1体をリリースし、カードの種類(魔法・罠)を宣言して発動できる。相手フィールドの魔法・罠カード、相手の手札、相手ターンで数えて3ターンの間に相手がドローしたカードを全て確認し、その内の宣言した種類のカードを全て破壊する』効果を発動しました。\n\nその効果処理によって、手札の「<<12794>>」が破壊される場合、『2:このカードが効果で破壊され墓地へ送られた場合、自分フィールドの「十二獣」Xモンスター1体を対象として発動できる。墓地のこのカードをそのXモンスターの下に重ねてX素材とする』効果を発動する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-13057",
@@ -201056,7 +201352,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/13163",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If <<5735>> is active when a player activates <<7256>>, is the Normal Monster Special Summoned by its effect still destroyed during the End Phase? Furthermore, if <<5735>> is activated after Special Summoning a monster with <<7256>>, is that monster still destroyed during the End Phase?",
+          "question": "If <<5735>> is active when a player activates <<7256>>, is the Normal Monster Special Summoned by its effect still destroyed during the End Phase? Furthermore, if <<5735>> is activated after Special Summoning a monster with <<7256>>, is that monster still destroyed during the End Phase?"
+        },
+        "ja": {
+          "title": "「<<5735>>」が適用されている場合、「<<7256>>」で特殊召喚したモンスターはエンドフェイズに破壊されますか?",
+          "question": "「<<5735>>」の適用中に「<<7256>>」を発動した場合、特殊召喚された通常モンスターはエンドフェイズに破壊されますか?\n\nまた、「<<7256>>」の効果で通常モンスターを特殊召喚した後、「<<5735>>」が発動された場合、特殊召喚された通常モンスターはエンドフェイズに破壊されますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-13165",
@@ -204187,7 +204493,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/13344",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "When resolving the effect of <<7409>> or <<7578>> during the End Phase, can I choose a monster that is unaffected by monster effects as the monster to Tribute?",
+          "question": "When resolving the『Tribute 1 other monster or destroy this card.』effect of <<7409>>, or the『either Tribute 1 other monster or take 1000 damage.』effect of <<7578>>, can I choose a monster that is unaffected by monster effects as the monster to be Tributed?"
+        },
+        "ja": {
+          "title": "「<<7409>>」「<<7578>>」のエンドフェイズの効果の処理時に、リリースするモンスターとして、モンスター効果を受けないモンスターを選べますか?",
+          "question": "「<<7409>>」の『3:自分エンドフェイズに発動する。自分フィールドの他のモンスター1体をリリースするか、このカードを破壊する』効果や、「<<7578>>」の『2:自分エンドフェイズに発動する。自分フィールドの他のモンスター1体をリリースするか、自分は1000ダメージを受ける』効果の処理時に、リリースするモンスターとして、モンスター効果を受けないモンスターを選ぶことはできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-13345",
@@ -205980,7 +206296,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/13457",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "Can <<11450>> be activated while the effect of <<7478>> is being applied?",
+          "question": "Can <<11450>> be activated while the effect of <<7478>> is being applied?"
+        },
+        "ja": {
+          "title": "「<<7478>>」の適用中に「<<11450>>」を発動できますか?",
+          "question": "「<<7478>>」の効果が適用されている場合、「<<11450>>」を発動する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-13460",
@@ -248276,7 +248602,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/16062",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "Can the effect of <<11931>> negate a monster's effect if <<8213>> has been applied to that monster?",
+          "question": "My opponent activates the 1st effect of their <<7246>>, and in response, I activate the 2nd effect of <<11931>>, which negates an activated monster effect.\n\nIf <<8213>> now resolves in response, negating the effects of <<7246>>, what happens to the resolution of <<11931>>'s effect?"
+        },
+        "ja": {
+          "title": "「<<11931>>」の効果で、「<<8213>>」が適用されているモンスターの効果を無効にできますか?",
+          "question": "相手の「<<7246>>」の『1:1ターンに1度、手札を1枚捨て、自分の墓地のレベル7以上のモンスター1体を対象として発動できる。そのモンスターを手札に加える』効果の発動にチェーンして、「<<11931>>」の『2:1ターンに1度、相手がモンスターの効果を発動した時に発動できる。その効果を無効にし、フィールドのカード1枚を選んで破壊する』効果が発動しました。\n\nこの状況で、さらにチェーンして「<<8213>>」が発動し、「<<7246>>」の効果が無効になった場合、「<<11931>>」の効果処理はどうなりますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-16063",
@@ -256760,7 +257096,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/16634",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "Can the effect of <<12026>> be activated by sending <<7472>> from the Deck to the Graveyard?",
+          "question": "Can the effect of <<12026>> be activated by sending <<7472>> from the Deck to the Graveyard?"
+        },
+        "ja": {
+          "title": "「<<12026>>」の効果で「<<7472>>」を墓地へ送って発動できますか?",
+          "question": "「<<12026>>」の『3:1ターンに1度、このカードのX素材を1つ取り除き、発動条件を満たしている「ホール」通常罠カードまたは「<<4836>>」通常罠カード1枚をデッキから墓地へ送って発動できる。この効果は、その罠カード発動時の効果と同じになる。この効果は相手ターンでも発動できる』効果で、「<<7472>>」を墓地へ送って発動する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-16635",
@@ -280609,7 +280955,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/18455",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "<<12361>> is currently equipped with <<7244>> by its own effect. In this scenario, if <<9352>> is activated and <<12361>> becomes unaffected by Spell effects, what happens to its effects?",
+          "question": "<<12361>> is currently equipped with <<7244>> by its own effect. In this scenario, if <<9352>> is activated and <<12361>> becomes unaffected by Spell effects, what happens to its effects?"
+        },
+        "ja": {
+          "title": "自身のモンスター効果によってドラゴン族モンスターを装備している「<<12361>>」に「<<9352>>」が適用された場合、どうなりますか?",
+          "question": "「<<12361>>」の『1:このカードが召喚・特殊召喚に成功した場合に発動できる。自分の手札・デッキからレベル7・8のドラゴン族モンスター1体を装備カード扱いとしてこのカードに装備する』モンスター効果によって、「<<7244>>」が装備カード扱いとして装備されています。\n\nこの状況で「<<9352>>」が発動し、その「<<12361>>」自身が魔法カードの効果を受けない状態となった場合、適用されている効果はどうなりますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-18456",

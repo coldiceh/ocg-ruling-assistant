@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-16T09:41:54.246Z",
+  "generatedAt": "2026-12-17T02:08:40.165Z",
   "cardCount": 14535,
   "rulingCount": 40783,
   "cardAliasCount": 60353,
   "qaIndexCount": 37687,
-  "qaIndexBytes": 74574820,
+  "qaIndexBytes": 74613644,
   "maxQaIndexBytes": 94371840,
   "syncAllReleasedCards": true,
   "syncOnlyReleasedCards": true,
@@ -19,8 +19,8 @@
     "prioritySelectedCount": 2,
     "hotSelectedCount": 64,
     "coverageSelectedCount": 64,
-    "detailCursor": 4717,
-    "nextDetailCursor": 4781
+    "detailCursor": 4781,
+    "nextDetailCursor": 4847
   },
   "pendingQaCount": 0,
   "qaJapaneseIndexQaCount": 11420,
@@ -48,10 +48,5 @@
     "Q&A 13922 was removed upstream (404)"
   ],
   "dataQualityWarnings": [],
-  "changedPaths": [
-    "/data/card/6765",
-    "/data/card/10041",
-    "/data/card/14442",
-    "/data/card/24079"
-  ]
+  "changedPaths": []
 }

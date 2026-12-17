@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "builtAtUtc": "2026-12-16T09:48:13.700Z",
-  "dataRevision": "7cefd7db71f83c49232f8261ce0fe311ae70c07f6fa6e63cf139a761bf5a03a6",
+  "builtAtUtc": "2026-12-17T02:14:19.135Z",
+  "dataRevision": "dec1d52027266fec76e21306dc827367daafab2901afd02a2e0045a4fbbce5d9",
   "model": {
     "id": "Qwen/Qwen3-Embedding-0.6B",
     "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"
@@ -25,24 +25,24 @@
   "inputContractSha256": "bc6634e9180568b7144dd456be8f2bec81007468a10fe60b838ce83114e91392",
   "corpusFile": "corpus.json.gz",
   "corpusEncoding": "gzip",
-  "corpusSha256": "da752190c0e8502e59dae5f4a5445cef9a650d86a290d5b451979a707bdfdaa8",
-  "corpusBytes": 319122848,
-  "corpusCompressedSha256": "9c77d700d051e59ac5d79c9632c6487453a33b88efa8f1b6cec7abbaf71dfe05",
-  "corpusCompressedBytes": 37889869,
+  "corpusSha256": "84b1f762a6e90b03f42b01d91e924a16415cd60c88d2595b6e4a06aa989503a5",
+  "corpusBytes": 319166151,
+  "corpusCompressedSha256": "aa9c47c1442209c66a5def64d6abb3566ac165ab6ae64a9830783f7e325915cf",
+  "corpusCompressedBytes": 37898795,
   "candidateCount": 37873,
   "uniqueDocumentViews": 75585,
   "lexicalIndex": {
     "file": "lexical-index.bin.gz",
     "encoding": "gzip",
     "bytes": 107473152,
-    "sha256": "31d3433097bd811c6bbc559188a40dad11856e3ac6e6d47575ea6101fa198665",
-    "compressedBytes": 28094486,
-    "compressedSha256": "a40c3be1e8d315dc256561b0b3b9f99a0a4f159fe4cd236c9feaa76cc6c95478"
+    "sha256": "4b34583cc3b2ed324a7ea9099d0dfbe95d1ed98fd1398c811235acf1d5ab0b52",
+    "compressedBytes": 28026442,
+    "compressedSha256": "4c8301eac7cdc566203a15f0eeb3423881e1fffa4addc7cb3f72f982fda9d602"
   },
-  "sourceRuleSha256": "a380dfdd10a761d542b01aea1ac2a4f60f4250af6224398c4e8eacb8b2bba286",
+  "sourceRuleSha256": "9cf2df6a60f71f9cdb510abd892889749a551baf19ad7aa60e3852f2c3f94ab9",
   "privateEvaluationInputs": false,
   "externalCalls": 0,
-  "embeddingComputations": 26,
-  "vectorIndexSha256": "04852d502931a833b1af4656cbf626681e8ce63d78f93046259545dfdd8998f3",
-  "reusedVectorCount": 75559
+  "embeddingComputations": 29,
+  "vectorIndexSha256": "d8641aeb30a20f69c52b1a6289513c6cc628228ef80ab1e89df1cdea392f235f",
+  "reusedVectorCount": 75556
 }

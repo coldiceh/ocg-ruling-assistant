@@ -3,9 +3,9 @@
   "kind": "rag-data-revision-manifest",
   "compilerAbi": "rag-data-revision-compiler/v1",
   "canonicalizationAbi": "rag-data-revision-canonical-json-lf/v2",
-  "revision": "7cefd7db71f83c49232f8261ce0fe311ae70c07f6fa6e63cf139a761bf5a03a6",
-  "canonicalCorpusDigest": "7cefd7db71f83c49232f8261ce0fe311ae70c07f6fa6e63cf139a761bf5a03a6",
-  "sourceSetDigest": "536dd116f866476cff5aa291fb066e8670d0c19523bd7acb9e688b283801b905",
+  "revision": "dec1d52027266fec76e21306dc827367daafab2901afd02a2e0045a4fbbce5d9",
+  "canonicalCorpusDigest": "dec1d52027266fec76e21306dc827367daafab2901afd02a2e0045a4fbbce5d9",
+  "sourceSetDigest": "2ab0b2f8e45b5f3d9cdb6bd49468ba9e5db912c94bf301d87dce137691f6a1cc",
   "counts": {
     "cards": 14535,
     "records": 120085,
@@ -15,27 +15,27 @@
     {
       "path": "cards.json",
       "bytes": 33502124,
-      "sha256": "e8b4fc8102f0f096129ffabda07d0ab3205b51c5c963bf0441845ff955a3c84d"
+      "sha256": "e204b08d342e3bce5ff7d304702f4fcdbc5a812ff1973e266b8c118fadf6e9ff"
     },
     {
       "path": "rulings.json",
-      "bytes": 48104909,
-      "sha256": "587ccba21f36d99481cf295a4f1462b905ba6f62cb5d0ccc28a6bceea7a70345"
+      "bytes": 48101192,
+      "sha256": "cc33e7760d4f035d6866ec225746395000640e1f10a33d66501febb282b2ad00"
     },
     {
       "path": "qa-index.json",
-      "bytes": 74574820,
-      "sha256": "37e6f9b07aa9e2ab809c92ed9c2b0ae95820af8c9d4239efa000a86a4c44d356"
+      "bytes": 74613644,
+      "sha256": "09465e6bc72bd3c0314da32eadcb04be79e775a6c6a5479a97d61e71e596c414"
     },
     {
       "path": "evidence-index.json",
-      "bytes": 191427051,
-      "sha256": "f12281adbef4b4b7ff7ec6f8ce3bcd28dfe8dafb6bfde277af6cf76c7fbf162d"
+      "bytes": 191464280,
+      "sha256": "28d43c3b0137a165477ac70f8a72cc837f6e1791960e00049c5d4c06140b427b"
     },
     {
       "path": "ocg-rule-corpus.json",
       "bytes": 9956391,
-      "sha256": "a380dfdd10a761d542b01aea1ac2a4f60f4250af6224398c4e8eacb8b2bba286"
+      "sha256": "9cf2df6a60f71f9cdb510abd892889749a551baf19ad7aa60e3852f2c3f94ab9"
     },
     {
       "path": "official-responses.json",

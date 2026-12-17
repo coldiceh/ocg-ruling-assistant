@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "status": "synced-with-warnings",
-  "generatedAt": "2026-12-16T09:41:54.246Z",
+  "generatedAt": "2026-12-17T02:08:40.165Z",
   "freshnessDays": 7,
   "sourceFreshness": "fresh",
-  "previousSourceRevision": "33625",
+  "previousSourceRevision": "33628",
   "sourceRevision": "33628",
   "pendingQaIds": [],
-  "lastSuccessfulSyncAt": "2026-12-16T09:41:54.246Z",
+  "lastSuccessfulSyncAt": "2026-12-17T02:08:40.165Z",
   "lastFailedSyncAt": null,
   "syncFailureCount": 0,
   "aliasWarnings": [],
@@ -18,10 +18,10 @@
   "parseFailedCount": 0,
   "contentQualityWarningCount": 0,
   "dataQualityWarningCount": 0,
-  "newItems": 1,
-  "changedItems": 3,
-  "removedItems": 1,
-  "qaDetailCursor": 4781,
+  "newItems": 0,
+  "changedItems": 0,
+  "removedItems": 0,
+  "qaDetailCursor": 4847,
   "qaDiscoveryCardCount": 14452,
   "qaDiscoveryQaCount": 11390,
   "qaDiscoveryComplete": true,
@@ -58,10 +58,5 @@
     "Q&A 13922 was removed upstream (404)"
   ],
   "sourceRetirementWarningCount": 2,
-  "changedPaths": [
-    "/data/card/6765",
-    "/data/card/10041",
-    "/data/card/14442",
-    "/data/card/24079"
-  ]
+  "changedPaths": []
 }
