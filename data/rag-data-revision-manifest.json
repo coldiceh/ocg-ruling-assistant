@@ -3,39 +3,39 @@
   "kind": "rag-data-revision-manifest",
   "compilerAbi": "rag-data-revision-compiler/v1",
   "canonicalizationAbi": "rag-data-revision-canonical-json-lf/v2",
-  "revision": "dec1d52027266fec76e21306dc827367daafab2901afd02a2e0045a4fbbce5d9",
-  "canonicalCorpusDigest": "dec1d52027266fec76e21306dc827367daafab2901afd02a2e0045a4fbbce5d9",
-  "sourceSetDigest": "2ab0b2f8e45b5f3d9cdb6bd49468ba9e5db912c94bf301d87dce137691f6a1cc",
+  "revision": "7692863dca3f81180a82984554da606da44214d6edcfdcf9ed4cf4181a5f0143",
+  "canonicalCorpusDigest": "7692863dca3f81180a82984554da606da44214d6edcfdcf9ed4cf4181a5f0143",
+  "sourceSetDigest": "fc29171b13e11481815f8dbce4fd18b17d009da3c6e2d1814f19fafa169539e8",
   "counts": {
     "cards": 14535,
-    "records": 120085,
-    "qaRecords": 37687
+    "records": 120118,
+    "qaRecords": 37680
   },
   "sources": [
     {
       "path": "cards.json",
       "bytes": 33502124,
-      "sha256": "e204b08d342e3bce5ff7d304702f4fcdbc5a812ff1973e266b8c118fadf6e9ff"
+      "sha256": "98caac0d1a4f7cc0c1e793d65e2386ad926c5bdf1b137e0cf4ccc9cdd530c660"
     },
     {
       "path": "rulings.json",
-      "bytes": 48101192,
-      "sha256": "cc33e7760d4f035d6866ec225746395000640e1f10a33d66501febb282b2ad00"
+      "bytes": 48028722,
+      "sha256": "5296fcd2ae5021dc9d487269f0babc37d8d11884c822a7700748642a6ff8032a"
     },
     {
       "path": "qa-index.json",
-      "bytes": 74613644,
-      "sha256": "09465e6bc72bd3c0314da32eadcb04be79e775a6c6a5479a97d61e71e596c414"
+      "bytes": 74611821,
+      "sha256": "f68f247cfd0e783da9398132e7fc9ba15b1532dd96d644f36f36879ca281c626"
     },
     {
       "path": "evidence-index.json",
-      "bytes": 191464280,
-      "sha256": "28d43c3b0137a165477ac70f8a72cc837f6e1791960e00049c5d4c06140b427b"
+      "bytes": 191629481,
+      "sha256": "cdbef45842f1319713dcc556c5f368a97cc54072ebcb8ed1bd5def53bf06c240"
     },
     {
       "path": "ocg-rule-corpus.json",
       "bytes": 9956391,
-      "sha256": "9cf2df6a60f71f9cdb510abd892889749a551baf19ad7aa60e3852f2c3f94ab9"
+      "sha256": "06cd22f6d289f0152759e1b1bdaa35d2caaa9de4351e4b57d3c0b74118f13ec7"
     },
     {
       "path": "official-responses.json",
