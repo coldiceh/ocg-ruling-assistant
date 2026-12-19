@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T00:58:50.746Z",
+  "generatedAt": "2026-12-19T00:55:25.145Z",
   "records": [
     {
       "id": "21385",
@@ -963064,6 +963064,853 @@
       ]
     },
     {
+      "id": "24312",
+      "name": "古の竜の巫女",
+      "cnName": "古代龙的巫女",
+      "jaName": "古の竜の巫女",
+      "aliases": [
+        "古の竜の巫女",
+        "古代龙的巫女"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "古代龙的巫女",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24312"
+        }
+      ],
+      "released": true,
+      "type": "monster",
+      "cardType": "monster",
+      "race": "Spellcaster",
+      "attribute": "light",
+      "attack": 2800,
+      "defense": 2800,
+      "atk": 2800,
+      "def": 2800,
+      "level": 8,
+      "propertyIds": [
+        "8",
+        "11",
+        "20",
+        "4"
+      ],
+      "properties": [
+        "Spellcaster",
+        "Fusion",
+        "Tuner",
+        "Effect"
+      ],
+      "monsterPropertyIds": [
+        "8",
+        "11",
+        "20",
+        "4"
+      ],
+      "monsterProperties": [
+        "Spellcaster",
+        "Fusion",
+        "Tuner",
+        "Effect"
+      ]
+    },
+    {
+      "id": "24059",
+      "name": "黒金の暴竜ガンドラX",
+      "cnName": "黑金的暴龙 甘多拉·交错",
+      "jaName": "黒金の暴竜ガンドラX",
+      "aliases": [
+        "黒金の暴竜ガンドラX",
+        "黑金的暴龙 甘多拉·交错",
+        "黑金之暴龙 甘多拉·交错"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "黑金的暴龙 甘多拉·交错",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24059"
+        },
+        {
+          "name": "黑金之暴龙 甘多拉·交错",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24059"
+        }
+      ],
+      "released": true,
+      "type": "monster",
+      "cardType": "monster",
+      "race": "Dragon",
+      "attribute": "dark",
+      "attack": 0,
+      "defense": 0,
+      "atk": 0,
+      "def": 0,
+      "level": 8,
+      "propertyIds": [
+        "21",
+        "4"
+      ],
+      "properties": [
+        "Dragon",
+        "Effect"
+      ],
+      "monsterPropertyIds": [
+        "21",
+        "4"
+      ],
+      "monsterProperties": [
+        "Dragon",
+        "Effect"
+      ]
+    },
+    {
+      "id": "24060",
+      "name": "幻想の守護神官マハード",
+      "cnName": "幻想之守护神官 马哈德",
+      "jaName": "幻想の守護神官マハード",
+      "aliases": [
+        "幻想の守護神官マハード",
+        "幻想之守护神官 马哈德"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "幻想之守护神官 马哈德",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24060"
+        },
+        {
+          "name": "幻想之守护神官 马哈德",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24060"
+        }
+      ],
+      "released": true,
+      "type": "monster",
+      "cardType": "monster",
+      "race": "Spellcaster",
+      "attribute": "light",
+      "attack": 2500,
+      "defense": 2100,
+      "atk": 2500,
+      "def": 2100,
+      "level": 7,
+      "propertyIds": [
+        "8",
+        "4"
+      ],
+      "properties": [
+        "Spellcaster",
+        "Effect"
+      ],
+      "monsterPropertyIds": [
+        "8",
+        "4"
+      ],
+      "monsterProperties": [
+        "Spellcaster",
+        "Effect"
+      ]
+    },
+    {
+      "id": "24066",
+      "name": "高速詠唱",
+      "cnName": "高速咏唱",
+      "jaName": "高速詠唱",
+      "aliases": [
+        "高速詠唱",
+        "高速咏唱"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "高速咏唱",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24066"
+        },
+        {
+          "name": "高速咏唱",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24066"
+        }
+      ],
+      "released": true,
+      "type": "trap",
+      "cardType": "trap"
+    },
+    {
+      "id": "6552",
+      "name": "黒犬獣バウ",
+      "cnName": "黑犬兽 咆",
+      "jaName": "黒犬獣バウ",
+      "aliases": [
+        "黒犬獣バウ",
+        "黑犬兽 咆"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "黑犬兽 咆",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "6552"
+        }
+      ],
+      "released": true,
+      "type": "monster",
+      "cardType": "monster",
+      "race": "Beast",
+      "attribute": "dark",
+      "attack": 1800,
+      "defense": 1200,
+      "atk": 1800,
+      "def": 1200,
+      "level": 4,
+      "propertyIds": [
+        "3",
+        "4"
+      ],
+      "properties": [
+        "Beast",
+        "Effect"
+      ],
+      "monsterPropertyIds": [
+        "3",
+        "4"
+      ],
+      "monsterProperties": [
+        "Beast",
+        "Effect"
+      ]
+    },
+    {
+      "id": "24065",
+      "name": "戦士の献身",
+      "cnName": "战士的献身",
+      "jaName": "戦士の献身",
+      "aliases": [
+        "戦士の献身",
+        "战士的献身",
+        "战士献身"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "战士的献身",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24065"
+        },
+        {
+          "name": "战士献身",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24065"
+        }
+      ],
+      "released": true,
+      "type": "trap",
+      "cardType": "trap"
+    },
+    {
+      "id": "24061",
+      "name": "方界雷霆",
+      "cnName": "方界雷霆",
+      "jaName": "方界雷霆",
+      "aliases": [
+        "方界雷霆"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "方界雷霆",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24061"
+        },
+        {
+          "name": "方界雷霆",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24061"
+        }
+      ],
+      "released": true,
+      "type": "spell",
+      "cardType": "spell"
+    },
+    {
+      "id": "6562",
+      "name": "冥王の間",
+      "cnName": "冥王之间",
+      "jaName": "冥王の間",
+      "aliases": [
+        "冥王の間",
+        "冥王之间"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "冥王之间",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "6562"
+        }
+      ],
+      "released": true,
+      "type": "trap",
+      "cardType": "trap",
+      "properties": [
+        "counter"
+      ]
+    },
+    {
+      "id": "6557",
+      "name": "冥府につづく階段",
+      "cnName": "通向冥府的阶梯",
+      "jaName": "冥府につづく階段",
+      "aliases": [
+        "冥府につづく階段",
+        "通向冥府的阶梯"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "通向冥府的阶梯",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "6557"
+        }
+      ],
+      "released": true,
+      "type": "trap",
+      "cardType": "trap"
+    },
+    {
+      "id": "24323",
+      "name": "四次元竜クレイデス",
+      "cnName": "四次元龙 几里得龙",
+      "jaName": "四次元竜クレイデス",
+      "aliases": [
+        "四次元竜クレイデス",
+        "四次元龙 几里得龙",
+        "四次元龙 几里得"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "四次元龙 几里得龙",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24323"
+        },
+        {
+          "name": "四次元龙 几里得",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24323"
+        }
+      ],
+      "released": true,
+      "type": "monster",
+      "cardType": "monster",
+      "race": "Dragon",
+      "attribute": "dark",
+      "attack": 2400,
+      "defense": 2400,
+      "atk": 2400,
+      "def": 2400,
+      "level": 8,
+      "propertyIds": [
+        "21",
+        "19",
+        "4"
+      ],
+      "properties": [
+        "Dragon",
+        "Synchro",
+        "Effect"
+      ],
+      "monsterPropertyIds": [
+        "21",
+        "19",
+        "4"
+      ],
+      "monsterProperties": [
+        "Dragon",
+        "Synchro",
+        "Effect"
+      ]
+    },
+    {
+      "id": "24305",
+      "name": "煉獄の零門",
+      "cnName": "炼狱的零门",
+      "jaName": "煉獄の零門",
+      "aliases": [
+        "煉獄の零門",
+        "炼狱的零门"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "炼狱的零门",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24305"
+        }
+      ],
+      "released": true,
+      "type": "trap",
+      "cardType": "trap"
+    },
+    {
+      "id": "24304",
+      "name": "煉獄龍 オーガ・ドラグーン・零式",
+      "cnName": "炼狱龙 食人魔龙鬼·零式",
+      "jaName": "煉獄龍 オーガ・ドラグーン・零式",
+      "aliases": [
+        "煉獄龍 オーガ・ドラグーン・零式",
+        "炼狱龙 食人魔龙鬼·零式"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "炼狱龙 食人魔龙鬼·零式",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24304"
+        }
+      ],
+      "released": true,
+      "type": "monster",
+      "cardType": "monster",
+      "race": "Dragon",
+      "attribute": "dark",
+      "attack": 3000,
+      "defense": 3000,
+      "atk": 3000,
+      "def": 3000,
+      "level": 8,
+      "propertyIds": [
+        "21",
+        "19",
+        "4"
+      ],
+      "properties": [
+        "Dragon",
+        "Synchro",
+        "Effect"
+      ],
+      "monsterPropertyIds": [
+        "21",
+        "19",
+        "4"
+      ],
+      "monsterProperties": [
+        "Dragon",
+        "Synchro",
+        "Effect"
+      ]
+    },
+    {
+      "id": "24303",
+      "name": "インフェルニティ・シールドベアラー",
+      "cnName": "永火持盾者",
+      "jaName": "インフェルニティ・シールドベアラー",
+      "aliases": [
+        "インフェルニティ・シールドベアラー",
+        "永火持盾者"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "永火持盾者",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24303"
+        }
+      ],
+      "released": true,
+      "type": "monster",
+      "cardType": "monster",
+      "race": "Fiend",
+      "attribute": "dark",
+      "attack": 0,
+      "defense": 1100,
+      "atk": 0,
+      "def": 1100,
+      "level": 3,
+      "propertyIds": [
+        "14",
+        "4"
+      ],
+      "properties": [
+        "Fiend",
+        "Effect"
+      ],
+      "monsterPropertyIds": [
+        "14",
+        "4"
+      ],
+      "monsterProperties": [
+        "Fiend",
+        "Effect"
+      ]
+    },
+    {
+      "id": "24302",
+      "name": "インフェルニティ・スピアベアラー",
+      "cnName": "永火持枪者",
+      "jaName": "インフェルニティ・スピアベアラー",
+      "aliases": [
+        "インフェルニティ・スピアベアラー",
+        "永火持枪者"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "永火持枪者",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24302"
+        }
+      ],
+      "released": true,
+      "type": "monster",
+      "cardType": "monster",
+      "race": "Fiend",
+      "attribute": "dark",
+      "attack": 1100,
+      "defense": 0,
+      "atk": 1100,
+      "def": 0,
+      "level": 3,
+      "propertyIds": [
+        "14",
+        "4"
+      ],
+      "properties": [
+        "Fiend",
+        "Effect"
+      ],
+      "monsterPropertyIds": [
+        "14",
+        "4"
+      ],
+      "monsterProperties": [
+        "Fiend",
+        "Effect"
+      ]
+    },
+    {
+      "id": "24313",
+      "name": "エンディミオンの懐剣ローグ",
+      "cnName": "恩底弥翁的怀剑 罗格",
+      "jaName": "エンディミオンの懐剣ローグ",
+      "aliases": [
+        "エンディミオンの懐剣ローグ",
+        "恩底弥翁的怀剑 罗格"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "恩底弥翁的怀剑 罗格",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24313"
+        }
+      ],
+      "released": true,
+      "type": "monster",
+      "cardType": "monster",
+      "race": "Spellcaster",
+      "attribute": "fire",
+      "attack": 1500,
+      "defense": 200,
+      "atk": 1500,
+      "def": 200,
+      "level": 3,
+      "propertyIds": [
+        "8",
+        "4"
+      ],
+      "properties": [
+        "Spellcaster",
+        "Effect"
+      ],
+      "monsterPropertyIds": [
+        "8",
+        "4"
+      ],
+      "monsterProperties": [
+        "Spellcaster",
+        "Effect"
+      ]
+    },
+    {
+      "id": "24063",
+      "name": "強化反撃",
+      "cnName": "强化反击",
+      "jaName": "強化反撃",
+      "aliases": [
+        "強化反撃",
+        "强化反击"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "强化反击",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24063"
+        },
+        {
+          "name": "强化反击",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24063"
+        }
+      ],
+      "released": true,
+      "type": "trap",
+      "cardType": "trap"
+    },
+    {
+      "id": "24301",
+      "name": "サイバー・アルサーフィ",
+      "cnName": "电子三足龙",
+      "jaName": "サイバー・アルサーフィ",
+      "aliases": [
+        "サイバー・アルサーフィ",
+        "电子三足龙"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "电子三足龙",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24301"
+        }
+      ],
+      "released": true,
+      "type": "monster",
+      "cardType": "monster",
+      "race": "Machine",
+      "attribute": "light",
+      "attack": 0,
+      "defense": 2000,
+      "atk": 0,
+      "def": 2000,
+      "level": 4,
+      "propertyIds": [
+        "9",
+        "2",
+        "4"
+      ],
+      "properties": [
+        "Machine",
+        "Special Summon Monster",
+        "Effect"
+      ],
+      "monsterPropertyIds": [
+        "9",
+        "2",
+        "4"
+      ],
+      "monsterProperties": [
+        "Machine",
+        "Special Summon Monster",
+        "Effect"
+      ]
+    },
+    {
+      "id": "24300",
+      "name": "サイバー・アルナイル",
+      "cnName": "电子天辉龙",
+      "jaName": "サイバー・アルナイル",
+      "aliases": [
+        "サイバー・アルナイル",
+        "电子天辉龙"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "电子天辉龙",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24300"
+        }
+      ],
+      "released": true,
+      "type": "monster",
+      "cardType": "monster",
+      "race": "Machine",
+      "attribute": "light",
+      "attack": 1000,
+      "defense": 1600,
+      "atk": 1000,
+      "def": 1600,
+      "level": 4,
+      "propertyIds": [
+        "9",
+        "2",
+        "4"
+      ],
+      "properties": [
+        "Machine",
+        "Special Summon Monster",
+        "Effect"
+      ],
+      "monsterPropertyIds": [
+        "9",
+        "2",
+        "4"
+      ],
+      "monsterProperties": [
+        "Machine",
+        "Special Summon Monster",
+        "Effect"
+      ]
+    },
+    {
+      "id": "24298",
+      "name": "サイバー・シュートルーフェ",
+      "cnName": "电子连星龙",
+      "jaName": "サイバー・シュートルーフェ",
+      "aliases": [
+        "サイバー・シュートルーフェ",
+        "电子连星龙"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "电子连星龙",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24298"
+        }
+      ],
+      "released": true,
+      "type": "monster",
+      "cardType": "monster",
+      "race": "Machine",
+      "attribute": "light",
+      "attack": 2400,
+      "defense": 2100,
+      "atk": 2400,
+      "def": 2100,
+      "level": 6,
+      "propertyIds": [
+        "9",
+        "2",
+        "4"
+      ],
+      "properties": [
+        "Machine",
+        "Special Summon Monster",
+        "Effect"
+      ],
+      "monsterPropertyIds": [
+        "9",
+        "2",
+        "4"
+      ],
+      "monsterProperties": [
+        "Machine",
+        "Special Summon Monster",
+        "Effect"
+      ]
+    },
+    {
+      "id": "24299",
+      "name": "サイバー・ツバーン",
+      "cnName": "电子长蛇龙",
+      "jaName": "サイバー・ツバーン",
+      "aliases": [
+        "サイバー・ツバーン",
+        "电子长蛇龙"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "电子长蛇龙",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24299"
+        }
+      ],
+      "released": true,
+      "type": "monster",
+      "cardType": "monster",
+      "race": "Machine",
+      "attribute": "light",
+      "attack": 2100,
+      "defense": 1000,
+      "atk": 2100,
+      "def": 1000,
+      "level": 5,
+      "propertyIds": [
+        "9",
+        "2",
+        "4"
+      ],
+      "properties": [
+        "Machine",
+        "Special Summon Monster",
+        "Effect"
+      ],
+      "monsterPropertyIds": [
+        "9",
+        "2",
+        "4"
+      ],
+      "monsterProperties": [
+        "Machine",
+        "Special Summon Monster",
+        "Effect"
+      ]
+    },
+    {
+      "id": "24308",
+      "name": "スパイダー・イート・スパイダー",
+      "cnName": "食蛛之蛛",
+      "jaName": "スパイダー・イート・スパイダー",
+      "aliases": [
+        "スパイダー・イート・スパイダー",
+        "食蛛之蛛"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "食蛛之蛛",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24308"
+        }
+      ],
+      "released": true,
+      "type": "spell",
+      "cardType": "spell"
+    },
+    {
       "id": "6053",
       "name": "7",
       "cnName": "7",
@@ -963108,6 +963955,518 @@
       "cardType": "spell",
       "properties": [
         "continuous"
+      ]
+    },
+    {
+      "id": "24062",
+      "name": "時空鎖",
+      "cnName": "时空锁",
+      "jaName": "時空鎖",
+      "aliases": [
+        "時空鎖",
+        "时空锁"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "时空锁",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24062"
+        },
+        {
+          "name": "时空锁",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24062"
+        }
+      ],
+      "released": true,
+      "type": "trap",
+      "cardType": "trap",
+      "properties": [
+        "continuous"
+      ]
+    },
+    {
+      "id": "24324",
+      "name": "三相の魔導兵",
+      "cnName": "三相之魔导兵",
+      "jaName": "三相の魔導兵",
+      "aliases": [
+        "三相の魔導兵",
+        "三相之魔导兵"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "三相之魔导兵",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24324"
+        },
+        {
+          "name": "三相之魔导兵",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24324"
+        }
+      ],
+      "released": true,
+      "type": "monster",
+      "cardType": "monster",
+      "race": "Rock",
+      "attribute": "earth",
+      "attack": 1500,
+      "atk": 1500,
+      "link": 2,
+      "linkRating": 2,
+      "linkArrows": "73",
+      "propertyIds": [
+        "24",
+        "23",
+        "4"
+      ],
+      "properties": [
+        "Rock",
+        "Link",
+        "Effect"
+      ],
+      "monsterPropertyIds": [
+        "24",
+        "23",
+        "4"
+      ],
+      "monsterProperties": [
+        "Rock",
+        "Link",
+        "Effect"
+      ]
+    },
+    {
+      "id": "24064",
+      "name": "ドラゴンズ・オーブ",
+      "cnName": "龙之宝球",
+      "jaName": "ドラゴンズ・オーブ",
+      "aliases": [
+        "ドラゴンズ・オーブ",
+        "龙之宝球",
+        "龙之珠"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "龙之宝球",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24064"
+        },
+        {
+          "name": "龙之珠",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24064"
+        }
+      ],
+      "released": true,
+      "type": "trap",
+      "cardType": "trap"
+    },
+    {
+      "id": "24307",
+      "name": "ビートル・ガードナー",
+      "cnName": "甲虫守卫者",
+      "jaName": "ビートル・ガードナー",
+      "aliases": [
+        "ビートル・ガードナー",
+        "甲虫守卫者"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "甲虫守卫者",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24307"
+        }
+      ],
+      "released": true,
+      "type": "monster",
+      "cardType": "monster",
+      "race": "Insect",
+      "attribute": "earth",
+      "attack": 0,
+      "defense": 2000,
+      "atk": 0,
+      "def": 2000,
+      "level": 4,
+      "propertyIds": [
+        "34",
+        "4"
+      ],
+      "properties": [
+        "Insect",
+        "Effect"
+      ],
+      "monsterPropertyIds": [
+        "34",
+        "4"
+      ],
+      "monsterProperties": [
+        "Insect",
+        "Effect"
+      ]
+    },
+    {
+      "id": "24058",
+      "name": "王の記憶－オベリスクの巨神兵",
+      "cnName": "王之记忆-欧贝利斯克之巨神兵",
+      "jaName": "王の記憶－オベリスクの巨神兵",
+      "aliases": [
+        "王の記憶－オベリスクの巨神兵",
+        "王之记忆-欧贝利斯克之巨神兵"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "王之记忆-欧贝利斯克之巨神兵",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24058"
+        },
+        {
+          "name": "王之记忆-欧贝利斯克之巨神兵",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24058"
+        }
+      ],
+      "released": true,
+      "type": "monster",
+      "cardType": "monster",
+      "race": "Divine-Beast",
+      "attribute": "divine",
+      "attack": 4000,
+      "defense": 4000,
+      "atk": 4000,
+      "def": 4000,
+      "level": 10,
+      "propertyIds": [
+        "39",
+        "2",
+        "4"
+      ],
+      "properties": [
+        "Divine-Beast",
+        "Special Summon Monster",
+        "Effect"
+      ],
+      "monsterPropertyIds": [
+        "39",
+        "2",
+        "4"
+      ],
+      "monsterProperties": [
+        "Divine-Beast",
+        "Special Summon Monster",
+        "Effect"
+      ]
+    },
+    {
+      "id": "24325",
+      "name": "千手遊び",
+      "cnName": "千手游戏",
+      "jaName": "千手遊び",
+      "aliases": [
+        "千手遊び",
+        "千手游戏"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "千手游戏",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24325"
+        },
+        {
+          "name": "千手游戏",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24325"
+        }
+      ],
+      "released": true,
+      "type": "spell",
+      "cardType": "spell"
+    },
+    {
+      "id": "24322",
+      "name": "暗黒海異",
+      "cnName": "暗黑海异",
+      "jaName": "暗黒海異",
+      "aliases": [
+        "暗黒海異",
+        "暗黑海异"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "暗黑海异",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24322"
+        },
+        {
+          "name": "暗黑海异",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24322"
+        }
+      ],
+      "released": true,
+      "type": "monster",
+      "cardType": "monster",
+      "race": "Dinosaur",
+      "attribute": "water",
+      "attack": 1200,
+      "defense": 1200,
+      "atk": 1200,
+      "def": 1200,
+      "level": 6,
+      "propertyIds": [
+        "36",
+        "4"
+      ],
+      "properties": [
+        "Dinosaur",
+        "Effect"
+      ],
+      "monsterPropertyIds": [
+        "36",
+        "4"
+      ],
+      "monsterProperties": [
+        "Dinosaur",
+        "Effect"
+      ]
+    },
+    {
+      "id": "24310",
+      "name": "白の悪夢",
+      "cnName": "白之噩梦",
+      "jaName": "白の悪夢",
+      "aliases": [
+        "白の悪夢",
+        "白之噩梦"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "白之噩梦",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24310"
+        }
+      ],
+      "released": true,
+      "type": "spell",
+      "cardType": "spell",
+      "properties": [
+        "continuous"
+      ]
+    },
+    {
+      "id": "24309",
+      "name": "白の繁栄",
+      "cnName": "白之繁荣",
+      "jaName": "白の繁栄",
+      "aliases": [
+        "白の繁栄",
+        "白之繁荣"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "白之繁荣",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24309"
+        }
+      ],
+      "released": true,
+      "type": "spell",
+      "cardType": "spell"
+    },
+    {
+      "id": "24311",
+      "name": "白の防衛線",
+      "cnName": "白之防卫线",
+      "jaName": "白の防衛線",
+      "aliases": [
+        "白の防衛線",
+        "白之防卫线"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "白之防卫线",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24311"
+        }
+      ],
+      "released": true,
+      "type": "trap",
+      "cardType": "trap"
+    },
+    {
+      "id": "24321",
+      "name": "鎌口の審判官",
+      "cnName": "镰口之审判官",
+      "jaName": "鎌口の審判官",
+      "aliases": [
+        "鎌口の審判官",
+        "镰口之审判官",
+        "镰口审判官"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "镰口之审判官",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24321"
+        },
+        {
+          "name": "镰口审判官",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24321"
+        }
+      ],
+      "released": true,
+      "type": "monster",
+      "cardType": "monster",
+      "race": "Zombie",
+      "attribute": "dark",
+      "attack": 1900,
+      "defense": 0,
+      "atk": 1900,
+      "def": 0,
+      "level": 6,
+      "propertyIds": [
+        "32",
+        "6"
+      ],
+      "properties": [
+        "Zombie",
+        "Normal"
+      ],
+      "monsterPropertyIds": [
+        "32",
+        "6"
+      ],
+      "monsterProperties": [
+        "Zombie",
+        "Normal"
+      ]
+    },
+    {
+      "id": "24314",
+      "name": "ラメイソンの守り手ジュノン",
+      "cnName": "拉迈松的守卫者 朱诺",
+      "jaName": "ラメイソンの守り手ジュノン",
+      "aliases": [
+        "ラメイソンの守り手ジュノン",
+        "拉迈松的守卫者 朱诺"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "拉迈松的守卫者 朱诺",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24314"
+        }
+      ],
+      "released": true,
+      "type": "monster",
+      "cardType": "monster",
+      "race": "Spellcaster",
+      "attribute": "light",
+      "attack": 2500,
+      "defense": 2100,
+      "atk": 2500,
+      "def": 2100,
+      "level": 7,
+      "propertyIds": [
+        "8",
+        "4"
+      ],
+      "properties": [
+        "Spellcaster",
+        "Effect"
+      ],
+      "monsterPropertyIds": [
+        "8",
+        "4"
+      ],
+      "monsterProperties": [
+        "Spellcaster",
+        "Effect"
+      ]
+    },
+    {
+      "id": "24306",
+      "name": "レインボー・スパイダー",
+      "cnName": "彩虹蜘蛛",
+      "jaName": "レインボー・スパイダー",
+      "aliases": [
+        "レインボー・スパイダー",
+        "彩虹蜘蛛"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "彩虹蜘蛛",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24306"
+        }
+      ],
+      "released": true,
+      "type": "monster",
+      "cardType": "monster",
+      "race": "Insect",
+      "attribute": "light",
+      "attack": 1700,
+      "defense": 0,
+      "atk": 1700,
+      "def": 0,
+      "level": 4,
+      "propertyIds": [
+        "34",
+        "4"
+      ],
+      "properties": [
+        "Insect",
+        "Effect"
+      ],
+      "monsterPropertyIds": [
+        "34",
+        "4"
+      ],
+      "monsterProperties": [
+        "Insect",
+        "Effect"
       ]
     }
   ]

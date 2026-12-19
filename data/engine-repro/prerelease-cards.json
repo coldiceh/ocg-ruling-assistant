@@ -1,6 +1,6 @@
 {
  "schema": "ocg-prerelease-cards/v1",
- "checked_against": "ocg-ruling-engine card pool (core ba5fb41 scripts d9b3e87 prerelease fa71558 database ef50f82)",
+ "checked_against": "ocg-ruling-engine card pool (core ba5fb41 scripts d9b3e87 prerelease 5441671 database e07e69b)",
  "mapped_codes": [100274001,100274002,100274003,100274004,100274005,100274027,100274028,100274201],
  "cards": [
   {"code":100200300,"name":"呼唤神的三铳士","types":["怪兽","效果"],"attribute":"光","race":"战士","level":5,"atk":1900,"def":1000,"text":"这个卡名的①③的效果1回合各能使用1次。\n①：把这张卡从手卡丢弃才能发动。从卡组把1只「奥西里斯之天空龙」或者有那个卡名记述的1张魔法·陷阱卡加入手卡。\n②：「奥西里斯之天空龙」上级召唤的场合，这张卡可以作为3只的数量解放。\n③：这张卡在墓地存在的场合，把手卡的1只「奥西里斯之天空龙」给对方出示才能发动。这张卡特殊召唤。这个效果特殊召唤的这张卡从场上离开的场合除外。"},

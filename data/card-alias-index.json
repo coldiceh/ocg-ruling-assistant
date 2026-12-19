@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T00:58:50.746Z",
+  "generatedAt": "2026-12-19T00:55:25.145Z",
   "records": [
     {
       "alias": "“K9刑侦案件”",
@@ -422467,11 +422467,515 @@
       "language": "zh"
     },
     {
+      "alias": "古の竜の巫女",
+      "normalizedAlias": "古の竜の巫女",
+      "cardId": "24312",
+      "cardName": "古の竜の巫女",
+      "language": "ja"
+    },
+    {
+      "alias": "古代龙的巫女",
+      "normalizedAlias": "古代龙的巫女",
+      "cardId": "24312",
+      "cardName": "古の竜の巫女",
+      "language": "zh"
+    },
+    {
+      "alias": "黒金の暴竜ガンドラX",
+      "normalizedAlias": "黒金の暴竜ガンドラx",
+      "cardId": "24059",
+      "cardName": "黒金の暴竜ガンドラX",
+      "language": "ja"
+    },
+    {
+      "alias": "黑金的暴龙 甘多拉·交错",
+      "normalizedAlias": "黑金的暴龙 甘多拉·交错",
+      "cardId": "24059",
+      "cardName": "黒金の暴竜ガンドラX",
+      "language": "zh"
+    },
+    {
+      "alias": "黑金之暴龙 甘多拉·交错",
+      "normalizedAlias": "黑金之暴龙 甘多拉·交错",
+      "cardId": "24059",
+      "cardName": "黒金の暴竜ガンドラX",
+      "language": "zh"
+    },
+    {
+      "alias": "幻想の守護神官マハード",
+      "normalizedAlias": "幻想の守護神官マハ-ド",
+      "cardId": "24060",
+      "cardName": "幻想の守護神官マハード",
+      "language": "ja"
+    },
+    {
+      "alias": "幻想之守护神官 马哈德",
+      "normalizedAlias": "幻想之守护神官 马哈德",
+      "cardId": "24060",
+      "cardName": "幻想の守護神官マハード",
+      "language": "zh"
+    },
+    {
+      "alias": "高速詠唱",
+      "normalizedAlias": "高速詠唱",
+      "cardId": "24066",
+      "cardName": "高速詠唱",
+      "language": "zh"
+    },
+    {
+      "alias": "高速咏唱",
+      "normalizedAlias": "高速咏唱",
+      "cardId": "24066",
+      "cardName": "高速詠唱",
+      "language": "zh"
+    },
+    {
+      "alias": "黒犬獣バウ",
+      "normalizedAlias": "黒犬獣バウ",
+      "cardId": "6552",
+      "cardName": "黒犬獣バウ",
+      "language": "ja"
+    },
+    {
+      "alias": "黑犬兽 咆",
+      "normalizedAlias": "黑犬兽 咆",
+      "cardId": "6552",
+      "cardName": "黒犬獣バウ",
+      "language": "zh"
+    },
+    {
+      "alias": "戦士の献身",
+      "normalizedAlias": "戦士の献身",
+      "cardId": "24065",
+      "cardName": "戦士の献身",
+      "language": "ja"
+    },
+    {
+      "alias": "战士的献身",
+      "normalizedAlias": "战士的献身",
+      "cardId": "24065",
+      "cardName": "戦士の献身",
+      "language": "zh"
+    },
+    {
+      "alias": "战士献身",
+      "normalizedAlias": "战士献身",
+      "cardId": "24065",
+      "cardName": "戦士の献身",
+      "language": "zh"
+    },
+    {
+      "alias": "方界雷霆",
+      "normalizedAlias": "方界雷霆",
+      "cardId": "24061",
+      "cardName": "方界雷霆",
+      "language": "zh"
+    },
+    {
+      "alias": "冥王の間",
+      "normalizedAlias": "冥王の間",
+      "cardId": "6562",
+      "cardName": "冥王の間",
+      "language": "ja"
+    },
+    {
+      "alias": "冥王之间",
+      "normalizedAlias": "冥王之间",
+      "cardId": "6562",
+      "cardName": "冥王の間",
+      "language": "zh"
+    },
+    {
+      "alias": "冥府につづく階段",
+      "normalizedAlias": "冥府につづく階段",
+      "cardId": "6557",
+      "cardName": "冥府につづく階段",
+      "language": "ja"
+    },
+    {
+      "alias": "通向冥府的阶梯",
+      "normalizedAlias": "通向冥府的阶梯",
+      "cardId": "6557",
+      "cardName": "冥府につづく階段",
+      "language": "zh"
+    },
+    {
+      "alias": "四次元竜クレイデス",
+      "normalizedAlias": "四次元竜クレイデス",
+      "cardId": "24323",
+      "cardName": "四次元竜クレイデス",
+      "language": "ja"
+    },
+    {
+      "alias": "四次元龙 几里得龙",
+      "normalizedAlias": "四次元龙 几里得龙",
+      "cardId": "24323",
+      "cardName": "四次元竜クレイデス",
+      "language": "zh"
+    },
+    {
+      "alias": "四次元龙 几里得",
+      "normalizedAlias": "四次元龙 几里得",
+      "cardId": "24323",
+      "cardName": "四次元竜クレイデス",
+      "language": "zh"
+    },
+    {
+      "alias": "煉獄の零門",
+      "normalizedAlias": "煉獄の零門",
+      "cardId": "24305",
+      "cardName": "煉獄の零門",
+      "language": "ja"
+    },
+    {
+      "alias": "炼狱的零门",
+      "normalizedAlias": "炼狱的零门",
+      "cardId": "24305",
+      "cardName": "煉獄の零門",
+      "language": "zh"
+    },
+    {
+      "alias": "煉獄龍 オーガ・ドラグーン・零式",
+      "normalizedAlias": "煉獄龍 オ-ガ・ドラグ-ン・零式",
+      "cardId": "24304",
+      "cardName": "煉獄龍 オーガ・ドラグーン・零式",
+      "language": "ja"
+    },
+    {
+      "alias": "炼狱龙 食人魔龙鬼·零式",
+      "normalizedAlias": "炼狱龙 食人魔龙鬼·零式",
+      "cardId": "24304",
+      "cardName": "煉獄龍 オーガ・ドラグーン・零式",
+      "language": "zh"
+    },
+    {
+      "alias": "インフェルニティ・シールドベアラー",
+      "normalizedAlias": "インフェルニティ・シ-ルドベアラ-",
+      "cardId": "24303",
+      "cardName": "インフェルニティ・シールドベアラー",
+      "language": "ja"
+    },
+    {
+      "alias": "永火持盾者",
+      "normalizedAlias": "永火持盾者",
+      "cardId": "24303",
+      "cardName": "インフェルニティ・シールドベアラー",
+      "language": "zh"
+    },
+    {
+      "alias": "インフェルニティ・スピアベアラー",
+      "normalizedAlias": "インフェルニティ・スピアベアラ-",
+      "cardId": "24302",
+      "cardName": "インフェルニティ・スピアベアラー",
+      "language": "ja"
+    },
+    {
+      "alias": "永火持枪者",
+      "normalizedAlias": "永火持枪者",
+      "cardId": "24302",
+      "cardName": "インフェルニティ・スピアベアラー",
+      "language": "zh"
+    },
+    {
+      "alias": "エンディミオンの懐剣ローグ",
+      "normalizedAlias": "エンディミオンの懐剣ロ-グ",
+      "cardId": "24313",
+      "cardName": "エンディミオンの懐剣ローグ",
+      "language": "ja"
+    },
+    {
+      "alias": "恩底弥翁的怀剑 罗格",
+      "normalizedAlias": "恩底弥翁的怀剑 罗格",
+      "cardId": "24313",
+      "cardName": "エンディミオンの懐剣ローグ",
+      "language": "zh"
+    },
+    {
+      "alias": "強化反撃",
+      "normalizedAlias": "強化反撃",
+      "cardId": "24063",
+      "cardName": "強化反撃",
+      "language": "zh"
+    },
+    {
+      "alias": "强化反击",
+      "normalizedAlias": "强化反击",
+      "cardId": "24063",
+      "cardName": "強化反撃",
+      "language": "zh"
+    },
+    {
+      "alias": "サイバー・アルサーフィ",
+      "normalizedAlias": "サイバ-・アルサ-フィ",
+      "cardId": "24301",
+      "cardName": "サイバー・アルサーフィ",
+      "language": "ja"
+    },
+    {
+      "alias": "电子三足龙",
+      "normalizedAlias": "电子三足龙",
+      "cardId": "24301",
+      "cardName": "サイバー・アルサーフィ",
+      "language": "zh"
+    },
+    {
+      "alias": "サイバー・アルナイル",
+      "normalizedAlias": "サイバ-・アルナイル",
+      "cardId": "24300",
+      "cardName": "サイバー・アルナイル",
+      "language": "ja"
+    },
+    {
+      "alias": "电子天辉龙",
+      "normalizedAlias": "电子天辉龙",
+      "cardId": "24300",
+      "cardName": "サイバー・アルナイル",
+      "language": "zh"
+    },
+    {
+      "alias": "サイバー・シュートルーフェ",
+      "normalizedAlias": "サイバ-・シュ-トル-フェ",
+      "cardId": "24298",
+      "cardName": "サイバー・シュートルーフェ",
+      "language": "ja"
+    },
+    {
+      "alias": "电子连星龙",
+      "normalizedAlias": "电子连星龙",
+      "cardId": "24298",
+      "cardName": "サイバー・シュートルーフェ",
+      "language": "zh"
+    },
+    {
+      "alias": "サイバー・ツバーン",
+      "normalizedAlias": "サイバ-・ツバ-ン",
+      "cardId": "24299",
+      "cardName": "サイバー・ツバーン",
+      "language": "ja"
+    },
+    {
+      "alias": "电子长蛇龙",
+      "normalizedAlias": "电子长蛇龙",
+      "cardId": "24299",
+      "cardName": "サイバー・ツバーン",
+      "language": "zh"
+    },
+    {
+      "alias": "スパイダー・イート・スパイダー",
+      "normalizedAlias": "スパイダ-・イ-ト・スパイダ-",
+      "cardId": "24308",
+      "cardName": "スパイダー・イート・スパイダー",
+      "language": "ja"
+    },
+    {
+      "alias": "食蛛之蛛",
+      "normalizedAlias": "食蛛之蛛",
+      "cardId": "24308",
+      "cardName": "スパイダー・イート・スパイダー",
+      "language": "zh"
+    },
+    {
       "alias": "７",
       "normalizedAlias": "7",
       "cardId": "6053",
       "cardName": "7",
       "language": "unknown"
+    },
+    {
+      "alias": "時空鎖",
+      "normalizedAlias": "時空鎖",
+      "cardId": "24062",
+      "cardName": "時空鎖",
+      "language": "zh"
+    },
+    {
+      "alias": "时空锁",
+      "normalizedAlias": "时空锁",
+      "cardId": "24062",
+      "cardName": "時空鎖",
+      "language": "zh"
+    },
+    {
+      "alias": "三相の魔導兵",
+      "normalizedAlias": "三相の魔導兵",
+      "cardId": "24324",
+      "cardName": "三相の魔導兵",
+      "language": "ja"
+    },
+    {
+      "alias": "三相之魔导兵",
+      "normalizedAlias": "三相之魔导兵",
+      "cardId": "24324",
+      "cardName": "三相の魔導兵",
+      "language": "zh"
+    },
+    {
+      "alias": "ドラゴンズ・オーブ",
+      "normalizedAlias": "ドラゴンズ・オ-ブ",
+      "cardId": "24064",
+      "cardName": "ドラゴンズ・オーブ",
+      "language": "ja"
+    },
+    {
+      "alias": "龙之宝球",
+      "normalizedAlias": "龙之宝球",
+      "cardId": "24064",
+      "cardName": "ドラゴンズ・オーブ",
+      "language": "zh"
+    },
+    {
+      "alias": "龙之珠",
+      "normalizedAlias": "龙之珠",
+      "cardId": "24064",
+      "cardName": "ドラゴンズ・オーブ",
+      "language": "zh"
+    },
+    {
+      "alias": "ビートル・ガードナー",
+      "normalizedAlias": "ビ-トル・ガ-ドナ-",
+      "cardId": "24307",
+      "cardName": "ビートル・ガードナー",
+      "language": "ja"
+    },
+    {
+      "alias": "甲虫守卫者",
+      "normalizedAlias": "甲虫守卫者",
+      "cardId": "24307",
+      "cardName": "ビートル・ガードナー",
+      "language": "zh"
+    },
+    {
+      "alias": "王の記憶－オベリスクの巨神兵",
+      "normalizedAlias": "王の記憶-オベリスクの巨神兵",
+      "cardId": "24058",
+      "cardName": "王の記憶－オベリスクの巨神兵",
+      "language": "ja"
+    },
+    {
+      "alias": "王之记忆-欧贝利斯克之巨神兵",
+      "normalizedAlias": "王之记忆-欧贝利斯克之巨神兵",
+      "cardId": "24058",
+      "cardName": "王の記憶－オベリスクの巨神兵",
+      "language": "zh"
+    },
+    {
+      "alias": "千手遊び",
+      "normalizedAlias": "千手遊び",
+      "cardId": "24325",
+      "cardName": "千手遊び",
+      "language": "ja"
+    },
+    {
+      "alias": "千手游戏",
+      "normalizedAlias": "千手游戏",
+      "cardId": "24325",
+      "cardName": "千手遊び",
+      "language": "zh"
+    },
+    {
+      "alias": "暗黒海異",
+      "normalizedAlias": "暗黒海異",
+      "cardId": "24322",
+      "cardName": "暗黒海異",
+      "language": "zh"
+    },
+    {
+      "alias": "暗黑海异",
+      "normalizedAlias": "暗黑海异",
+      "cardId": "24322",
+      "cardName": "暗黒海異",
+      "language": "zh"
+    },
+    {
+      "alias": "白の悪夢",
+      "normalizedAlias": "白の悪夢",
+      "cardId": "24310",
+      "cardName": "白の悪夢",
+      "language": "ja"
+    },
+    {
+      "alias": "白之噩梦",
+      "normalizedAlias": "白之噩梦",
+      "cardId": "24310",
+      "cardName": "白の悪夢",
+      "language": "zh"
+    },
+    {
+      "alias": "白の繁栄",
+      "normalizedAlias": "白の繁栄",
+      "cardId": "24309",
+      "cardName": "白の繁栄",
+      "language": "ja"
+    },
+    {
+      "alias": "白之繁荣",
+      "normalizedAlias": "白之繁荣",
+      "cardId": "24309",
+      "cardName": "白の繁栄",
+      "language": "zh"
+    },
+    {
+      "alias": "白の防衛線",
+      "normalizedAlias": "白の防衛線",
+      "cardId": "24311",
+      "cardName": "白の防衛線",
+      "language": "ja"
+    },
+    {
+      "alias": "白之防卫线",
+      "normalizedAlias": "白之防卫线",
+      "cardId": "24311",
+      "cardName": "白の防衛線",
+      "language": "zh"
+    },
+    {
+      "alias": "鎌口の審判官",
+      "normalizedAlias": "鎌口の審判官",
+      "cardId": "24321",
+      "cardName": "鎌口の審判官",
+      "language": "ja"
+    },
+    {
+      "alias": "镰口之审判官",
+      "normalizedAlias": "镰口之审判官",
+      "cardId": "24321",
+      "cardName": "鎌口の審判官",
+      "language": "zh"
+    },
+    {
+      "alias": "镰口审判官",
+      "normalizedAlias": "镰口审判官",
+      "cardId": "24321",
+      "cardName": "鎌口の審判官",
+      "language": "zh"
+    },
+    {
+      "alias": "ラメイソンの守り手ジュノン",
+      "normalizedAlias": "ラメイソンの守り手ジュノン",
+      "cardId": "24314",
+      "cardName": "ラメイソンの守り手ジュノン",
+      "language": "ja"
+    },
+    {
+      "alias": "拉迈松的守卫者 朱诺",
+      "normalizedAlias": "拉迈松的守卫者 朱诺",
+      "cardId": "24314",
+      "cardName": "ラメイソンの守り手ジュノン",
+      "language": "zh"
+    },
+    {
+      "alias": "レインボー・スパイダー",
+      "normalizedAlias": "レインボ-・スパイダ-",
+      "cardId": "24306",
+      "cardName": "レインボー・スパイダー",
+      "language": "ja"
+    },
+    {
+      "alias": "彩虹蜘蛛",
+      "normalizedAlias": "彩虹蜘蛛",
+      "cardId": "24306",
+      "cardName": "レインボー・スパイダー",
+      "language": "zh"
     }
   ]
 }
