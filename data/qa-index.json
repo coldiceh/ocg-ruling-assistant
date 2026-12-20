@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T00:55:25.145Z",
+  "generatedAt": "2026-12-20T00:04:52.639Z",
   "records": [
     {
       "id": "ygoresources-qa-24345",
@@ -140554,7 +140554,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/7613",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "Does the effect of <<8870>> that reduces ATK and Special Summons a token activate if it is destroyed in battle?",
+          "question": "Does the effect of <<8870>> that reduces ATK and Special Summons a token activate if it is destroyed in battle?"
+        },
+        "ja": {
+          "title": "「<<8870>>」自身が戦闘で破壊される場合にて、効果を発動できますか?",
+          "question": "「<<8870>>」自身が戦闘によって破壊される場合、『このカードがモンスターと戦闘を行ったダメージステップ終了時、そのモンスターの攻撃力は0になり、そのモンスターの元々のレベル・攻撃力を持つ「ダークソウルトークン」(アンデット族・闇・星?・攻?/守0)1体を自分フィールド上に特殊召喚する』効果は発動しますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-7614",
@@ -152503,7 +152513,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/8630",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If a face-down Machine-Type monster is destroyed by battle or by card effect, are 2 Junk Counters placed on <<8668>>?",
+          "question": "If a face-down Machine-Type monster is destroyed by battle or by card effect, are 2 Junk Counters placed on <<8668>>?"
+        },
+        "ja": {
+          "title": "裏側守備表示の機械族モンスターが破壊された時、「<<8668>>」にジャンクカウンターは置かれますか?",
+          "question": "裏側守備表示の機械族モンスターが戦闘または効果によって破壊された際に、「<<8668>>」の『フィールド上の機械族モンスターが戦闘またはカードの効果によって破壊される度に、このカードにジャンクカウンターを2つ置く』効果は適用されますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-8634",
@@ -153954,7 +153974,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/8768",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If I send <<8435>> to the Graveyard to activate <<8432>>'s effect, will my opponent's card be destroyed?",
+          "question": "My <<8432>> has currently gained its effect due to being equipped by <<8435>>, and will lose this effect if <<8435>> leaves the field. When activating <<8432>>'s effect, can I send <<8435>> to the Graveyard as a cost?\nFurthermore, if I can and do, will my opponent's targeted card still be destroyed?"
+        },
+        "ja": {
+          "title": "「スーぺルヴィス」をコストにして、「<<8432>>」の効果を発動した場合、相手のカードを破壊できますか?",
+          "question": "「<<8435>>」を装備する事によって効果を得ている「<<8432>>」の効果は、「<<8435>>」がフィールドを離れた際に適用されなくなりますが、「<<8432>>」等の効果を発動する際に、発動コストとして「<<8435>>」を墓地へ送って発動する事はできますか?\nまた、発動できる場合、「<<8435>>」がフィールドを離れる事によって、「<<8432>>」等の得ていた効果は適用されなくなりますが、その場合でも相手フィールド上のカードを破壊する事ができますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-8770",
@@ -155646,7 +155676,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/8967",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "「<<8446>>」が相手フィールド上に存在する自分のモンスターを破壊した場合、効果を発動できますか?",
+          "question": "自分のモンスターのコントロールが相手フィールド上に移っている時に、「フォーチュンレディ」と名のつくモンスターがそのモンスターを戦闘によって破壊する場合、破壊されるモンスターが相手フィールド上から自分の墓地に送られる場合でも、「<<8446>>」の効果を発動する事ができますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-8968",
@@ -156101,7 +156137,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/8992",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "モンスターをリリースせずに「<<8472>>」等を除外するのみで、儀式召喚を行う事ができますか?",
+          "question": "自分の手札とフィールド上にリリースできるモンスターが存在しない時に、儀式魔法を発動して、墓地に存在する「<<8472>>」や「<<8473>>」を除外するだけで、モンスターをリリースせずに儀式召喚を行う事ができますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-8993",
@@ -156178,7 +156220,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/8996",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "攻撃力が変化している「<<8461>>」を対象に「<<5355>>」を発動した場合、攻撃力はどのように変化しますか?",
+          "question": "自身の効果によって、攻撃力の数値が相手の捨てた手札の枚数×1000ポイントアップしている「<<8461>>」を対象に、「<<5355>>」を発動した場合、攻撃力の数値はどのように変化しますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-8997",
@@ -156234,7 +156282,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/8998",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "墓地から除外した「<<8472>>」は、「<<8474>>」の儀式召喚に使用したモンスターの数に含まれますか?",
+          "question": "「<<8474>>」の効果は、『このカードの儀式召喚に使用したモンスターの数』まで、フィールド上のカードを対象に選択して発動する効果ですが、『儀式召喚に使用したモンスターの数』として、儀式召喚を行う際に墓地から除外した「<<8472>>」や「<<8473>>」の枚数も含まれますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-8999",
@@ -156738,7 +156792,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/9023",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If <<8475>> has negated <<7351>>, can I activate its effect?",
+          "question": "The effect of my <<8475>> has resolved by targeting my opponent's <<7351>>, or their <<6772>>. Can I now activate those monsters' respective effects as <<8475>>'s own?"
+        },
+        "ja": {
+          "title": "「<<7351>>」を無効化した「<<8475>>」の効果をさらに発動して、効果を得る事はできますか?",
+          "question": "「<<8475>>」の効果によって、「<<7351>>」や「<<6772>>」の効果を無効にし、その効果を「<<8475>>」の効果として発動して、他の効果モンスターの効果を得ました。\nこの場合、「<<8475>>」が得た他の効果モンスターの効果を、さらに発動する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-9025",
@@ -156998,7 +157062,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/9047",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "墓地に存在する「<<8296>>」の効果によって「<<8476>>」を特殊召喚できますか?",
+          "question": "「<<8476>>」をシンクロ召喚する場合は、「BF」と名のつくチューナーと、チューナー以外のモンスター2体以上をシンクロ素材として、フィールド上から墓地へ送ってシンクロ召喚を行いますが、墓地に存在する「<<8296>>」の効果によって、「BF」と名のつくチューナー以外のモンスター1体と「<<8296>>」をゲームから除外して、「<<8476>>」を特殊召喚する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-9048",
@@ -157228,7 +157298,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/9057",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "「<<8513>>」の効果によって、レベル1のモンスターのレベルは、0になりますか?",
+          "question": "「<<8513>>」の効果が適用されている時、相手フィールド上に表側表示で存在するレベル1のモンスターのレベルは0になりますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-9059",
@@ -157354,7 +157430,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/9063",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "「<<8495>>」が適用された後、墓地の植物族モンスターの数が増えた場合、植物族モンスターの攻撃力がアップする数値も変化しますか?",
+          "question": "「<<8495>>」の効果が適用された後、自分の墓地に存在する植物族モンスターの数が増減した場合、フィールド上に表側表示で存在する植物族モンスターのアップしている攻撃力の数値も変化しますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-9066",
@@ -157810,7 +157892,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/9103",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "「<<4737>>」の効果を得た「<<8604>>」が相手モンスターを装備した場合、ターンを終了する時にどのような効果処理を行いますか?",
+          "question": "「<<4737>>」の効果を得た「<<8604>>」が相手モンスターを装備した後、ターンが終了した時に「<<8604>>」の得ていた効果が適用されなくなる場合、どのような効果処理を行いますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-9106",
@@ -160209,7 +160297,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/9316",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If I resolve <<7743>> targeting a monster that was Synchro Summoned using <<8580>>, can I Special Summon its materials?",
+          "question": "I resolve <<7743>> targeting a monster that was Synchro Summoned using <<8580>>, which will be banished when it leaves the field. Is it possible to Special Summon the materials used for that monster's Synchro Summon even if the monster itself cannot be returned to the Extra Deck?"
+        },
+        "ja": {
+          "title": "「<<8580>>」を使用したシンクロモンスターに「<<7743>>」を発動した場合、シンクロ素材を特殊召喚できますか?",
+          "question": "「<<8580>>」をシンクロ素材に使用したシンクロモンスターを対象に選択して「<<7743>>」を発動した場合、エクストラデッキに戻すシンクロモンスターはゲームから除外されますが、「<<7743>>」の効果によってシンクロモンスターをエクストラデッキに戻す事ができない場合でも、シンクロ素材に使用したモンスターを墓地から特殊召喚する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-9317",
@@ -160872,7 +160970,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/9438",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "「<<8652>>」の効果で半分になった攻撃力は、いつまで適用されますか?",
+          "question": "「<<8652>>」の自身の効果によって半分になった攻撃力の数値は、いつまで適用されますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-9441",
@@ -161095,7 +161199,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/9450",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "1回目の直接攻撃が無効になった後、次の直接攻撃宣言時に、「<<8616>>」を特殊召喚できますか?",
+          "question": "相手の1回目となる直接攻撃を宣言したモンスターの攻撃が「<<5124>>」等の効果によって無効になった場合、他の相手モンスターが2回目となる直接攻撃を宣言した時に、自分の手札に存在する「<<8616>>」を特殊召喚する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-9453",
@@ -161119,7 +161229,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/9453",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "「<<8625>>」の効果を、次のターン以降に発動し特殊召喚する事はできますか?",
+          "question": "「<<8625>>」の『自分のスタンバイフェイズ時に永続魔法カード1枚を墓地へ送る事で、このカードを墓地から特殊召喚する。』という効果は、このカードがフィールド上から墓地へ送られた次のターン以降のスタンバイフェイズ時に発動する事ができますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-9454",
@@ -161626,7 +161742,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/9481",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If I banish a monster my opponent owns using <<8687>>, whose field is it Special Summoned to?",
+          "question": "If I banish a Level 4 or lower Fish, Sea Serpent, or Aqua monster using the effect of <<8687>>, but that monster is owned by my opponent, whose field is it Special Summoned to during my End Phase?"
+        },
+        "ja": {
+          "title": "「<<8687>>」が、持ち主が相手のモンスターを除外した場合、どちらのフィールドに特殊召喚されますか?",
+          "question": "相手フィールド上からコントロールを得たレベル4以下の魚族・海竜族・水族モンスターを「<<8687>>」の効果によって自分フィールド上から除外した場合、自分のターンのエンドフェイズ時にどちらのフィールド上に特殊召喚されますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-9483",
@@ -161712,7 +161838,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/9485",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "「<<8686>>」は相手の爬虫類族モンスターからの攻撃で破壊された場合でも発動できますか?",
+          "question": "相手の爬虫類族モンスターが、自分の爬虫類族モンスターに攻撃し戦闘にて破壊し墓地へ送られた場合、コントロールを得るモンスターの元々の種族が爬虫類族モンスターのため、「<<8686>>」の効果によって種族を爬虫類族に変更する事ができませんが、その場合でも「<<8686>>」を発動する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-9486",
@@ -162336,7 +162468,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/9560",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "While <<8864>> is face-up on the field, when is a second <<8864>> is flipped face-up by battle sent to the Graveyard?",
+          "question": "If a <<8864>>, <<8892>>, <<8865>>, etc., is already face-up on the field, and a face-down Defense Position <<8864>> is flipped face-up by an attack, so that 2 \"Malefic\" monsters exist on the field, when will the flipped <<8864>> be destroyed? Do you still perform damage calculation?"
+        },
+        "ja": {
+          "title": "表側表示で「<<8864>>」が存在する時に、戦闘でリバースした「<<8864>>」はどのタイミングで墓地に送られますか?",
+          "question": "自分のフィールド上に表側表示の「<<8864>>」や「<<8892>>」、「<<8865>>」等がすでに存在している時に、裏側守備表示の「<<8864>>」が攻撃を受ける事によってリバースした場合、フィールド上に2体の「<<8864>>」が存在する状態となりますが、リバースした「<<8864>>」は「Sin」と名のつくモンスターが1体しか存在できない効果が適用される事によって破壊される場合、どのタイミングにて破壊されますか?\nまた、戦闘ダメージ計算は行いますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-9561",
@@ -162476,7 +162618,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/9571",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "「<<8692>>」が効果処理時に存在しない場合、相手の手札を捨てる効果は適用されますか?",
+          "question": "相手モンスターの効果の対象に選択された自分フィールド上の「<<8692>>」のコントロールが、チェーンをして発動した「<<5505>>」等の効果によって相手フィールド上に移る場合、相手モンスターの効果処理を行う際に、「<<8692>>」の『相手の手札を確認して1枚捨てる。』という効果は適用されますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-9572",
@@ -162644,7 +162792,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/9580",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "召喚した「<<8702>>」が相手フィールド上に存在する場合、リリースしたモンスターを特殊召喚できますか?",
+          "question": "「<<8702>>」をアドバンス召喚したターンのエンドフェイズに、召喚した「<<8702>>」のコントロールが相手フィールド上に移っている場合、「<<8702>>」の効果によって、アドバンス召喚を行う時にリリースしたモンスターを特殊召喚する事ができますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-9581",
@@ -164076,7 +164230,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/9788",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "「<<8815>>」が存在する時に、「<<8202>>」を発動した場合、どのようになりますか?",
+          "question": "「<<8815>>」が表側表示で存在する際に、自分がカードの効果によってダメージを受ける場合、代わりに「<<8815>>」に黒羽カウンターを1つ置きますが、自分の墓地に存在する「BF」と名のつくモンスターを選択して「<<8202>>」を発動した場合、選択した「BF」と名のつくモンスターの攻撃力分のダメージを受け、そのモンスターを手札に加える効果処理はどのように行いますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-9789",
@@ -165392,7 +165552,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/9946",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "一連のチェーン処理終了後に「<<9042>>」を特殊召喚できますか?",
+          "question": "「<<9042>>」以外の「Sin」と名のつくモンスターが、カードの効果処理の途中や、チェーン処理の途中で破壊された場合でも、その一連のチェーン処理が終了した後に、「<<9042>>」を手札または墓地から特殊召喚する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-9981",
@@ -165545,7 +165711,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/9986",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "「<<8920>>」がチェーンした「<<4909>>」によって破壊された場合でも、魔法カードを手札に加える事ができますか?",
+          "question": "「<<8920>>」のカードの発動にチェーンをして「<<4909>>」を発動し、その「<<8920>>」を破壊した場合、デッキから「ヴァイロン」と名のつく魔法カード1枚を手札に加える効果を発動する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-9987",
@@ -166091,7 +166263,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/10016",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "「<<8891>>」が召喚した後、フィールド上から離れた場合、魔法・罠カードを発動できるようになりますか?",
+          "question": "「<<8891>>」を召喚し、このターン魔法・罠カードが発動できない効果が適用された後、同一ターン中に「<<8891>>」自身がフィールド上から離れたり、フィールド上で裏側に表示なった場合、相手は魔法・罠カードを発動する事ができるようになりますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-10017",
@@ -166868,7 +167046,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/10070",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "既にモンスターを装備している「<<4737>>」等に、「<<9050>>」の効果でさらにモンスターを装備できますか?",
+          "question": "「<<7096>>」や「<<4737>>」が自身の効果で既にモンスターを装備している際に、「<<9050>>」の効果によって「ドラグニティ」と名のついたドラゴン族モンスターを装備させる事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-10071",
@@ -167058,7 +167242,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/10082",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "「<<9046>>」を特殊召喚する際に、自分の「ドラグニティ」を装備した相手フィールド上のモンスターを除外できますか?",
+          "question": "自分の手札から、「<<9046>>」を特殊召喚する際に、自分の「ドラグニティ」と名のつくモンスターを装備している相手フィールド上のモンスターをゲームから除外して、特殊召喚する事はできますか?\nまた、相手の「ドラグニティ」と名のつくモンスターを装備している自分フィールド上のモンスターをゲームから除外して、「<<9046>>」を特殊召喚する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-10083",
@@ -169418,7 +169608,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/10346",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "相手の手札が0枚の時に発動した「<<8967>>」の効果にチェーンをして「<<7734>>」の効果を発動できますか?",
+          "question": "相手の手札が0枚の時に、「<<8967>>」の効果を発動した場合、チェーンをして「<<7734>>」の効果を発動する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-10348",
@@ -170922,7 +171118,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/10499",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "「<<8602>>」が複数枚存在する場合、その効果によってそれぞれのカードに武士道カウンターを置く事ができますか?",
+          "question": "フィールド上に複数枚の「<<8602>>」が表側表示で存在する時に、「六武衆」と名のつくモンスターを召喚した場合、複数枚の「<<8602>>」それぞれに武士道カウンターが置かれますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-10502",
@@ -172102,7 +172304,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/10679",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "<<7351>> is face-up in my Monster Zone, and it has gained the name and effects of <<8536>>. If <<7351>> treated as <<8536>> is destroyed by battle or card effects and sent to the Graveyard, can I Special Summon <<11155>> from my hand with its own effect?",
+          "question": "<<7351>> is face-up in my Monster Zone, and it has gained the name and effects of <<8536>>. If <<7351>> treated as <<8536>> is destroyed by battle or card effects and sent to the Graveyard, can I Special Summon <<11155>> from my hand with its own effect?"
+        },
+        "ja": {
+          "title": "カード名が「ガーディアン・エアトス」として扱われている「ファントム・オブ・カオス」が破壊され墓地へ送られた場合、手札の「<<11155>>」の効果を発動できますか?",
+          "question": "自身の『自分の墓地に存在する効果モンスター1体を選択し、ゲームから除外する事ができる。このカードが自分フィールド上に表側表示で存在する限り、このカードはエンドフェイズ時まで選択したモンスターと同名カードとして扱い、選択したモンスターと同じ攻撃力とモンスター効果を得る』効果によって、カード名が「<<8536>>」として扱われている「<<7351>>」が自分のモンスターゾーンに表側表示で存在しています。\n\nその「<<7351>>」が戦闘やカードの効果によって破壊され自分の墓地へ送られた場合に、「<<11155>>」の『1:<<8536>>」が戦闘・効果で破壊され自分の墓地へ送られた場合に発動できる。このカードを手札から特殊召喚する』効果を発動する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-10680",
@@ -173744,7 +173956,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/10822",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "「<<9048>>」が「<<4737>>」に装備されている時に「<<5740>>」が適用された場合、カードを破壊する効果は発動しますか?",
+          "question": "「<<9048>>」が、「<<4737>>」の効果によって装備カードとして装備されている時に、「<<5740>>」の効果が適用され、「<<4737>>」の効果が無効化されました。\nこの場合、「<<4737>>」は「<<9048>>」を装備する事ができなくなり、「<<9048>>」は破壊されて墓地へ送られますが、「<<9048>>」の『フィールド上のカード1枚を破壊する』効果を発動する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-10823",
@@ -180199,7 +180417,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/11531",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If a Trap Card's effect equips it to a monster, is it treated as a Spell?",
+          "question": "If a card such as <<4657>> or <<9006>> becomes equipped to a monster due to its own effect, is it treated as a Spell while equipped to it?"
+        },
+        "ja": {
+          "title": "装備する効果を持つ罠カードは魔法カードとして扱われますか?",
+          "question": "「<<4657>>」や「<<9006>>」等、モンスターに装備する効果を持つ罠カードは、\nモンスターに装備されている時には\"魔法カード\"として扱われますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-11532",
@@ -182477,7 +182705,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/11740",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "「<<9037>>」と植物族モンスターが同時に破壊された場合、破壊された「<<9037>>」は墓地から特殊召喚できますか?",
+          "question": "フィールド上に存在する「<<9037>>」と植物族モンスターが同時に破壊された場合、破壊され墓地へ送られた「<<9037>>」自身の効果を発動して墓地から特殊召喚する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-11741",
@@ -183855,7 +184089,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/11923",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "「<<9894>>」に対して「<<8675>>」を発動した場合、装備していた「<<9891>>」は墓地に送られますか?",
+          "question": "「<<9894>>」が自身の効果によって「<<9891>>」を装備している時に「<<8675>>」を発動し、「<<9894>>」の効果を無効化した場合、装備カード扱いの「<<9891>>」は墓地へ送られますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-11924",
@@ -190708,7 +190948,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/12544",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If <<8775>> destroys <<5234>> by battle, will its effect be activated?",
+          "question": "If my <<8775>> destroys <<5234>> by battle and sends it to the Graveyard, will <<8775>>'s effect that inflicts damage be activated?"
+        },
+        "ja": {
+          "title": "「<<8775>>」が戦闘によって「<<5234>>」を破壊した場合、効果は発動しますか?",
+          "question": "「<<8775>>」が、戦闘によって「<<5234>>」を破壊して墓地へ送った場合、相手ライフにダメージを与える効果は発動しますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-12545",
@@ -201243,7 +201493,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/13147",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "Can <<8855>> or the effect of <<9612>> be activated in response to a Pendulum Summon?",
+          "question": "Can <<8855>> or the effect of <<9612>> be activated in response to a Pendulum Summon?"
+        },
+        "ja": {
+          "title": "ペンデュラム召喚に対して「<<8855>>」や「<<9612>>」の効果を発動できますか?",
+          "question": "ペンデュラム召喚に対して「<<8855>>」や「<<9612>>」の効果を発動できますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-13149",
@@ -204721,7 +204981,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/13343",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If <<8835>> is chained to the effect of <<7178>> that activates in the Graveyard, is the effect of that <<7178>> negated?",
+          "question": "If <<8835>> is chained to the effect of <<7178>> that activates in the Graveyard, is the effect of that <<7178>> negated?"
+        },
+        "ja": {
+          "title": "「<<8835>>」は、墓地で発動した「<<7178>>」の効果にチェーンをして発動した場合、「<<7178>>」の効果は無効になりますか?",
+          "question": "「<<8835>>」は、墓地で発動した「<<7178>>」の効果にチェーンをして発動した場合、その「<<7178>>」の効果は無効になりますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-13344",
@@ -206913,7 +207183,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/13477",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If a <<8912>> on the field is used as a Fusion Material and sent to the Graveyard, can its effect that returns a card the opponent controls to the hand be activated?",
+          "question": "If a <<8912>> on the field is used as a Fusion Material and sent to the Graveyard, can its effect that returns a card the opponent controls to the hand be activated?"
+        },
+        "ja": {
+          "title": "フィールドの「<<8912>>」が融合素材モンスターとして使用され墓地に送られた場合、相手のカードを手札に戻す効果は発動できますか?",
+          "question": "フィールドの「<<8912>>」が融合素材モンスターとして使用され自分の墓地に送られた場合、『2:このカードがフィールドから墓地へ送られた場合、相手フィールドのカード1枚を対象として発動する。その相手のカードを持ち主の手札に戻す』効果を発動する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-13482",
@@ -207009,7 +207289,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/13484",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "<<8522>> attacked an opponent's face-down Defense Position <<4507>> and destroyed it in battle.  After that Damage Calculation, if the effect of <<4507>> activates and destroys <<8522>>, can the effect of <<8522>> that Special Summons a Level 4 or lower \"X-Saber\" monster from the Graveyard be activated?",
+          "question": "<<8522>> attacked an opponent's face-down Defense Position <<4507>> and destroyed it in battle.\n\nAfter that Damage Calculation, if the effect of <<4507>> activates and destroys <<8522>>, can the effect of <<8522>> that Special Summons a Level 4 or lower \"X-Saber\" monster from the Graveyard be activated?"
+        },
+        "ja": {
+          "title": "「<<8522>>」が戦闘を行い、リバースした相手の「<<4507>>」の効果で破壊される場合、墓地のモンスターを特殊召喚する効果は発動できますか?",
+          "question": "「<<8522>>」が相手の裏側守備表示の「<<4507>>」を攻撃し、戦闘で破壊しました。\n\nそのダメージ計算後に「<<4507>>」の効果が発動し、「<<8522>>」自身が破壊されている場合、『2:このカードが戦闘で相手の守備表示モンスターを破壊した場合、自分の墓地のレベル4以下の「X-セイバー」モンスター1体を対象として発動できる。そのモンスターを特殊召喚する』効果を発動する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-13491",
@@ -211063,7 +211353,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/13733",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "Can I Special Summon <<10816>> as a Level 3 or Level 4 monster if I activated <<8518>> this turn?",
+          "question": "I have activated <<8518>> this turn, and『cannot Normal or Special Summon any Level 3 or 4 monsters the turn you activate this card.』\n\nCan I Special Summon <<10816>> as a Level 3 monster, or as a Level 4 monster, using its listed text?"
+        },
+        "ja": {
+          "title": "「<<8518>>」を発動したターンに「<<10816>>」を1の方法によって特殊召喚できますか?",
+          "question": "「<<8518>>」を発動したことによって、『このカードを発動するターン、自分はレベル3・4のモンスターを召喚・特殊召喚できない』状況で、「<<10816>>」を『1:お互いのフィールドにモンスターが存在しない場合、このカードはレベル3モンスターとして手札から特殊召喚できる』『2:相手フィールドにモンスターが存在し、自分フィールドにカードが存在しない場合、このカードはレベル4モンスターとして手札から特殊召喚できる』方法によって特殊召喚できますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-13736",
@@ -217268,7 +217568,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/14072",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If your opponent activates <<5908>>, or <<8492>>, while <<10956>> is applying, how many cards do I draw?",
+          "question": "If my opponent activates <<5908>>, adding 2 WATER-Attribute monsters from their Graveyard to their hand while the effect of my <<10956>> is applying, how many cards will I draw using <<10956>>?\n\nAdditionally, if my opponent activates <<8492>>, adding 1 Ritual Monster from their Deck and 1 Ritual Spell from their Graveyard to their hand while the effect of my <<10956>> is applying, how many cards will I draw using <<10956>>?"
+        },
+        "ja": {
+          "title": "「<<10956>>」の適用中、相手が「<<5908>>」や「<<8492>>」を発動した場合、何枚ドローしますか?",
+          "question": "自分の「<<10956>>」の効果適用中に、相手が「<<5908>>」を発動し、墓地の水属性モンスター2体を手札に加えた場合、自分は「<<10956>>」の効果で何枚ドローしますか?\n\nまた、自分の「<<10956>>」の効果適用中に、相手が「<<8492>>」を発動し、デッキの儀式モンスター1体と墓地の儀式魔法カード1枚を手札に加えた場合、自分は「<<10956>>」の効果で何枚ドローしますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-14073",
@@ -223628,7 +223938,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/14458",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "Can I activate the effect of <<11629>> and send <<8439>> to the Graveyard to decrease its Level?",
+          "question": "At the time the effect of <<11629>> that modifies its Level is activated, can <<8439>> be sent to the graveyard to lower its Level?"
+        },
+        "ja": {
+          "title": "「<<11629>>」の効果を発動し、「<<8439>>」を墓地へ送って、レベルを下げる事はできますか?",
+          "question": "「<<11629>>」の『1:1ターンに1度、デッキから「シンクロン」モンスター1体を墓地へ送り、以下の効果から1つを選択して発動できる。●墓地へ送ったそのモンスターのレベル分だけ、このカードのレベルを上げる。●墓地へ送ったそのモンスターのレベル分だけ、このカードのレベルを下げる』効果を発動する際に、「<<8439>>」を墓地へ送り、そのレベルを下げる事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-14460",
@@ -224259,7 +224579,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/14506",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "The opponent activated <<4886>> this turn. If in that turn a <<7696>> affected by the effect of <<11623>> attacks a <<8952>> the opponent controls and that <<8952>> is destroyed by the \"•\" effect of <<11623>> that destroys monsters at the End of the Damage Step, can the effect of <<8952>> that activates when it is destroyed by the effect of a \"Scrap\" card be activated?",
+          "question": "The opponent activated <<4886>> this turn.\n\nIf in that turn a <<7696>> affected by the effect of <<11623>> attacks a <<8952>> the opponent controls and that <<8952>> is destroyed by the \"•\" effect of <<11623>> that destroys monsters at the End of the Damage Step, can the effect of <<8952>> that activates when it is destroyed by the effect of a \"Scrap\" card be activated?"
+        },
+        "ja": {
+          "title": "「<<11623>>」の効果が適用された「<<7696>>」の効果で「<<8952>>」が破壊された場合、効果を発動できますか?",
+          "question": "相手の発動した「<<4886>>」の効果が適用されているターンです。\n\nそのターンに「<<11623>>」の効果が適用された「<<7696>>」が相手フィールドの「<<8952>>」を攻撃し、その「<<8952>>」が「<<11623>>」の『●戦闘を行った相手モンスターはダメージステップ終了時に破壊される』効果によって破壊される場合、「<<8952>>」の『このカードが「スクラップ」と名のついたカードの効果によって破壊され墓地へ送られた場合、「<<8952>>」以外の自分の墓地に存在する「スクラップ」と名のついたモンスター1体を選択して手札に加える事ができる』効果を発動する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-14507",
@@ -224482,7 +224812,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/14523",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If a <<8862>> in the hand is used as a <<9241>> by using <<8580>>, can the effect of <<11622>> that Special Summons a Synchron Token be activated?",
+          "question": "If a <<8862>> in the hand is used as a <<9241>> by using <<8580>>, can the effect of <<11622>> that Special Summons a Synchron Token be activated?"
+        },
+        "ja": {
+          "title": "「<<8580>>」と手札の「<<8862>>」をシンクロ素材に使用した場合、「<<11622>>」の効果を発動できますか?",
+          "question": "「<<8580>>」の『このカードをシンクロ素材とする場合、他のシンクロ素材モンスターは手札のモンスター1体でなければならない』によって、手札の「<<8862>>」をシンクロ素材に使用した場合、「<<11622>>」の『2:このカードがモンスターゾーンに存在し、このカード以外の「シンクロン」モンスターが戦士族または機械族SモンスターのS素材として自分の墓地へ送られた場合に発動できる。自分フィールドに「シンクロントークン」(機械族・地・星2・攻1000/守0)1体を特殊召喚する』効果を発動する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-14524",
@@ -288104,7 +288444,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/18920",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "手札の「<<12424>>」のモンスター効果を発動し、破壊するモンスターを選ぶ際に、「ラヴァルトークン」を選べますか?",
+          "question": "自分が手札の「<<12424>>」の『1:自分メインフェイズに発動できる。このカード以外の手札及び自分フィールドの表側表示モンスターの中から、炎属性モンスターを含むモンスター2体を破壊し、このカードを手札から特殊召喚し、炎属性モンスター2体を破壊した場合、相手のフィールド・墓地からモンスター1体を選んで除外できる』モンスター効果を発動しました。\n\nこの時、自分のモンスターゾーンに「<<8919>>」の効果で特殊召喚されている「ラヴァルトークン」が2体存在する場合、その「ラヴァルトークン」を破壊するモンスターに選ぶ事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-18921",
@@ -395080,6 +395426,43 @@
       }
     },
     {
+      "id": "ygoresources-qa-24448",
+      "recordType": "qa",
+      "title": "「<<23861>>」の効果を発動し、エクストラデッキから「<<17614>>」や「<<23843>>」を見せ、「<<13172>>」を選べますか?",
+      "question": "「<<23861>>」の効果を発動し、エクストラデッキから「<<17614>>」や「<<23843>>」を見せ、「<<13172>>」を選べますか?",
+      "rawQuestion": "「<<23861>>」の効果を発動し、エクストラデッキから「<<17614>>」や「<<23843>>」を見せ、「<<13172>>」を選べますか?",
+      "rawDetailedQuestion": "「<<23861>>」の『1:自分メインフェイズに発動できる。EXデッキの融合モンスター1体を相手に見せる。融合モンスターを除く、そのモンスターにカード名が記されたモンスター1体を自分の墓地から選び、このカードはエンドフェイズまでそのモンスターと同名カードとして扱う』効果を発動しました。\n\nその処理時に、エクストラデッキから以下のモンスターを見せ、墓地にて『1:このカードのカード名は、フィールド・墓地に存在する限り「<<8963>>」として扱う』効果を適用している「<<13172>>」を選ぶことはできますか?\n\n(A)融合素材が記載されている箇所に特定のカード名は記載されていませんが、効果が記載されている箇所に「<<8963>>」と記載されている「<<17614>>」\n\n(B)融合素材が記載されている箇所に『「アマゾネス」モンスター×2』と記載されており、効果が記載されている箇所にも特定のカード名が記載されていない「<<23843>>」",
+      "answer": "(A)「<<17614>>」を見せ、墓地に存在する「<<13172>>」を選ぶことができます。\nその場合、「<<23861>>」のカード名は「<<13172>>」ではなく、「<<8963>>」として扱われることになります。(墓地でそのカード名が変更されている場合、変更されているカード名を参照します。)\n\n「<<17614>>」の融合素材が記載されている箇所には、特定のカード名は記載されていませんが、効果が記載されている箇所に「<<8963>>」と記載されていますので、見せることができます。\n\n\n(B)エクストラデッキから「<<23843>>」を見せること自体ができません。\n\n「<<23861>>」の効果によって見せることができる融合モンスターは、特定のカード名が記されたモンスターでなければなりませんので、「<<23843>>」のような、特定のカード名が記載されていない融合モンスターを見せることはできません。",
+      "cards": [
+        "融合",
+        "7"
+      ],
+      "cardIds": [
+        "8963",
+        "13172",
+        "17614",
+        "23843",
+        "23861",
+        "4837",
+        "6053"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "「<<23861>>」の効果を発動し、エクストラデッキから「<<17614>>」や「<<23843>>」を見せ、「<<13172>>」を選べますか?\n「<<23861>>」の『1:自分メインフェイズに発動できる。EXデッキの融合モンスター1体を相手に見せる。融合モンスターを除く、そのモンスターにカード名が記されたモンスター1体を自分の墓地から選び、このカードはエンドフェイズまでそのモンスターと同名カードとして扱う』効果を発動しました。\n\nその処理時に、エクストラデッキから以下のモンスターを見せ、墓地にて『1:このカードのカード名は、フィールド・墓地に存在する限り「<<8963>>」として扱う』効果を適用している「<<13172>>」を選ぶことはできますか?\n\n(A)融合素材が記載されている箇所に特定のカード名は記載されていませんが、効果が記載されている箇所に「<<8963>>」と記載されている「<<17614>>」\n\n(B)融合素材が記載されている箇所に『「アマゾネス」モンスター×2』と記載されており、効果が記載されている箇所にも特定のカード名が記載されていない「<<23843>>」\n「<<23861>>」の効果を発動し、エクストラデッキから「<<17614>>」や「<<23843>>」を見せ、「<<13172>>」を選べますか?\n(A)「<<17614>>」を見せ、墓地に存在する「<<13172>>」を選ぶことができます。\nその場合、「<<23861>>」のカード名は「<<13172>>」ではなく、「<<8963>>」として扱われることになります。(墓地でそのカード名が変更されている場合、変更されているカード名を参照します。)\n\n「<<17614>>」の融合素材が記載されている箇所には、特定のカード名は記載されていませんが、効果が記載されている箇所に「<<8963>>」と記載されていますので、見せることができます。\n\n\n(B)エクストラデッキから「<<23843>>」を見せること自体ができません。\n\n「<<23861>>」の効果によって見せることができる融合モンスターは、特定のカード名が記されたモンスターでなければなりませんので、「<<23843>>」のような、特定のカード名が記載されていない融合モンスターを見せることはできません。",
+      "sourceId": "24448",
+      "sourceName": "YGOResources DB",
+      "sourceUrl": "https://db.ygoresources.com/data/qa/24448",
+      "questionLocale": "ja",
+      "detailedQuestionLocale": "ja",
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "「<<23861>>」の効果を発動し、エクストラデッキから「<<17614>>」や「<<23843>>」を見せ、「<<13172>>」を選べますか?",
+          "question": "「<<23861>>」の『1:自分メインフェイズに発動できる。EXデッキの融合モンスター1体を相手に見せる。融合モンスターを除く、そのモンスターにカード名が記されたモンスター1体を自分の墓地から選び、このカードはエンドフェイズまでそのモンスターと同名カードとして扱う』効果を発動しました。\n\nその処理時に、エクストラデッキから以下のモンスターを見せ、墓地にて『1:このカードのカード名は、フィールド・墓地に存在する限り「<<8963>>」として扱う』効果を適用している「<<13172>>」を選ぶことはできますか?\n\n(A)融合素材が記載されている箇所に特定のカード名は記載されていませんが、効果が記載されている箇所に「<<8963>>」と記載されている「<<17614>>」\n\n(B)融合素材が記載されている箇所に『「アマゾネス」モンスター×2』と記載されており、効果が記載されている箇所にも特定のカード名が記載されていない「<<23843>>」"
+        }
+      }
+    },
+    {
       "id": "card-faq-21385-1",
       "recordType": "card-faq",
       "title": "“K9刑侦案件” FAQ 1",
@@ -425738,9 +426121,9 @@
       "text": "爆裂瞬移 FAQ 0\n対象を取る効果ではありません。\n発動する際に、コストとして、自分の手札の「/バスター」と名のついたモンスター1体を持ち主のデッキに戻します。(「/バスター」と名のついたモンスターはお互いに確認してからデッキに戻します。)\n自分のデッキが1枚以下の場合、「<<8047>>」を発動する事はできません。"
     },
     {
-      "id": "card-faq-12486-0",
+      "id": "card-faq-12486-1",
       "recordType": "card-faq",
-      "title": "アサルトワイバーン FAQ 0",
+      "title": "アサルトワイバーン FAQ 1",
       "question": "",
       "rawQuestion": "",
       "rawDetailedQuestion": "",
@@ -425752,7 +426135,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "アサルトワイバーン FAQ 0\nフィールドで発動できる誘発効果です。\nこのモンスターが戦闘で相手モンスターを破壊したダメージステップ終了時に発動できます。ただし、同じ攻撃力のモンスターと戦闘を行い、お互いに破壊される場合には発動できません。\n効果を発動する際にコストとして、このモンスターをリリースします。"
+      "text": "アサルトワイバーン FAQ 1\n【1の効果について】\nモンスターゾーンで発動できる誘発効果です。\nこのカードが戦闘で相手モンスターを破壊したダメージステップ終了時に、このカードがモンスターゾーンに存在する場合に発動できます。(ダメージステップ終了時までにモンスターゾーンを離れた場合や、お互いのモンスターが戦闘で破壊された場合には発動しません。)\n効果を発動する際にコストとして、このモンスターをリリースします。"
     },
     {
       "id": "card-faq-6282-0",
@@ -456161,7 +456544,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "エルフの聖剣士 FAQ 0\n「聖剣」カードです。\n【『このカードはルール上「<<4047>>」カードとしても扱う』について】\n効果として扱いません。このカードの効果が無効化されている状態でも「<<4047>>」カードとしても扱います。\nモンスターゾーン以外のところでも「<<4047>>」と名のついたカードとして扱われます。"
+      "text": "エルフの聖剣士 FAQ 0\n「聖剣」カードです。\n【『このカードはルール上「<<4047>>」カードとしても扱う』について】\n効果として扱いません。(このカードの効果が無効化された場合でも、「<<4047>>」カードとして扱います。)\nモンスターゾーン以外のところでも「<<4047>>」カードとして扱われます。"
     },
     {
       "id": "card-faq-12353-1",
@@ -456214,7 +456597,7 @@
       "keywords": [
         "魔法"
       ],
-      "text": "エルフの聖剣士 FAQ 3\n【3の効果について】\nモンスターゾーンで発動する誘発効果です。\nこのカード自身の攻撃によって相手に戦闘ダメージを与えた、そのダメージ計算後に、任意に発動できる効果です。\n処理時に、自分のモンスターゾーンに表側表示で存在する「<<4047>>」と名のついたモンスターの数を参照し、その数だけ、ドローします。(魔法&罠ゾーンに存在するカードの枚数は含まれません。)"
+      "text": "エルフの聖剣士 FAQ 3\n【3の効果について】\nモンスターゾーンで発動する誘発効果です。\nこのカード自身の攻撃によって相手に戦闘ダメージを与えた、そのダメージ計算後に、任意に発動できる効果です。(直接攻撃によって相手に戦闘ダメージを与えた場合でも発動できます。)\n処理時に、自分のモンスターゾーンに表側表示で存在する「<<4047>>」と名のついたモンスターの数を参照し、その数だけ、ドローします。(魔法&罠ゾーンに存在するカードの枚数は含まれません。)"
     },
     {
       "id": "card-faq-22952-1",
@@ -458529,7 +458912,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "混沌形态 FAQ 1\n【1の効果について】\n処理時に、『レベルの合計が儀式召喚するモンスターと同じになるように、自分の手札・フィールドのモンスターをリリース、またはリリースの代わりに自分の墓地から「<<4007>>」か「<<4041>>」を除外し』の処理を行ます。その後、『手札から「カオス」儀式モンスター1体を儀式召喚する』処理を行います。\nリリース、またはリリースの代わりに除外する処理と儀式モンスターの特殊召喚の処理は同時に行われません。\n『レベルの合計が儀式召喚するモンスターと同じになるように、自分の手札・フィールドのモンスターをリリース』と、『リリースの代わりに自分の墓地から「<<4007>>」か「<<4041>>」を除外』を、どのように適用するかは効果処理の際に選ぶ事ができます。(両方を組み合わせて処理を行う事もできます。)\n自分のモンスターゾーンに裏側守備表示で存在するモンスターをリリースする事もできます。\n『リリースの代わりに自分の墓地から「<<4007>>」か「<<4041>>」を除外』の処理によって、除外された「<<4007>>」や「<<4041>>」はリリースされた扱いにはなりません。"
+      "text": "混沌形态 FAQ 1\n【1の効果について】\n処理時に、『レベルの合計が儀式召喚するモンスターと同じになるように、自分の手札・フィールドのモンスターをリリース、またはリリースの代わりに自分の墓地の「<<4007>>」か「<<4041>>」を除外し』の処理を行ます。その後、『手札から「カオス」儀式モンスター1体を儀式召喚する』処理を行います。\nリリース、またはリリースの代わりに除外する処理と儀式モンスターの特殊召喚の処理は同時に行われません。\n『レベルの合計が儀式召喚するモンスターと同じになるように、自分の手札・フィールドのモンスターをリリース』と、『リリースの代わりに自分の墓地の「<<4007>>」か「<<4041>>」を除外』を、どのように適用するかは効果処理の際に選ぶ事ができます。(両方を組み合わせて処理を行う事もできます。)\n自分のモンスターゾーンに裏側守備表示で存在するモンスターをリリースする事もできます。\n『リリースの代わりに自分の墓地の「<<4007>>」か「<<4041>>」を除外』の処理によって、除外された「<<4007>>」や「<<4041>>」はリリースされた扱いにはなりません。"
     },
     {
       "id": "card-faq-8819-1",
@@ -470064,9 +470447,9 @@
       "text": "カウンター・カウンター FAQ 0\n対象を取る効果ではありません。\nカウンター罠カードのカードの発動に直接チェーンして発動する効果です。\nダメージステップにて発動する事もできます。"
     },
     {
-      "id": "card-faq-12493-0",
+      "id": "card-faq-12493-1",
       "recordType": "card-faq",
-      "title": "カウンター・ゲート FAQ 0",
+      "title": "カウンター・ゲート FAQ 1",
       "question": "",
       "rawQuestion": "",
       "rawDetailedQuestion": "",
@@ -470078,7 +470461,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "カウンター・ゲート FAQ 0\n対象を取る効果ではありません。\n『その攻撃を無効にし、自分はデッキから1枚ドローする』処理と、『そのドローしたカードがモンスターだった場合、そのモンスターを表側攻撃表示で通常召喚できる』処理は同時に行われる扱いではありません。\n『その攻撃を無効にし、自分はデッキから1枚ドローする』処理は必ず行いますが、『そのドローしたカードがモンスターだった場合、そのモンスターを表側攻撃表示で通常召喚できる』処理は行わないとする事もできます。\n『そのドローしたカードがモンスターだった場合、そのモンスターを表側攻撃表示で通常召喚できる』処理を行う場合には、『その攻撃を無効にし、自分はデッキから1枚ドローする』処理によってドローしたカードを相手に見せ、通常召喚を行います。\n『そのドローしたカードがモンスターだった場合、そのモンスターを表側攻撃表示で通常召喚できる』処理にて、レベル5以上のモンスターを召喚する場合には、通常のアドバンス召喚を行う際と同様にリリースが必要になります。"
+      "text": "カウンター・ゲート FAQ 1\n【1の効果について】\n対象を取る効果ではありません。\n処理時に、『その攻撃を無効にし』の処理を行い、無効にする処理に成功した場合、『自分は1枚ドローする』処理を行います。ドローに成功し、そのドローしたカードがモンスターだった場合、この効果のチェーンブロックの処理後、ただちに、『そのモンスターの通常召喚を攻撃表示で行う』ことができます。\n攻撃を無効にする処理とドローする処理は同時に行われる扱いです。\nドローする処理と通常召喚を両方行う場合、それらは同時には行われません。\n『そのモンスターの通常召喚を表側表示で行う』処理にて、レベル5以上のモンスターを召喚する場合には、通常のアドバンス召喚を行う際と同様にリリースが必要になります。"
     },
     {
       "id": "card-faq-7387-1",
@@ -489904,9 +490287,9 @@
       "text": "黒・魔・導・連・弾 FAQ 0\n自分のモンスターゾーンに表側表示で存在する「<<4041>>」1体を対象に取る効果です。\n効果処理時に、自分及び相手のモンスターゾーンに表側表示で存在する全ての「<<4766>>」と、自分及び相手の墓地に存在する全ての「<<4766>>」の攻撃力の合計分、対象の「<<4041>>」の攻撃力がアップします。\nモンスターゾーンに表側表示で存在する「<<4766>>」の攻撃力が、カードの効果によって変化している場合、そのフィールドにて適用されている攻撃力の数値分、対象の「<<4041>>」の攻撃力がアップする事になります。\n効果適用後に、「<<4766>>」がモンスターゾーンや墓地に存在しなくなった場合や、モンスターゾーンに存在する「<<4766>>」の攻撃力が変化した場合でも、既に適用されている「<<4041>>」のアップした攻撃力はターン終了時まで適用されたままとなります。"
     },
     {
-      "id": "card-faq-12502-0",
+      "id": "card-faq-12502-1",
       "recordType": "card-faq",
-      "title": "黒魔術のヴェール FAQ 0",
+      "title": "黒魔術のヴェール FAQ 1",
       "question": "",
       "rawQuestion": "",
       "rawDetailedQuestion": "",
@@ -489917,10 +490300,8 @@
         "12502"
       ],
       "questionCardIds": [],
-      "keywords": [
-        "魔法"
-      ],
-      "text": "黒魔術のヴェール FAQ 0\nこのカードを発動する際にコストとして、ライフポイントを1000払います。\n対象を取る効果ではありません。特殊召喚するモンスターはこの効果の処理時に自分の手札または自分の墓地から選びます。\n自分の手札と自分の墓地のどちらにも魔法使い族・闇属性のモンスターが存在しない状況では、このカードを発動できません。"
+      "keywords": [],
+      "text": "黒魔術のヴェール FAQ 1\n【1の効果について】\nこのカードを発動する際にコストとして、ライフポイントを1000払います。\n対象を取る効果ではありません。特殊召喚するモンスターはこの効果の処理時に自分の手札または自分の墓地から選びます。"
     },
     {
       "id": "card-faq-22692-1",
@@ -502131,7 +502512,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "運命の発掘 FAQ 1\n『1:自分が戦闘ダメージを受けた時に発動できる。自分はデッキから1枚ドローする』効果は、「<<12505>>」のカードの発動時の効果処理です。(対象を取る効果ではありません。)\n「<<12505>>」のカードの発動は、自分が戦闘ダメージを受けた時(=ダメージ計算後)に行う事になります。"
+      "text": "運命の発掘 FAQ 1\n【1の効果について】\nこのカードの発動時の効果処理です。\n対象を取る効果ではありません。\n自分が戦闘ダメージを受けたダメージ計算後に発動できます。"
     },
     {
       "id": "card-faq-12505-2",
@@ -502148,7 +502529,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "運命の発掘 FAQ 2\n『2:フィールドのこのカードが相手の効果で破壊された場合に発動できる。自分の墓地の「<<12505>>」の枚数分だけ、自分はデッキからドローする』効果は発動し、チェーンブロックの作られる効果です。(ダメージステップでも発動する事ができます。)\n『自分の墓地の「<<12505>>」の枚数分だけ、自分はデッキからドローする』効果は対象を取る効果ではありません。その効果処理時に、自分の墓地に存在する「<<12505>>」の枚数分だけ、ドローする処理を行います。自分の墓地に「<<12505>>」が2枚以上存在する場合には、その枚数分のドローを1回の処理として行います。"
+      "text": "運命の発掘 FAQ 2\n【2の効果について】\n墓地で発動できるチェーンブロックの作られる効果です。\nダメージステップでも発動できます。\n対象を取る効果ではありません。"
     },
     {
       "id": "card-faq-17470-1",
@@ -502959,7 +503340,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "ディメンション・ミラージュ FAQ 0\n「<<12508>>」のカードの発動はダメージステップ以外であればいつでも行う事ができます。\n「<<12508>>」のカードの発動の際に、相手のモンスターゾーンに表側攻撃表示で存在するモンスター1体を対象に取って発動します。(そのモンスターを対象に取り続けます。)"
+      "text": "ディメンション・ミラージュ FAQ 0\nこのカードはダメージステップ中には発動できません。\nこのカードを発動する際に、対象として相手のモンスターゾーンの表側攻撃表示モンスター1体を対象に選択します。\nこのカードの発動の完了後(カードを発動したチェーンブロックの処理以降)も、そのモンスターを対象に取り続けます。"
     },
     {
       "id": "card-faq-12508-1",
@@ -502975,8 +503356,10 @@
         "12508"
       ],
       "questionCardIds": [],
-      "keywords": [],
-      "text": "ディメンション・ミラージュ FAQ 1\n『1:対象のモンスターの攻撃で攻撃対象モンスターが破壊されなかったダメージステップ終了時、自分の墓地のモンスター1体を除外してこの効果を発動できる。対象のモンスターはもう1度攻撃可能になり、続けて攻撃しなければならない』効果はチェーンブロックの作られる効果です。(対象を取る効果ではありません。「<<12508>>」のカードの発動と同一のチェーンブロックにてこの効果を発動する事はできません。この効果を発動する際に、コストとして、自分の墓地のモンスター1体を除外します。)"
+      "keywords": [
+        "魔法"
+      ],
+      "text": "ディメンション・ミラージュ FAQ 1\n【1の効果について】\n魔法&罠ゾーンのこのカードが発動できるチェーンブロックの作られる効果です。"
     },
     {
       "id": "card-faq-12508-2",
@@ -502992,8 +503375,10 @@
         "12508"
       ],
       "questionCardIds": [],
-      "keywords": [],
-      "text": "ディメンション・ミラージュ FAQ 2\n『2:対象のモンスターがフィールドから離れた場合にこのカードは破壊される』効果はチェーンブロックの作られない効果です。(ダメージステップでも適用されます。)"
+      "keywords": [
+        "魔法"
+      ],
+      "text": "ディメンション・ミラージュ FAQ 2\n【2の効果について】\n魔法&罠ゾーンのこのカードが適用するチェーンブロックの作られない効果です。\nダメージステップでも適用されます。"
     },
     {
       "id": "card-faq-12504-1",
@@ -513848,7 +514233,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "竜の闘志 FAQ 1\n【1の効果について】\nこのターンに特殊召喚されている、自分のモンスターゾーンに表側表示で存在するドラゴン族モンスター1体を対象に取る効果です。\nダメージステップには発動できません。\n先攻1ターン目や、効果や条件でバトルフェイズを行えないターンや、相手のターンには発動できません。またメインフェイズ2やエンドフェイズには発動できません。\n相手のモンスターゾーンに、このターンに特殊召喚されているモンスターが存在しない場合には発動できません。\n処理時に、対象のモンスターが裏側守備表示になっていた場合でも適用されます。(そのモンスターがそのターンに攻撃表示に戻っているのであれば、この効果処理時の『相手フィールドのこのターンに特殊召喚されたモンスターの数まで』1度のバトルフェイズ中に攻撃できます。)\nこの効果が適用されたモンスターが裏側守備表示になった場合、この効果の適用はなくなります。\nこの効果の適用後、そのターン中に相手フィールドに特殊召喚されたモンスターの数が変化した場合でも、すでに適用されているこの効果によって攻撃を行える回数が変化することはありません。"
+      "text": "竜の闘志 FAQ 1\n【1の効果について】\nこのターンに特殊召喚されている、自分のモンスターゾーンに表側表示で存在するドラゴン族モンスター1体を対象に取る効果です。\nダメージステップには発動できません。\n先攻1ターン目や、効果や条件でバトルフェイズを行えないターンや、相手のターンには発動できません。またメインフェイズ2やエンドフェイズには発動できません。\n相手のモンスターゾーンに、このターンに特殊召喚されているモンスターが存在しない場合には発動できません。\n処理時に、対象のモンスターが裏側守備表示になっていた場合でも適用されます。(そのモンスターがそのターンに攻撃表示に戻っているのであれば、この効果処理時の『このターンに特殊召喚された相手フィールドのモンスターの数まで』1度のバトルフェイズ中に攻撃できます。)\nこの効果が適用されたモンスターが裏側守備表示になった場合、この効果の適用はなくなります。\nこの効果の適用後、そのターン中に相手フィールドに特殊召喚されたモンスターの数が変化した場合でも、すでに適用されているこの効果によって攻撃を行える回数が変化することはありません。"
     },
     {
       "id": "card-faq-20236-1",
@@ -546567,9 +546952,9 @@
       "text": "決戦融合－ファイナル・フュージョン FAQ 0\n自分フィールドの融合モンスターと相手フィールドの融合モンスターが戦闘を行うバトルステップ時(攻撃宣言時含む)に発動する事ができます。\n戦闘を行う融合モンスター2体を対象に取る効果です。\n自分フィールドの融合モンスターが裏側表示の融合モンスターを攻撃した場合には発動する事ができません。\n攻撃を無効にする処理と、『お互いのプレイヤーはその融合モンスター2体の攻撃力の合計分のダメージを受ける』処理は同時に行われる扱いです。(ダメージもお互いのプレイヤーが同時に受ける事になります。)"
     },
     {
-      "id": "card-faq-12512-0",
+      "id": "card-faq-12512-1",
       "recordType": "card-faq",
-      "title": "ファイナル・ギアス FAQ 0",
+      "title": "ファイナル・ギアス FAQ 1",
       "question": "",
       "rawQuestion": "",
       "rawDetailedQuestion": "",
@@ -546583,7 +546968,7 @@
       "keywords": [
         "魔法"
       ],
-      "text": "ファイナル・ギアス FAQ 0\n対象を取る効果ではありません。\nダメージステップに発動する事はできません。\n『お互いの墓地のモンスターを全て除外する』処理と、『その後、この効果で除外したモンスターの内、レベルが一番高い魔法使い族モンスター1体を自分フィールドに特殊召喚できる』処理は同時に行われる扱いではありません。\n『お互いの墓地のモンスターを全て除外する』処理は必ず行いますが、『その後、この効果で除外したモンスターの内、レベルが一番高い魔法使い族モンスター1体を自分フィールドに特殊召喚できる』処理は行わないとする事もできます。"
+      "text": "ファイナル・ギアス FAQ 1\n【1の効果について】\n対象を取る効果ではありません。\nダメージステップには発動できません。\n処理時に、『お互いの墓地のモンスターを全て除外する』処理を行います。モンスター1体以上の除外に成功した場合、その後、『この効果で除外したモンスターの内、レベルが一番高い魔法使い族モンスター1体を自分フィールドに特殊召喚』する処理を行うことができます。\n除外する処理と特殊召喚する処理を両方行う場合、それらは同時に行われません。"
     },
     {
       "id": "card-faq-10285-1",
@@ -576680,7 +577065,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "金色小工具 FAQ 1\n『1:このカードが召喚・特殊召喚に成功した時に発動できる。手札から機械族・レベル4モンスター1体を特殊召喚する』モンスター効果は誘発効果です。(対象を取る効果ではありません。ダメージステップでも発動する事ができます。)\nチェーン2以降に発動した「<<4851>>」や「<<4989>>」の効果によって、「<<12501>>」自身が召喚・特殊召喚に成功した場合には、手札から機械族・レベル4モンスター1体を特殊召喚する』モンスター効果を発動する事はできません。"
+      "text": "金色小工具 FAQ 1\n【1の効果について】\nモンスターゾーンで発動できる誘発効果です。\nダメージステップでも発動できます。\nこのカードが召喚・特殊召喚した直後にのみ発動できる効果です。チェーン2以降で発動した効果によって召喚・特殊召喚した場合など、このカードが召喚・特殊召喚した後に別の処理が続いた場合には、この効果を発動できません。"
     },
     {
       "id": "card-faq-12501-2",
@@ -576697,7 +577082,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "金色小工具 FAQ 2\n『2:このカードが戦闘・効果で破壊された場合に発動できる。デッキから「<<12501>>」以外のレベル4の「ガジェット」モンスター1体を特殊召喚する』モンスター効果は誘発効果です。(対象を取る効果ではありません。ダメージステップでも発動する事ができます。)\nチェーン2以降に発動したカードの効果によって「<<12501>>」自身が破壊された場合でも、一連のチェーン処理後に『デッキから「<<12501>>」以外のレベル4の「ガジェット」モンスター1体を特殊召喚する』モンスター効果を発動する事ができます。"
+      "text": "金色小工具 FAQ 2\n【2の効果について】\n誘発効果です。\nダメージステップでも発動できます。\nこのカードが戦闘・効果で破壊され、墓地へ送られた場合には墓地で、表側で除外された場合には除外状態で発動できます。(破壊され最初に送られたところで発動できます。)\n戦闘で破壊された場合、そのダメージステップ終了時に発動できます。\nチェーン2以降に発動した効果によってこのカードが破壊された場合など、このカードが破壊された後に別の処理が続いた場合でも、この効果を発動できます。"
     },
     {
       "id": "card-faq-14548-0",
@@ -611694,7 +612079,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "カイザー・ブラッド・ヴォルス FAQ 1\n『1:自分フィールドにモンスターが存在しない場合、このカードは手札から特殊召喚できる』モンスター効果は、起動効果・誘発効果・誘発即時効果・永続効果のいずれにも分類されない効果です。(この方法で特殊召喚を行う際にチェーンブロックは作られません。)"
+      "text": "カイザー・ブラッド・ヴォルス FAQ 1\n【1の効果について】\n起動効果・誘発効果・誘発即時効果・永続効果のいずれにも分類されない効果です。\nこの方法で特殊召喚を行う際にチェーンブロックは作られません。"
     },
     {
       "id": "card-faq-12485-2",
@@ -611711,7 +612096,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "カイザー・ブラッド・ヴォルス FAQ 2\n『2:このカードが戦闘で相手モンスターを破壊した場合に発動する。このカードの攻撃力は500アップする』モンスター効果は誘発効果です。(対象を取る効果ではありません。「<<12485>>」自身が戦闘で相手モンスターを破壊したダメージステップ終了時に必ず発動する効果です。)\n「<<12485>>」が同じ攻撃力のモンスターと戦闘を行い、互いに破壊される場合には、『このカードの攻撃力は500アップする』モンスター効果は発動しません。"
+      "text": "カイザー・ブラッド・ヴォルス FAQ 2\n【2の効果について】\nモンスターゾーンで発動する誘発効果です。\n必ず発動する効果です。\nこのカードが戦闘で相手モンスターを破壊したダメージステップ終了時に、このカードがモンスターゾーンに存在する場合に発動します。(ダメージステップ終了時までにモンスターゾーンを離れた場合や、お互いのモンスターが戦闘で破壊された場合には発動しません。)"
     },
     {
       "id": "card-faq-12485-3",
@@ -611728,7 +612113,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "カイザー・ブラッド・ヴォルス FAQ 3\n『3:このカードが戦闘で破壊された場合に発動する。このカードを破壊したモンスターの攻撃力は500ダウンする』モンスター効果は誘発効果です。(対象を取る効果ではありません。「<<12485>>」自身が戦闘で破壊されたダメージステップ終了時に必ず発動する効果です。)\n「<<12485>>」が同じ攻撃力のモンスターと戦闘を行い、互いに破壊される場合でも、『このカードを破壊したモンスターの攻撃力は500ダウンする』モンスター効果は発動しますが、効果処理は適用されません。"
+      "text": "カイザー・ブラッド・ヴォルス FAQ 3\n【3の効果について】\n誘発効果です。\nこのカードが戦闘で破壊され、墓地へ送られた場合は墓地へ、表側で除外された場合は除外状態で発動します。(破壊され、最初に送られたところで発動します。)\n条件を満たした場合に必ず発動します。\n戦闘で破壊されたダメージステップ終了時に発動します。\nお互いのモンスターが戦闘で破壊された場合でも発動しますが、『このカードを破壊したモンスターの攻撃力は500ダウンする』処理は適用されません。\nコントロールが相手に移っているこのカードが戦闘で破壊され、自分の墓地へ送られた場合でも発動します。"
     },
     {
       "id": "card-faq-19023-1",
@@ -617949,7 +618334,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "クリスタル・アバター FAQ 1\n『1:相手モンスターの直接攻撃宣言時、そのモンスターの攻撃力が自分のLP以上の場合に発動できる。このカードは発動後、自分のLPの数値と同じ攻撃力の効果モンスター(戦士族・光・星4・攻?/守0)となり、モンスターゾーンに攻撃表示で特殊召喚する。その後、攻撃対象をこのカードに移し替える。このカードは罠カードとしても扱う』効果は、「<<12494>>」のカードの発動時の効果処理です。(対象を取る効果ではありません。)\n『このカードは発動後、自分のLPの数値と同じ攻撃力の効果モンスター(戦士族・光・星4・攻?/守0)となり、モンスターゾーンに攻撃表示で特殊召喚する』処理と、『その後、攻撃対象をこのカードに移し替える』処理は同時に行われる扱いではありません。\n「<<12494>>」が効果モンスターとなり特殊召喚される際に適用される『自分のLPの数値と同じ攻撃力』は、元々の攻撃力としては扱われません。"
+      "text": "クリスタル・アバター FAQ 1\n【1の効果について】\nこのカードの発動時の効果処理です。\n対象を取る効果ではありません。\n処理時に、『自分のLPの数値と同じ攻撃力を持つ効果モンスター(戦士族・光・星4・攻?/守0)となり、モンスターゾーンに攻撃表示で特殊召喚する』処理を行います。特殊召喚に成功した場合、その後、『攻撃対象をこのカードに移し替える』処理を行います。\n特殊召喚する処理と攻撃対象を移し替える処理は同時に行われません。\nこのカードが効果モンスターとなり特殊召喚される際に適用される『自分のLPの数値と同じ攻撃力』は、元々の攻撃力としては扱われません。\n処理時に、直接攻撃を宣言した相手モンスターの攻撃力が、自分のライフポイント以上の状態でなくなっている場合でも、効果処理は通常通り適用されます。"
     },
     {
       "id": "card-faq-12494-2",
@@ -617966,7 +618351,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "クリスタル・アバター FAQ 2\n『2:このカードの効果で特殊召喚したこのカードが戦闘で破壊されたダメージ計算後に発動する。このカードの攻撃力分のダメージを相手に与える』効果は、自身の効果によって効果モンスターとなった「<<12494>>」が持つ誘発効果です。(対象を取る効果ではありません。)"
+      "text": "クリスタル・アバター FAQ 2\n【2の効果について】\n1の効果で特殊召喚したこのカードがモンスターゾーンで発動する誘発効果です。(モンスターの効果として扱います。)\n対象を取る効果ではありません。\n条件を満たした場合に必ず発動します。"
     },
     {
       "id": "card-faq-12692-1",
@@ -635907,7 +636292,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "魔术师防护 FAQ 0\n「<<12511>>」のカードの発動はダメージステップ以外であればいつでも行う事ができます。"
+      "text": "魔术师防护 FAQ 0\nこのカードはダメージステップには発動できません。"
     },
     {
       "id": "card-faq-12511-1",
@@ -635926,7 +636311,7 @@
       "keywords": [
         "魔法"
       ],
-      "text": "魔术师防护 FAQ 1\n『1:自分フィールドに魔法使い族モンスターが存在する限り、自分が受ける全てのダメージは半分になる』効果はチェーンブロックの作られない効果です。"
+      "text": "魔术师防护 FAQ 1\n【1の効果について】\n魔法&罠ゾーンで適用するチェーンブロックの作られない効果です。"
     },
     {
       "id": "card-faq-12511-2",
@@ -635942,10 +636327,8 @@
         "12511"
       ],
       "questionCardIds": [],
-      "keywords": [
-        "魔法"
-      ],
-      "text": "魔术师防护 FAQ 2\n『2:このカードがフィールドから墓地へ送られた場合、自分の墓地の魔法使い族モンスター1体を対象として発動できる。そのモンスターを特殊召喚する』効果は、墓地にて発動しチェーンブロックの作られる効果です。(自分の墓地の魔法使い族モンスター1体を対象に取る効果です。ダメージステップでも発動する事ができます。)\n魔法&罠ゾーンに表側表示で存在する「<<12511>>」が墓地へ送られた場合だけなく、魔法&罠ゾーンにセットされている「<<12511>>」が墓地へ送られた場合でも、『そのモンスターを特殊召喚する』効果を発動する事ができます。"
+      "keywords": [],
+      "text": "魔术师防护 FAQ 2\n【2の効果について】\n墓地で発動できるチェーンブロックの作られる効果です。\nダメージステップでも発動できます。\nフィールドの裏側表示のこのカードが墓地へ送られた場合でも発動できます。"
     },
     {
       "id": "card-faq-12963-0",
@@ -644597,9 +644980,9 @@
       "text": "マーシャリング・フィールド FAQ 4\n『4:このカードがフィールドから墓地へ送られた場合に発動できる。自分のデッキ・墓地から「<<11022>>」1枚を選んで手札に加える』効果は、墓地にて発動しチェーンブロックの作られる効果です。(対象を取る効果ではありません。ダメージステップでも発動する事ができます。)"
     },
     {
-      "id": "card-faq-12496-0",
+      "id": "card-faq-12496-1",
       "recordType": "card-faq",
-      "title": "マシュマカロン FAQ 0",
+      "title": "マシュマカロン FAQ 1",
       "question": "",
       "rawQuestion": "",
       "rawDetailedQuestion": "",
@@ -644611,7 +644994,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "マシュマカロン FAQ 0\n「<<12496>>」のモンスター効果は誘発効果です。\n対象を取る効果ではありません。効果処理時に、破壊された「<<12496>>」自身以外の、自分の手札・自分のデッキ・自分の墓地のいずれかから、「<<12496>>」を1体または2体選んで特殊召喚します。\n「<<12496>>」のモンスター効果はダメージステップでも発動する事ができます。\n「<<12496>>」が戦闘で破壊された際にそのモンスター効果を発動する場合、ダメージステップ終了時に発動する事になります。"
+      "text": "マシュマカロン FAQ 1\n【1の効果について】\n誘発効果です。\nダメージステップでも発動できます。\nこのカードが戦闘・効果で破壊され、墓地へ送られた場合には墓地で、表側で除外された場合には除外状態で発動できます。(破壊され最初に送られたところで発動できます。)\n戦闘で破壊された場合、そのダメージステップ終了時に発動できます。"
     },
     {
       "id": "card-faq-6000-1",
@@ -654192,7 +654575,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "機動要塞 メタル・ホールド FAQ 0\n「<<12513>>」のカードの発動はダメージステップ以外であればいつでも行う事ができます。"
+      "text": "機動要塞 メタル・ホールド FAQ 0\nこのカードはダメージステップには発動できません。\nこのカードを発動する際に、対象として、自分のモンスターゾーンに表側表示で存在する機械族・レベル4モンスター1体以上を選択します。"
     },
     {
       "id": "card-faq-12513-1",
@@ -654208,8 +654591,10 @@
         "12513"
       ],
       "questionCardIds": [],
-      "keywords": [],
-      "text": "機動要塞 メタル・ホールド FAQ 1\n『1:自分フィールドの機械族・レベル4モンスターを任意の数だけ対象として発動できる。このカードは発動後、効果モンスター(機械族・地・星4・攻/守0)となり、モンスターゾーンに特殊召喚する。その後、対象の表側表示モンスターを装備カード扱いとしてこのカードに装備する。このカードは罠カードとしても扱う』効果は、「<<12513>>」のカードの発動時の効果処理です。(自分のモンスターゾーンに表側表示で存在する機械族・レベル4のモンスターを1体以上、任意の数だけ対象に取る効果です。)\n『このカードは発動後、効果モンスター(機械族・地・星4・攻/守0)となり、モンスターゾーンに特殊召喚する』処理と、『その後、対象の表側表示モンスターを装備カード扱いとしてこのカードに装備する』処理は同時に行われる扱いではありません。"
+      "keywords": [
+        "魔法"
+      ],
+      "text": "機動要塞 メタル・ホールド FAQ 1\n【1の効果について】\nこのカードの発動時の効果処理です。\n処理時に、『このカードは効果モンスター(機械族・地・星4・攻/守0)となり、モンスターゾーンに特殊召喚する』処理を行います。特殊召喚する処理に成功した場合、その後、『対象の表側表示モンスターを装備魔法カード扱いでこのカードに装備する』処理を行います。\n特殊召喚する処理と装備する処理は同時に行われません。"
     },
     {
       "id": "card-faq-12513-2",
@@ -654226,7 +654611,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "機動要塞 メタル・ホールド FAQ 2\n『2:このカードの効果で特殊召喚されたこのカードの攻撃力は、このカードの効果で装備したモンスターの攻撃力の合計分アップし、相手は他の自分フィールドのモンスターを攻撃対象にできず、効果の対象にもできない』効果は、自身の効果によってモンスターカード扱いとなった「<<12513>>」が持つ永続効果です。\n『相手は他の自分フィールドのモンスターを攻撃対象にできず』はモンスターに適用される効果です。\n『効果の対象にもできない』はモンスターに適用される効果ではありません。"
+      "text": "機動要塞 メタル・ホールド FAQ 2\n【2の効果について】\n1の効果によってモンスターカード扱いとなったこのカードがモンスターゾーンで適用する永続効果です。\n『相手モンスターは攻撃対象に選択できず』はモンスターに適用される効果です。\n『効果の対象にできない』はモンスターに適用される効果ではありません。"
     },
     {
       "id": "card-faq-5779-0",
@@ -750734,7 +751119,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "银色小工具 FAQ 1\n『1:このカードが召喚・特殊召喚に成功した時に発動できる。手札から機械族・レベル4モンスター1体を特殊召喚する』モンスター効果は誘発効果です。(対象を取る効果ではありません。ダメージステップでも発動する事ができます。)\nチェーン2以降に発動した「<<4851>>」や「<<4989>>」の効果によって、「<<12500>>」自身が召喚・特殊召喚に成功した場合には、手札から機械族・レベル4モンスター1体を特殊召喚する』モンスター効果を発動する事はできません。"
+      "text": "银色小工具 FAQ 1\n【1の効果について】\nモンスターゾーンで発動できる誘発効果です。\nダメージステップでも発動できます。\nこのカードが召喚・特殊召喚した直後にのみ発動できる効果です。チェーン2以降で発動した効果によって召喚・特殊召喚した場合など、このカードが召喚・特殊召喚した後に別の処理が続いた場合には、この効果を発動できません。"
     },
     {
       "id": "card-faq-12500-2",
@@ -750751,7 +751136,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "银色小工具 FAQ 2\n『2:このカードが戦闘・効果で破壊された場合に発動できる。デッキから「<<12500>>」以外のレベル4の「ガジェット」モンスター1体を特殊召喚する』モンスター効果は誘発効果です。(対象を取る効果ではありません。ダメージステップでも発動する事ができます。)\nチェーン2以降に発動したカードの効果によって「<<12500>>」自身が破壊された場合でも、一連のチェーン処理後に『デッキから「<<12500>>」以外のレベル4の「ガジェット」モンスター1体を特殊召喚する』モンスター効果を発動する事ができます。"
+      "text": "银色小工具 FAQ 2\n【2の効果について】\n誘発効果です。\nダメージステップでも発動できます。\nこのカードが戦闘・効果で破壊され、墓地へ送られた場合には墓地で、表側で除外された場合には除外状態で発動できます。(破壊され最初に送られたところで発動できます。)\n戦闘で破壊された場合、そのダメージステップ終了時に発動できます。\nチェーン2以降に発動した効果によってこのカードが破壊された場合など、このカードが破壊された後に別の処理が続いた場合でも、この効果を発動できます。"
     },
     {
       "id": "card-faq-10163-0",
@@ -762439,7 +762824,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "光の護封霊剣 FAQ 0\n「<<12514>>」のカードの発動はダメージステップ以外であればいつでも行う事ができます。"
+      "text": "光の護封霊剣 FAQ 0\nカードの発動のみを行うか、カードの発動と同じチェーンブロックで1の効果を発動するかの、いずれかの方法でこのカードを発動できます。\nカードの発動のみを行う場合、発動の条件はありません。ただし、ダメージステップには発動できません。また、カードの発動のみを行った同一チェーン上(チェーン2以降)で、改めて1の効果を発動することはできません。\n1の効果の発動の条件を満たしている場合、カードの発動と同じチェーンブロックで1の効果を発動できます。"
     },
     {
       "id": "card-faq-12514-1",
@@ -762455,8 +762840,10 @@
         "12514"
       ],
       "questionCardIds": [],
-      "keywords": [],
-      "text": "光の護封霊剣 FAQ 1\n『1:相手モンスターの攻撃宣言時に1度、1000LPを払って発動できる。その攻撃を無効にする』効果はチェーンブロックの作られる効果です。(対象を取る効果ではありません。「<<12514>>」のカードの発動と同一のチェーンブロックにてこの効果を発動する事もできます。この効果を発動する際に、コストとして、1000ライフポイントを払います。)\n『その攻撃を無効にする』効果は、1体の相手モンスターの攻撃宣言時に1度のみ発動する事ができます。2体の相手モンスターがそれぞれ攻撃を行う場合には、それぞれの攻撃宣言時に1度ずつ1000ライフポイントを払い、『その攻撃を無効にする』効果を発動する事ができます。"
+      "keywords": [
+        "魔法"
+      ],
+      "text": "光の護封霊剣 FAQ 1\n【1の効果について】\n魔法&罠ゾーンのこのカードが発動できるチェーンブロックの作られる効果です。\n対象を取る効果ではありません。"
     },
     {
       "id": "card-faq-12514-2",
@@ -762473,7 +762860,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "光の護封霊剣 FAQ 2\n『2:相手ターンに墓地のこのカードを除外して発動できる。このターン、相手モンスターは直接攻撃できない』効果は墓地にて発動し、チェーンブロックの作られる効果です。(対象を取る効果ではありません。この効果を発動する際に、コストとして、墓地の「<<12514>>」自身を除外します。)\n『このターン、相手モンスターは直接攻撃できない』効果は、相手ターンであっても、ダメージステップやエンドステップに発動する事はできません。同様に、相手ターンのメインフェイズ2やエンドフェイズに発動する事もできません。"
+      "text": "光の護封霊剣 FAQ 2\n【2の効果について】\n墓地で発動できるチェーンブロックの作られる効果です。\n対象を取る効果ではありません。\n相手ターンであっても、ダメージステップやエンドステップに発動する事はできません。同様に、相手ターンのメインフェイズ2やエンドフェイズに発動する事もできません。\n『このターン中、相手モンスターは直接攻撃できない』効果は、ターン中、相手のモンスターゾーンに存在するモンスターに対して、継続的に適用されます。(モンスターの効果を受けないモンスターは直接攻撃できます。この効果の適用後に相手のモンスターゾーンに存在するようになったモンスターに対しても適用されます。)"
     },
     {
       "id": "card-faq-6440-1",
@@ -801962,7 +802349,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "トラミッド・クルーザー FAQ 1\n『1:このカードがフィールドゾーンに存在する限り、岩石族モンスターが召喚される度に、自分は500LP回復する』効果はチェーンブロックの作られない効果です。(自分が岩石族モンスターを召喚した場合だけでなく、相手が岩石族モンスターを召喚した際にも適用される効果です。どちらの場合も、ライフポイントを回復するのは「<<12462>>」を発動しているプレイヤーとなります。)"
+      "text": "トラミッド・クルーザー FAQ 1\n【1の効果について】\nフィールドゾーンで適用するチェーンブロックの作られない効果です。\n自分が岩石族モンスターを召喚した場合だけでなく、相手が岩石族モンスターを召喚した際にも適用されます。(どちらの場合でも、このカードのコントローラーのライフポイントを回復します。)\n岩石族モンスターの召喚が無効になった場合には適用しません。"
     },
     {
       "id": "card-faq-12462-2",
@@ -801979,7 +802366,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "トラミッド・クルーザー FAQ 2\n『2:フィールドに「トラミッド」モンスターが召喚された場合に発動できる。自分はデッキから1枚ドローし、その後手札を1枚選んで捨てる』効果はチェーンブロックの作られる効果です。(対象を取る効果ではありません。自分が「トラミッド」と名のついたモンスターを召喚した場合だけでなく、相手が「トラミッド」と名のついたモンスターを召喚した場合にも発動する事ができます。)\n『自分はデッキから1枚ドローし』の処理と、『その後手札を1枚選んで捨てる』処理は同時に行われる扱いではありません。"
+      "text": "トラミッド・クルーザー FAQ 2\n【2の効果について】\nフィールドゾーンで発動できるチェーンブロックの作られる効果です。\n自分または相手が「トラミッド」と名のついたモンスターを召喚した場合に発動できます。\n同一チェーン上では1度まで発動できます。\n処理時に、『自分はデッキから1枚ドローし』の処理を行い、ドローした場合、『その後手札を1枚選んで捨てる』処理を行います。\nドローする処理と手札を選んで捨てる処理は同時に行わません。\n「トラミッド」モンスターの召喚が無効になった場合には発動できません。"
     },
     {
       "id": "card-faq-12462-3",
@@ -801996,7 +802383,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "トラミッド・クルーザー FAQ 3\n『3:フィールドゾーンの表側表示のこのカードが墓地へ送られた場合に発動できる。デッキから「トラミッド」モンスター1体を手札に加える』効果は墓地にて発動し、チェーンブロックの作られる効果です。(対象を取る効果ではありません。ダメージステップでも発動する事ができます。)"
+      "text": "トラミッド・クルーザー FAQ 3\n【3の効果について】\n墓地で発動できるチェーンブロックの作られる効果です。\nダメージステップでも発動できます。"
     },
     {
       "id": "card-faq-12426-1",
@@ -844992,6 +845379,989 @@
       "text": "青之眼少女 FAQ 2\n【2の効果について】\nモンスターゾーンで発動できる誘発効果です。\n表側表示のこのカードが攻撃対象に選択された時に発動できます。\n自分の手札・デッキ・墓地に「<<4007>>」が1枚も存在しない状況でも発動できます。\n処理時に、『その攻撃を無効にし』の処理を行い、攻撃を無効にすることに成功した場合、『このカードの表示形式を変更する』処理を行います。表示形式を変更することに成功した場合、その後、『自分の手札・デッキ・墓地から「<<4007>>」1体を選んで特殊召喚』の処理を行うことができます。\n攻撃を無効にする処理と、表示形式を変更する処理は、同時に行われる扱いです。特殊召喚の処理を行う場合、表示形式を変更する処理と特殊召喚の処理は同時に行われません。\n表示形式を変更する処理を行う際、このカードが攻撃表示なのであれば、表側守備表示に変更します。このカードが表側守備表示や裏側守備表示なのであれば、攻撃表示に変更します。\n処理時に、すでにその攻撃が無効になっている場合や、攻撃宣言を行った相手モンスターが相手のモンスターゾーンに表側表示で存在しなくなっている場合、処理は何も行われません。\n処理時に、このカードがモンスターゾーンに表側表示で存在しない場合、攻撃を無効にする処理のみ行います。"
     },
     {
+      "id": "card-faq-24312-1",
+      "recordType": "card-faq",
+      "title": "古の竜の巫女 FAQ 1",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "古の竜の巫女"
+      ],
+      "cardIds": [
+        "24312"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "古の竜の巫女 FAQ 1\n【1の効果について】\nモンスターゾーンで発動できる誘発効果です。\n相手のモンスターゾーンに表側表示で存在するモンスターが全て通常モンスターや既に効果が無効になっているモンスター、攻撃力が0のモンスターである状況でも発動できます。"
+    },
+    {
+      "id": "card-faq-24312-2",
+      "recordType": "card-faq",
+      "title": "古の竜の巫女 FAQ 2",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "古の竜の巫女"
+      ],
+      "cardIds": [
+        "24312"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "古の竜の巫女 FAQ 2\n【2の効果について】\n墓地で発動できる起動効果です。"
+    },
+    {
+      "id": "card-faq-24312-0.5",
+      "recordType": "card-faq",
+      "title": "古の竜の巫女 FAQ 0.5",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "古の竜の巫女"
+      ],
+      "cardIds": [
+        "24312"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "古の竜の巫女 FAQ 0.5\n【『このカード名はルール上「召喚獣」、「マギストス」カードとしても扱う』について】\n効果として扱いません。(このカードの効果が無効化された場合でも、「召喚獣」、「マギストス」カードとして扱います。)"
+    },
+    {
+      "id": "card-faq-24059-1",
+      "recordType": "card-faq",
+      "title": "黒金の暴竜ガンドラX FAQ 1",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "黒金の暴竜ガンドラX"
+      ],
+      "cardIds": [
+        "24059"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "黒金の暴竜ガンドラX FAQ 1\n【1の効果について】\n手札で発動できる誘発効果です。\nダメージステップでも発動できます。"
+    },
+    {
+      "id": "card-faq-24059-2",
+      "recordType": "card-faq",
+      "title": "黒金の暴竜ガンドラX FAQ 2",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "黒金の暴竜ガンドラX"
+      ],
+      "cardIds": [
+        "24059"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "黒金の暴竜ガンドラX FAQ 2\n【2の効果について】\nモンスターゾーンで発動できる誘発効果です。\nダメージステップでも発動できます。\n処理時に、『フィールドの他のモンスターを全て破壊し』の処理を行い、元々の持ち主が相手である表側表示モンスターを1体以上破壊した場合、『破壊した元々の持ち主が相手である表側表示モンスターの一番高い攻撃力分のダメージを相手に与え』の処理を行い、ダメージを与えることに成功した場合、『その攻撃力分だけこのカードの攻撃力はアップする』処理を行います。\nこの効果によって相手にダメージを与える際、破壊した元々の持ち主が相手である表側表示モンスターの、モンスターゾーンでの攻撃力を参照します。\n破壊する処理とダメージを与える処理、攻撃力をアップする処理はそれぞれ同時に行われる扱いです。"
+    },
+    {
+      "id": "card-faq-24059-3",
+      "recordType": "card-faq",
+      "title": "黒金の暴竜ガンドラX FAQ 3",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "黒金の暴竜ガンドラX"
+      ],
+      "cardIds": [
+        "24059"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "黒金の暴竜ガンドラX FAQ 3\n【3の効果について】\n誘発効果です。\nこのカードが破壊され、墓地へ送られた場合は墓地で、表側で除外された場合は除外状態で発動できます。(破壊され、最初に送られたところで発動できます。)\nダメージステップでも発動できます。"
+    },
+    {
+      "id": "card-faq-24060-1",
+      "recordType": "card-faq",
+      "title": "幻想の守護神官マハード FAQ 1",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "幻想の守護神官マハード"
+      ],
+      "cardIds": [
+        "24060"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "幻想の守護神官マハード FAQ 1\n【1の効果について】\n起動効果・誘発効果・誘発即時効果・永続効果のいずれにも分類されない効果です。\nこの効果によって特殊召喚を行う際に、チェーンブロックは作られません。\nこの方法による特殊召喚が無効になった場合、このターンもう一度この方法で特殊召喚できます。"
+    },
+    {
+      "id": "card-faq-24060-2",
+      "recordType": "card-faq",
+      "title": "幻想の守護神官マハード FAQ 2",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "幻想の守護神官マハード"
+      ],
+      "cardIds": [
+        "24060"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "幻想の守護神官マハード FAQ 2\n【2の効果について】\nモンスターゾーンで適用する永続効果です。"
+    },
+    {
+      "id": "card-faq-24060-3",
+      "recordType": "card-faq",
+      "title": "幻想の守護神官マハード FAQ 3",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "幻想の守護神官マハード"
+      ],
+      "cardIds": [
+        "24060"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "幻想の守護神官マハード FAQ 3\n【3の効果について】\nモンスターゾーンで発動する誘発効果です。\nこのカードが戦闘でモンスターを破壊したダメージステップ終了時に、このカードがモンスターゾーンに存在し、自分のフィールドか墓地に「<<4041>>」が存在する場合に発動します。(ダメージステップ終了時までにこのカードがモンスターゾーンを離れた場合や、お互いのモンスターが戦闘で破壊された場合には発動しません。)\n条件を満たした場合に必ず発動します。\nこの効果によって相手にダメージを与える際、破壊したカードに記載されている攻撃力を参照します。カードに記載されている攻撃力が?の場合、『破壊したそのモンスターの元々の攻撃力分のダメージを相手に与える』処理は行われません。"
+    },
+    {
+      "id": "card-faq-24066-1",
+      "recordType": "card-faq",
+      "title": "高速詠唱 FAQ 1",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "高速詠唱"
+      ],
+      "cardIds": [
+        "24066"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "高速詠唱 FAQ 1\n【1の効果について】\nこの効果を発動する際に『●』を1つ選択し、その『●』の効果として発動します。\nいずれの『●』を選択して発動する場合でも、ダメージステップには発動できません。"
+    },
+    {
+      "id": "card-faq-24066-1.5",
+      "recordType": "card-faq",
+      "title": "高速詠唱 FAQ 1.5",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "高速詠唱"
+      ],
+      "cardIds": [
+        "24066"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "高速詠唱 FAQ 1.5\n【2つ目の『●』の効果について】\n処理時に、『自分の手札・フィールドのモンスターを融合素材とし』の処理を行います。その後、『融合モンスター1体を融合召喚する』処理を行います。\n素材とする処理と融合召喚する処理は同時に行われません。\n素材となったモンスターは、他の効果が適用されていない限り、墓地へ送られます。ただし、他の効果の適用により融合素材が墓地へ送られなかった場合でも、手札・フィールドを離れたのであれば、融合モンスターの特殊召喚は行われます。"
+    },
+    {
+      "id": "card-faq-24066-1.75",
+      "recordType": "card-faq",
+      "title": "高速詠唱 FAQ 1.75",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "高速詠唱"
+      ],
+      "cardIds": [
+        "24066"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "高速詠唱 FAQ 1.75\n【3つ目の『●』の効果について】\n処理時に、『レベルの合計が儀式召喚するモンスターのレベル以上になるように、自分の手札・フィールドのモンスターをリリースし』の処理を行います。その後、『手札から儀式モンスター1体を儀式召喚する』処理を行います。\nリリースする処理と特殊召喚する処理は同時に行われません。"
+    },
+    {
+      "id": "card-faq-6552-1",
+      "recordType": "card-faq",
+      "title": "黒犬獣バウ FAQ 1",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "黒犬獣バウ"
+      ],
+      "cardIds": [
+        "6552"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "黒犬獣バウ FAQ 1\n【1の効果について】\nモンスターゾーンで発動できる誘発効果です。\nダメージステップでも発動できます。"
+    },
+    {
+      "id": "card-faq-6552-2",
+      "recordType": "card-faq",
+      "title": "黒犬獣バウ FAQ 2",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "黒犬獣バウ"
+      ],
+      "cardIds": [
+        "6552"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "黒犬獣バウ FAQ 2\n【2の効果について】\n誘発効果です。\nこのカードがリリースされ墓地へ送られた場合には墓地で、このカードが表側で除外された場合には除外されている状態で発動できます。\nダメージステップでも発動できます。"
+    },
+    {
+      "id": "card-faq-24065-1",
+      "recordType": "card-faq",
+      "title": "戦士の献身 FAQ 1",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "戦士の献身"
+      ],
+      "cardIds": [
+        "24065"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "戦士の献身 FAQ 1\n【1の効果について】\nこのカードの発動時の効果です。\nダメージステップ開始時からダメージ計算前までの間であれば、ダメージステップ中でも発動できます。\n処理時に、墓地へ送ったモンスターが墓地から離れている場合でも、攻撃力をダウンする処理を行います。"
+    },
+    {
+      "id": "card-faq-24065-2",
+      "recordType": "card-faq",
+      "title": "戦士の献身 FAQ 2",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "戦士の献身"
+      ],
+      "cardIds": [
+        "24065"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "戦士の献身 FAQ 2\n【2の効果について】\n墓地で適用できるチェーンブロックの作られない効果です。\nダメージステップでも適用できます。\n該当のカードが複数枚効果で破壊される場合でも、その複数枚が破壊される代わりにこのカード1枚を除外できます。"
+    },
+    {
+      "id": "card-faq-24061-1",
+      "recordType": "card-faq",
+      "title": "方界雷霆 FAQ 1",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "方界雷霆"
+      ],
+      "cardIds": [
+        "24061"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "方界雷霆 FAQ 1\n【1の効果について】\nこのカードの発動時の効果です。\n処理時に、『方界カウンターを置く効果を持つカード1枚をデッキから手札に加える』処理を行います。この効果でモンスターを手札に加えた場合、さらに『相手に800ダメージを与える』処理を行います。\n手札に加える処理とダメージを与える処理を両方行う場合、それらは同時に行われません。"
+    },
+    {
+      "id": "card-faq-24061-2",
+      "recordType": "card-faq",
+      "title": "方界雷霆 FAQ 2",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "方界雷霆"
+      ],
+      "cardIds": [
+        "24061"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "方界雷霆 FAQ 2\n【2の効果について】\n墓地で発動できるチェーンブロックの作られる効果です。\n処理時に、『自分の墓地から「<<12515>>」1体を特殊召喚する』処理を行います。特殊召喚に成功した場合、その後、『自分の手札・フィールドのモンスターを融合素材とし』の処理を行い、その後、『「方界」融合モンスター1体を融合召喚する』処理を行うことができます。\n墓地から特殊召喚する処理と融合素材とする処理を両方行う場合、それらは同時に行われません。\n融合素材とする処理と特殊召喚する処理は同時には行われません。\n融合素材モンスターは、他の効果が適用されていない限り墓地へ送られますが、他の効果の適用により融合素材が墓地以外のところへ送られることがあります。その場合でも融合素材モンスターが手札・フィールドを離れたのであれば、融合モンスターの特殊召喚は行われます。"
+    },
+    {
+      "id": "card-faq-6562-1",
+      "recordType": "card-faq",
+      "title": "冥王の間 FAQ 1",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "冥王の間"
+      ],
+      "cardIds": [
+        "6562"
+      ],
+      "questionCardIds": [],
+      "keywords": [
+        "魔法"
+      ],
+      "text": "冥王の間 FAQ 1\n【1の効果について】\n相手が魔法・罠カードを発動した時に、直接チェーンして発動できます。\nダメージステップでも発動できます。\n処理時に、『その発動を無効にし破壊する』処理を行います。無効にし破壊する処理に成功し、このカードを自分ターンに発動していた場合、さらに『●』の効果を適用することができます。\n無効にし破壊する処理と『●』の効果の適用を両方行う場合、それらは同時に行われません。"
+    },
+    {
+      "id": "card-faq-6562-0.5",
+      "recordType": "card-faq",
+      "title": "冥王の間 FAQ 0.5",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "冥王の間"
+      ],
+      "cardIds": [
+        "6562"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "冥王の間 FAQ 0.5\n【『自分フィールドにモンスターが存在しない場合、このカードはセットしたターンでも発動できる』について】\n効果として扱いません。\nこの方法で発動した処理時にモンスターが自分のモンスターゾーンに存在している場合でも、1の効果の処理は行われます。"
+    },
+    {
+      "id": "card-faq-6562-1.5",
+      "recordType": "card-faq",
+      "title": "冥王の間 FAQ 1.5",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "冥王の間"
+      ],
+      "cardIds": [
+        "6562"
+      ],
+      "questionCardIds": [],
+      "keywords": [
+        "魔法"
+      ],
+      "text": "冥王の間 FAQ 1.5\n【『●』の効果について】\nこの効果が制限するのは、魔法・罠カードのカードの発動です。カードの発動を伴わない効果の発動(既にフィールドで表側表示の魔法・罠カードの効果の発動や、墓地や除外されている状態で発動できる魔法・罠カードの効果の発動)は制限しません。"
+    },
+    {
+      "id": "card-faq-6557-1",
+      "recordType": "card-faq",
+      "title": "冥府につづく階段 FAQ 1",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "冥府につづく階段"
+      ],
+      "cardIds": [
+        "6557"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "冥府につづく階段 FAQ 1\n【1の効果について】\nこのカードの発動時の効果です。\n相手モンスターが攻撃宣言した時に発動できます。また、相手がモンスターの効果を発動した時、その発動に直接チェーンしてこのカードを発動できます。\nダメージステップには発動できません。"
+    },
+    {
+      "id": "card-faq-6557-2",
+      "recordType": "card-faq",
+      "title": "冥府につづく階段 FAQ 2",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "冥府につづく階段"
+      ],
+      "cardIds": [
+        "6557"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "冥府につづく階段 FAQ 2\n【2の効果について】\n墓地で発動できるチェーンブロックの作られる効果です。\nダメージステップでも発動できます。"
+    },
+    {
+      "id": "card-faq-24323-1",
+      "recordType": "card-faq",
+      "title": "四次元竜クレイデス FAQ 1",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "四次元竜クレイデス"
+      ],
+      "cardIds": [
+        "24323"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "四次元竜クレイデス FAQ 1\n【1の効果について】\nモンスターゾーンで発動できる起動効果です。\nこの効果を発動する際に、コストとして自分の手札を4枚まで除外し、その『●』の効果として発動します。"
+    },
+    {
+      "id": "card-faq-24323-2",
+      "recordType": "card-faq",
+      "title": "四次元竜クレイデス FAQ 2",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "四次元竜クレイデス"
+      ],
+      "cardIds": [
+        "24323"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "四次元竜クレイデス FAQ 2\n【2の効果について】\nモンスターゾーンで発動できる誘発効果です。"
+    },
+    {
+      "id": "card-faq-24323-1.5",
+      "recordType": "card-faq",
+      "title": "四次元竜クレイデス FAQ 1.5",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "四次元竜クレイデス"
+      ],
+      "cardIds": [
+        "24323"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "四次元竜クレイデス FAQ 1.5\n【4つ目の『●』の効果について】\n自分のデッキが0枚の場合でも発動できます。"
+    },
+    {
+      "id": "card-faq-24305-1",
+      "recordType": "card-faq",
+      "title": "煉獄の零門 FAQ 1",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "煉獄の零門"
+      ],
+      "cardIds": [
+        "24305"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "煉獄の零門 FAQ 1\n【1の効果について】\nこのカードの発動時の効果です。\nダメージステップには発動できません。"
+    },
+    {
+      "id": "card-faq-24305-2",
+      "recordType": "card-faq",
+      "title": "煉獄の零門 FAQ 2",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "煉獄の零門"
+      ],
+      "cardIds": [
+        "24305"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "煉獄の零門 FAQ 2\n【2の効果について】\n墓地で発動できるチェーンブロックの作られる効果です。\n処理時に、『その攻撃を無効にし』の処理を行い、無効に成功した場合、『EXデッキから「<<9970>>」モンスター1体をS召喚扱いで特殊召喚する』処理を行います。\n攻撃を無効にする処理と特殊召喚する処理は同時に行われた扱いです。\nこの効果で自分が特殊召喚したモンスターがモンスターゾーンに表側表示で存在する限り、自分には『受ける全てのダメージは0になる』効果が適用されます。\nこの効果で特殊召喚したモンスターが表側表示から裏側守備表示になった場合、『この効果で特殊召喚したモンスターがフィールドから離れる時に自分は4000ダメージを受ける』効果の適用はなくなります。\n『この効果で特殊召喚したモンスターがフィールドから離れた時に自分は4000ダメージを受ける』処理が適用される際にチェーンブロックは作られません。(ダメージステップでも適用されます。)"
+    },
+    {
+      "id": "card-faq-24304-1",
+      "recordType": "card-faq",
+      "title": "煉獄龍 オーガ・ドラグーン・零式 FAQ 1",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "煉獄龍 オーガ・ドラグーン・零式"
+      ],
+      "cardIds": [
+        "24304"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "煉獄龍 オーガ・ドラグーン・零式 FAQ 1\n【1の効果について】\nモンスターゾーンで発動できる誘発効果です。"
+    },
+    {
+      "id": "card-faq-24304-2",
+      "recordType": "card-faq",
+      "title": "煉獄龍 オーガ・ドラグーン・零式 FAQ 2",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "煉獄龍 オーガ・ドラグーン・零式"
+      ],
+      "cardIds": [
+        "24304"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "煉獄龍 オーガ・ドラグーン・零式 FAQ 2\n【2の効果について】\nモンスターゾーンで適用する永続効果です。"
+    },
+    {
+      "id": "card-faq-24304-3",
+      "recordType": "card-faq",
+      "title": "煉獄龍 オーガ・ドラグーン・零式 FAQ 3",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "煉獄龍 オーガ・ドラグーン・零式"
+      ],
+      "cardIds": [
+        "24304"
+      ],
+      "questionCardIds": [],
+      "keywords": [
+        "魔法"
+      ],
+      "text": "煉獄龍 オーガ・ドラグーン・零式 FAQ 3\n【3の効果について】\nモンスターゾーンで発動できる誘発即時効果です。\n相手が魔法・罠・モンスターの効果を発動した時、自分の手札が0枚であれば、直接チェーンして発動できます。\nダメージステップでも発動できます。\n処理時に、『その発動を無効にして破壊し』の処理を行い、無効にして破壊する処理に成功した場合、その後、『このカードの攻撃力を500アップする』処理を行います。\n無効にして破壊する処理と攻撃力をアップする処理は同時には行われる扱いです。"
+    },
+    {
+      "id": "card-faq-24303-1",
+      "recordType": "card-faq",
+      "title": "インフェルニティ・シールドベアラー FAQ 1",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "インフェルニティ・シールドベアラー"
+      ],
+      "cardIds": [
+        "24303"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "インフェルニティ・シールドベアラー FAQ 1\n【1の効果について】\nモンスターゾーンで発動できる誘発効果です。\nこの効果の処理以降、『ターン終了時まで自分はSモンスターしかEXデッキから特殊召喚できない』状態になります。(既にシンクロモンスター以外のモンスターをエクストラデッキから特殊召喚したターンでもこのカードを発動できます。)\n特殊召喚の処理に成功したかに関わらず、この効果の発動や効果が無効にならなかったのであれば、『ターン終了時まで自分はSモンスターしかEXデッキから特殊召喚できない』状態になります。"
+    },
+    {
+      "id": "card-faq-24303-2",
+      "recordType": "card-faq",
+      "title": "インフェルニティ・シールドベアラー FAQ 2",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "インフェルニティ・シールドベアラー"
+      ],
+      "cardIds": [
+        "24303"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "インフェルニティ・シールドベアラー FAQ 2\n【2の効果について】\nモンスターゾーンで適用する永続効果です。"
+    },
+    {
+      "id": "card-faq-24303-3",
+      "recordType": "card-faq",
+      "title": "インフェルニティ・シールドベアラー FAQ 3",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "インフェルニティ・シールドベアラー"
+      ],
+      "cardIds": [
+        "24303"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "インフェルニティ・シールドベアラー FAQ 3\n【3の効果について】\n墓地で発動できる起動効果です。"
+    },
+    {
+      "id": "card-faq-24302-1",
+      "recordType": "card-faq",
+      "title": "インフェルニティ・スピアベアラー FAQ 1",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "インフェルニティ・スピアベアラー"
+      ],
+      "cardIds": [
+        "24302"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "インフェルニティ・スピアベアラー FAQ 1\n【1の効果について】\nモンスターゾーンで発動できる誘発効果です。\nこの効果の処理以降、『ターン終了時まで自分はSモンスターしかEXデッキから特殊召喚できない』状態になります。(既にシンクロモンスター以外のモンスターをエクストラデッキから特殊召喚したターンでもこのカードを発動できます。)\n特殊召喚の処理に成功したかに関わらず、この効果の発動や効果が無効にならなかったのであれば、『ターン終了時まで自分はSモンスターしかEXデッキから特殊召喚できない』状態になります。"
+    },
+    {
+      "id": "card-faq-24302-2",
+      "recordType": "card-faq",
+      "title": "インフェルニティ・スピアベアラー FAQ 2",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "インフェルニティ・スピアベアラー"
+      ],
+      "cardIds": [
+        "24302"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "インフェルニティ・スピアベアラー FAQ 2\n【2の効果について】\nモンスターゾーンで適用する永続効果です。"
+    },
+    {
+      "id": "card-faq-24302-3",
+      "recordType": "card-faq",
+      "title": "インフェルニティ・スピアベアラー FAQ 3",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "インフェルニティ・スピアベアラー"
+      ],
+      "cardIds": [
+        "24302"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "インフェルニティ・スピアベアラー FAQ 3\n【3の効果について】\n墓地で発動できる起動効果です。"
+    },
+    {
+      "id": "card-faq-24313-1",
+      "recordType": "card-faq",
+      "title": "エンディミオンの懐剣ローグ FAQ 1",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "エンディミオンの懐剣ローグ"
+      ],
+      "cardIds": [
+        "24313"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "エンディミオンの懐剣ローグ FAQ 1\n【1の効果について】\nモンスターゾーンで発動できる誘発効果です。\nダメージステップでも発動できます。"
+    },
+    {
+      "id": "card-faq-24313-2",
+      "recordType": "card-faq",
+      "title": "エンディミオンの懐剣ローグ FAQ 2",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "エンディミオンの懐剣ローグ"
+      ],
+      "cardIds": [
+        "24313"
+      ],
+      "questionCardIds": [],
+      "keywords": [
+        "魔法"
+      ],
+      "text": "エンディミオンの懐剣ローグ FAQ 2\n【2の効果について】\nモンスターゾーンで発動できる誘発即時効果です。\n自分のモンスターゾーンか魔法&罠ゾーンに「<<22498>>」が表側表示で存在する場合、あるいは自分の墓地に「<<22498>>」が存在する場合に発動できます。\n処理時に、『このカードのコントロールを相手に移し』の処理を行い、コントロールを移すことに成功した場合、『対象のカードを破壊する』処理を行います。\nコントロールを移す処理と破壊する処理は同時に行われる扱いです。"
+    },
+    {
+      "id": "card-faq-24063-1",
+      "recordType": "card-faq",
+      "title": "強化反撃 FAQ 1",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "強化反撃"
+      ],
+      "cardIds": [
+        "24063"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "強化反撃 FAQ 1\n【1の効果について】\nこの効果を発動する際に『●』を1つ選択し、その『●』の効果として発動します。"
+    },
+    {
+      "id": "card-faq-24063-1.5",
+      "recordType": "card-faq",
+      "title": "強化反撃 FAQ 1.5",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "強化反撃"
+      ],
+      "cardIds": [
+        "24063"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "強化反撃 FAQ 1.5\n【1つ目の『●』の効果について】\n自分にダメージを与える効果が発動した時に、直接チェーンしてこの効果を発動できます。\nダメージステップには発動できません。"
+    },
+    {
+      "id": "card-faq-24063-1.75",
+      "recordType": "card-faq",
+      "title": "強化反撃 FAQ 1.75",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "強化反撃"
+      ],
+      "cardIds": [
+        "24063"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "強化反撃 FAQ 1.75\n【3つ目の『●』の効果について】\nダメージステップでも発動できます。\n自分がダメージを受けた直後にのみ発動できます。チェーン2以降で発動した効果によってダメージを受けた場合など、自分がダメージを受けた後に別の処理が続いた場合には、この効果を発動できません。"
+    },
+    {
+      "id": "card-faq-24301-1",
+      "recordType": "card-faq",
+      "title": "サイバー・アルサーフィ FAQ 1",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "サイバー・アルサーフィ"
+      ],
+      "cardIds": [
+        "24301"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "サイバー・アルサーフィ FAQ 1\n【1の効果について】\nモンスターゾーンで発動できる誘発効果です。\nダメージステップでも発動できます。"
+    },
+    {
+      "id": "card-faq-24301-2",
+      "recordType": "card-faq",
+      "title": "サイバー・アルサーフィ FAQ 2",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "サイバー・アルサーフィ"
+      ],
+      "cardIds": [
+        "24301"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "サイバー・アルサーフィ FAQ 2\n【2の効果について】\n除外状態で発動できる誘発効果です。\nダメージステップでも発動できます。\nこの効果の適用後、自分ターンの終了時まで、自分の機械族・光属性・レベル10モンスターが相手に戦闘ダメージを与える場合、その最初の1回のダメージについて『戦闘ダメージは倍になる』効果が適用されます。(その適用の際にチェーンブロックは作られません。)"
+    },
+    {
+      "id": "card-faq-24301-0.5",
+      "recordType": "card-faq",
+      "title": "サイバー・アルサーフィ FAQ 0.5",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "サイバー・アルサーフィ"
+      ],
+      "cardIds": [
+        "24301"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "サイバー・アルサーフィ FAQ 0.5\n【『このカードは通常召喚できない。自分フィールドに機械族の「サイバー」モンスターが存在する場合に特殊召喚できる』について】\n効果として扱いません。このモンスターの特殊召喚の方法・手順です。\nこの方法による特殊召喚を行う際にチェーンブロックは作られません。\nこの方法で特殊召喚された後に墓地へ送られている場合や表側で除外されている場合には、このカードを他のカードの効果で特殊召喚することもできます。\n召喚条件を無視して特殊召喚する効果であれば、手札・デッキに存在するこのカードを特殊召喚できます。"
+    },
+    {
+      "id": "card-faq-24300-1",
+      "recordType": "card-faq",
+      "title": "サイバー・アルナイル FAQ 1",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "サイバー・アルナイル"
+      ],
+      "cardIds": [
+        "24300"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "サイバー・アルナイル FAQ 1\n【1の効果について】\nモンスターゾーンで発動できる誘発効果です。\nダメージステップでも発動できます。"
+    },
+    {
+      "id": "card-faq-24300-2",
+      "recordType": "card-faq",
+      "title": "サイバー・アルナイル FAQ 2",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "サイバー・アルナイル"
+      ],
+      "cardIds": [
+        "24300"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "サイバー・アルナイル FAQ 2\n【2の効果について】\n除外状態で発動できる誘発効果です。\nダメージステップでも発動できます。\nこの効果のチェーンブロックの処理によって、自分は『このターンのエンドフェイズに、自分の除外状態の機械族の「サイバー」モンスターを7体までデッキに戻す』状態になります。\nエンドフェイズに『自分の除外状態の機械族の「サイバー」モンスターを7体までデッキに戻す』処理を行う際にチェーンブロックは作られません。"
+    },
+    {
+      "id": "card-faq-24300-0.5",
+      "recordType": "card-faq",
+      "title": "サイバー・アルナイル FAQ 0.5",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "サイバー・アルナイル"
+      ],
+      "cardIds": [
+        "24300"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "サイバー・アルナイル FAQ 0.5\n【『このカードは通常召喚できない。自分フィールドに機械族の「サイバー」モンスターが存在する場合に特殊召喚できる』について】\n効果として扱いません。このモンスターの特殊召喚の方法・手順です。\nこの方法による特殊召喚を行う際にチェーンブロックは作られません。\nこの方法で特殊召喚された後に墓地へ送られている場合や表側で除外されている場合には、このカードを他のカードの効果で特殊召喚することもできます。\n召喚条件を無視して特殊召喚する効果であれば、手札・デッキに存在するこのカードを特殊召喚できます。"
+    },
+    {
+      "id": "card-faq-24298-1",
+      "recordType": "card-faq",
+      "title": "サイバー・シュートルーフェ FAQ 1",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "サイバー・シュートルーフェ"
+      ],
+      "cardIds": [
+        "24298"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "サイバー・シュートルーフェ FAQ 1\n【1の効果について】\nモンスターゾーンで発動できる誘発効果です。\nダメージステップでも発動できます。"
+    },
+    {
+      "id": "card-faq-24298-0.5",
+      "recordType": "card-faq",
+      "title": "サイバー・シュートルーフェ FAQ 0.5",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "サイバー・シュートルーフェ"
+      ],
+      "cardIds": [
+        "24298"
+      ],
+      "questionCardIds": [],
+      "keywords": [
+        "魔法"
+      ],
+      "text": "サイバー・シュートルーフェ FAQ 0.5\n【『このカードは通常召喚できない。自分の墓地から「サイバー」魔法・罠カードか「サイバネティック」魔法・罠カード1枚を除外した場合に特殊召喚できる』について】\n効果として扱いません。このモンスターの特殊召喚の方法・手順です。\nこの方法による特殊召喚を行う際にチェーンブロックは作られません。\n除外したのちに特殊召喚を行います。(これらは同時には行われません。)\nこの方法で特殊召喚された後に墓地へ送られている場合や表側で除外されている場合には、このカードを他のカードの効果で特殊召喚することもできます。\n召喚条件を無視して特殊召喚する効果であれば、手札・デッキに存在するこのカードを特殊召喚できます。"
+    },
+    {
+      "id": "card-faq-24298-0.75",
+      "recordType": "card-faq",
+      "title": "サイバー・シュートルーフェ FAQ 0.75",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "サイバー・シュートルーフェ"
+      ],
+      "cardIds": [
+        "24298"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "サイバー・シュートルーフェ FAQ 0.75\n【『このカード名の効果は1ターンに1度しか使用できず、この効果を発動するターン、自分は機械族の「サイバー」モンスター以外のモンスターの効果を発動できない』について】\n既に自分が機械族の「サイバー」モンスター以外のモンスターの効果を発動したターンには、このカード名の1の効果は発動できません。また、このカード名の1の効果を発動したターンには、自分は機械族の「サイバー」モンスター以外のモンスターの効果を発動できません。"
+    },
+    {
+      "id": "card-faq-24298-1.5",
+      "recordType": "card-faq",
+      "title": "サイバー・シュートルーフェ FAQ 1.5",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "サイバー・シュートルーフェ"
+      ],
+      "cardIds": [
+        "24298"
+      ],
+      "questionCardIds": [],
+      "keywords": [
+        "魔法"
+      ],
+      "text": "サイバー・シュートルーフェ FAQ 1.5\n【2つ目の『●』の効果について】\n『「<<6390>>」のカード名が記された魔法・罠カード』とは、カードテキストに特定のカード名として『「<<6390>>」』と記載されている魔法・罠カードを指します。"
+    },
+    {
+      "id": "card-faq-24299-1",
+      "recordType": "card-faq",
+      "title": "サイバー・ツバーン FAQ 1",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "サイバー・ツバーン"
+      ],
+      "cardIds": [
+        "24299"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "サイバー・ツバーン FAQ 1\n【1の効果について】\nモンスターゾーンで発動できる誘発効果です。\nダメージステップでも発動できます。"
+    },
+    {
+      "id": "card-faq-24299-2",
+      "recordType": "card-faq",
+      "title": "サイバー・ツバーン FAQ 2",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "サイバー・ツバーン"
+      ],
+      "cardIds": [
+        "24299"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "サイバー・ツバーン FAQ 2\n【2の効果について】\n墓地で発動できる誘発効果です。\nダメージステップでも発動できます。"
+    },
+    {
+      "id": "card-faq-24299-0.5",
+      "recordType": "card-faq",
+      "title": "サイバー・ツバーン FAQ 0.5",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "サイバー・ツバーン"
+      ],
+      "cardIds": [
+        "24299"
+      ],
+      "questionCardIds": [],
+      "keywords": [
+        "魔法"
+      ],
+      "text": "サイバー・ツバーン FAQ 0.5\n【『このカードは通常召喚できない。自分の墓地から「サイバー」魔法・罠カードか「サイバネティック」魔法・罠カード1枚を除外した場合に特殊召喚できる』について】\n効果として扱いません。このモンスターの特殊召喚の方法・手順です。\nこの方法による特殊召喚を行う際にチェーンブロックは作られません。\n除外したのちに特殊召喚を行います。(これらは同時には行われません。)\nこの方法で特殊召喚された後に墓地へ送られている場合や表側で除外されている場合には、このカードを他のカードの効果で特殊召喚することもできます。\n召喚条件を無視して特殊召喚する効果であれば、手札・デッキに存在するこのカードを特殊召喚できます。"
+    },
+    {
+      "id": "card-faq-24308-1",
+      "recordType": "card-faq",
+      "title": "スパイダー・イート・スパイダー FAQ 1",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "スパイダー・イート・スパイダー"
+      ],
+      "cardIds": [
+        "24308"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "スパイダー・イート・スパイダー FAQ 1\n【1の効果について】\nこのカードの発動時の効果です。\n処理時に、『自分フィールドの全ての昆虫族モンスターのレベルは、この効果を発動するためにリリースしたモンスターのレベル分だけ上がる』処理を行います。モンスター1体以上のレベルを上げる処理に成功した場合、その後、『自分フィールドの昆虫族モンスターのいずれかと同じレベルの昆虫族モンスター1体をデッキから手札に加える』処理を行うことができます。\nレベルを上げる処理と手札に加える処理を両方行う場合、それらは同時に行われません。"
+    },
+    {
+      "id": "card-faq-24308-2",
+      "recordType": "card-faq",
+      "title": "スパイダー・イート・スパイダー FAQ 2",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "スパイダー・イート・スパイダー"
+      ],
+      "cardIds": [
+        "24308"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "スパイダー・イート・スパイダー FAQ 2\n【2の効果について】\n墓地で発動できるチェーンブロックの作られる効果です。"
+    },
+    {
       "id": "card-faq-6053-0",
       "recordType": "card-faq",
       "title": "7 FAQ 0",
@@ -845009,41 +846379,526 @@
       "text": "7 FAQ 0\n3枚ドローする効果は、「<<6053>>」が3枚揃った時に適用され、ドローを行う事ができます。\nドローできる枚数は3枚のみで、それぞれの効果によって合計9枚ドローする事はありません。"
     },
     {
-      "id": "ygoresources-qa-24448",
-      "recordType": "qa",
-      "title": "「<<23861>>」の効果を発動し、エクストラデッキから「<<17614>>」や「<<23843>>」を見せ、「<<13172>>」を選べますか?",
-      "question": "「<<23861>>」の効果を発動し、エクストラデッキから「<<17614>>」や「<<23843>>」を見せ、「<<13172>>」を選べますか?",
-      "rawQuestion": "「<<23861>>」の効果を発動し、エクストラデッキから「<<17614>>」や「<<23843>>」を見せ、「<<13172>>」を選べますか?",
-      "rawDetailedQuestion": "「<<23861>>」の『1:自分メインフェイズに発動できる。EXデッキの融合モンスター1体を相手に見せる。融合モンスターを除く、そのモンスターにカード名が記されたモンスター1体を自分の墓地から選び、このカードはエンドフェイズまでそのモンスターと同名カードとして扱う』効果を発動しました。\n\nその処理時に、エクストラデッキから以下のモンスターを見せ、墓地にて『1:このカードのカード名は、フィールド・墓地に存在する限り「<<8963>>」として扱う』効果を適用している「<<13172>>」を選ぶことはできますか?\n\n(A)融合素材が記載されている箇所に特定のカード名は記載されていませんが、効果が記載されている箇所に「<<8963>>」と記載されている「<<17614>>」\n\n(B)融合素材が記載されている箇所に『「アマゾネス」モンスター×2』と記載されており、効果が記載されている箇所にも特定のカード名が記載されていない「<<23843>>」",
-      "answer": "(A)「<<17614>>」を見せ、墓地に存在する「<<13172>>」を選ぶことができます。\nその場合、「<<23861>>」のカード名は「<<13172>>」ではなく、「<<8963>>」として扱われることになります。(墓地でそのカード名が変更されている場合、変更されているカード名を参照します。)\n\n「<<17614>>」の融合素材が記載されている箇所には、特定のカード名は記載されていませんが、効果が記載されている箇所に「<<8963>>」と記載されていますので、見せることができます。\n\n\n(B)エクストラデッキから「<<23843>>」を見せること自体ができません。\n\n「<<23861>>」の効果によって見せることができる融合モンスターは、特定のカード名が記されたモンスターでなければなりませんので、「<<23843>>」のような、特定のカード名が記載されていない融合モンスターを見せることはできません。",
+      "id": "card-faq-24062-1",
+      "recordType": "card-faq",
+      "title": "時空鎖 FAQ 1",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
       "cards": [
-        "融合",
-        "7"
+        "時空鎖"
       ],
       "cardIds": [
-        "8963",
-        "13172",
-        "17614",
-        "23843",
-        "23861",
-        "4837",
-        "6053"
+        "24062"
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "「<<23861>>」の効果を発動し、エクストラデッキから「<<17614>>」や「<<23843>>」を見せ、「<<13172>>」を選べますか?\n「<<23861>>」の『1:自分メインフェイズに発動できる。EXデッキの融合モンスター1体を相手に見せる。融合モンスターを除く、そのモンスターにカード名が記されたモンスター1体を自分の墓地から選び、このカードはエンドフェイズまでそのモンスターと同名カードとして扱う』効果を発動しました。\n\nその処理時に、エクストラデッキから以下のモンスターを見せ、墓地にて『1:このカードのカード名は、フィールド・墓地に存在する限り「<<8963>>」として扱う』効果を適用している「<<13172>>」を選ぶことはできますか?\n\n(A)融合素材が記載されている箇所に特定のカード名は記載されていませんが、効果が記載されている箇所に「<<8963>>」と記載されている「<<17614>>」\n\n(B)融合素材が記載されている箇所に『「アマゾネス」モンスター×2』と記載されており、効果が記載されている箇所にも特定のカード名が記載されていない「<<23843>>」\n「<<23861>>」の効果を発動し、エクストラデッキから「<<17614>>」や「<<23843>>」を見せ、「<<13172>>」を選べますか?\n(A)「<<17614>>」を見せ、墓地に存在する「<<13172>>」を選ぶことができます。\nその場合、「<<23861>>」のカード名は「<<13172>>」ではなく、「<<8963>>」として扱われることになります。(墓地でそのカード名が変更されている場合、変更されているカード名を参照します。)\n\n「<<17614>>」の融合素材が記載されている箇所には、特定のカード名は記載されていませんが、効果が記載されている箇所に「<<8963>>」と記載されていますので、見せることができます。\n\n\n(B)エクストラデッキから「<<23843>>」を見せること自体ができません。\n\n「<<23861>>」の効果によって見せることができる融合モンスターは、特定のカード名が記されたモンスターでなければなりませんので、「<<23843>>」のような、特定のカード名が記載されていない融合モンスターを見せることはできません。",
-      "sourceId": "24448",
-      "sourceName": "YGOResources DB",
-      "sourceUrl": "https://db.ygoresources.com/data/qa/24448",
-      "questionLocale": "ja",
-      "detailedQuestionLocale": "ja",
-      "answerLocale": "ja",
-      "questionLocales": {
-        "ja": {
-          "title": "「<<23861>>」の効果を発動し、エクストラデッキから「<<17614>>」や「<<23843>>」を見せ、「<<13172>>」を選べますか?",
-          "question": "「<<23861>>」の『1:自分メインフェイズに発動できる。EXデッキの融合モンスター1体を相手に見せる。融合モンスターを除く、そのモンスターにカード名が記されたモンスター1体を自分の墓地から選び、このカードはエンドフェイズまでそのモンスターと同名カードとして扱う』効果を発動しました。\n\nその処理時に、エクストラデッキから以下のモンスターを見せ、墓地にて『1:このカードのカード名は、フィールド・墓地に存在する限り「<<8963>>」として扱う』効果を適用している「<<13172>>」を選ぶことはできますか?\n\n(A)融合素材が記載されている箇所に特定のカード名は記載されていませんが、効果が記載されている箇所に「<<8963>>」と記載されている「<<17614>>」\n\n(B)融合素材が記載されている箇所に『「アマゾネス」モンスター×2』と記載されており、効果が記載されている箇所にも特定のカード名が記載されていない「<<23843>>」"
-        }
-      }
+      "text": "時空鎖 FAQ 1\n【1の効果について】\nこのカードの発動時の効果です。"
+    },
+    {
+      "id": "card-faq-24062-2",
+      "recordType": "card-faq",
+      "title": "時空鎖 FAQ 2",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "時空鎖"
+      ],
+      "cardIds": [
+        "24062"
+      ],
+      "questionCardIds": [],
+      "keywords": [
+        "魔法"
+      ],
+      "text": "時空鎖 FAQ 2\n【2の効果について】\n魔法&罠ゾーンで適用するチェーンブロックの作られない効果です。\n該当の元々のカード名を持つ、お互いのモンスターが発動した効果が無効化されます。(モンスターが魔法・罠カードの効果として発動・適用可能な効果を持っている場合、その効果は無効化されません。また、チェーンブロックを作らずに適用する効果は無効化されません。)"
+    },
+    {
+      "id": "card-faq-24062-3",
+      "recordType": "card-faq",
+      "title": "時空鎖 FAQ 3",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "時空鎖"
+      ],
+      "cardIds": [
+        "24062"
+      ],
+      "questionCardIds": [],
+      "keywords": [
+        "魔法"
+      ],
+      "text": "時空鎖 FAQ 3\n【3の効果について】\n魔法&罠ゾーンで発動できるチェーンブロックの作られる効果です。\n自分のターンのドローフェイズに、自分が通常のドローを行える状況で、その通常のドローを行う前に発動できます。\nこの効果を発動する条件として、自分はそのターンの通常のドローを行えなくなります。(その処理時に処理を行えなかったとしても、通常のドローは行えません。)"
+    },
+    {
+      "id": "card-faq-24062-0.5",
+      "recordType": "card-faq",
+      "title": "時空鎖 FAQ 0.5",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "時空鎖"
+      ],
+      "cardIds": [
+        "24062"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "時空鎖 FAQ 0.5\n【『このカードは発動後、2回目の相手スタンバイフェイズに破壊される』について】\n効果として扱いません。(このカードが『効果では破壊されない』状態でも破壊されます。)\nこのカードを破壊する際に、チェーンブロックは作られません。"
+    },
+    {
+      "id": "card-faq-24324-1",
+      "recordType": "card-faq",
+      "title": "三相の魔導兵 FAQ 1",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "三相の魔導兵"
+      ],
+      "cardIds": [
+        "24324"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "三相の魔導兵 FAQ 1\n【1の効果について】\nモンスターゾーンで発動できる誘発効果です。"
+    },
+    {
+      "id": "card-faq-24324-1.5",
+      "recordType": "card-faq",
+      "title": "三相の魔導兵 FAQ 1.5",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "三相の魔導兵"
+      ],
+      "cardIds": [
+        "24324"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "三相の魔導兵 FAQ 1.5\n【1つ目の『●』の効果について】\nモンスターゾーンで適用する永続効果です。"
+    },
+    {
+      "id": "card-faq-24324-1.75",
+      "recordType": "card-faq",
+      "title": "三相の魔導兵 FAQ 1.75",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "三相の魔導兵"
+      ],
+      "cardIds": [
+        "24324"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "三相の魔導兵 FAQ 1.75\n【2つ目の『●』の効果について】\nモンスターゾーンで適用できる永続効果です。\nダメージステップでも適用できます。\n自分フィールドのモンスターが2体以上同時に破壊される状況でも、その破壊する処理の代わりにこのカード1枚を破壊できます。\n自分フィールドのこのカードと他のカードが同時に破壊される場合には適用できません。"
+    },
+    {
+      "id": "card-faq-24324-1.875",
+      "recordType": "card-faq",
+      "title": "三相の魔導兵 FAQ 1.875",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "三相の魔導兵"
+      ],
+      "cardIds": [
+        "24324"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "三相の魔導兵 FAQ 1.875\n【3つ目の『●』の効果について】\nモンスターゾーンで発動できる誘発効果です。\nダメージステップには発動できません。"
+    },
+    {
+      "id": "card-faq-24064-1",
+      "recordType": "card-faq",
+      "title": "ドラゴンズ・オーブ FAQ 1",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "ドラゴンズ・オーブ"
+      ],
+      "cardIds": [
+        "24064"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "ドラゴンズ・オーブ FAQ 1\n【1の効果について】\nこのカードの発動時の効果です。\nダメージステップには発動できません。\nターン中適用される効果です。(この効果の処理時だけでなくこの効果の適用後に自分のモンスターゾーンに表側表示で存在するようになったドラゴン族モンスターの発動した効果についても適用されます。)"
+    },
+    {
+      "id": "card-faq-24064-2",
+      "recordType": "card-faq",
+      "title": "ドラゴンズ・オーブ FAQ 2",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "ドラゴンズ・オーブ"
+      ],
+      "cardIds": [
+        "24064"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "ドラゴンズ・オーブ FAQ 2\n【2の効果について】\n墓地で発動できるチェーンブロックの作られる効果です。\nダメージステップには発動できません。"
+    },
+    {
+      "id": "card-faq-24307-1",
+      "recordType": "card-faq",
+      "title": "ビートル・ガードナー FAQ 1",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "ビートル・ガードナー"
+      ],
+      "cardIds": [
+        "24307"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "ビートル・ガードナー FAQ 1\n【1の効果について】\nモンスターゾーンで発動できる誘発効果です。\nダメージステップでも発動できます。\nこの効果で特殊召喚したモンスターがモンスターゾーンに表側表示で存在しなくなった場合に、『効果は無効化され、昆虫族になる』効果の適用はなくなります。"
+    },
+    {
+      "id": "card-faq-24307-2",
+      "recordType": "card-faq",
+      "title": "ビートル・ガードナー FAQ 2",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "ビートル・ガードナー"
+      ],
+      "cardIds": [
+        "24307"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "ビートル・ガードナー FAQ 2\n【2の効果について】\n墓地で発動できる誘発効果です。\nダメージステップでも発動できます。\n『自分フィールドに昆虫族以外の表側表示モンスターが存在しなければ』は、この効果を発動するタイミングで満たしている必要がある条件です。このカードが墓地へ送られたタイミングで、この条件を満たしている必要はありません。\nこの効果で除外されたモンスターはエンドフェイズに、除外された時の表示形式で、除外された時のコントローラーのメインモンスターゾーンに戻ります。その際にチェーンブロックは作られません。(これは特殊召喚ではありません。)"
+    },
+    {
+      "id": "card-faq-24058-1",
+      "recordType": "card-faq",
+      "title": "王の記憶－オベリスクの巨神兵 FAQ 1",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "王の記憶－オベリスクの巨神兵"
+      ],
+      "cardIds": [
+        "24058"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "王の記憶－オベリスクの巨神兵 FAQ 1\n【1の効果について】\n手札で発動できる誘発効果です。\nダメージステップでも発動できます。\nこのカードをドローしたことを条件として発動する場合、ドローした直後にのみ発動できます。チェーン2以降で発動した効果によってドローした場合など、このカードをドローした後に別の処理が続いた場合には、この効果を発動できません。\n処理時に、『このターンに破壊されたモンスターを自分の墓地から可能な限り特殊召喚する』処理を行います。1体以上特殊召喚に成功した場合、その後、『自分フィールドのモンスターを可能な限りリリースし』の処理を行い、1体以上リリースした場合、『このカードを特殊召喚する』処理を行います。この効果で3体以上リリースした場合、さらに『相手フィールドのモンスターを全て破壊し』の処理を行い、1体以上破壊した場合、『相手のLPを半分にする』処理を行います。\n自分の墓地からモンスターを特殊召喚する処理とリリースする処理は同時に行われません。\nリリースする処理とこのカードを特殊召喚する処理は同時に行われる扱いです。\nこのカードを特殊召喚する処理と破壊する処理を両方行う場合、それらは同時に行われません。\n破壊する処理と相手のライフポイントを半分にする処理は同時に行われる扱いです。"
+    },
+    {
+      "id": "card-faq-24058-0.5",
+      "recordType": "card-faq",
+      "title": "王の記憶－オベリスクの巨神兵 FAQ 0.5",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "王の記憶－オベリスクの巨神兵"
+      ],
+      "cardIds": [
+        "24058"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "王の記憶－オベリスクの巨神兵 FAQ 0.5\n【『このカードはこのカードの効果でのみ特殊召喚できる』について】\n効果として扱いません。\nこのカードの効果でしか特殊召喚できません。(特殊召喚したのちフィールドを離れた場合でも、他のカードの効果で特殊召喚できません。)"
+    },
+    {
+      "id": "card-faq-24325-1",
+      "recordType": "card-faq",
+      "title": "千手遊び FAQ 1",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "千手遊び"
+      ],
+      "cardIds": [
+        "24325"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "千手遊び FAQ 1\n【1の効果について】\nお互いにデッキの一番上に置くカードは相手に見せません。\nデッキの上に置く処理とカードをめくる処理は同時には行われません。\nカードをめくる処理、手札に加える処理、デッキの下に戻す処理はそれぞれ同時に行われる扱いです。\nお互いのプレイヤーが手札に加える処理を行う場合、それらは同時に行われる扱いです。\n処理時に、自分・相手のどちらかのデッキが1枚以下の場合、処理は何も行いません。"
+    },
+    {
+      "id": "card-faq-24322-1",
+      "recordType": "card-faq",
+      "title": "暗黒海異 FAQ 1",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "暗黒海異"
+      ],
+      "cardIds": [
+        "24322"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "暗黒海異 FAQ 1\n【1の効果について】\n手札で発動できる起動効果です。"
+    },
+    {
+      "id": "card-faq-24322-2",
+      "recordType": "card-faq",
+      "title": "暗黒海異 FAQ 2",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "暗黒海異"
+      ],
+      "cardIds": [
+        "24322"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "暗黒海異 FAQ 2\n【2の効果について】\n墓地で発動できる誘発効果です。\nダメージステップでも発動できます。"
+    },
+    {
+      "id": "card-faq-24322-2.5",
+      "recordType": "card-faq",
+      "title": "暗黒海異 FAQ 2.5",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "暗黒海異"
+      ],
+      "cardIds": [
+        "24322"
+      ],
+      "questionCardIds": [],
+      "keywords": [
+        "魔法"
+      ],
+      "text": "暗黒海異 FAQ 2.5\n【1つ目の『●』について】\n2の効果で装備魔法カード扱いとなったこのカードが、魔法&罠ゾーンで適用するチェーンブロックの作られない効果です。"
+    },
+    {
+      "id": "card-faq-24322-2.75",
+      "recordType": "card-faq",
+      "title": "暗黒海異 FAQ 2.75",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "暗黒海異"
+      ],
+      "cardIds": [
+        "24322"
+      ],
+      "questionCardIds": [],
+      "keywords": [
+        "魔法"
+      ],
+      "text": "暗黒海異 FAQ 2.75\n【2つ目の『●』について】\n2の効果で装備魔法カード扱いとなったこのカードが、魔法&罠ゾーンで適用するチェーンブロックの作られない効果です。\nお互いのプレイヤーに適用される効果です。(魔法カードの効果を受けない装備モンスターも効果を発動できません。)"
+    },
+    {
+      "id": "card-faq-24310-1",
+      "recordType": "card-faq",
+      "title": "白の悪夢 FAQ 1",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "白の悪夢"
+      ],
+      "cardIds": [
+        "24310"
+      ],
+      "questionCardIds": [],
+      "keywords": [
+        "魔法"
+      ],
+      "text": "白の悪夢 FAQ 1\n【1の効果について】\n魔法&罠ゾーンで発動できるチェーンブロックの作られる効果です。\n自分メインフェイズに発動できます。\n自分のモンスターゾーンに水属性モンスターが表側表示で存在しない場合でも発動できます。\nこの効果の処理以降に自分のモンスターゾーンに表側表示で存在するようになった水属性モンスターにも、このターン中は『攻撃力は、墓地へ送った数×500アップする』効果が適用されます。"
+    },
+    {
+      "id": "card-faq-24310-2",
+      "recordType": "card-faq",
+      "title": "白の悪夢 FAQ 2",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "白の悪夢"
+      ],
+      "cardIds": [
+        "24310"
+      ],
+      "questionCardIds": [],
+      "keywords": [
+        "魔法"
+      ],
+      "text": "白の悪夢 FAQ 2\n【2の効果について】\n魔法&罠ゾーンで適用するチェーンブロックの作られない効果です。"
+    },
+    {
+      "id": "card-faq-24310-3",
+      "recordType": "card-faq",
+      "title": "白の悪夢 FAQ 3",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "白の悪夢"
+      ],
+      "cardIds": [
+        "24310"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "白の悪夢 FAQ 3\n【3の効果について】\n墓地で発動できるチェーンブロックの作られる効果です。\nダメージステップでも発動できます。\nこの効果で特殊召喚したモンスターがモンスターゾーンに表側表示で存在しなくなった場合、『チューナーとして扱う』効果の適用はなくなります。"
+    },
+    {
+      "id": "card-faq-24309-1",
+      "recordType": "card-faq",
+      "title": "白の繁栄 FAQ 1",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "白の繁栄"
+      ],
+      "cardIds": [
+        "24309"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "白の繁栄 FAQ 1\n【1の効果について】\nこのカードの発動時の効果です。\n処理時に、『手札からレベル4以下の水属性モンスターを2体まで特殊召喚する』処理を行います。1体以上特殊召喚に成功し、その後、自分フィールドに同名モンスターが2体以上存在する場合、『その内の1体を選ぶ事ができる。その場合、そのモンスターをチューナーとして扱う』処理を行うことができます。\n特殊召喚する処理とチューナーとして扱う処理を両方行う場合、それらは同時に行われません。\nこの効果でチューナーとして扱っているモンスターがモンスターゾーンに表側表示で存在しなくなった場合、『チューナーとして扱う』効果の適用はなくなります。"
+    },
+    {
+      "id": "card-faq-24309-2",
+      "recordType": "card-faq",
+      "title": "白の繁栄 FAQ 2",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "白の繁栄"
+      ],
+      "cardIds": [
+        "24309"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "白の繁栄 FAQ 2\n【2の効果について】\n墓地で発動できるチェーンブロックの作られる効果です。\nダメージステップには発動できません。\n『その内の1体と同名の他のモンスターが自分のフィールドか墓地に存在していれば』は、この効果を発動するタイミングで満たしている必要がある条件です。モンスターが特殊召喚されたタイミングで、この条件を満たしている必要はありません。"
+    },
+    {
+      "id": "card-faq-24311-1",
+      "recordType": "card-faq",
+      "title": "白の防衛線 FAQ 1",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "白の防衛線"
+      ],
+      "cardIds": [
+        "24311"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "白の防衛線 FAQ 1\n【1の効果について】\nこのカードの発動時の効果です。\nダメージステップには発動できません。\n通常モンスターや既に効果が無効化されているモンスターを対象とすることもできます。(処理時に、対象のモンスターは守備表示になります。)\nこの効果の処理以降、『このターン、自分が受ける効果ダメージは0になる』状態になります。(このターン既に受けた効果ダメージはなくなりません。)\n無効化する処理や守備表示になる処理に成功したかに関わらず、このカードの発動や効果が無効にならなかったのであれば、『このターン、自分が受ける効果ダメージは0になる』状態になります。"
+    },
+    {
+      "id": "card-faq-24311-2",
+      "recordType": "card-faq",
+      "title": "白の防衛線 FAQ 2",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "白の防衛線"
+      ],
+      "cardIds": [
+        "24311"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "白の防衛線 FAQ 2\n【2の効果について】\n墓地で発動できるチェーンブロックの作られる効果です。\nダメージステップには発動できません。\nこの効果でセットしたこのカードは、『フィールドから離れた場合に除外される』状態になります。"
+    },
+    {
+      "id": "card-faq-24314-1",
+      "recordType": "card-faq",
+      "title": "ラメイソンの守り手ジュノン FAQ 1",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "ラメイソンの守り手ジュノン"
+      ],
+      "cardIds": [
+        "24314"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "ラメイソンの守り手ジュノン FAQ 1\n【1の効果について】\n手札で発動できる起動効果です。"
+    },
+    {
+      "id": "card-faq-24314-2",
+      "recordType": "card-faq",
+      "title": "ラメイソンの守り手ジュノン FAQ 2",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "ラメイソンの守り手ジュノン"
+      ],
+      "cardIds": [
+        "24314"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "ラメイソンの守り手ジュノン FAQ 2\n【2の効果について】\nモンスターゾーンで発動できる起動効果です。\n処理時に、『その内の1枚を除外し』の処理を行い、除外に成功した場合、『もう1枚を手札に加える』処理を行います。この効果で「魔導書」カードが手札に加わった場合、さらに、『フィールドのカード1枚を破壊』する処理を行うことができます。\n除外する処理と手札に加える処理は同時に行われた扱いです。\n手札に加える処理と破壊する処理を両方行う場合、それらは同時に行われません。\n処理時に、対象としたカードの内1枚が対象から外れていた場合でも、もう1枚について除外する処理を行います。"
+    },
+    {
+      "id": "card-faq-24306-1",
+      "recordType": "card-faq",
+      "title": "レインボー・スパイダー FAQ 1",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "レインボー・スパイダー"
+      ],
+      "cardIds": [
+        "24306"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "レインボー・スパイダー FAQ 1\n【1の効果について】\nモンスターゾーンで発動できる誘発効果です。"
+    },
+    {
+      "id": "card-faq-24306-2",
+      "recordType": "card-faq",
+      "title": "レインボー・スパイダー FAQ 2",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "レインボー・スパイダー"
+      ],
+      "cardIds": [
+        "24306"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "レインボー・スパイダー FAQ 2\n【2の効果について】\n墓地で発動できる起動効果です。\n処理時に、『その自分のモンスターのX素材を1つ取り除き』の処理を行い、取り除くことに成功した場合、『そのモンスターよりランクが1つ高い「No.」モンスター1体を、対象のモンスターの上に重ねてX召喚扱いでEXデッキから特殊召喚する』処理を行います。\n素材を取り除く処理と特殊召喚する処理は同時に行われる扱いです。\nこの効果の処理以降、『このターン、自分はモンスターを特殊召喚できない』状態になります。(既にモンスターを特殊召喚したターンでもこの効果を発動できます。)\n特殊召喚する処理に成功したかに関わらず、この効果の発動や効果が無効にならなかったのであれば、『このターン、自分はモンスターを特殊召喚できない』状態になります。"
     }
   ]
 }

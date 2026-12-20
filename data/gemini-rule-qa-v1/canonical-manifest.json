@@ -1,37 +1,37 @@
 {
   "schemaVersion": 3,
   "kind": "gemini-rule-qa-canonical-stage",
-  "dataRevision": "b1c75fa2a639b42d11a405590dd4df93a8fcbda13ae7258c39a9bb19c4c03d21",
-  "qaRevision": "33ed983c1a1e708a989492b7fab487071d0134cfd373b0e3174537a144b52110",
-  "qaContentRevision": "33ed983c1a1e708a989492b7fab487071d0134cfd373b0e3174537a144b52110",
+  "dataRevision": "d1be104e31fa23b89f3fdcc4e42337141b71407b9601f5c56ace1b977c3c0bca",
+  "qaRevision": "8c62dda673a791748e20fe97f8a7ec9c0c70af306655815d6a44922454956bad",
+  "qaContentRevision": "8c62dda673a791748e20fe97f8a7ec9c0c70af306655815d6a44922454956bad",
   "ruleContentRevision": "80c8811c56842b6f7a7e029d6391f22a5b01f9e810b2e784caf54f88766a1d22",
-  "structureMappingRevision": "f0814ba84b61cf33423703e10a3b60e537b534a1b5f7ed0c65e65af3694ad64d",
+  "structureMappingRevision": "3e77892c680d6fa4be0f0bb1f9c40e6d7255d4d9df63955440fe984f96604a5f",
   "sources": {
     "rulings": {
       "file": "rulings.json",
-      "bytes": 48095781,
-      "sha256": "4c71efb72d056cb0d8382dcaa220c216ed682717308d5868adc18e99bec908ec"
+      "bytes": 48214290,
+      "sha256": "ece30561c8e7d29b94d7830219ffe2fe34392927a5a4d579abcaac653e62df30"
     },
     "qaIndex": {
       "file": "qa-index.json",
-      "bytes": 74627968,
-      "sha256": "a9a27ab88d1e8a3e0c4d62d3be069abe022f6ca0033eade89d12b53c4df3f7d2"
+      "bytes": 74731373,
+      "sha256": "16e14b3d2a528a3e2f72723c17a4389a15df2e11e20e79ba37d4583404be93b7"
     },
     "rules": {
       "file": "ocg-rule-corpus.json",
       "bytes": 9956391,
-      "sha256": "8ed46e046b7368acc7421576f39dccfef7c81a67d81c56f437568d5356b4c801"
+      "sha256": "e2d4b49afe2da9499c2a7920a4217f134fa2bd998a8fba26c79308e643be6284"
     },
     "ragDataRevision": {
       "file": "rag-data-revision-manifest.json",
       "bytes": 1479,
-      "sha256": "dcf567a3f752f1f70c469dba66085c3270fa6f32200647692cbca259f3853fff",
-      "revision": "b1c75fa2a639b42d11a405590dd4df93a8fcbda13ae7258c39a9bb19c4c03d21"
+      "sha256": "3c27085bb0183de12a91f3ac9463728ab3181cc4ae80829ca4032404ffd0fa75",
+      "revision": "d1be104e31fa23b89f3fdcc4e42337141b71407b9601f5c56ace1b977c3c0bca"
     },
     "cards": {
       "file": "cards.json",
       "bytes": 33562570,
-      "sha256": "29d7244a278cc71f65da5558a1faa357c604263be322d44388ab38d525280dd9"
+      "sha256": "0d6e05526565833b90a9a24497104aade647c413bc4a983c2ea4608c9aeea9b0"
     }
   },
   "ruleSourcePublication": {
@@ -214,11 +214,11 @@
     "absentSourceIds": []
   },
   "counts": {
-    "qaRecords": 37679,
+    "qaRecords": 37766,
     "ruleRecords": 28,
     "sourceAtoms": 1241,
     "readingUnits": 420,
-    "navigationInputs": 38107,
+    "navigationInputs": 38194,
     "ruleDenseInputs": 7667,
     "qaDenseInputs": 11676
   },
@@ -226,10 +226,10 @@
     "qaRecords": {
       "file": "qa-records.json.gz",
       "encoding": "gzip",
-      "bytes": 6547413,
-      "sha256": "7de4ab2d89a01937d83922b74b94ea0f78e0577311f67cc7133a7bd6fdcb0078",
-      "canonicalBytes": 65385925,
-      "canonicalSha256": "d027d91ffd5bf7564e5e3cdca34c226f9211cf259894c9d1f94b327d3d9138d2"
+      "bytes": 6554687,
+      "sha256": "57f8afd1abf031f560fe607d6f1f3a80865c755259d1c7ac5f91ab2fcee85cc1",
+      "canonicalBytes": 65451970,
+      "canonicalSha256": "bfe920b63c06af69f4e413065025fe9a85e9b21950f0813364ea3e955afdd32a"
     },
     "ruleRecords": {
       "file": "rule-records.json.gz",
@@ -242,35 +242,35 @@
     "qaLexicalIndex": {
       "file": "qa-lexical-index.bm25.gz",
       "encoding": "gzip",
-      "bytes": 52320408,
-      "sha256": "65c935288dd45483f272b4d2a6438a2fd1be042c3c8dd7e85ab2014d1abe26d5",
-      "canonicalBytes": 213313936,
-      "canonicalSha256": "bddf4980807352bdc13368437367b3ed77260f71028b8ee5c8e20e3c63e2ecc7"
+      "bytes": 52331669,
+      "sha256": "8a54ffe7418483bc060c1b506beabad674a490885a9722f6275b11a0b9cc93bf",
+      "canonicalBytes": 213788200,
+      "canonicalSha256": "b391598b5c311051020e3a981688ffb5c6a6dfa53c6d6e32d955102af0f1cb22"
     },
     "structureMapping": {
       "file": "structure-mapping.json.gz",
       "encoding": "gzip",
-      "bytes": 8125788,
-      "sha256": "2805c8e2823f0b40b9ea25707886ed25ae5b1259eff44ca725bf4c7991785791",
-      "canonicalBytes": 50534026,
-      "canonicalSha256": "8cee7524bf1792b8dba8be363cd0ccbe9632fc8b782303670d22ae2e0f099525"
+      "bytes": 8137782,
+      "sha256": "577e2696827adb7cb6ff4deb9cc372066b2595ccc67fe8967c08c6488ebfc6a1",
+      "canonicalBytes": 50577394,
+      "canonicalSha256": "b5748355f77f4eabbf3e692462d52ce1c3c9bd432233910177f46d8bbf340b4a"
     },
     "navigationInputs": {
       "file": "navigation-inputs.json.gz",
       "encoding": "gzip",
-      "bytes": 16521420,
-      "sha256": "c6574c2c51d1c4a1fd146c51ff1333ac9f699fcd6e918ce15fa6271f970fd0a1",
-      "canonicalBytes": 113030485,
-      "canonicalSha256": "0e5edcc309ae9df7d08a1cdbeabc948050cb2dcbf65c3abe5f3af8d9946868bb"
+      "bytes": 16546267,
+      "sha256": "70f9caa2b7179d69bd40b379655544fe471bf041c02c49fc52b53399637008e6",
+      "canonicalBytes": 113185120,
+      "canonicalSha256": "81556e6ecbcb0b881fd3e677b8c27d45dae2f38b75b0e1d8f84064d91d6d4a21"
     },
     "denseInputs": {
       "file": "dense-inputs.json.gz",
       "encoding": "gzip",
-      "bytes": 6117160,
-      "sha256": "d33901ad256275415fd08f69fe3160babbe7e65c20da80e970603a1303e24529",
-      "canonicalBytes": 55193535,
-      "canonicalSha256": "77a1a1db35506b83bd2ac57384ef9600d0aa9a8f4ee58082729e34fe7c007eb8"
+      "bytes": 6119043,
+      "sha256": "f5cf1a734ed69047cf4626159c3916e261efc63b917baad4788944a9425ead63",
+      "canonicalBytes": 55189906,
+      "canonicalSha256": "653b3bbecbeefacd5029957a1b5c298126997cd1a98f27beb24f5c2aba540755"
     }
   },
-  "canonicalRevision": "81631b88627420224b0e71ee490d40f2a278ac4887d4d0e6de8350cef32f99f2"
+  "canonicalRevision": "389ebeaaccd292214fdc60ab1050b93da2ecfb4b842634ef4d79bc8992d62a8d"
 }
