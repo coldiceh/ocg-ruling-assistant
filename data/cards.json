@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T00:04:52.639Z",
+  "generatedAt": "2026-12-21T00:41:48.495Z",
   "records": [
     {
       "id": "21385",
@@ -1010150,6 +1010150,54 @@
           "sourceField": "cn_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "24312"
+        }
+      ]
+    },
+    {
+      "id": "24189",
+      "type": "monster",
+      "cardType": "monster",
+      "race": "Warrior",
+      "monsterPropertyIds": [
+        "12",
+        "4"
+      ],
+      "monsterProperties": [
+        "Warrior",
+        "Effect"
+      ],
+      "propertyIds": [
+        "12",
+        "4"
+      ],
+      "properties": [
+        "Warrior",
+        "Effect"
+      ],
+      "attack": 1900,
+      "atk": 1900,
+      "defense": 1000,
+      "def": 1000,
+      "level": 5,
+      "attribute": "light",
+      "name": "神を呼ぶ三銃士",
+      "cnName": "呼唤神的三铳士",
+      "jaName": "神を呼ぶ三銃士",
+      "effectText": "このカード名の①③の効果はそれぞれ１ターンに１度しか使用できない。\n①：このカードを手札から捨てて発動できる。「オシリスの天空竜」１体またはそのカード名が記された魔法・罠カード１枚をデッキから手札に加える。\n②：「オシリスの天空竜」をA召喚する場合、このカードは３体分のリリースにできる。\n③：このカードが墓地に存在する場合、手札の「オシリスの天空竜」１体を相手に見せて発動できる。このカードを特殊召喚する。この効果で特殊召喚したこのカードは、フィールドから離れた場合に除外される。",
+      "released": true,
+      "aliases": [
+        "神を呼ぶ三銃士",
+        "呼唤神的三铳士"
+      ],
+      "sourceUrl": "https://db.ygoresources.com/data/card/24189",
+      "updatedAt": "2026-12-21T00:41:36.123Z",
+      "chineseNameSources": [
+        {
+          "name": "呼唤神的三铳士",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24189"
         }
       ]
     },

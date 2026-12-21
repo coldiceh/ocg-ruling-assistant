@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T00:04:52.639Z",
+  "generatedAt": "2026-12-21T00:41:48.495Z",
   "records": [
     {
       "id": "21385",
@@ -963113,6 +963113,51 @@
         "Spellcaster",
         "Fusion",
         "Tuner",
+        "Effect"
+      ]
+    },
+    {
+      "id": "24189",
+      "name": "神を呼ぶ三銃士",
+      "cnName": "呼唤神的三铳士",
+      "jaName": "神を呼ぶ三銃士",
+      "aliases": [
+        "神を呼ぶ三銃士",
+        "呼唤神的三铳士"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "呼唤神的三铳士",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24189"
+        }
+      ],
+      "released": true,
+      "type": "monster",
+      "cardType": "monster",
+      "race": "Warrior",
+      "attribute": "light",
+      "attack": 1900,
+      "defense": 1000,
+      "atk": 1900,
+      "def": 1000,
+      "level": 5,
+      "propertyIds": [
+        "12",
+        "4"
+      ],
+      "properties": [
+        "Warrior",
+        "Effect"
+      ],
+      "monsterPropertyIds": [
+        "12",
+        "4"
+      ],
+      "monsterProperties": [
+        "Warrior",
         "Effect"
       ]
     },

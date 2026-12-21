@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T00:04:52.639Z",
+  "generatedAt": "2026-12-21T00:41:48.495Z",
   "records": [
     {
       "alias": "“K9刑侦案件”",
@@ -422478,6 +422478,20 @@
       "normalizedAlias": "古代龙的巫女",
       "cardId": "24312",
       "cardName": "古の竜の巫女",
+      "language": "zh"
+    },
+    {
+      "alias": "神を呼ぶ三銃士",
+      "normalizedAlias": "神を呼ぶ三銃士",
+      "cardId": "24189",
+      "cardName": "神を呼ぶ三銃士",
+      "language": "ja"
+    },
+    {
+      "alias": "呼唤神的三铳士",
+      "normalizedAlias": "呼唤神的三铳士",
+      "cardId": "24189",
+      "cardName": "神を呼ぶ三銃士",
       "language": "zh"
     },
     {
