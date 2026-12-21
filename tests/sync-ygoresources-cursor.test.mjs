@@ -35,6 +35,7 @@ test('sync persists unfinished changes and advances only the captured manifest b
       else if (p.startsWith('/data/qa/')) {
         fs.appendFileSync(process.env.SYNC_TEST_REQUESTS, p+'\\n');
         if (p.endsWith('/1002')) status = round === 1 ? 503 : 410;
+        else if (p.endsWith('/1001')) body = {qaData:{en:{question:'Old translation',answer:'Old text',translationStatus:'zombie'}}};
         else body = {qaData:{ja:{question:'Fixture question',answer:'Fixture answer'}}};
       }
       return new Response(JSON.stringify(body), {status, headers:{'content-type':'application/json','x-cache-revision':revision}});
@@ -63,6 +64,12 @@ test('sync persists unfinished changes and advances only the captured manifest b
         records: source.records,
       }) + '\n');
     }
+    const index = JSON.parse(await fs.readFile(path.join(root, 'data/qa-index.json'), 'utf8'));
+    const old = index.records.find(row => row.sourceId === '1001');
+    assert.equal(old.translationStatus, 'zombie');
+    assert.equal(old.status, 'needs_review');
+    const report = JSON.parse(await fs.readFile(path.join(root, 'data/sync-report.json'), 'utf8'));
+    assert.deepEqual(report.qaSourceReview, { zombie: 1 });
     return {meta:JSON.parse(await fs.readFile(path.join(root,'data/snapshot-meta.json'),'utf8')),
       requests:(await fs.readFile(requests,'utf8')).trim().split('\n').filter(Boolean)};
   }

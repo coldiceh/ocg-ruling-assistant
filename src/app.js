@@ -2299,10 +2299,11 @@ function renderRagAnswer(answer) {
   renderList(ui.questionsList, [
     ...publicFormalQueryLines(answer.formalQueryResults || []),
     ...(answer.missingInfo || []),
+    ...sourceChangeWarnings(answer.sourceChanges),
     ...publicRiskLines(answer.riskFlags || []),
     ...(debugUiEnabled ? ragBudgetLines(answer.debug?.budgetStatus) : []),
   ]);
-  renderSources(ragEvidenceSources(answer.usedEvidence));
+  renderSources(ragEvidenceSources(answer.usedEvidence, answer.sourceChanges));
   renderParserDebug(answer.debug || null);
   renderFeedbackPanel(answer);
 }
@@ -2324,10 +2325,29 @@ function renderEngineReproReplay(container, engineRepro) {
   container.appendChild(details);
 }
 
-function ragEvidenceSources(items) {
-  return (Array.isArray(items) ? items : []).map((item) => ({
+function sourceChangeWarnings(changes = []) {
+  if (!Array.isArray(changes) || !changes.length) return [];
+  const changed = changes.some(item => item.state === "changed");
+  const unavailable = changes.some(item => item.state === "unavailable");
+  const reason = changed && unavailable
+    ? lt("部分依据已更新，另有资料暂无法核对", "Some sources have changed and others cannot be verified", "一部の資料が更新され、確認できない資料もあります")
+    : changed
+      ? lt("引用的资料已更新", "The cited material has changed", "参照資料が更新されています")
+      : lt("部分依据在当前资料库中无法核对", "Some sources cannot be verified in the current database", "現在のデータベースで確認できない資料があります");
+  return [lt(`这是历史回答。${reason}。请查看「资料来源」中的标记，必要时重新提问。`,
+    `This is a saved answer. ${reason}. See the marked sources and ask again if needed.`,
+    `保存された回答です。${reason}。参照資料の表示を確認し、必要に応じて再度質問してください。`)];
+}
+
+function ragEvidenceSources(items, changes = []) {
+  const states = new Map((Array.isArray(changes) ? changes : []).map(row => [row.index, row.state]));
+  const notice = state => state === "changed"
+    ? lt("已更新", "Updated", "更新あり")
+    : state === "unavailable" ? lt("待复核", "Needs review", "要確認") : "";
+  return (Array.isArray(items) ? items : []).map((item, index) => ({
     ...item,
     label: tr(ragEvidenceLabel(item.type)),
+    changeLabel: notice(states.get(index)),
     detail: String(item.displayTitle || "").trim() || item.title || item.id || "",
     id: item.id || "",
     url: item.sourceUrl || item.url || "",
@@ -7118,14 +7138,15 @@ function renderSources(sources, { title = "" } = {}) {
       || String(normalizedSource.title || (detail !== url ? detail : "资料来源")).trim() || "资料来源";
     // Only identical source URLs/titles share a row. All selected entries
     // remain available below, in their original order.
-    const key = JSON.stringify([url, title, normalizedSource.label || normalizedSource.name || "资料来源"]);
+    const key = JSON.stringify([url, title, normalizedSource.label || normalizedSource.name || "资料来源", normalizedSource.changeLabel]);
     if (!groups.has(key)) groups.set(key, { url, title, source: normalizedSource, entries: [] });
     groups.get(key).entries.push(normalizedSource);
   }
   for (const { url, title, source: normalizedSource, entries } of groups.values()) {
     const node = document.createElement("div");
     node.className = "source-item";
-    appendText(node, "strong", normalizedSource.label || normalizedSource.name || tr("资料来源"));
+    const label = appendText(node, "strong", normalizedSource.label || normalizedSource.name || tr("资料来源"));
+    if (normalizedSource.changeLabel) appendText(label, "span", normalizedSource.changeLabel).className = "source-change";
     if (url) {
       const link = document.createElement("a");
       link.href = url;

@@ -1,3 +1,6 @@
+import { translationIssue } from "./qaSourceStatus.mjs";
+import { detectTranslationPlaceholder } from "./rulingDataQuality.mjs";
+
 const DEFAULT_BASE_URL = "https://db.ygoresources.com";
 const DEFAULT_TIMEOUT_MS = 1800;
 const DEFAULT_CACHE_TTL_MS = 10 * 60 * 1000;
@@ -404,8 +407,9 @@ function optionalNumber(value) {
 }
 
 function normalizeQaRecord(qaId, payload, cardNameById, selection) {
-  const localized = payload?.qaData?.ja || payload?.qaData?.en || firstObjectValue(payload?.qaData);
-  if (!localized) return null;
+  const localized = payload?.qaData?.ja;
+  if (!localized || translationIssue(localized.translationStatus)) return null;
+  if ([localized.title, localized.question, localized.answer].some(detectTranslationPlaceholder)) return null;
   const cardIds = uniqueNumericIds(payload?.cards);
   const rawQuestion = localized.title || localized.question;
   const rawDetailedQuestion = localized.question || localized.title;

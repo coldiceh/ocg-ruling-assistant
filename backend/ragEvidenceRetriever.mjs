@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { currentEvidenceRecords } from "./qaSourceStatus.mjs";
 import { searchCards } from "./baigeCardProvider.mjs";
 import { createLocalCardDataProvider } from "./cardDataProvider.mjs";
 import { normalizeCardKey } from "./ragCardExtractor.mjs";
@@ -1753,7 +1754,7 @@ function cacheNormalizedData(cards, records, qaRecords, data) {
 function evidenceRecordBuckets(data) {
   const cached = evidenceRecordBucketsCache.get(data);
   if (cached) return cached;
-  const all = [...data.records, ...data.qaRecords];
+  const all = currentEvidenceRecords(data.records, data.qaRecords);
   // Rich ruling records and the cumulative QA index can contain different
   // snapshots of the same official item. Select the structurally most complete
   // version instead of relying on which source array happens to come first:

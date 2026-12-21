@@ -210,6 +210,29 @@ function fixture({ assets = schema3Assets(), plan, select, countTokens = 500,
   return { provider, requests, calls };
 }
 
+test('historical QA is omitted before card, lexical, dense and navigation lane limits', async () => {
+  const archived = Array.from({ length: 34 }, (_, i) => ({ ...qa, id: 'ygoresources-qa-' + (i + 100),
+    questionLocale: 'en', answerLocale: 'en', answer: 'obsolete body ' + i, cardIds: ['10'] }));
+  const valid = { ...qa, id: 'ygoresources-qa-500', questionLocale: 'ja', answerLocale: 'ja', cardIds: ['10'] };
+  const assets = schema3Assets([rule], [...archived, valid]);
+  const keep = assets.structureMapping.qaUnits.at(-1).unitKey;
+  for (const nav of assets.navigationRecords) {
+    if (assets.structureMapping.qaUnits.some(u => u.unitKey === nav.unitKey)) nav.sourceKind = 'qa';
+  }
+  for (const partition of ['legacy', 'unit-source-kind', 'source-family']) {
+    const { provider, requests } = fixture({ assets });
+    const result = await provider.retrieve({ ...input, env: { ...input.env, RULE_NAVIGATION_PARTITION: partition },
+      cardResolution: { ...input.cardResolution, resolvedCards: [{ id: '10', name: 'card' }] } });
+    const lanes = result.telemetry.bounded.reading.lanes.filter(lane => lane.sourceKind === 'qa');
+    for (const channel of ['confirmed_card_qa', 'original_lexical', 'original_dense', 'navigation_lexical']) {
+      const lane = lanes.find(item => item.channel === channel);
+      assert.deepEqual(lane?.hits.map(hit => hit.unitKey), [keep], partition + '/' + channel);
+    }
+    assert.doesNotMatch(JSON.stringify(requests), /obsolete body/u);
+    assert.match(JSON.stringify(requests), /complete fixture answer/u);
+  }
+});
+
 test('production retrieval enables pure RRF and can restore the unchanged legacy requests', async () => {
   const baseline = fixture(), rollback = fixture(), rrf = fixture();
   const original = await baseline.provider.retrieve(input);

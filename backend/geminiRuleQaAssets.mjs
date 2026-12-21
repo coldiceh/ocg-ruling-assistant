@@ -129,6 +129,18 @@ async function readBoundJson(assetDir, descriptor) {
   }
 }
 
+// Share reads need only the original QA/FAQ bodies. Never load search indexes or
+// generate embeddings just to compare a saved answer with this deployment.
+export async function readReleasedQaRecords(dataDir) {
+  const assetDir = join(dataDir, GEMINI_RULE_QA_ASSET_DIRECTORY);
+  const manifest = validateManifest(JSON.parse(await readFile(join(assetDir, GEMINI_RULE_QA_MANIFEST_FILE), "utf8")));
+  const records = await readBoundJson(assetDir, manifest.assets.qaRecords);
+  if (!Array.isArray(records) || records.length !== manifest.counts.qaRecords) {
+    throw new Error("gemini_rule_qa_asset_count_invalid");
+  }
+  return records;
+}
+
 async function loadUncached(assetDir) {
   const manifestBytes = await readFile(join(assetDir, GEMINI_RULE_QA_MANIFEST_FILE));
   let manifest;

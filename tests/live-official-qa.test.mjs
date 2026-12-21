@@ -576,7 +576,7 @@ test("live QA detail discovery uses a bounded fetch pool", async () => {
       activeQaFetches -= 1;
       return jsonResponse({
         cards: [],
-        qaData: { en: {
+        qaData: { ja: {
           question: `Question ${qaMatch[1]}`,
           answer: "Apply the printed text.",
         } },

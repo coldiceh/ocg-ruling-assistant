@@ -1,3 +1,4 @@
+import { qaSourceIssue } from './qaSourceStatus.mjs';
 import { renderQaProjectedPrompt, renderSectionProjectedPrompt } from './decisionsEvidenceDisplay.mjs';
 import { renderReadableData, readableRuleUnit } from './readableEvidenceText.mjs';
 import { buildRagRulingPromptBundle } from './ragRulingPrompt.mjs';
@@ -138,6 +139,7 @@ function selectedBodiesForSelection(selection) {
 }
 
 export function packGeminiSelection({ selection, userQuery, answerLocale = 'zh-CN', cardResolution, retrievedEvidence = {}, maxPromptChars = GEMINI_EVIDENCE_MAX_PROMPT_CHARS, compactDisplay = false, evidenceStatusLine = false }) {
+  if (selection.selectedQa.some(item => qaSourceIssue(item.record))) throw new Error('gemini_qa_source_not_current');
   const selectedBodies = selectedBodiesForSelection(selection);
   const baseEvidence = { userProvidedCardTexts: retrievedEvidence.userProvidedCardTexts || [],
     cardTexts: retrievedEvidence.cardTexts || [] };

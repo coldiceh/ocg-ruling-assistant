@@ -16,6 +16,7 @@ artifacts/*-local.json
 *.zip
 preview.png
 data/public-release.json
+data/public-release-qa.json
 .private-evaluation-keys/
 
 # Private evaluation inputs and historical experiment output stay outside Git.

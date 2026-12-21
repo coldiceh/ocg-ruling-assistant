@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import { qaSourceIssue } from "./qaSourceStatus.mjs";
 
 import {
   buildManualCaptureCompleteLexicalQueryQueue,
@@ -249,12 +250,13 @@ function buildRequestTools(compiled, { pageSize = 4, cardIds = [] } = {}) {
   const limit = normalizePageSize(pageSize);
   const confirmedCardIds = normalizeCardIds(cardIds);
   const cardLinkedQueue = rankCardLinked(compiled, confirmedCardIds);
+  const isCurrent = candidate => !compiled.excluded.has(candidate.handle);
 
   function search({ queries, cursor } = {}) {
     const normalizedQueries = normalizeQueries(queries);
     const queryFingerprint = sha256(canonicalJson({ queries: normalizedQueries, cardIds: confirmedCardIds }));
     const lexical = compiled.candidates.length ? rankLexicalUnion(compiled, normalizedQueries) : Object.freeze([]);
-    const ordered = mergeQueues([cardLinkedQueue, lexical], compiled.byHandle);
+    const ordered = mergeQueues([cardLinkedQueue, lexical], compiled.byHandle).filter(isCurrent);
     const offset = decodeCursor(cursor, {
       qaRevision: compiled.qaRevision,
       queryFingerprint,
@@ -279,7 +281,7 @@ function buildRequestTools(compiled, { pageSize = 4, cardIds = [] } = {}) {
   function searchAll({ queries } = {}) {
     const normalizedQueries = normalizeQueries(queries);
     const lexical = compiled.candidates.length ? rankLexicalUnion(compiled, normalizedQueries) : Object.freeze([]);
-    return Object.freeze(mergeQueues([cardLinkedQueue, lexical], compiled.byHandle).map(publicItem));
+    return Object.freeze(mergeQueues([cardLinkedQueue, lexical], compiled.byHandle).filter(isCurrent).map(publicItem));
   }
 
   function* searchBounded({ queries } = {}) {
@@ -288,7 +290,7 @@ function buildRequestTools(compiled, { pageSize = 4, cardIds = [] } = {}) {
       ? iterateLexicalUnion(compiled, normalizedQueries)
       : Object.freeze([]);
     for (const candidate of mergeQueueIterables([cardLinkedQueue, lexical], compiled.byHandle)) {
-      yield publicItem(candidate);
+      if (isCurrent(candidate)) yield publicItem(candidate);
     }
   }
 
@@ -343,7 +345,9 @@ export function createQaSnapshot({ records, qaRevision, lexicalIndexBytes, bundl
   }));
   const byHandle = new Map(candidates.map((candidate) => [candidate.handle, candidate]));
   const snapshotHandles = Object.freeze(candidates.map((candidate) => candidate.handle));
-  const compiled = { qaRevision: revision, records: snapshot, candidates, byHandle, snapshotHandles };
+  // Retain the complete handle list for dense-index verification, even for older releases.
+  const excluded = new Set(candidates.filter(item => qaSourceIssue(item.record)).map(item => item.handle));
+  const compiled = { qaRevision: revision, records: snapshot, candidates, byHandle, snapshotHandles, excluded };
 
   if (lexicalIndexBytes !== undefined) {
     installManualCaptureLexicalIndex({ candidates, dataRevision: revision, bytes: lexicalIndexBytes,

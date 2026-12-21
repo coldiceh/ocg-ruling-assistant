@@ -19,6 +19,7 @@ import {
   wantsPublicAnswerProgress,
 } from "../backend/publicAnswerProgress.mjs";
 import { createPublicAnswerPreparationStore, publicAnswerShareRecord } from "../backend/publicAnswerPreparationStore.mjs";
+import { answerSourceChanges } from "../backend/answerSourceChanges.mjs";
 import { translatePublicSource } from "../backend/publicSourceTranslation.mjs";
 import { enforcePublicRequestRateLimit } from "../backend/publicRequestRateLimit.mjs";
 import { readQueryAuditRequestContext } from "../backend/publicQueryAudit.mjs";
@@ -39,6 +40,7 @@ export function createPublicAnswerHandler({
   rateLimit = enforcePublicRequestRateLimit,
   answer = answerPublicRulingQuestion,
   translate = translatePublicSource,
+  compareSources = answerSourceChanges,
   waitEngineRepro = awaitEngineReproAtMainCompletion,
   now = Date.now,
 } = {}) {
@@ -53,7 +55,7 @@ return async function handler(request, response) {
   if (request.method === "GET") {
     const shareId = readShareQuery(request);
     if (shareId !== null) {
-      await respondWithAnswerShare({ response, shareId, env, createStore });
+      await respondWithAnswerShare({ response, shareId, env, createStore, compareSources });
       return;
     }
     response.status(200).json(await getPublicAnswerModelInfo({ env }));
@@ -375,7 +377,7 @@ async function answerWithProgressStream({
   }
 }
 
-// GET /api/answer?share=<id>: the stored question and answer of one link. Reads storage only.
+// GET /api/answer?share=<id> reads storage and the deployed source snapshot only.
 function readShareQuery(request) {
   let value = request?.query?.share;
   if (value === undefined) {
@@ -389,17 +391,22 @@ function readShareQuery(request) {
   return value === undefined || value === null ? null : String(value);
 }
 
-async function respondWithAnswerShare({ response, shareId, env, createStore }) {
+async function respondWithAnswerShare({ response, shareId, env, createStore, compareSources }) {
   try {
     const record = await createStore({ env }).readAnswerShare(shareId);
-    // A record never changes once written; the CDN may serve repeat opens of the same link.
-    response.setHeader("cache-control", "public, max-age=300, s-maxage=86400");
+    let sourceChanges = [];
+    try {
+      sourceChanges = await compareSources(record.answer?.usedEvidence);
+    } catch { /* A failed comparison must not break the link or claim a change. */ }
+    // The answer is immutable, but its source notices depend on the release.
+    response.setHeader("cache-control", "public, max-age=0, s-maxage=300");
     response.status(200).json({
       share: {
         id: shareId,
         createdAt: record.createdAt || null,
         question: typeof record.question === "string" ? record.question : "",
-        answer: presentPublicAnswer({ ...record.answer, shareId }, { channel: "web", env }),
+        answer: presentPublicAnswer({ ...record.answer, shareId,
+          ...(sourceChanges.length ? { sourceChanges } : {}) }, { channel: "web", env }),
         ...(record.progress ? { progress: record.progress } : {}),
       },
     });

@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { qaSourceIssue } from "./qaSourceStatus.mjs";
 import { retrieveLiveOfficialQa } from "./liveOfficialQaProvider.mjs";
 import { projectOfficialQaQuestion } from "./officialQaQuestionProjection.mjs";
 
@@ -113,6 +114,9 @@ export async function retrieveExactOfficialQaDirect({
   if (!pool.complete) return noMatch(pool.reason, query, pool);
   if (!pool.qaIds.length) return noMatch("exact_candidate_pool_empty", query, pool);
 
+  // A known historical body is not a missing live candidate. Do not fetch it again.
+  const excluded = new Set(qaRecords.filter(record => qaSourceIssue(record)).map(officialQaId));
+  pool.qaIds = pool.qaIds.filter(id => !excluded.has(id));
   const currentLocalRecords = currentOfficialQaRecords(qaRecords);
   const localByQaId = groupRecordsByQaId(currentLocalRecords);
   const missingQaIds = pool.qaIds.filter((id) => !(localByQaId.get(id) || []).length);
@@ -352,6 +356,7 @@ function normalizeDiscoveryIndex(value) {
 function currentOfficialQaRecords(records) {
   return (records || []).filter((record) => (
     ["qa", "official-database"].includes(String(record?.recordType || ""))
+    && !qaSourceIssue(record)
     && CURRENT_STATUSES.has(String(record?.status || "").toLowerCase())
     && officialQaId(record)
   ));

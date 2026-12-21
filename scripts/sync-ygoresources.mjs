@@ -1,4 +1,5 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { markQaSource } from "../backend/qaSourceStatus.mjs";
 import { preserveFetchTimestamp } from "./lib/sync-input-stability.mjs";
 import { exportReadableSources } from "./export-readable-sources.mjs";
 import { dirname, join, resolve } from "node:path";
@@ -133,14 +134,14 @@ async function main() {
     );
   }
   const previousRulingById = new Map((previousRulings.records || []).map(r => [r.id, r]));
-  rulings = rulingQuarantine.records.map(r => ["qa", "card-text"].includes(r.recordType)
+  rulings = rulingQuarantine.records.map(markQaSource).map(r => ["qa", "card-text"].includes(r.recordType)
     ? preserveFetchTimestamp(r, previousRulingById.get(r.id)) : r);
   const cardAliasIndex = buildCardAliasIndex(cards);
   const qaIndex = mergeQaIndexCumulatively(
     previousQaIndex.records || [],
     buildQaIndex(rulings, cards),
     { removedQaIds: rulingSync.removedQaIds },
-  );
+  ).map(markQaSource);
 
   const generatedAt = new Date().toISOString();
   const sourceFreshness = sourceSyncWarnings.length ? "stale" : "fresh";
@@ -245,6 +246,10 @@ async function main() {
     rulingCount: rulings.length,
     cardAliasCount: cardAliasIndex.length,
     qaIndexCount: qaIndex.length,
+    qaSourceReview: qaIndex.reduce((counts, record) => {
+      if (record.qaSourceIssue) counts[record.qaSourceIssue] = (counts[record.qaSourceIssue] || 0) + 1;
+      return counts;
+    }, {}),
     qaIndexBytes,
     maxQaIndexBytes,
     syncAllReleasedCards,
@@ -1041,21 +1046,27 @@ function decodeFaqHtmlFragment(value) {
 }
 
 export function normalizeQa(payload, id, cards) {
+  const ja = { ja: payload?.qaData?.ja };
+  const localized = selectUsableLocalizedRulingText(ja, ["title", "question", "q"])
+    && selectUsableLocalizedRulingText(ja, ["answer", "a", "content"]) ? ja : payload?.qaData;
   const headingSelection = selectUsableLocalizedRulingText(
-    payload?.qaData,
+    localized,
     ["title"],
   );
   const detailedQuestionSelection = selectUsableLocalizedRulingText(
-    payload?.qaData,
+    localized,
     ["question", "q"],
   );
   const answerSelection = selectUsableLocalizedRulingText(
-    payload?.qaData,
+    localized,
     ["answer", "a", "content"],
   );
-  const fallbackHeading = firstText(payload, ["title"]);
-  const fallbackDetailedQuestion = firstText(payload, ["question", "q"]);
-  const fallbackAnswer = firstText(payload, ["answer", "a", "content"]);
+  // firstText walks nested locales too. Never let it reintroduce a translation
+  // that the localized selectors rejected, including a foreign heading.
+  const fallback = payload?.qaData ? null : payload;
+  const fallbackHeading = firstText(fallback, ["title"]);
+  const fallbackDetailedQuestion = firstText(fallback, ["question", "q"]);
+  const fallbackAnswer = firstText(fallback, ["answer", "a", "content"]);
   const rawDetailedQuestion = detailedQuestionSelection?.text
     || fallbackDetailedQuestion
     || headingSelection?.text
@@ -1077,7 +1088,9 @@ export function normalizeQa(payload, id, cards) {
   const sourceCardIds = uniqueIds(Array.isArray(payload?.cards) ? payload.cards : []);
   const title = truncate(question.replace(/\s+/g, " "), 90);
   const questionLocales = normalizeQuestionLocales(payload?.qaData);
-  return {
+  const translationStatus = payload?.qaData?.[answerSelection?.locale]?.translationStatus;
+  return markQaSource({
+    ...(translationStatus ? { translationStatus } : {}),
     id: `ygoresources-qa-${id}`,
     recordType: "qa",
     title,
@@ -1105,7 +1118,7 @@ export function normalizeQa(payload, id, cards) {
     answerLocale: answerSelection?.locale || "unknown",
     ...(questionLocales ? { questionLocales } : {}),
     updatedAt: new Date().toISOString(),
-  };
+  });
 }
 
 function normalizeQuestionLocales(localizations = {}) {
@@ -1113,6 +1126,7 @@ function normalizeQuestionLocales(localizations = {}) {
   const result = {};
   for (const [locale, localized] of Object.entries(localizations)) {
     if (!localized || typeof localized !== "object" || Array.isArray(localized)) continue;
+    if (["zombie", "outdated", "stale"].includes(localized.translationStatus)) continue;
     const title = normalizeQuestionLocaleField(localized.title);
     const question = normalizeQuestionLocaleField(localized.question || localized.q);
     if (!title && !question) continue;

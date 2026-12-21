@@ -67,6 +67,8 @@ export function buildQaIndex(rulings, cards) {
         sourceRecordId: record.sourceRecordId,
         sourceName: record.sourceName,
         sourceUrl: record.sourceUrl,
+        ...(record.translationStatus ? { translationStatus: record.translationStatus } : {}),
+        ...(record.qaSourceIssue ? { qaSourceIssue: record.qaSourceIssue, status: record.status } : {}),
         questionLocale: record.questionLocale,
         detailedQuestionLocale: record.detailedQuestionLocale,
         answerLocale: record.answerLocale,

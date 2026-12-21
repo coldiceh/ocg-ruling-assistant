@@ -1276,6 +1276,13 @@ html:lang(ja) #engineOpenTitle {
   color: var(--ink2);
 }
 
+.source-change {
+  display: block;
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
 .source-item > a,
 .source-item > p {
   min-width: 0;

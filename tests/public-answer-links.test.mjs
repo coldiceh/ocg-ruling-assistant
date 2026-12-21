@@ -180,7 +180,7 @@ test("a finished answer carries its link; opening it returns the same question a
 
   const opened = await openLink(f.handler, answer.shareId);
   assert.equal(opened.statusCode, 200);
-  assert.equal(opened.headers["cache-control"], "public, max-age=300, s-maxage=86400");
+  assert.equal(opened.headers["cache-control"], "public, max-age=0, s-maxage=300");
   assert.equal(opened.headers["access-control-allow-origin"], "*");
   const { share } = opened.payload;
   assert.equal(share.id, answer.shareId);

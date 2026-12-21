@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import { setTimeout as delay } from 'node:timers/promises';
 import { createHash } from 'node:crypto';
+import { qaSourceIssue } from './qaSourceStatus.mjs';
 import { loadGeminiRuleQaAssets } from './geminiRuleQaAssets.mjs';
 import { buildRuleContext } from './geminiRuleContext.mjs';
 import { createRuleCandidateSearch } from './geminiRuleCandidateSearch.mjs';
@@ -561,10 +562,15 @@ export function prepareBoundedEvidenceSnapshot(assets) {
     structureMapping: assets.structureMapping });
   const units = new Map(rules.readingUnits);
   const qaByParent = new Map(), faqParentBundles = new Map(), faqParentsByCardId = new Map();
-  const qaUnitsByCardId = new Map();
+  const qaUnitsByCardId = new Map(), excludedQaKeys = new Set();
   const qaUnits = sourceMap(assets.qaUnits || assets.structureMapping.qaUnits);
   let qaUnitOrdinal = 0;
   for (const [key, unit] of qaUnits) {
+    // Keep signed assets and dense row bindings intact. Omit before every top-k.
+    if (qaSourceIssue(unit.item?.record)) {
+      excludedQaKeys.add(key);
+      continue;
+    }
     units.set(key, unit);
     const parentHandle = unit.parentHandle || unit.item?.handle;
     if (!qaByParent.has(parentHandle)) qaByParent.set(parentHandle, []);
@@ -603,7 +609,7 @@ export function prepareBoundedEvidenceSnapshot(assets) {
       faqParentBundles.get(left).firstOrdinal - faqParentBundles.get(right).firstOrdinal
     ))));
   }
-  snapshot = { rules, units, qaByParent, faqParentBundles, faqParentsByCardId, qaUnitsByCardId,
+  snapshot = { rules, units, qaByParent, faqParentBundles, faqParentsByCardId, qaUnitsByCardId, excludedQaKeys,
     ruleSearch: createRuleCandidateSearch(rules),
     navigationSearch: assets.navigationSearch || createNavigationSearch(assets.navigationRecords, {
       navigationRevision: assets.navigationRevision,
@@ -1061,7 +1067,8 @@ export function createGeminiBoundedEvidenceProvider({ fetchImpl = globalThis.fet
       const ruleFamilies = navigationPartition === 'source-family'
         ? uniq([...rules.readingUnits.values()].map(ruleFamilyOf)) : null;
       const navigationSearchOptions = navigationPartition === 'legacy'
-        ? { sourceKinds: ['rule','qa','faq'], limit: 32 }
+        ? { sourceKinds: ['rule','qa','faq'], limit: 32,
+          sourceKindForUnit: (key, kind) => snapshot.excludedQaKeys.has(key) ? undefined : kind }
         : ruleFamilies ? { sourceKinds: [...ruleFamilies.map(family => `rule:${family}`), 'qa', 'faq'], limit: 32,
           sourceKindForUnit: unitKey => {
             const unit = units.get(unitKey);
@@ -1139,6 +1146,10 @@ export function createGeminiBoundedEvidenceProvider({ fetchImpl = globalThis.fet
       }
       }
       if (supplementRound) lanes.push(...supplementPriorLanes(supplementRound.priorLanes));
+      // A prior lane or frozen replay may have been recorded before quarantine.
+      if ((replay || supplementRound) && snapshot.excludedQaKeys.size) {
+        for (const lane of lanes) lane.hits = lane.hits.filter(hit => !snapshot.excludedQaKeys.has(hit.unitKey));
+      }
       const assemblyAt = performance.now();
       const aliases = new Map(), entries = new Map();
       const expandDecisionSources = useDecisions

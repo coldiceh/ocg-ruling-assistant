@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import { qaSourceIssue } from "./qaSourceStatus.mjs";
 import path from "node:path";
 import { readFile, realpath } from "node:fs/promises";
 import { performance } from "node:perf_hooks";
@@ -283,8 +284,9 @@ export function createCloudEvidenceProvider({
         if (embeddingFetchStarted) await Promise.race([embeddingFetchStarted, embeddingPromise]);
       }
       const lexicalStarted = performance.now();
+      const eligible = candidate => !qaSourceIssue(candidate.body);
       const lexicalQueues = corpus.candidates.length === 0 ? [] : surfaces.map((query) => (
-        buildManualCaptureCompleteLexicalQueryQueue({ query, candidates: corpus.candidates })
+        buildManualCaptureCompleteLexicalQueryQueue({ query, candidates: corpus.candidates }).filter(eligible)
       ));
       const lexicalElapsed = elapsed(lexicalStarted);
       let embeddingResult = null;
@@ -303,7 +305,7 @@ export function createCloudEvidenceProvider({
         // A global union of at most limit unique bindings cannot need any
         // surface beyond its first limit unique bindings. This is a count cap,
         // with no score threshold or interpretation of candidate meaning.
-        return roundRobinLexicalDense(lexical, completeDenseQueue(corpus.candidates, scores), limit);
+        return roundRobinLexicalDense(lexical, completeDenseQueue(corpus.candidates, scores).filter(eligible), limit);
       });
       let candidates = interleaveCloudEvidenceQueues(queues, limit);
       // Keep an independent lane for the original question. More optional hints

@@ -1,3 +1,4 @@
+import { qaSourceIssue } from "../backend/qaSourceStatus.mjs";
 import { stableQaSelection } from "./lib/sync-input-stability.mjs";
 import { createHash } from "node:crypto";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
@@ -196,7 +197,7 @@ async function canonicalStage(sourceDir, destination, allowlistPath) {
   const names = ["rulings.json", "qa-index.json", "ocg-rule-corpus.json", "rag-data-revision-manifest.json", "cards.json"];
   const bytes = await Promise.all(names.map(name => readFile(join(sourceDir, name))));
   const qaRecords = stableQaSelection(parseRecords(bytes[1], "qa_index"), parseRecords(bytes[0], "rulings"),
-    await previousQaRecords(sourceDir), parseRecords(bytes[4], "cards"));
+    await previousQaRecords(sourceDir), parseRecords(bytes[4], "cards")).filter(record => !qaSourceIssue(record));
   // The catalog's id and each QA's cardIds use the same upstream card identity.
   // Supply explicit names as navigation context; do not rewrite the canonical QA
   // or its existing embedding input, and do not infer names from placeholder text.
