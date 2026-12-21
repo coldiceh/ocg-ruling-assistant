@@ -152,11 +152,13 @@ export function applyCardNicknameResolution(resolution, { query, cards = [], ref
       .some(name => normalizeCardKey(name) === normalizeCardKey(input)));
     const conflicts = localExact.filter(card => !candidates.has(cardId(card)));
     if (references.length !== 1 || conflicts.length) {
-      ambiguousMentions.push({ input, reason: 'source_bound_nickname_ambiguous', source: 'nickname_reference',
-        candidateCards: [...references.map(reference => ({ id: reference.cardId,
-          name: reference.cnName || reference.name, source: 'nickname_reference' })),
+      const candidateCards = [...references.map(reference => ({ id: reference.cardId,
+        name: reference.cnName || reference.name, source: 'nickname_reference' })),
         ...conflicts.map(card => ({ id: cardId(card), name: card.cnName || card.name,
-          source: 'canonical_local_name' }))] });
+          source: 'canonical_local_name' }))];
+      // Preserve the same owners for display and for the bounded confirmation step.
+      ambiguousMentions.push({ input, reason: 'source_bound_nickname_ambiguous', source: 'nickname_reference',
+        candidateCards, proposedCardIds: candidateCards.map(card => card.id) });
       continue;
     }
     const reference = references[0], canonical = referenceBindings.get(reference).card;

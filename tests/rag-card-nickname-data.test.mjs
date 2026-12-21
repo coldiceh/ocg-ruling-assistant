@@ -31,7 +31,7 @@ test("the released dictionary rebuilds byte-for-byte from pinned inputs", () => 
   assert.equal(rebuilt.report.counts.replacementRows, 48);
   assert.equal(rebuilt.report.counts.unresolvedRows, 30);
   assert.equal(rebuilt.report.counts.withheldResolvedRows, 0);
-  assert.equal(published.entries.length, 524);
+  assert.equal(published.entries.length, 520 + curated.entries.length);
 });
 
 test("pinned source hash and license notices are present", async () => {
@@ -51,11 +51,16 @@ test("pinned source hash and license notices are present", async () => {
 });
 
 test("known ambiguous nicknames retain complete card sets", () => {
-  assert.deepEqual(aliases("小蓝"), ["12106", "14759"]);
-  assert.equal(aliases("小米").length, 3);
-  assert.equal(aliases("小黑").length, 2);
-  assert.equal(aliases("红管人").length, 2);
-  assert.equal(aliases("蓝管人").length, 2);
+  // Additional reviewed owners may share the same name. Check the entire
+  // pinned import independently of any curated additions.
+  const imported = alias => published.entries
+    .filter(entry => entry.sourceId === manifest.nicknameSourceId && entry.alias === alias)
+    .map(entry => entry.cardId).sort();
+  assert.deepEqual(imported("小蓝"), ["12106", "14759"]);
+  assert.deepEqual(imported("小米"), ["11257", "12761", "9167"]);
+  assert.deepEqual(imported("小黑"), ["15012", "18481"]);
+  assert.deepEqual(imported("红管人"), ["15624", "15626"]);
+  assert.deepEqual(imported("蓝管人"), ["15625", "15627"]);
   const groups = new Map();
   for (const item of nicknameRecords.filter((entry) => entry.nk_type === 0)) {
     const rows = groups.get(item.nick_name) || [];
@@ -64,7 +69,7 @@ test("known ambiguous nicknames retain complete card sets", () => {
   }
   for (const [alias, rows] of groups) {
     if (rows.length < 2) continue;
-    assert.equal(aliases(alias).length, new Set(rows.map((item) => item.name)).size, alias);
+    assert.equal(imported(alias).length, new Set(rows.map((item) => item.name)).size, alias);
   }
 });
 

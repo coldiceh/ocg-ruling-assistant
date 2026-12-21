@@ -73,7 +73,7 @@ test('confirmed canonical identity and generic groups skip all candidate work',a
 // 2026-10-12 规则变更: four mentions share the one selection call; Baige still
 // receives at most two requests, so later mentions use local candidates only.
 test('four pending groups share one selection; unhandled fifth mention stays pending',async()=>{
-  const catalog=Array.from({length:12},(_,i)=>({id:String(980100+i),cid:980100+i,name:`匿名测试卡${i}`}));
+  const catalog=Array.from({length:12},(_,i)=>({id:String(980100+i),cid:980100+i,name:`简称测试卡${i}`}));
   const {result,tasks,requests}=await run({catalog,select:null,
     mentions:['简称甲','简称乙','简称丙','简称丁','简称戊'].map(input=>pending(input))});
   assert.equal(requests.length,2);
@@ -123,6 +123,30 @@ test('empty catalogs and search results cannot trigger a candidate-selection cal
   assert.equal(tasks.length,1);
   assert.equal(result.cardResolution.unresolvedMentions.length,1);
   assert.equal(result.candidateConfirmation.modelCallCount,0);
+});
+
+test('no name match in a nonempty catalog leaves the mention pending without a selection call',async()=>{
+  const {result,tasks,requests}=await run({query:'龘靐齉',mentions:[pending('龘靐齉')]});
+  assert.equal(requests.length,1);
+  assert.deepEqual(tasks.map(x=>x.task),['card_name_extraction']);
+  assert.deepEqual(result.candidateConfirmation.candidateSets,[]);
+  assert.deepEqual(result.cardResolution.unresolvedMentions.map(m=>m.input),['龘靐齉']);
+  assert.deepEqual(result.cardResolution.resolvedCards,[]);
+});
+
+test('every owner of a shared nickname reaches the selector even with six surface matches',async()=>{
+  const owners=['11257','12761','9167'].map((id,i)=>({id,name:'合成目标'+i,effectText:'完整正文'+i}));
+  const catalog=[...owners,...Array.from({length:4},(_,i)=>({id:String(990100+i),name:'小米测试卡'+i}))];
+  const results=Array.from({length:4},(_,i)=>({cid:990200+i,cn_name:'外部候选'+i}));
+  const {result,tasks,requests}=await run({query:'小米',mentions:[pending('小米')],catalog,results,select:null});
+  assert.equal(requests.length,1);
+  assert.deepEqual(tasks.map(x=>x.task),['card_name_extraction','card_identity_selection']);
+  const [{candidates}]=JSON.parse(tasks[1].prompt.split('\n').at(-1));
+  assert.equal(candidates.length,6);
+  assert.equal(new Set(candidates.map(c=>c.cid)).size,6);
+  for(const owner of owners) assert.equal(candidates.find(c=>c.cid===owner.id)?.effectText,owner.effectText);
+  assert.equal(result.cardResolution.ambiguousMentions[0].reason,'source_bound_nickname_ambiguous');
+  assert.deepEqual(result.cardResolution.resolvedCards,[]);
 });
 
 test('real name index supplies a candidate without deciding a nickname identity',async()=>{

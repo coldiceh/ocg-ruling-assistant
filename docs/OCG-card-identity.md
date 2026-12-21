@@ -1,5 +1,24 @@
 # OCG card identity confirmation
 
+### Candidate lookup (2026-12-21)
+
+After extraction, shared nickname owners and exact catalog conflicts travel together as
+`proposedCardIds`. The same owners remain in `candidateCards` for display if the selector
+declines. As with formal-name proposals, the six-candidate limit applies.
+
+Local confirmation search returns up to four records. A name with no positive lexical
+match no longer fills an empty slot. A Han-only input can contribute one additional
+candidate within the same limit, ranked by character multiset Dice over stored names
+without digits. At least two shared character occurrences are required. Ties prefer
+characters appearing in input order, then lower catalog ID. If the list is full and
+contains a literal match after normalization, its order and membership stay intact.
+This ranking neither confirms a card nor overrides an explicit non-selection. The
+independent `searchCardByName` path and external lookup budget are unchanged.
+
+See [nickname maintenance](../data/card-nickname-sources/README.md) for reviewed edits.
+
+### Original identity contract
+
 The extraction model owns the individual-card mention set. Each mention retains the player's original wording and formal names in `name`, `enName`, optional `jaName` / `cnName`, and optional `canonicalNames`. All these fields, including `originalText`, are matched exactly against the names stored on the catalog record: the formal-name fields plus the record's own `aliases` (synchronized names and CID-bound community Chinese names such as Baige translations). Derived series aliases and nickname references are not record names and are not used here. One distinct identity binds directly only when the player's own wording (`originalText`) is itself one of that record's names. When the identity comes from a formal name the model supplied for other wording (an abbreviation, nickname or typo), it is a proposal: the mention stays pending with `proposedCardIds` and goes to candidate confirmation. (2026-10-12: the extractor once named an unrelated catalog card for 密告, and once named 魔女工艺·混乱结合 for 密告 in a Witchcrafter question; both bound directly before this rule.) Multiple identities remain ambiguous with all of them proposed; no match remains unresolved. A sourced nickname reference can still bind its pending mention. Query scanning is not unioned into a supplied model mention set.
 
 Only remaining pending mentions enter candidate confirmation. Existing local name-index ranking and Baige search supply actual card records, and every proposed card is added to its mention's candidates (replacing the last surface candidate when the cap is reached). Candidates carry the catalog card kind (for example `spell/field`, `trap/counter`) when the record has no printed type line. A selected record is built from its own formal name and keeps the player's wording as `input`. Ranking cannot bind identity. The existing Luna selector receives the original question and candidate handles once; a null, absent or invalid selection keeps the mention pending. The preload result is reused by the ruling pipeline, and downstream approximate matching cannot replace an explicit non-selection.

@@ -20,8 +20,7 @@ export function createLocalCardDataProvider(options = {}) {
     searchCardByName(name, limit = 5) {
       return fuzzyFindCards(searchEntries, name, limit);
     },
-    // Ranking supplies real records only. This entry never admits or rejects
-    // a card identity based on similarity, edits or a confidence threshold.
+    // This only proposes names. The identity selector may decline all of them.
     searchCardNameCandidates(name, limit = 4) {
       return fuzzyFindCards(searchEntries, name, limit, { candidatesOnly: true });
     },
@@ -73,8 +72,10 @@ function fuzzyFindCards(searchEntries, name, limit, { candidatesOnly = false } =
         : aliases.filter(({ alias }) => !hasNumberedCardIdentityConflict(name, alias));
       const best = compatibleAliases
         .map(({ alias, key }) => ({ alias, key, score: scoreAlias(key, queryKey) }))
+        .filter(match => !candidatesOnly || match.score > 0)
         .sort((left, right) => right.score - left.score || String(left.alias).localeCompare(String(right.alias), "zh-Hans-CN"))[0];
-      const singleEdit = compatibleAliases.find(({ key }) => hasSingleEditDistance(key, queryKey));
+      if (candidatesOnly && !best) return null;
+      const singleEdit = !candidatesOnly && compatibleAliases.find(({ key }) => hasSingleEditDistance(key, queryKey));
       return {
         ...card,
         matchedAlias: best?.alias || compatibleAliases[0]?.alias || card.name,
@@ -82,7 +83,7 @@ function fuzzyFindCards(searchEntries, name, limit, { candidatesOnly = false } =
         exactMatch: compatibleAliases.some(({ key }) => key === queryKey),
         singleEditAlias: singleEdit?.alias || "",
       };
-    });
+    }).filter(Boolean);
 
   if (!candidatesOnly && !scored.some((card) => card.exactMatch)) {
     const singleEditCards = scored.filter((card) => card.singleEditAlias);
@@ -94,11 +95,51 @@ function fuzzyFindCards(searchEntries, name, limit, { candidatesOnly = false } =
     }
   }
 
-  return scored
+  const ranked = scored
     .filter((card) => candidatesOnly || card.confidence >= 0.42)
     .sort((left, right) => right.confidence - left.confidence || String(left.name).localeCompare(String(right.name), "zh-Hans-CN"))
     .slice(0, limit)
     .map(({ exactMatch, singleEditAlias, ...card }) => card);
+  if (candidatesOnly && limit > 0) supplementHanNameCandidate(ranked, searchEntries, queryKey, limit);
+  return ranked;
+}
+
+// A swap or a missing middle character can destroy every bigram in a short
+// name. Offer one more record without displacing a full list with a literal hit.
+function supplementHanNameCandidate(ranked, entries, queryKey, limit) {
+  if (ranked.length >= limit && ranked.some(card =>
+    card.aliases.some(alias => normalizeCardKey(alias).includes(queryKey)))) return;
+  const query = queryKey.replace(/[^\p{L}\p{N}]/gu, "");
+  if (!/^\p{Script=Han}{2,}$/u.test(query)) return;
+
+  let best;
+  for (const { card, aliases } of entries) {
+    for (const { alias, characterKey } of aliases) {
+      if (!characterKey) continue;
+      // Multiset Dice: consume each occurrence once. Use in-order containment
+      // and then the stable catalog ID only to break ties.
+      let remaining = characterKey, common = 0, cursor = 0;
+      for (const ch of query) {
+        if (remaining.includes(ch)) {
+          common++;
+          remaining = remaining.replace(ch, "");
+        }
+        if (cursor >= 0) {
+          const at = characterKey.indexOf(ch, cursor);
+          cursor = at < 0 ? -1 : at + ch.length;
+        }
+      }
+      if (common < 2) continue;
+      const score = 2 * common / (query.length + characterKey.length);
+      const ordered = cursor >= 0;
+      if (!best || score > best.score || (score === best.score && (
+        ordered !== best.ordered ? ordered : Number(card.id) < Number(best.card.id)
+      ))) best = { card, alias, score, ordered };
+    }
+  }
+  if (!best || ranked.some(card => card.id === best.card.id)) return;
+  if (ranked.length >= limit) ranked.pop();
+  ranked.push({ ...best.card, matchedAlias: best.alias, confidence: best.score });
 }
 
 function scoreAlias(aliasKey, queryKey) {
@@ -184,7 +225,8 @@ function dedupeAliases(aliases) {
     const key = normalizeCardKey(alias);
     if (!key || seen.has(key)) continue;
     seen.add(key);
-    result.push({ alias, key });
+    const characterKey = /\p{N}/u.test(key) ? "" : key.replace(/[^\p{L}]/gu, "");
+    result.push({ alias, key, characterKey });
   }
   return result;
 }

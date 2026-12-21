@@ -219,12 +219,14 @@ test("the model's own guess at an official card for that wording does not replac
 
 test("other unplaced names still go to candidate confirmation, without the pre-release card among them", async () => {
   const { result, tasks, requests } = await extract({ question: "未发售甲龙和匿名简称的效果怎么处理？",
+    catalog: [...CATALOG, { id: "980003", name: "匿名简称候选", effectText: "候选正文" }],
     mentions: [named("未发售甲龙"), named("匿名简称")], select: "C1" });
   // the one search request and the one selection call are for the other name only
   assert.equal(requests.length, 1);
   assert.match(requests[0], /匿名简称/u);
   assert.deepEqual(tasks.map((item) => item.task), ["card_name_extraction", "card_identity_selection"]);
   assert.deepEqual(result.candidateConfirmation.candidateSets.map((set) => set.surface), ["匿名简称"]);
+  assert.deepEqual(result.candidateConfirmation.candidateSets[0].candidates.map(card => card.cid), ["980003"]);
   assert.doesNotMatch(JSON.stringify(result.candidateConfirmation.candidateSets), /未发售/u);
   assert.deepEqual(result.cardResolution.unresolvedMentions.map((item) => [item.input, item.prereleaseCard?.code, item.identitySelectionOwner]),
     [["未发售甲龙", ALPHA.code, undefined]]);
