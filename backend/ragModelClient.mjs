@@ -6222,6 +6222,7 @@ function normalizeCardIdentityCandidateSets(value) {
     result.push({
       mentionId,
       surface: String(item?.surface || ""),
+      ...(item?.groupMentionProposal === true ? { groupMentionProposal: true } : {}),
       candidates: uniqueCandidates,
     });
   }
@@ -6240,10 +6241,15 @@ function identitySelectionHandle(value) {
 // treatment the question asked about (2026-10-16, docs/OCG-card-identity.md).
 // The rules stay generic: no card names or effect examples appear here.
 function buildCardIdentitySelectionPrompt(userQuery, candidateSets) {
+  // Only group proposals need a referent check. Keep ordinary requests and cache keys stable.
+  const hasGroupProposal = candidateSets.some(set => set.groupMentionProposal === true);
   return [
     "你只负责在给定候选中选择玩家提及所指的单张卡，不回答裁定。",
     "每个 mentionId 只能返回该组提供的 candidateId，或返回 null 表示无法确定。不得创造候选、不得使用别组候选、不得依据编号以外的信息改写候选身份。",
     "候选中给出了稳定身份、完整名称、别名、类型行和完整卡文；请依据玩家问题与这些候选选择。",
+    ...(hasGroupProposal ? [
+      "对标有 groupMentionProposal 的组，首轮把该原词归为集合，因卡名包含它才补查。先看原句中该词是否指代一张具体卡。若只表示种类、系列、素材要求或效果适用范围，或不能确定有单卡指代，必须返回 null。即使只有一个候选能做题中另一张卡做的事，也不能据此选它。只有题面确实用该词简称某张卡时，才按下列规则选卡。",
+    ] : []),
     "玩家写的常常只是卡名的一部分（省略前缀、后缀或系列名）或俗称，题面也通常不会复述卡文。判断时把题面对这张卡的描述——它在题里做了什么、被问到什么处理、属于什么种类——与每个候选的类型行和卡文逐一对照。",
     "若恰有一个候选的卡文含有题面所问的那类处理，而其余候选的卡文与该处理无关，就选择该候选，即使题面没有写出完整卡名、也没有复述卡文。",
     "若题面描述与每个候选都不符，或有两个以上候选都符合且无法区分，该 mentionId 必须返回 null。",

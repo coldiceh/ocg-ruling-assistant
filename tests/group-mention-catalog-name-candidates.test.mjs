@@ -76,6 +76,35 @@ test('a declined group surface returns to the extractor classification instead o
   assert.deepEqual(result.cardNameModel.groupMentions, ['匿名前缀']);
 });
 
+test('confirmation preserves the group classification even when the same candidates fit a name', async () => {
+  const name = { name: '匿名前缀', originalText: '匿名前缀', confidence: 'low' };
+  const direct = await run({question: prefixQuestion,
+    extraction: {cardNames: [another, name], groupMentions: [], describedCards: []}});
+  const group = await run({question: prefixQuestion,
+    extraction: {cardNames: [another], groupMentions: [name.originalText], describedCards: []}});
+  const [normal] = setsOf(direct.prompts[1]);
+  const [proposal] = setsOf(group.prompts[1]);
+  assert.equal('groupMentionProposal' in normal, false);
+  assert.doesNotMatch(direct.prompts[1], /groupMentionProposal/u);
+  assert.equal(group.result.candidateConfirmation.candidateSets[0].groupMentionProposal, true);
+  assert.deepEqual(proposal, {...normal, groupMentionProposal: true});
+  assert.match(group.prompts[1].split('玩家问题：')[0], /groupMentionProposal.*null/u);
+  assert.equal(direct.result.cardResolution.unresolvedMentions.length, 1);
+  assert.equal(group.result.cardResolution.unresolvedMentions.length, 0);
+});
+
+test('a group proposal and a named card keep separate roles in a single confirmation request', async () => {
+  const {result, tasks, prompts} = await run({
+    question: '另一张发动效果后，场上的匿名前缀怪兽怎么处理？',
+    extraction: {cardNames: [{...another, originalText: '另一张'}], groupMentions: ['匿名前缀']},
+    choose: surface => surface === '另一张' ? '970002' : null});
+  assert.deepEqual(tasks, ['card_name_extraction', 'card_identity_selection']);
+  assert.deepEqual(setsOf(prompts[1]).map(set => [set.surface, set.groupMentionProposal]),
+    [['另一张', undefined], ['匿名前缀', true]]);
+  assert.deepEqual(result.cardResolution.resolvedCards.map(card => card.id), ['970002']);
+  assert.deepEqual(result.cardResolution.unresolvedMentions, []);
+});
+
 test('a group surface the extractor saw a catalog reference for keeps its classification', async () => {
   const {result, tasks, prompts} = await run({question: '匿名－前缀 甲和另一张卡怎么处理？',
     extraction: {cardNames: [another], groupMentions: ['匿名－前缀 甲'], describedCards: []},

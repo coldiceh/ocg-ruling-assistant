@@ -83,10 +83,12 @@ export async function confirmPendingCardCandidates({userQuery, cardResolution, c
       }
       unique.set(cid, card);
     }
-    if (unique.size) groups.push({input: mention.input, cards: [...unique.values()]});
+    if (unique.size) groups.push({input: mention.input, cards: [...unique.values()],
+      groupMentionProposal: mention.groupMentionProposal === true});
   }
   confirmation.timingsMs.search = Date.now() - searchStartedAt;
   confirmation.candidateSets = groups.map((group, i) => ({mentionId: `M${i + 1}`, surface: group.input,
+    ...(group.groupMentionProposal ? {groupMentionProposal: true} : {}),
     candidates: group.cards.map((card, j) => ({candidateId: `C${j + 1}`, cid: cidOf(card),
       name: card.cnName || card.name || card.jaName || card.enName,
       aliases: [...new Set([card.name, card.cnName, card.jaName, card.enName].filter(Boolean))],

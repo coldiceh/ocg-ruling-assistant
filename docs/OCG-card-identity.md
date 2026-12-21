@@ -1,5 +1,19 @@
 # OCG card identity confirmation
 
+### Confirming possible abbreviations in group mentions (2026-12-21)
+
+When the extractor classified a phrase as a group and a catalog name contains
+it, the confirmation request keeps `groupMentionProposal: true` on that set.
+The selector first checks whether the phrase refers to an individual card.
+A category, material requirement, or limit on an effect's scope should receive
+a null choice. An action attributed to a different card cannot establish the
+identity of this phrase. A genuine abbreviation can still be selected.
+
+Only requests with these proposals receive the extra instruction. Other sets
+keep their existing format, including in mixed requests. Declining a group
+proposal leaves the original group classification intact. The selector uses
+the same candidate limits, single call, and response schema.
+
 ### Candidate lookup (2026-12-21)
 
 After extraction, shared nickname owners and exact catalog conflicts travel together as
