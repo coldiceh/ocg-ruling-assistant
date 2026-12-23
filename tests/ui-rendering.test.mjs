@@ -732,7 +732,7 @@ test("backend answers bypass persistent browser cache and bust static assets", a
   ]);
   const config = JSON.parse(configText.replace(/^\uFEFF/u, ""));
   assert.match(html, /src\/app\.js\?v=20261221-source-changes/u);
-  assert.match(html, /src\/styles\.css\?v=20261221-source-changes/u);
+  assert.match(html, /src\/styles\.css\?v=20261223-softer-background/u);
   assert.match(html, /src\/layout\.js\?v=20261216-answer-links/u);
   assert.equal(config.answerApiUrl, "https://ocg-ruling-assistant.vercel.app/api/answer");
   assert.match(app, /cache: "no-store"/u);

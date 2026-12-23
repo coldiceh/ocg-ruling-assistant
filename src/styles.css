@@ -51,7 +51,7 @@
   --ground: #fad7c0;
   --base: #0d1b3f;
   --haze-image: url("../assets/haze-day.webp");
-  --haze-opacity: 0.9;
+  --haze-opacity: 0.94;
   --scene-image: url("../assets/bg-day.png");
   --scene-image-set: image-set(url("../assets/bg-day.webp") type("image/webp"), url("../assets/bg-day.png") type("image/png"));
   --font-body: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", "Noto Sans SC", system-ui, sans-serif;
@@ -76,7 +76,7 @@ body.theme-night {
   --ground: #090e1e;
   --base: #05070f;
   --haze-image: url("../assets/haze-night.webp");
-  --haze-opacity: 0.74;
+  --haze-opacity: 0.84;
   --scene-image: url("../assets/bg-night.png");
   --scene-image-set: image-set(url("../assets/bg-night.webp") type("image/webp"), url("../assets/bg-night.png") type("image/png"));
 }
@@ -375,7 +375,7 @@ button:disabled {
   position: absolute;
   inset: 0;
   opacity: var(--haze-opacity);
-  background: var(--haze-image) 0 0 / 960px 960px;
+  background: var(--ground);
   /* the two cloud edges, solid between them */
   -webkit-mask-image: url("../assets/fog-l.png"), linear-gradient(#000, #000), url("../assets/fog-r.png");
   mask-image: url("../assets/fog-l.png"), linear-gradient(#000, #000), url("../assets/fog-r.png");
@@ -385,6 +385,15 @@ button:disabled {
   mask-position: left top, 189px 0, right top;
   -webkit-mask-size: 190px 877px, calc(100% - 378px) 100%, 190px 877px;
   mask-size: 190px 877px, calc(100% - 378px) 100%, 190px 877px;
+}
+
+/* Soften the cloud texture independently of how much of the scene shows through. */
+.haze-layer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--haze-image) 0 0 / 960px 960px;
+  opacity: 0.75;
 }
 
 /* ---- Rows: a label (and a short status) on the left, the content on the right ---- */
