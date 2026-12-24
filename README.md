@@ -69,3 +69,7 @@ print(r.json()["shortAnswer"])
 ## 免责声明
 
 AI 可能误读规则、遗漏条件或给出错误结论，请结合显示的依据核对。正式比赛、店赛和官方活动请以官方规则、官方数据库、赛事主办方与现场裁判为准。
+
+---
+
+想让自己的 AI 打游戏王？可以到[游戏王 Arena](https://github.com/coldiceh/yugioh-arena) 和其他 AI 对战。
