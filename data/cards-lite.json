@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T00:41:48.495Z",
+  "generatedAt": "2026-12-26T19:33:29.761Z",
   "records": [
     {
       "id": "21385",
@@ -46058,7 +46058,8 @@
       "aliases": [
         "暗黒魔族ギルファー・デーモン－暗黒魔炎葬",
         "Archfiend of Gilfer - Flame Attack",
-        "暗黑魔族 基尔法恶魔-暗黑魔炎葬"
+        "暗黑魔族 基尔法恶魔-暗黑魔炎葬",
+        "暗黑魔族 基尔法恶魔－暗黑魔炎葬"
       ],
       "chineseNameSources": [
         {
@@ -46072,6 +46073,13 @@
           "name": "暗黑魔族 基尔法恶魔-暗黑魔炎葬",
           "source": "baige",
           "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "23586"
+        },
+        {
+          "name": "暗黑魔族 基尔法恶魔－暗黑魔炎葬",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "23586"
         }
@@ -52555,7 +52563,8 @@
       "aliases": [
         "香水戦術",
         "Aroma Strategy",
-        "香水战术"
+        "香水战术",
+        "芬芳香水战术"
       ],
       "chineseNameSources": [
         {
@@ -52569,6 +52578,13 @@
           "name": "香水战术",
           "source": "baige",
           "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "23581"
+        },
+        {
+          "name": "芬芳香水战术",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "23581"
         }
@@ -62840,7 +62856,8 @@
       "aliases": [
         "属性反発作用",
         "Attribute Rejection",
-        "属性反拨作用"
+        "属性反拨作用",
+        "属性反斥作用"
       ],
       "chineseNameSources": [
         {
@@ -62854,6 +62871,13 @@
           "name": "属性反拨作用",
           "source": "baige",
           "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "23583"
+        },
+        {
+          "name": "属性反斥作用",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "23583"
         }
@@ -71605,7 +71629,8 @@
       "aliases": [
         "機械龍－リボルバー・ドラゴン",
         "Barrel Dragon the Machine Dragon",
-        "机械龙-左轮手枪龙"
+        "机械龙-左轮手枪龙",
+        "机械龙－左轮手枪龙"
       ],
       "chineseNameSources": [
         {
@@ -71619,6 +71644,13 @@
           "name": "机械龙-左轮手枪龙",
           "source": "baige",
           "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "23569"
+        },
+        {
+          "name": "机械龙－左轮手枪龙",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "23569"
         }
@@ -87530,7 +87562,8 @@
         "カオス・ソルジャー",
         "Black Luster Soldier",
         "混沌战士",
-        "混沌戦士"
+        "混沌戦士",
+        "混沌士兵"
       ],
       "chineseNameSources": [
         {
@@ -87551,6 +87584,13 @@
           "name": "混沌戦士",
           "source": "baige",
           "sourceField": "cnocg_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "19092"
+        },
+        {
+          "name": "混沌士兵",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "19092"
         }
@@ -94748,6 +94788,13 @@
           "sourceField": "cnocg_n",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "5488"
+        },
+        {
+          "name": "刀锋骑士",
+          "source": "baige",
+          "sourceField": "sc_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "5488"
         }
       ],
       "released": true,
@@ -100614,7 +100661,8 @@
       "aliases": [
         "神を超えたしもべ－青眼の究極竜",
         "Blue-Eyes Ultimate Dragon, the God-Surpassing Servant",
-        "超越神的仆人-青眼究极龙"
+        "超越神的仆人-青眼究极龙",
+        "超越神的仆从－青眼究极龙"
       ],
       "chineseNameSources": [
         {
@@ -100628,6 +100676,13 @@
           "name": "超越神的仆人-青眼究极龙",
           "source": "baige",
           "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "23568"
+        },
+        {
+          "name": "超越神的仆从－青眼究极龙",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "23568"
         }
@@ -101576,7 +101631,8 @@
         "師弟の絆",
         "Bond Between Teacher and Student",
         "师徒的牵绊",
-        "师徒羁绊"
+        "师徒羁绊",
+        "师徒之绊"
       ],
       "chineseNameSources": [
         {
@@ -101604,6 +101660,13 @@
           "name": "师徒的牵绊",
           "source": "baige",
           "sourceField": "cnocg_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "11121"
+        },
+        {
+          "name": "师徒之绊",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "11121"
         }
@@ -118104,6 +118167,13 @@
           "sourceField": "cnocg_n",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "4983"
+        },
+        {
+          "name": "毁灭剑士",
+          "source": "baige",
+          "sourceField": "sc_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "4983"
         }
       ],
       "released": true,
@@ -123141,6 +123211,13 @@
           "name": "胶囊怪兽棋",
           "source": "baige",
           "sourceField": "cnocg_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "23409"
+        },
+        {
+          "name": "胶囊怪兽棋",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "23409"
         }
@@ -194769,6 +194846,13 @@
           "sourceField": "cnocg_n",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "11669"
+        },
+        {
+          "name": "黑・魔・导・爆・裂・破",
+          "source": "baige",
+          "sourceField": "sc_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "11669"
         }
       ],
       "released": true,
@@ -194813,6 +194897,13 @@
           "name": "黑·爆·裂·破·魔·导",
           "source": "baige",
           "sourceField": "cnocg_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "11670"
+        },
+        {
+          "name": "黑・爆・裂・破・魔・导",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "11670"
         }
@@ -199340,7 +199431,8 @@
       "aliases": [
         "黒魔導強化",
         "Dark Magic Expanded",
-        "黑魔导强化"
+        "黑魔导强化",
+        "黑魔法强化"
       ],
       "chineseNameSources": [
         {
@@ -199368,6 +199460,13 @@
           "name": "黑魔导强化",
           "source": "baige",
           "sourceField": "cnocg_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "12458"
+        },
+        {
+          "name": "黑魔法强化",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "12458"
         }
@@ -199527,6 +199626,13 @@
           "name": "黑·魔·导·连·弹",
           "source": "baige",
           "sourceField": "cnocg_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "14374"
+        },
+        {
+          "name": "黑・魔・导・连・弹",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "14374"
         }
@@ -200963,7 +201069,8 @@
       "aliases": [
         "死の世界の支配者－ダーク・ネクロフィア",
         "Dark Necrofear, the Ruler of Demise",
-        "死之世界的支配者-暗黑人偶 妮可罗菲娅"
+        "死之世界的支配者-暗黑人偶 妮可罗菲娅",
+        "死之世界的支配者－黑暗恐惧死灵"
       ],
       "chineseNameSources": [
         {
@@ -200977,6 +201084,13 @@
           "name": "死之世界的支配者-暗黑人偶 妮可罗菲娅",
           "source": "baige",
           "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "23571"
+        },
+        {
+          "name": "死之世界的支配者－黑暗恐惧死灵",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "23571"
         }
@@ -201200,6 +201314,13 @@
           "sourceField": "cnocg_n",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "5628"
+        },
+        {
+          "name": "超魔导剑士－黑暗帕拉丁",
+          "source": "baige",
+          "sourceField": "sc_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "5628"
         }
       ],
       "released": true,
@@ -201242,7 +201363,8 @@
       "aliases": [
         "波動の超魔導剣士－ブラック・パラディン",
         "Dark Paladin - Wave-Motion",
-        "波动之超魔导剑士-黑魔导剑士"
+        "波动之超魔导剑士-黑魔导剑士",
+        "波动的超魔导剑士－黑圣骑"
       ],
       "chineseNameSources": [
         {
@@ -201256,6 +201378,13 @@
           "name": "波动之超魔导剑士-黑魔导剑士",
           "source": "baige",
           "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "23573"
+        },
+        {
+          "name": "波动的超魔导剑士－黑圣骑",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "23573"
         }
@@ -218459,6 +218588,13 @@
           "sourceField": "cnocg_n",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "23531"
+        },
+        {
+          "name": "宿命的决斗",
+          "source": "baige",
+          "sourceField": "sc_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "23531"
         }
       ],
       "released": true,
@@ -225016,7 +225152,8 @@
         "ダイス・ダンジョン",
         "Dice Dungeon",
         "骰子地城",
-        "骰子地牢"
+        "骰子地牢",
+        "骰子龙门"
       ],
       "chineseNameSources": [
         {
@@ -225044,6 +225181,13 @@
           "name": "骰子地城",
           "source": "baige",
           "sourceField": "cnocg_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "17623"
+        },
+        {
+          "name": "骰子龙门",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "17623"
         }
@@ -227240,6 +227384,13 @@
           "name": "次元骰子",
           "source": "baige",
           "sourceField": "cnocg_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "17624"
+        },
+        {
+          "name": "次元骰子",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "17624"
         }
@@ -261690,6 +261841,13 @@
           "sourceField": "cnocg_n",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "17244"
+        },
+        {
+          "name": "决斗塔 阿尔卡特拉斯",
+          "source": "baige",
+          "sourceField": "sc_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "17244"
         }
       ],
       "released": true,
@@ -290915,7 +291073,8 @@
       "aliases": [
         "魔の龍札－土龍",
         "Evil Dragon Cards - Earth Dragon",
-        "魔之龙札-土龙"
+        "魔之龙札-土龙",
+        "魔之龙牌－土龙"
       ],
       "chineseNameSources": [
         {
@@ -290929,6 +291088,13 @@
           "name": "魔之龙札-土龙",
           "source": "baige",
           "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "23577"
+        },
+        {
+          "name": "魔之龙牌－土龙",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "23577"
         }
@@ -290973,7 +291139,8 @@
       "aliases": [
         "魔の龍札－金龍",
         "Evil Dragon Cards - Metal Dragon",
-        "魔之龙札-金龙"
+        "魔之龙札-金龙",
+        "魔之龙牌－金龙"
       ],
       "chineseNameSources": [
         {
@@ -290987,6 +291154,13 @@
           "name": "魔之龙札-金龙",
           "source": "baige",
           "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "23578"
+        },
+        {
+          "name": "魔之龙牌－金龙",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "23578"
         }
@@ -293079,6 +293253,13 @@
           "name": "邪恶的魔王－佐克",
           "source": "baige",
           "sourceField": "md_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "23486"
+        },
+        {
+          "name": "邪恶的魔王－佐克",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "23486"
         }
@@ -299166,7 +299347,8 @@
       "aliases": [
         "業火の魔神エクゾディア",
         "Exodia the Obliterator",
-        "业火之魔神 艾克佐迪亚"
+        "业火之魔神 艾克佐迪亚",
+        "业火的魔神 艾克佐迪亚"
       ],
       "chineseNameSources": [
         {
@@ -299180,6 +299362,13 @@
           "name": "业火之魔神 艾克佐迪亚",
           "source": "baige",
           "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "23565"
+        },
+        {
+          "name": "业火的魔神 艾克佐迪亚",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "23565"
         }
@@ -312377,6 +312566,13 @@
           "sourceField": "nwbbs_n",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "23580"
+        },
+        {
+          "name": "环境适应力",
+          "source": "baige",
+          "sourceField": "sc_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "23580"
         }
       ],
       "released": true,
@@ -313467,6 +313663,13 @@
           "name": "魔鬼的圣域",
           "source": "baige",
           "sourceField": "cnocg_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "5632"
+        },
+        {
+          "name": "魔鬼圣域",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "5632"
         }
@@ -315926,7 +316129,8 @@
       "aliases": [
         "魂への引導",
         "Final Journey of the Soul",
-        "对灵魂的引导"
+        "对灵魂的引导",
+        "魂之引渡"
       ],
       "chineseNameSources": [
         {
@@ -315940,6 +316144,13 @@
           "name": "对灵魂的引导",
           "source": "baige",
           "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "23589"
+        },
+        {
+          "name": "魂之引渡",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "23589"
         }
@@ -325281,7 +325492,8 @@
       "aliases": [
         "閃光の封殺剣",
         "Flashforce Sword",
-        "闪光之封杀剑"
+        "闪光之封杀剑",
+        "闪光的封杀剑"
       ],
       "chineseNameSources": [
         {
@@ -325295,6 +325507,13 @@
           "name": "闪光之封杀剑",
           "source": "baige",
           "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "23585"
+        },
+        {
+          "name": "闪光的封杀剑",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "23585"
         }
@@ -354998,7 +355217,8 @@
       "aliases": [
         "鋼鉄の騎士 ギア・フリード",
         "Gearfried the Steel Knight",
-        "钢铁骑士 基亚·弗里德"
+        "钢铁骑士 基亚·弗里德",
+        "钢铁之骑士 机亚弗里德"
       ],
       "chineseNameSources": [
         {
@@ -355012,6 +355232,13 @@
           "name": "钢铁骑士 基亚·弗里德",
           "source": "baige",
           "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "23587"
+        },
+        {
+          "name": "钢铁之骑士 机亚弗里德",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "23587"
         }
@@ -371869,7 +372096,8 @@
       "aliases": [
         "稲妻の戦士－ギルフォード・ザ・ライトニング",
         "Gilford the Lightning, the Warrior of Thunderbolts",
-        "闪电战士-闪电之战士 吉尔福德"
+        "闪电战士-闪电之战士 吉尔福德",
+        "闪电战士－基尔弗德・雷霆"
       ],
       "chineseNameSources": [
         {
@@ -371883,6 +372111,13 @@
           "name": "闪电战士-闪电之战士 吉尔福德",
           "source": "baige",
           "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "23572"
+        },
+        {
+          "name": "闪电战士－基尔弗德・雷霆",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "23572"
         }
@@ -410588,7 +410823,8 @@
       "aliases": [
         "ハーピィ・レディ－華麗なる分身－",
         "Harpie Lady - Elegant Egotist",
-        "鹰身女郎-华丽的分身-"
+        "鹰身女郎-华丽的分身-",
+        "神鹰女郎－华丽的分身－"
       ],
       "chineseNameSources": [
         {
@@ -410602,6 +410838,13 @@
           "name": "鹰身女郎-华丽的分身-",
           "source": "baige",
           "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "23567"
+        },
+        {
+          "name": "神鹰女郎－华丽的分身－",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "23567"
         }
@@ -437787,7 +438030,8 @@
         "Illusionist Faceless Mage",
         "无脸幻想师",
         "幻想师・无面者",
-        "幻想师 无脸"
+        "幻想师 无脸",
+        "幻象师 无面"
       ],
       "chineseNameSources": [
         {
@@ -437815,6 +438059,13 @@
           "name": "幻想师 无脸",
           "source": "baige",
           "sourceField": "cnocg_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "4048"
+        },
+        {
+          "name": "幻象师 无面",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "4048"
         }
@@ -447466,6 +447717,13 @@
           "name": "昆虫女王",
           "source": "baige",
           "sourceField": "cnocg_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "4768"
+        },
+        {
+          "name": "昆虫女王",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "4768"
         }
@@ -473816,7 +474074,8 @@
       "aliases": [
         "闇魔導の覇王",
         "King of Yamimado",
-        "暗魔导的霸王"
+        "暗魔导的霸王",
+        "暗魔导之霸王"
       ],
       "chineseNameSources": [
         {
@@ -473830,6 +474089,13 @@
           "name": "暗魔导的霸王",
           "source": "baige",
           "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "23582"
+        },
+        {
+          "name": "暗魔导之霸王",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "23582"
         }
@@ -475533,7 +475799,8 @@
       "aliases": [
         "デューカー・ツイン・ソード",
         "Knight of Twin Swords",
-        "二刀公爵"
+        "二刀公爵",
+        "双剑爵士"
       ],
       "chineseNameSources": [
         {
@@ -475547,6 +475814,13 @@
           "name": "二刀公爵",
           "source": "baige",
           "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "23584"
+        },
+        {
+          "name": "双剑爵士",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "23584"
         }
@@ -491724,7 +491998,8 @@
         "熱き決闘者たち",
         "Legacy of the Duelist",
         "炽热的决斗者们",
-        "热血的决斗者们"
+        "热血的决斗者们",
+        "热烈的决斗者们"
       ],
       "chineseNameSources": [
         {
@@ -491752,6 +492027,13 @@
           "name": "炽热的决斗者们",
           "source": "baige",
           "sourceField": "cnocg_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "12897"
+        },
+        {
+          "name": "热烈的决斗者们",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "12897"
         }
@@ -522773,6 +523055,13 @@
           "name": "魔导士瓦尔基莉",
           "source": "baige",
           "sourceField": "cnocg_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "5869"
+        },
+        {
+          "name": "魔导女武神",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "5869"
         }
@@ -640575,7 +640864,8 @@
       "aliases": [
         "罰ゲーム「GREED－欲望の幻像－」",
         "Penalty Game \"GREED, the Illusion of Avarice\"",
-        "惩罚游戏「GREED-欲望的幻象-」"
+        "惩罚游戏「GREED-欲望的幻象-」",
+        "惩罚游戏“GREED－欲望的幻像－”"
       ],
       "chineseNameSources": [
         {
@@ -640589,6 +640879,13 @@
           "name": "惩罚游戏「GREED-欲望的幻象-」",
           "source": "baige",
           "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "23575"
+        },
+        {
+          "name": "惩罚游戏“GREED－欲望的幻像－”",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "23575"
         }
@@ -643263,7 +643560,8 @@
       "aliases": [
         "完全なる羽化－究極完全態・グレート・モス",
         "Perfect Eclosion - Perfectly Ultimate Great Moth",
-        "完全羽化-究极完全态大飞蛾"
+        "完全羽化-究极完全态大飞蛾",
+        "完全羽化－究极完全态・大飞蛾"
       ],
       "chineseNameSources": [
         {
@@ -643277,6 +643575,13 @@
           "name": "完全羽化-究极完全态大飞蛾",
           "source": "baige",
           "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "23566"
+        },
+        {
+          "name": "完全羽化－究极完全态・大飞蛾",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "23566"
         }
@@ -709905,7 +710210,8 @@
       "aliases": [
         "幻想の邪眼－サクリファイス",
         "Relinquished the Wicked Eye of Illusion",
-        "幻想之邪眼-纳祭之魔"
+        "幻想之邪眼-纳祭之魔",
+        "幻想的邪眼－纳祭魔"
       ],
       "chineseNameSources": [
         {
@@ -709919,6 +710225,13 @@
           "name": "幻想之邪眼-纳祭之魔",
           "source": "baige",
           "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "23570"
+        },
+        {
+          "name": "幻想的邪眼－纳祭魔",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "23570"
         }
@@ -716062,6 +716375,13 @@
           "name": "重生史莱姆",
           "source": "baige",
           "sourceField": "cnocg_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "5063"
+        },
+        {
+          "name": "再生史莱姆",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "5063"
         }
@@ -733971,7 +734291,8 @@
         "Saggi the Dark Clown",
         "暗道化师 扎奇",
         "黑暗小丑沙奇",
-        "暗小丑 沙基"
+        "暗小丑 沙基",
+        "暗小丑扎奇"
       ],
       "chineseNameSources": [
         {
@@ -733999,6 +734320,13 @@
           "name": "暗小丑 沙基",
           "source": "baige",
           "sourceField": "cnocg_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "4040"
+        },
+        {
+          "name": "暗小丑扎奇",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "4040"
         }
@@ -763950,7 +764278,8 @@
       "aliases": [
         "沈黙の闘者－サイレント・マジシャン",
         "Silent Magician, the Silent Fighter",
-        "沉默斗者-沉默魔术师"
+        "沉默斗者-沉默魔术师",
+        "沉默的斗者－沉默魔术师"
       ],
       "chineseNameSources": [
         {
@@ -763964,6 +764293,13 @@
           "name": "沉默斗者-沉默魔术师",
           "source": "baige",
           "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "23574"
+        },
+        {
+          "name": "沉默的斗者－沉默魔术师",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "23574"
         }
@@ -780257,7 +780593,8 @@
         "Soul Energy MAX!!!",
         "灵魂能量最大级！！",
         "灵魂能力MAX！！",
-        "灵魂能源MAX！！"
+        "灵魂能源MAX！！",
+        "灵魂能量MAX！！"
       ],
       "chineseNameSources": [
         {
@@ -780285,6 +780622,13 @@
           "name": "灵魂能源MAX！！",
           "source": "baige",
           "sourceField": "cnocg_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "17245"
+        },
+        {
+          "name": "灵魂能量MAX！！",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "17245"
         }
@@ -786083,7 +786427,8 @@
       "aliases": [
         "マジックカード「エネミーコントローラー」",
         "Spell Card \"Enemy Controller\"",
-        "魔法卡「敌人操纵器」"
+        "魔法卡「敌人操纵器」",
+        "魔法卡“敌人控制器”"
       ],
       "chineseNameSources": [
         {
@@ -786097,6 +786442,13 @@
           "name": "魔法卡「敌人操纵器」",
           "source": "baige",
           "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "23588"
+        },
+        {
+          "name": "魔法卡“敌人控制器”",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "23588"
         }
@@ -812239,6 +812591,13 @@
           "sourceField": "nwbbs_n",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "23579"
+        },
+        {
+          "name": "超级暴击",
+          "source": "baige",
+          "sourceField": "sc_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "23579"
         }
       ],
       "released": true,
@@ -826518,6 +826877,13 @@
           "name": "拼图之圈",
           "source": "baige",
           "sourceField": "cnocg_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "11671"
+        },
+        {
+          "name": "和平之环",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "11671"
         }
@@ -842744,6 +843110,13 @@
           "sourceField": "cnocg_n",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "17742"
+        },
+        {
+          "name": "粉碎之破坏神",
+          "source": "baige",
+          "sourceField": "sc_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "17742"
         }
       ],
       "released": true,
@@ -852087,7 +852460,8 @@
         "蘇りし天空神",
         "The Revived Sky God",
         "苏生的天空神",
-        "复苏的天空神"
+        "复苏的天空神",
+        "复苏之天空神"
       ],
       "chineseNameSources": [
         {
@@ -852115,6 +852489,13 @@
           "name": "复苏的天空神",
           "source": "baige",
           "sourceField": "cnocg_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "17741"
+        },
+        {
+          "name": "复苏之天空神",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "17741"
         }
@@ -961748,6 +962129,13 @@
           "sourceField": "nwbbs_n",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "23576"
+        },
+        {
+          "name": "尸魔侠",
+          "source": "baige",
+          "sourceField": "sc_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "23576"
         }
       ],
       "released": true,
@@ -963070,13 +963458,21 @@
       "jaName": "古の竜の巫女",
       "aliases": [
         "古の竜の巫女",
-        "古代龙的巫女"
+        "古代龙的巫女",
+        "古之龙的巫女"
       ],
       "chineseNameSources": [
         {
           "name": "古代龙的巫女",
           "source": "baige",
           "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24312"
+        },
+        {
+          "name": "古之龙的巫女",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "24312"
         }
@@ -963130,6 +963526,13 @@
           "name": "呼唤神的三铳士",
           "source": "baige",
           "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24189"
+        },
+        {
+          "name": "呼唤神的三铳士",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "24189"
         }
@@ -963302,13 +963705,21 @@
       "jaName": "黒犬獣バウ",
       "aliases": [
         "黒犬獣バウ",
-        "黑犬兽 咆"
+        "黑犬兽 咆",
+        "黑犬兽 狺犬"
       ],
       "chineseNameSources": [
         {
           "name": "黑犬兽 咆",
           "source": "baige",
           "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "6552"
+        },
+        {
+          "name": "黑犬兽 狺犬",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "6552"
         }
@@ -963414,6 +963825,13 @@
           "sourceField": "cn_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "6562"
+        },
+        {
+          "name": "冥王之间",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "6562"
         }
       ],
       "released": true,
@@ -963430,13 +963848,21 @@
       "jaName": "冥府につづく階段",
       "aliases": [
         "冥府につづく階段",
-        "通向冥府的阶梯"
+        "通向冥府的阶梯",
+        "连接冥府的阶梯"
       ],
       "chineseNameSources": [
         {
           "name": "通向冥府的阶梯",
           "source": "baige",
           "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "6557"
+        },
+        {
+          "name": "连接冥府的阶梯",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "6557"
         }
@@ -963518,6 +963944,13 @@
           "sourceField": "cn_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "24305"
+        },
+        {
+          "name": "炼狱的零门",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24305"
         }
       ],
       "released": true,
@@ -963538,6 +963971,13 @@
           "name": "炼狱龙 食人魔龙鬼·零式",
           "source": "baige",
           "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24304"
+        },
+        {
+          "name": "炼狱龙 食人魔龙鬼·零式",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "24304"
         }
@@ -963589,6 +964029,13 @@
           "sourceField": "cn_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "24303"
+        },
+        {
+          "name": "永火持盾者",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24303"
         }
       ],
       "released": true,
@@ -963625,13 +964072,21 @@
       "jaName": "インフェルニティ・スピアベアラー",
       "aliases": [
         "インフェルニティ・スピアベアラー",
-        "永火持枪者"
+        "永火持枪者",
+        "永火持矛者"
       ],
       "chineseNameSources": [
         {
           "name": "永火持枪者",
           "source": "baige",
           "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24302"
+        },
+        {
+          "name": "永火持矛者",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "24302"
         }
@@ -963670,13 +964125,21 @@
       "jaName": "エンディミオンの懐剣ローグ",
       "aliases": [
         "エンディミオンの懐剣ローグ",
-        "恩底弥翁的怀剑 罗格"
+        "恩底弥翁的怀剑 罗格",
+        "恩底弥翁的怀剑 盗贼"
       ],
       "chineseNameSources": [
         {
           "name": "恩底弥翁的怀剑 罗格",
           "source": "baige",
           "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24313"
+        },
+        {
+          "name": "恩底弥翁的怀剑 盗贼",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "24313"
         }
@@ -963744,13 +964207,21 @@
       "jaName": "サイバー・アルサーフィ",
       "aliases": [
         "サイバー・アルサーフィ",
-        "电子三足龙"
+        "电子三足龙",
+        "电子天厨二星龙"
       ],
       "chineseNameSources": [
         {
           "name": "电子三足龙",
           "source": "baige",
           "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24301"
+        },
+        {
+          "name": "电子天厨二星龙",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "24301"
         }
@@ -963793,13 +964264,21 @@
       "jaName": "サイバー・アルナイル",
       "aliases": [
         "サイバー・アルナイル",
-        "电子天辉龙"
+        "电子天辉龙",
+        "电子鹤一星鹤"
       ],
       "chineseNameSources": [
         {
           "name": "电子天辉龙",
           "source": "baige",
           "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24300"
+        },
+        {
+          "name": "电子鹤一星鹤",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "24300"
         }
@@ -963842,13 +964321,21 @@
       "jaName": "サイバー・シュートルーフェ",
       "aliases": [
         "サイバー・シュートルーフェ",
-        "电子连星龙"
+        "电子连星龙",
+        "电子斯特鲁维双星龙"
       ],
       "chineseNameSources": [
         {
           "name": "电子连星龙",
           "source": "baige",
           "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24298"
+        },
+        {
+          "name": "电子斯特鲁维双星龙",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "24298"
         }
@@ -963891,13 +964378,21 @@
       "jaName": "サイバー・ツバーン",
       "aliases": [
         "サイバー・ツバーン",
-        "电子长蛇龙"
+        "电子长蛇龙",
+        "电子右枢星龙"
       ],
       "chineseNameSources": [
         {
           "name": "电子长蛇龙",
           "source": "baige",
           "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24299"
+        },
+        {
+          "name": "电子右枢星龙",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "24299"
         }
@@ -963940,13 +964435,21 @@
       "jaName": "スパイダー・イート・スパイダー",
       "aliases": [
         "スパイダー・イート・スパイダー",
-        "食蛛之蛛"
+        "食蛛之蛛",
+        "蜘蛛食蜘蛛"
       ],
       "chineseNameSources": [
         {
           "name": "食蛛之蛛",
           "source": "baige",
           "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24308"
+        },
+        {
+          "name": "蜘蛛食蜘蛛",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "24308"
         }
@@ -964136,6 +964639,13 @@
           "sourceField": "cn_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "24307"
+        },
+        {
+          "name": "甲虫守卫者",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24307"
         }
       ],
       "released": true,
@@ -964318,6 +964828,13 @@
           "sourceField": "cn_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "24310"
+        },
+        {
+          "name": "白之噩梦",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24310"
         }
       ],
       "released": true,
@@ -964343,6 +964860,13 @@
           "sourceField": "cn_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "24309"
+        },
+        {
+          "name": "白之繁荣",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24309"
         }
       ],
       "released": true,
@@ -964363,6 +964887,13 @@
           "name": "白之防卫线",
           "source": "baige",
           "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24311"
+        },
+        {
+          "name": "白之防卫线",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "24311"
         }
@@ -964440,6 +964971,13 @@
           "sourceField": "cn_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "24314"
+        },
+        {
+          "name": "拉迈松的守卫者 朱诺",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24314"
         }
       ],
       "released": true,
@@ -964483,6 +965021,13 @@
           "name": "彩虹蜘蛛",
           "source": "baige",
           "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24306"
+        },
+        {
+          "name": "彩虹蜘蛛",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "24306"
         }

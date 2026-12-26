@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T00:41:48.495Z",
+  "generatedAt": "2026-12-26T19:33:29.761Z",
   "records": [
     {
       "alias": "“K9刑侦案件”",
@@ -20261,7 +20261,7 @@
       "language": "ja"
     },
     {
-      "alias": "暗黑魔族 基尔法恶魔-暗黑魔炎葬",
+      "alias": "暗黑魔族 基尔法恶魔－暗黑魔炎葬",
       "normalizedAlias": "暗黑魔族 基尔法恶魔-暗黑魔炎葬",
       "cardId": "23586",
       "cardName": "暗黒魔族ギルファー・デーモン－暗黒魔炎葬",
@@ -23094,6 +23094,13 @@
       "cardId": "23581",
       "cardName": "香水戦術",
       "language": "en"
+    },
+    {
+      "alias": "芬芳香水战术",
+      "normalizedAlias": "芬芳香水战术",
+      "cardId": "23581",
+      "cardName": "香水戦術",
+      "language": "zh"
     },
     {
       "alias": "芬芳法师－蜂香薄荷",
@@ -27737,6 +27744,13 @@
       "language": "en"
     },
     {
+      "alias": "属性反斥作用",
+      "normalizedAlias": "属性反斥作用",
+      "cardId": "23583",
+      "cardName": "属性反発作用",
+      "language": "zh"
+    },
+    {
       "alias": "Audhumla, Progenitor of the Frozen Expanse",
       "normalizedAlias": "audhumla, progenitor of the frozen expanse",
       "cardId": "23513",
@@ -31587,7 +31601,7 @@
       "language": "ja"
     },
     {
-      "alias": "机械龙-左轮手枪龙",
+      "alias": "机械龙－左轮手枪龙",
       "normalizedAlias": "机械龙-左轮手枪龙",
       "cardId": "23569",
       "cardName": "機械龍－リボルバー・ドラゴン",
@@ -38363,6 +38377,13 @@
       "language": "zh"
     },
     {
+      "alias": "混沌士兵",
+      "normalizedAlias": "混沌士兵",
+      "cardId": "19092",
+      "cardName": "カオス・ソルジャー",
+      "language": "zh"
+    },
+    {
       "alias": "混沌士兵 －开辟的使者－",
       "normalizedAlias": "混沌士兵 -开辟的使者-",
       "cardId": "5835",
@@ -44103,6 +44124,13 @@
       "language": "en"
     },
     {
+      "alias": "超越神的仆从－青眼究极龙",
+      "normalizedAlias": "超越神的仆从-青眼究极龙",
+      "cardId": "23568",
+      "cardName": "神を超えたしもべ－青眼の究極竜",
+      "language": "zh"
+    },
+    {
       "alias": "青眼白龙",
       "normalizedAlias": "青眼白龙",
       "cardId": "4007",
@@ -44511,6 +44539,13 @@
     {
       "alias": "师徒羁绊",
       "normalizedAlias": "师徒羁绊",
+      "cardId": "11121",
+      "cardName": "師弟の絆",
+      "language": "zh"
+    },
+    {
+      "alias": "师徒之绊",
+      "normalizedAlias": "师徒之绊",
       "cardId": "11121",
       "cardName": "師弟の絆",
       "language": "zh"
@@ -87538,6 +87573,13 @@
       "language": "en"
     },
     {
+      "alias": "黑魔法强化",
+      "normalizedAlias": "黑魔法强化",
+      "cardId": "12458",
+      "cardName": "黒魔導強化",
+      "language": "zh"
+    },
+    {
       "alias": "黑魔术之继承",
       "normalizedAlias": "黑魔术之继承",
       "cardId": "12579",
@@ -88322,6 +88364,13 @@
       "language": "en"
     },
     {
+      "alias": "死之世界的支配者－黑暗恐惧死灵",
+      "normalizedAlias": "死之世界的支配者-黑暗恐惧死灵",
+      "cardId": "23571",
+      "cardName": "死の世界の支配者－ダーク・ネクロフィア",
+      "language": "zh"
+    },
+    {
       "alias": "大尸教",
       "normalizedAlias": "大尸教",
       "cardId": "21045",
@@ -88446,6 +88495,13 @@
       "cardId": "23573",
       "cardName": "波動の超魔導剣士－ブラック・パラディン",
       "language": "en"
+    },
+    {
+      "alias": "波动的超魔导剑士－黑圣骑",
+      "normalizedAlias": "波动的超魔导剑士-黑圣骑",
+      "cardId": "23573",
+      "cardName": "波動の超魔導剣士－ブラック・パラディン",
+      "language": "zh"
     },
     {
       "alias": "ダーク・プラント",
@@ -98866,6 +98922,13 @@
     {
       "alias": "骰子地牢",
       "normalizedAlias": "骰子地牢",
+      "cardId": "17623",
+      "cardName": "ダイス・ダンジョン",
+      "language": "zh"
+    },
+    {
+      "alias": "骰子龙门",
+      "normalizedAlias": "骰子龙门",
       "cardId": "17623",
       "cardName": "ダイス・ダンジョン",
       "language": "zh"
@@ -128054,6 +128117,13 @@
       "language": "en"
     },
     {
+      "alias": "魔之龙牌－土龙",
+      "normalizedAlias": "魔之龙牌-土龙",
+      "cardId": "23577",
+      "cardName": "魔の龍札－土龍",
+      "language": "zh"
+    },
+    {
       "alias": "魔の龍札－金龍",
       "normalizedAlias": "魔の龍札-金龍",
       "cardId": "23578",
@@ -128073,6 +128143,13 @@
       "cardId": "23578",
       "cardName": "魔の龍札－金龍",
       "language": "en"
+    },
+    {
+      "alias": "魔之龙牌－金龙",
+      "normalizedAlias": "魔之龙牌-金龙",
+      "cardId": "23578",
+      "cardName": "魔の龍札－金龍",
+      "language": "zh"
     },
     {
       "alias": "喚忌の呪眼",
@@ -132014,6 +132091,13 @@
       "cardId": "23565",
       "cardName": "業火の魔神エクゾディア",
       "language": "en"
+    },
+    {
+      "alias": "业火的魔神 艾克佐迪亚",
+      "normalizedAlias": "业火的魔神 艾克佐迪亚",
+      "cardId": "23565",
+      "cardName": "業火の魔神エクゾディア",
+      "language": "zh"
     },
     {
       "alias": "召唤神 艾克佐迪亚",
@@ -139576,6 +139660,13 @@
       "language": "en"
     },
     {
+      "alias": "魂之引渡",
+      "normalizedAlias": "魂之引渡",
+      "cardId": "23589",
+      "cardName": "魂への引導",
+      "language": "zh"
+    },
+    {
       "alias": "終幕の光",
       "normalizedAlias": "終幕の光",
       "cardId": "14361",
@@ -143424,6 +143515,13 @@
       "cardId": "23585",
       "cardName": "閃光の封殺剣",
       "language": "en"
+    },
+    {
+      "alias": "闪光的封杀剑",
+      "normalizedAlias": "闪光的封杀剑",
+      "cardId": "23585",
+      "cardName": "閃光の封殺剣",
+      "language": "zh"
     },
     {
       "alias": "剑斗兽的竞技场－弗拉维斯",
@@ -156215,6 +156313,13 @@
       "language": "en"
     },
     {
+      "alias": "钢铁之骑士 机亚弗里德",
+      "normalizedAlias": "钢铁之骑士 机亚弗里德",
+      "cardId": "23587",
+      "cardName": "鋼鉄の騎士 ギア・フリード",
+      "language": "zh"
+    },
+    {
       "alias": "剣聖－ネイキッド・ギア・フリード",
       "normalizedAlias": "剣聖-ネイキッド・ギア・フリ-ド",
       "cardId": "6251",
@@ -163934,6 +164039,13 @@
       "cardId": "23572",
       "cardName": "稲妻の戦士－ギルフォード・ザ・ライトニング",
       "language": "en"
+    },
+    {
+      "alias": "闪电战士－基尔弗德・雷霆",
+      "normalizedAlias": "闪电战士-基尔弗德・雷霆",
+      "cardId": "23572",
+      "cardName": "稲妻の戦士－ギルフォード・ザ・ライトニング",
+      "language": "ja"
     },
     {
       "alias": "ギラギランサー",
@@ -180911,6 +181023,13 @@
       "language": "en"
     },
     {
+      "alias": "神鹰女郎－华丽的分身－",
+      "normalizedAlias": "神鹰女郎-华丽的分身-",
+      "cardId": "23567",
+      "cardName": "ハーピィ・レディ－華麗なる分身－",
+      "language": "zh"
+    },
+    {
       "alias": "ハーピィ・レディ１",
       "normalizedAlias": "ハ-ピィ・レディ1",
       "cardId": "6186",
@@ -192869,6 +192988,13 @@
     {
       "alias": "幻想师 无脸",
       "normalizedAlias": "幻想师 无脸",
+      "cardId": "4048",
+      "cardName": "幻想師・ノー・フェイス",
+      "language": "zh"
+    },
+    {
+      "alias": "幻象师 无面",
+      "normalizedAlias": "幻象师 无面",
       "cardId": "4048",
       "cardName": "幻想師・ノー・フェイス",
       "language": "zh"
@@ -208204,6 +208330,13 @@
       "language": "en"
     },
     {
+      "alias": "暗魔导之霸王",
+      "normalizedAlias": "暗魔导之霸王",
+      "cardId": "23582",
+      "cardName": "闇魔導の覇王",
+      "language": "zh"
+    },
+    {
       "alias": "闇魔界の覇王",
       "normalizedAlias": "闇魔界の覇王",
       "cardId": "4091",
@@ -208881,6 +209014,13 @@
       "cardId": "23584",
       "cardName": "デューカー・ツイン・ソード",
       "language": "en"
+    },
+    {
+      "alias": "双剑爵士",
+      "normalizedAlias": "双剑爵士",
+      "cardId": "23584",
+      "cardName": "デューカー・ツイン・ソード",
+      "language": "zh"
     },
     {
       "alias": "紅蓮魔闘士",
@@ -216032,6 +216172,13 @@
     {
       "alias": "热血的决斗者们",
       "normalizedAlias": "热血的决斗者们",
+      "cardId": "12897",
+      "cardName": "熱き決闘者たち",
+      "language": "zh"
+    },
+    {
+      "alias": "热烈的决斗者们",
+      "normalizedAlias": "热烈的决斗者们",
       "cardId": "12897",
       "cardName": "熱き決闘者たち",
       "language": "zh"
@@ -281340,6 +281487,13 @@
       "language": "en"
     },
     {
+      "alias": "惩罚游戏“GREED－欲望的幻像－”",
+      "normalizedAlias": "惩罚游戏“greed-欲望的幻像-”",
+      "cardId": "23575",
+      "cardName": "罰ゲーム「GREED－欲望の幻像－」",
+      "language": "zh"
+    },
+    {
       "alias": "罰ゲーム！",
       "normalizedAlias": "罰ゲ-ム!",
       "cardId": "6277",
@@ -282570,6 +282724,13 @@
       "cardId": "23566",
       "cardName": "完全なる羽化－究極完全態・グレート・モス",
       "language": "en"
+    },
+    {
+      "alias": "完全羽化－究极完全态・大飞蛾",
+      "normalizedAlias": "完全羽化-究极完全态・大飞蛾",
+      "cardId": "23566",
+      "cardName": "完全なる羽化－究極完全態・グレート・モス",
+      "language": "ja"
     },
     {
       "alias": "完全態・グレート・インセクト",
@@ -311545,6 +311706,13 @@
       "language": "en"
     },
     {
+      "alias": "幻想的邪眼－纳祭魔",
+      "normalizedAlias": "幻想的邪眼-纳祭魔",
+      "cardId": "23570",
+      "cardName": "幻想の邪眼－サクリファイス",
+      "language": "zh"
+    },
+    {
       "alias": "リロード",
       "normalizedAlias": "リロ-ド",
       "cardId": "5849",
@@ -322271,6 +322439,13 @@
     {
       "alias": "暗小丑 沙基",
       "normalizedAlias": "暗小丑 沙基",
+      "cardId": "4040",
+      "cardName": "闇・道化師のサギー",
+      "language": "zh"
+    },
+    {
+      "alias": "暗小丑扎奇",
+      "normalizedAlias": "暗小丑扎奇",
       "cardId": "4040",
       "cardName": "闇・道化師のサギー",
       "language": "zh"
@@ -334708,6 +334883,13 @@
       "language": "en"
     },
     {
+      "alias": "沉默的斗者－沉默魔术师",
+      "normalizedAlias": "沉默的斗者-沉默魔术师",
+      "cardId": "23574",
+      "cardName": "沈黙の闘者－サイレント・マジシャン",
+      "language": "zh"
+    },
+    {
       "alias": "沈黙の魔導剣士－サイレント・パラディン",
       "normalizedAlias": "沈黙の魔導剣士-サイレント・パラディン",
       "cardId": "12672",
@@ -341638,6 +341820,13 @@
       "language": "zh"
     },
     {
+      "alias": "灵魂能量MAX！！",
+      "normalizedAlias": "灵魂能量max!!",
+      "cardId": "17245",
+      "cardName": "ソウルエナジーMAX！！",
+      "language": "zh"
+    },
+    {
       "alias": "灵魂交换",
       "normalizedAlias": "灵魂交换",
       "cardId": "5099",
@@ -344226,6 +344415,13 @@
       "cardId": "23588",
       "cardName": "マジックカード「エネミーコントローラー」",
       "language": "en"
+    },
+    {
+      "alias": "魔法卡“敌人控制器”",
+      "normalizedAlias": "魔法卡“敌人控制器”",
+      "cardId": "23588",
+      "cardName": "マジックカード「エネミーコントローラー」",
+      "language": "zh"
     },
     {
       "alias": "魔法卡“死者苏生”",
@@ -372846,6 +373042,13 @@
     {
       "alias": "复苏的天空神",
       "normalizedAlias": "复苏的天空神",
+      "cardId": "17741",
+      "cardName": "蘇りし天空神",
+      "language": "zh"
+    },
+    {
+      "alias": "复苏之天空神",
+      "normalizedAlias": "复苏之天空神",
       "cardId": "17741",
       "cardName": "蘇りし天空神",
       "language": "zh"
@@ -422481,6 +422684,13 @@
       "language": "zh"
     },
     {
+      "alias": "古之龙的巫女",
+      "normalizedAlias": "古之龙的巫女",
+      "cardId": "24312",
+      "cardName": "古の竜の巫女",
+      "language": "zh"
+    },
+    {
       "alias": "神を呼ぶ三銃士",
       "normalizedAlias": "神を呼ぶ三銃士",
       "cardId": "24189",
@@ -422558,6 +422768,13 @@
       "language": "zh"
     },
     {
+      "alias": "黑犬兽 狺犬",
+      "normalizedAlias": "黑犬兽 狺犬",
+      "cardId": "6552",
+      "cardName": "黒犬獣バウ",
+      "language": "zh"
+    },
+    {
       "alias": "戦士の献身",
       "normalizedAlias": "戦士の献身",
       "cardId": "24065",
@@ -422609,6 +422826,13 @@
     {
       "alias": "通向冥府的阶梯",
       "normalizedAlias": "通向冥府的阶梯",
+      "cardId": "6557",
+      "cardName": "冥府につづく階段",
+      "language": "zh"
+    },
+    {
+      "alias": "连接冥府的阶梯",
+      "normalizedAlias": "连接冥府的阶梯",
       "cardId": "6557",
       "cardName": "冥府につづく階段",
       "language": "zh"
@@ -422691,6 +422915,13 @@
       "language": "zh"
     },
     {
+      "alias": "永火持矛者",
+      "normalizedAlias": "永火持矛者",
+      "cardId": "24302",
+      "cardName": "インフェルニティ・スピアベアラー",
+      "language": "zh"
+    },
+    {
       "alias": "エンディミオンの懐剣ローグ",
       "normalizedAlias": "エンディミオンの懐剣ロ-グ",
       "cardId": "24313",
@@ -422700,6 +422931,13 @@
     {
       "alias": "恩底弥翁的怀剑 罗格",
       "normalizedAlias": "恩底弥翁的怀剑 罗格",
+      "cardId": "24313",
+      "cardName": "エンディミオンの懐剣ローグ",
+      "language": "zh"
+    },
+    {
+      "alias": "恩底弥翁的怀剑 盗贼",
+      "normalizedAlias": "恩底弥翁的怀剑 盗贼",
       "cardId": "24313",
       "cardName": "エンディミオンの懐剣ローグ",
       "language": "zh"
@@ -422733,6 +422971,13 @@
       "language": "zh"
     },
     {
+      "alias": "电子天厨二星龙",
+      "normalizedAlias": "电子天厨二星龙",
+      "cardId": "24301",
+      "cardName": "サイバー・アルサーフィ",
+      "language": "zh"
+    },
+    {
       "alias": "サイバー・アルナイル",
       "normalizedAlias": "サイバ-・アルナイル",
       "cardId": "24300",
@@ -422742,6 +422987,13 @@
     {
       "alias": "电子天辉龙",
       "normalizedAlias": "电子天辉龙",
+      "cardId": "24300",
+      "cardName": "サイバー・アルナイル",
+      "language": "zh"
+    },
+    {
+      "alias": "电子鹤一星鹤",
+      "normalizedAlias": "电子鹤一星鹤",
       "cardId": "24300",
       "cardName": "サイバー・アルナイル",
       "language": "zh"
@@ -422761,6 +423013,13 @@
       "language": "zh"
     },
     {
+      "alias": "电子斯特鲁维双星龙",
+      "normalizedAlias": "电子斯特鲁维双星龙",
+      "cardId": "24298",
+      "cardName": "サイバー・シュートルーフェ",
+      "language": "zh"
+    },
+    {
       "alias": "サイバー・ツバーン",
       "normalizedAlias": "サイバ-・ツバ-ン",
       "cardId": "24299",
@@ -422775,6 +423034,13 @@
       "language": "zh"
     },
     {
+      "alias": "电子右枢星龙",
+      "normalizedAlias": "电子右枢星龙",
+      "cardId": "24299",
+      "cardName": "サイバー・ツバーン",
+      "language": "zh"
+    },
+    {
       "alias": "スパイダー・イート・スパイダー",
       "normalizedAlias": "スパイダ-・イ-ト・スパイダ-",
       "cardId": "24308",
@@ -422784,6 +423050,13 @@
     {
       "alias": "食蛛之蛛",
       "normalizedAlias": "食蛛之蛛",
+      "cardId": "24308",
+      "cardName": "スパイダー・イート・スパイダー",
+      "language": "zh"
+    },
+    {
+      "alias": "蜘蛛食蜘蛛",
+      "normalizedAlias": "蜘蛛食蜘蛛",
       "cardId": "24308",
       "cardName": "スパイダー・イート・スパイダー",
       "language": "zh"

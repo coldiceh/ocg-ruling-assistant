@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T00:42:15.997Z",
+  "generatedAt": "2026-12-26T19:33:58.362Z",
   "source": {
     "name": "OCG Rule tests",
     "url": "https://ocg-rule.readthedocs.io/zh-cn/latest/",
@@ -13,7 +13,7 @@
     "failedCount": 0,
     "successRatio": 1.051282,
     "previousRecordCount": 41,
-    "contentHash": "20a46b47733f7a84fa9baa765f5d445bd2b947745baa2556a97d6f665ed4746e",
+    "contentHash": "d4178f2020684e65882ae947e7beca04ca6c57a2dc18d544f76dd2c04a4742ab",
     "previousContentHash": "20a46b47733f7a84fa9baa765f5d445bd2b947745baa2556a97d6f665ed4746e",
     "failedDocnames": [],
     "testCount": 7,
