@@ -18,6 +18,7 @@ import { buildGeminiRuleQaAssets } from "../scripts/build-gemini-rule-qa-assets.
 import { buildRuleContext } from "../backend/geminiRuleContext.mjs";
 import { ruleEmbeddingText } from "../backend/geminiRuleDenseSearch.mjs";
 import { createNavigationSearch } from "../backend/evidenceNavigationSearch.mjs";
+import { qaSourceIssue } from "../backend/qaSourceStatus.mjs";
 
 const DATA_REVISION = "d".repeat(64);
 const ungzip = promisify(gunzip);
@@ -282,7 +283,53 @@ test(`loader rejects a mechanically changed compressed asset: ${assetFile}`, asy
 });
 }
 
-test("built production asset contains every current formal QA and FAQ source id", async () => {
+function assertQaCoverage(index, rulings, published) {
+  // Check the raw sources independently of the builder. The first current
+  // detail for an ID takes precedence over its index projection.
+  const sources = new Map();
+  for (const record of [...rulings, ...index]) {
+    if (!["qa", "card-faq"].includes(record.recordType) || sources.has(record.id)) continue;
+    sources.set(record.id, record);
+  }
+  const ids = new Set(published.map(record => record.id));
+  assert.equal(ids.size, published.length, "duplicate published QA or FAQ id");
+  for (const record of published) {
+    assert.equal(qaSourceIssue(record), "", `ineligible published record ${record.id}`);
+  }
+  for (const [id, record] of sources) {
+    const issue = qaSourceIssue(record);
+    if (issue) assert.ok(!ids.has(id), `published quarantined source ${id} (${issue})`);
+    else assert.ok(ids.delete(id), `missing formal source id ${id}`);
+  }
+  assert.equal(ids.size, 0, `unexpected published source id ${ids.values().next().value}`);
+}
+
+test("QA coverage excludes quarantined mirrors and still detects missing or substituted sources", async t => {
+  const dataDir = await fixture();
+  t.after(() => rm(dataDir, { recursive: true, force: true }));
+  const indexPath = join(dataDir, "qa-index.json");
+  const rulingsPath = join(dataDir, "rulings.json");
+  const index = JSON.parse(await readFile(indexPath, "utf8"));
+  const rulings = JSON.parse(await readFile(rulingsPath, "utf8"));
+  const mirror = { recordType: "qa", id: "ygoresources-qa-1", text: "translation" };
+  index.records.push(mirror, { ...mirror, id: "ygoresources-qa-2", answerLocale: "en" });
+  rulings.records.push({ ...mirror, translationStatus: "zombie" });
+  await writeFile(indexPath, JSON.stringify(index));
+  await writeFile(rulingsPath, JSON.stringify(rulings));
+  await buildGeminiRuleQaAssets({ dataDir, stage: "canonical" });
+  const records = JSON.parse(await ungzip(await readFile(join(dataDir, "gemini-rule-qa-v1", "qa-records.json.gz"))));
+  const check = rows => assertQaCoverage(index.records, rulings.records, rows);
+  assert.deepEqual(records.map(r => r.id).sort(), ["faq-1", "qa-1", "qa-history"]);
+  check(records);
+  assert.throws(() => check(records.slice(1)), /missing formal source id/u);
+  assert.throws(() => check([...records, mirror]), /published quarantined source/u);
+  assert.throws(() => check([...records, index.records.at(-1)]), /ineligible published record/u);
+  assert.throws(() => check([...records, { ...records[0], id: "unknown" }]), /unexpected published/u);
+  assert.throws(() => check([...records, records[0]]), /duplicate published/u);
+  assert.throws(() => check([...records.slice(1), { ...records[0], id: "unknown" }]), /missing formal source id/u);
+});
+
+test("built production asset contains exactly the eligible QA and FAQ source ids", async () => {
   clearGeminiRuleQaAssetsCacheForTests();
   const dataDir = new URL("../data/", import.meta.url);
   const [qaIndex, rulings, assets] = await Promise.all([
@@ -290,14 +337,7 @@ test("built production asset contains every current formal QA and FAQ source id"
     readFile(new URL("rulings.json", dataDir), "utf8").then(JSON.parse),
     loadGeminiRuleQaAssets({ dataDir: fileURLToPath(dataDir) }),
   ]);
-  const isQa = (record) => ["qa", "card-faq"].includes(String(record?.recordType || ""));
-  const expectedIds = new Set([
-    ...qaIndex.records.filter(isQa),
-    ...rulings.records.filter(isQa),
-  ].map((record) => String(record.id)));
-  const assetIds = new Set(assets.qaRecords.map((record) => String(record.id)));
-  assert.equal(assetIds.size, expectedIds.size);
-  for (const id of expectedIds) assert.ok(assetIds.has(id), `missing formal source id ${id}`);
+  assertQaCoverage(qaIndex.records, rulings.records, assets.qaRecords);
 });
 
 test("release build and sync workflow verify and include only the same-version runtime assets", async () => {
