@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T01:06:30.058Z",
+  "generatedAt": "2026-12-28T01:43:01.033Z",
   "records": [
     {
       "id": "ygoresources-qa-24345",
@@ -10275,79 +10275,31 @@
     {
       "id": "ygoresources-qa-18930",
       "recordType": "qa",
-      "title": "元々の持ち主が自分となるカードが相手フィールドで破壊された場合、『相手によって破壊された場合に発動できる』効果を発動できますか?",
-      "question": "元々の持ち主が自分となるカードが相手フィールドで破壊された場合、『相手によって破壊された場合に発動できる』効果を発動できますか?",
-      "rawQuestion": "元々の持ち主が自分となるカードが相手フィールドで破壊された場合、『相手によって破壊された場合に発動できる』効果を発動できますか?",
-      "rawDetailedQuestion": "元々の持ち主が自分となる「<<12419>>」が、他のカードの効果によってコントロールが相手に移り、相手のモンスターゾーンに存在しています。\n\nその「<<12419>>」が、戦闘や、自分カードの効果によって破壊された場合、「<<12419>>」の『2:フィールドのこのカードが相手によって破壊された場合に発動できる。デッキから「竜剣士」モンスターと「竜魔王」モンスターを1体ずつ特殊召喚する』モンスター効果を発動することはできますか?",
-      "answer": "いずれの場合も発動できません。\n\n「<<12419>>」の『フィールドのこのカードが相手によって破壊された場合に発動できる』モンスター効果は、元々の持ち主がコントロールしている状態にて、相手モンスターとの戦闘または、相手のカードの効果によって破壊された場合に発動する事ができる効果となります。\n\n例として、以下のような効果も、元々の持ち主がコントロールしていない状態で破壊された場合には発動できません。\n「<<12958>>」2\n「<<10985>>」1\n「<<20061>>」3\n「<<18030>>」2\n「<<19087>>」2\n「<<19419>>」3\n「<<18227>>」2\n「<<15570>>」3\n「<<14802>>」2\n「<<14571>>」2\n「<<12939>>」2\n「<<12761>>」1\n「<<20213>>」3\n「<<15775>>」2\n「<<14898>>」3\n「<<19044>>」2\n「<<15998>>」2\n「<<15834>>」2\n「<<15593>>」3\n「<<11944>>」2\n「<<10569>>」1\n「<<15281>>」2\n「<<16851>>」2\n「<<14494>>」2\n「<<14668>>」2\n「<<20522>>」3\n「<<10870>>」の3の効果についても同様に、元々の持ち主がコントロールしていない状態で墓地へ送られた場合には発動できません。\n\nなお、以下のような効果も、元々の持ち主がコントロールしていない状態でフィールドから離れた場合には発動できません。\n「<<20395>>」3\n「<<13237>>」2\n「<<13148>>」3\n「<<17766>>」2\n「<<20770>>」2\n「<<19718>>」2\n「<<18325>>」2\n「<<19877>>」2\n「<<19042>>」3\n「<<17988>>」2\n「<<17069>>」3\n「<<19619>>」2\n「<<18506>>」3\n「<<18184>>」3\n「<<20776>>」2",
+      "title": "If a card owned by me is destroyed in my opponent's control, can I activate an effect tha…",
+      "question": "If a card owned by me is destroyed in my opponent's control, can I activate an effect that activates『if it is destroyed by your opponent?』",
+      "rawQuestion": "If a card owned by me is destroyed in my opponent's control, can I activate an effect that activates『if it is destroyed by your opponent?』",
+      "rawDetailedQuestion": "Control of my <<12419>> has been changed to my opponent. If this <<12419>> is now destroyed by battle, or by my card effect, can I activate its『if this card is destroyed by an opponent's card』effect?",
+      "answer": "No, you cannot.\n\n<<12419>>'s effect can be activated if it is destroyed by battle, or by an opponent's card effect, while in its owner's control.\n\nThe following effects also cannot be activated if the card is destroyed, or leaves the field, while in the opponent's control:\n● <<20061>>'s 3rd effect\n● <<18030>>'s 2nd effect\n● <<19087>>'s 2nd effect\n● <<19419>>'s 3rd effect\n● <<18227>>'s 2nd effect\n● <<15570>>'s 3rd effect\n● <<14802>>'s 2nd effect\n● <<14571>>'s 2nd effect\n● <<12939>>'s 2nd effect\n● <<12761>>'s 1st effect\n● <<20213>>'s 3rd effect\n● <<15775>>'s 2nd effect\n● <<14898>>'s 3rd effect\n● <<19044>>'s 2nd effect\n● <<15998>>'s 2nd effect\n● <<15834>>'s 2nd effect\n● <<15593>>'s 3rd effect\n● <<11944>>'s 2nd effect\n● <<10569>>'s 1st effect\n● <<15281>>'s 2nd effect\n● <<16851>>'s 2nd effect\n● <<14494>>'s 2nd effect\n● <<14668>>'s 2nd effect\n● <<20522>>'s 3rd effect\n● <<20395>>'s 3rd effect\n● <<20770>>'s 2nd effect\n● <<19718>>'s 2nd effect\n● <<18325>>'s 2nd effect\n● <<19877>>'s 2nd effect\n● <<19042>>'s 3rd effect\n● <<17988>>'s 2nd effect\n● <<17069>>'s 3rd effect\n● <<19619>>'s 2nd effect\n● <<18506>>'s 3rd effect\n● <<18184>>'s 3rd effect\n● <<20776>>'s 2nd effect",
       "cards": [
+        "バット",
         "7"
       ],
       "cardIds": [
-        "10569",
-        "10870",
-        "10985",
-        "11944",
-        "12419",
-        "12761",
-        "12939",
-        "12958",
-        "13148",
-        "13237",
-        "14494",
-        "14571",
-        "14668",
-        "14802",
-        "14898",
-        "15281",
-        "15570",
-        "15593",
-        "15775",
-        "15834",
-        "15998",
-        "16851",
-        "17069",
-        "17766",
-        "17988",
-        "18030",
-        "18184",
-        "18227",
-        "18325",
-        "18506",
-        "19042",
-        "19044",
-        "19087",
-        "19419",
-        "19619",
-        "19718",
-        "19877",
-        "20061",
-        "20213",
-        "20395",
-        "20522",
-        "20770",
-        "20776",
+        "4417",
         "6053"
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "元々の持ち主が自分となるカードが相手フィールドで破壊された場合、『相手によって破壊された場合に発動できる』効果を発動できますか?\n元々の持ち主が自分となる「<<12419>>」が、他のカードの効果によってコントロールが相手に移り、相手のモンスターゾーンに存在しています。\n\nその「<<12419>>」が、戦闘や、自分カードの効果によって破壊された場合、「<<12419>>」の『2:フィールドのこのカードが相手によって破壊された場合に発動できる。デッキから「竜剣士」モンスターと「竜魔王」モンスターを1体ずつ特殊召喚する』モンスター効果を発動することはできますか?\n元々の持ち主が自分となるカードが相手フィールドで破壊された場合、『相手によって破壊された場合に発動できる』効果を発動できますか?\nいずれの場合も発動できません。\n\n「<<12419>>」の『フィールドのこのカードが相手によって破壊された場合に発動できる』モンスター効果は、元々の持ち主がコントロールしている状態にて、相手モンスターとの戦闘または、相手のカードの効果によって破壊された場合に発動する事ができる効果となります。\n\n例として、以下のような効果も、元々の持ち主がコントロールしていない状態で破壊された場合には発動できません。\n「<<12958>>」2\n「<<10985>>」1\n「<<20061>>」3\n「<<18030>>」2\n「<<19087>>」2\n「<<19419>>」3\n「<<18227>>」2\n「<<15570>>」3\n「<<14802>>」2\n「<<14571>>」2\n「<<12939>>」2\n「<<12761>>」1\n「<<20213>>」3\n「<<15775>>」2\n「<<14898>>」3\n「<<19044>>」2\n「<<15998>>」2\n「<<15834>>」2\n「<<15593>>」3\n「<<11944>>」2\n「<<10569>>」1\n「<<15281>>」2\n「<<16851>>」2\n「<<14494>>」2\n「<<14668>>」2\n「<<20522>>」3\n「<<10870>>」の3の効果についても同様に、元々の持ち主がコントロールしていない状態で墓地へ送られた場合には発動できません。\n\nなお、以下のような効果も、元々の持ち主がコントロールしていない状態でフィールドから離れた場合には発動できません。\n「<<20395>>」3\n「<<13237>>」2\n「<<13148>>」3\n「<<17766>>」2\n「<<20770>>」2\n「<<19718>>」2\n「<<18325>>」2\n「<<19877>>」2\n「<<19042>>」3\n「<<17988>>」2\n「<<17069>>」3\n「<<19619>>」2\n「<<18506>>」3\n「<<18184>>」3\n「<<20776>>」2",
+      "text": "If a card owned by me is destroyed in my opponent's control, can I activate an effect that activates『if it is destroyed by your opponent?』\nControl of my <<12419>> has been changed to my opponent. If this <<12419>> is now destroyed by battle, or by my card effect, can I activate its『if this card is destroyed by an opponent's card』effect?\nIf a card owned by me is destroyed in my opponent's control, can I activate an effect tha…\nNo, you cannot.\n\n<<12419>>'s effect can be activated if it is destroyed by battle, or by an opponent's card effect, while in its owner's control.\n\nThe following effects also cannot be activated if the card is destroyed, or leaves the field, while in the opponent's control:\n● <<20061>>'s 3rd effect\n● <<18030>>'s 2nd effect\n● <<19087>>'s 2nd effect\n● <<19419>>'s 3rd effect\n● <<18227>>'s 2nd effect\n● <<15570>>'s 3rd effect\n● <<14802>>'s 2nd effect\n● <<14571>>'s 2nd effect\n● <<12939>>'s 2nd effect\n● <<12761>>'s 1st effect\n● <<20213>>'s 3rd effect\n● <<15775>>'s 2nd effect\n● <<14898>>'s 3rd effect\n● <<19044>>'s 2nd effect\n● <<15998>>'s 2nd effect\n● <<15834>>'s 2nd effect\n● <<15593>>'s 3rd effect\n● <<11944>>'s 2nd effect\n● <<10569>>'s 1st effect\n● <<15281>>'s 2nd effect\n● <<16851>>'s 2nd effect\n● <<14494>>'s 2nd effect\n● <<14668>>'s 2nd effect\n● <<20522>>'s 3rd effect\n● <<20395>>'s 3rd effect\n● <<20770>>'s 2nd effect\n● <<19718>>'s 2nd effect\n● <<18325>>'s 2nd effect\n● <<19877>>'s 2nd effect\n● <<19042>>'s 3rd effect\n● <<17988>>'s 2nd effect\n● <<17069>>'s 3rd effect\n● <<19619>>'s 2nd effect\n● <<18506>>'s 3rd effect\n● <<18184>>'s 3rd effect\n● <<20776>>'s 2nd effect",
       "sourceId": "18930",
       "sourceName": "YGOResources DB",
       "sourceUrl": "https://db.ygoresources.com/data/qa/18930",
-      "questionLocale": "ja",
-      "detailedQuestionLocale": "ja",
-      "answerLocale": "ja",
-      "questionLocales": {
-        "en": {
-          "title": "If a card owned by me is destroyed in my opponent's control, can I activate an effect that activates『if it is destroyed by your opponent?』",
-          "question": "Control of my <<12419>> has been changed to my opponent. If this <<12419>> is now destroyed by battle, or by my card effect, can I activate its『if this card is destroyed by an opponent's card』effect?"
-        },
-        "ja": {
-          "title": "元々の持ち主が自分となるカードが相手フィールドで破壊された場合、『相手によって破壊された場合に発動できる』効果を発動できますか?",
-          "question": "元々の持ち主が自分となる「<<12419>>」が、他のカードの効果によってコントロールが相手に移り、相手のモンスターゾーンに存在しています。\n\nその「<<12419>>」が、戦闘や、自分カードの効果によって破壊された場合、「<<12419>>」の『2:フィールドのこのカードが相手によって破壊された場合に発動できる。デッキから「竜剣士」モンスターと「竜魔王」モンスターを1体ずつ特殊召喚する』モンスター効果を発動することはできますか?"
-        }
-      }
+      "translationStatus": "zombie",
+      "qaSourceIssue": "zombie",
+      "status": "needs_review",
+      "questionLocale": "en",
+      "detailedQuestionLocale": "en",
+      "answerLocale": "en"
     },
     {
       "id": "ygoresources-qa-24071",
@@ -109210,47 +109162,29 @@
     {
       "id": "ygoresources-qa-23898",
       "recordType": "qa",
-      "title": "「<<9455>>」の効果が適用されている状況で「<<14741>>」の処理を行う場合、ドローはいつ行いますか?",
-      "question": "「<<9455>>」の効果が適用されている状況で「<<14741>>」の処理を行う場合、ドローはいつ行いますか?",
-      "rawQuestion": "「<<9455>>」の効果が適用されている状況で「<<14741>>」の処理を行う場合、ドローはいつ行いますか?",
-      "rawDetailedQuestion": "自分が「<<9455>>」の『●相手がモンスターを特殊召喚する度に、自分は1枚ドローする』効果を適用しているターンです。\n\nこの状況で、相手の「<<14741>>」の『自分・相手フィールドの表側表示モンスターを可能な限りリリースし、このカードを手札から特殊召喚する。その後、相手フィールドに「原始生命態トークン」(岩石族・光・星11・攻/守?)1体を特殊召喚する』効果の処理を行う場合、自分はいつドローしますか?",
-      "answer": "「<<14741>>」の効果のチェーンブロックの処理後、ただちに自分は2枚ドローします。\n\nまた、その2枚は同時にドローしたカードとして扱いますので、例として「<<14741>>」の効果をチェーン1で発動しており、1枚目にドローしたカードが「<<23545>>」だった場合には、その2の『1:このカードをドローした時、このカードを相手に見せて発動できる。このカードを特殊召喚する』効果を発動できます。\n(「<<14741>>」の効果をチェーン2以降で発動している場合には、ドローした「<<23545>>」の効果は発動できません。)\n\n自分の「<<9455>>」の効果が適用されているターンに、相手が以下の効果を発動した場合も同様に、その処理を全て完了させてから、カードをドローします。\n「<<21460>>」2\n「<<22692>>」\n\n『このカードをドローした時』に発動できる効果の例として、以下のカードが挙げられます。\n「<<12357>>」1\n「<<22716>>」1\n「<<19168>>」1\n「<<16190>>」1\n「<<23565>>」1\n「<<8272>>」1\n「<<23544>>」1\n「<<23546>>」1\n「<<23547>>」1\n「<<18665>>」モンスター効果1",
+      "title": "If <<14741>>'s effect resolves while <<9455>> is applying, at what point do you draw two …",
+      "question": "If <<14741>>'s effect resolves while <<9455>> is applying, at what point do you draw two cards?",
+      "rawQuestion": "If <<14741>>'s effect resolves while <<9455>> is applying, at what point do you draw two cards?",
+      "rawDetailedQuestion": "I have previously resolved the effect of <<9455>> this turn. If my opponent now resolves the effect of <<14741>>, Special Summoning itself, then Special Summoning the \"Primal Being Token\", at what point do I draw two cards?",
+      "answer": "You draw two cards immediately after the Chain Link formed by the activation of <<14741>>'s effect has resolved. These two cards are treated as having been drawn simultaneously.\n(For example, if the first drawn card is <<16190>>, you could then activate its effect.)",
       "cards": [
         "7"
       ],
       "cardIds": [
-        "8272",
-        "9455",
-        "12357",
-        "14741",
-        "16190",
-        "18665",
-        "19168",
-        "21460",
-        "22692",
-        "22716",
-        "23544",
-        "23545",
-        "23546",
-        "23547",
-        "23565",
         "6053"
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "「<<9455>>」の効果が適用されている状況で「<<14741>>」の処理を行う場合、ドローはいつ行いますか?\n自分が「<<9455>>」の『●相手がモンスターを特殊召喚する度に、自分は1枚ドローする』効果を適用しているターンです。\n\nこの状況で、相手の「<<14741>>」の『自分・相手フィールドの表側表示モンスターを可能な限りリリースし、このカードを手札から特殊召喚する。その後、相手フィールドに「原始生命態トークン」(岩石族・光・星11・攻/守?)1体を特殊召喚する』効果の処理を行う場合、自分はいつドローしますか?\n「<<9455>>」の効果が適用されている状況で「<<14741>>」の処理を行う場合、ドローはいつ行いますか?\n「<<14741>>」の効果のチェーンブロックの処理後、ただちに自分は2枚ドローします。\n\nまた、その2枚は同時にドローしたカードとして扱いますので、例として「<<14741>>」の効果をチェーン1で発動しており、1枚目にドローしたカードが「<<23545>>」だった場合には、その2の『1:このカードをドローした時、このカードを相手に見せて発動できる。このカードを特殊召喚する』効果を発動できます。\n(「<<14741>>」の効果をチェーン2以降で発動している場合には、ドローした「<<23545>>」の効果は発動できません。)\n\n自分の「<<9455>>」の効果が適用されているターンに、相手が以下の効果を発動した場合も同様に、その処理を全て完了させてから、カードをドローします。\n「<<21460>>」2\n「<<22692>>」\n\n『このカードをドローした時』に発動できる効果の例として、以下のカードが挙げられます。\n「<<12357>>」1\n「<<22716>>」1\n「<<19168>>」1\n「<<16190>>」1\n「<<23565>>」1\n「<<8272>>」1\n「<<23544>>」1\n「<<23546>>」1\n「<<23547>>」1\n「<<18665>>」モンスター効果1",
+      "text": "If <<14741>>'s effect resolves while <<9455>> is applying, at what point do you draw two cards?\nI have previously resolved the effect of <<9455>> this turn. If my opponent now resolves the effect of <<14741>>, Special Summoning itself, then Special Summoning the \"Primal Being Token\", at what point do I draw two cards?\nIf <<14741>>'s effect resolves while <<9455>> is applying, at what point do you draw two …\nYou draw two cards immediately after the Chain Link formed by the activation of <<14741>>'s effect has resolved. These two cards are treated as having been drawn simultaneously.\n(For example, if the first drawn card is <<16190>>, you could then activate its effect.)",
       "sourceId": "23898",
       "sourceName": "YGOResources DB",
       "sourceUrl": "https://db.ygoresources.com/data/qa/23898",
-      "questionLocale": "ja",
-      "detailedQuestionLocale": "ja",
-      "answerLocale": "ja",
-      "questionLocales": {
-        "ja": {
-          "title": "「<<9455>>」の効果が適用されている状況で「<<14741>>」の処理を行う場合、ドローはいつ行いますか?",
-          "question": "自分が「<<9455>>」の『●相手がモンスターを特殊召喚する度に、自分は1枚ドローする』効果を適用しているターンです。\n\nこの状況で、相手の「<<14741>>」の『自分・相手フィールドの表側表示モンスターを可能な限りリリースし、このカードを手札から特殊召喚する。その後、相手フィールドに「原始生命態トークン」(岩石族・光・星11・攻/守?)1体を特殊召喚する』効果の処理を行う場合、自分はいつドローしますか?"
-        }
-      }
+      "translationStatus": "zombie",
+      "qaSourceIssue": "zombie",
+      "status": "needs_review",
+      "questionLocale": "en",
+      "detailedQuestionLocale": "en",
+      "answerLocale": "en"
     },
     {
       "id": "ygoresources-qa-24187",
@@ -123216,7 +123150,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/146",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "A monster equipped with <<10604>> performed an attack and the effect of <<10604>> that reduces ATK and allows it to attack once again was activated.  After the part of the effect that reduces the ATK of the monster to 0 is performed, can any card like <<4909>> be activated before the consecutive attack is performed?",
+          "question": "A monster equipped with <<10604>> performed an attack and the effect of <<10604>> that reduces ATK and allows it to attack once again was activated.\n\nAfter the part of the effect that reduces the ATK of the monster to 0 is performed, can any card like <<4909>> be activated before the consecutive attack is performed?"
+        },
+        "ja": {
+          "title": "「<<10604>>」の効果で攻撃力を0にした後、続けての攻撃宣言の前に、何らかのカードの発動を行えますか?",
+          "question": "「<<10604>>」を装備しているモンスターが攻撃を行い、『装備モンスターの攻撃によって相手モンスターが破壊されなかったダメージステップ終了時、その相手モンスターの攻撃力を0にしてもう1度だけ同じモンスターに続けて攻撃できる』効果が発動しました。\n\n相手モンスターの攻撃力を0にする処理が行われた後、もう1度だけ同じモンスターに続けて攻撃を行う前に、「<<4909>>」等の何らかのカードの発動は行えますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-147",
@@ -125314,7 +125258,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/247",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "While the effect of <<6682>> is applying, can the effect of <<10660>> be activated?",
+          "question": "While the effect of <<6682>> is applying, can the effect of <<10660>> be activated?"
+        },
+        "ja": {
+          "title": "「<<6682>>」の効果適用中に「<<10660>>」の効果を発動できますか?",
+          "question": "「<<6682>>」の効果が適用され、墓地へ送られるカードが除外される場合、「<<10660>>」の『1ターンに1度、このカードのエクシーズ素材を1つ取り除いて発動できる。デッキから「武神」と名のついたモンスター1体を選び、手札に加えるか墓地へ送る』効果を発動する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-248",
@@ -133534,7 +133488,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/6782",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If a face-down LIGHT Beast-Warrior-Type monster I control is targeted for an attack or by an opponent's card effect, can I activate the effect of <<10584>>?",
+          "question": "If a face-down LIGHT Beast-Warrior-Type monster I control is targeted for an attack or by an opponent's card effect, can I activate the effect of <<10584>>?"
+        },
+        "ja": {
+          "title": "裏側守備表示の獣戦士族・光属性のモンスターが、攻撃対象や効果の対象になった時に「<<10584>>」の効果を発動できますか?",
+          "question": "自分のモンスターゾーンに裏側守備表示で存在する獣戦士族・光属性のモンスターが、相手モンスターの攻撃対象になった時や、相手のカードの効果の対象になった時に「<<10584>>」の効果を発動する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-6783",
@@ -137885,8 +137849,8 @@
       "title": "「<<10680>>」の効果は、その効果を発動したモンスターの永続効果なども無効にしますか?",
       "question": "「<<10680>>」の効果は、その効果を発動したモンスターの永続効果なども無効にしますか?",
       "rawQuestion": "「<<10680>>」の効果は、その効果を発動したモンスターの永続効果なども無効にしますか?",
-      "rawDetailedQuestion": "このターンに自分がエクシーズ召喚した「<<10128>>」の『1ターンに1度、このカードのエクシーズ素材を1つ取り除き、相手フィールド上に表側攻撃表示で存在するモンスター1体を選択して発動できる。選択したモンスターを裏側守備表示にする』効果の発動にチェーンして、相手が「<<10680>>」が発動しました。\n\nこの場合、「<<10128>>」の『このカードがフィールド上に表側表示で存在する限り、自分フィールド上の「魔人」と名のついたエクシーズモンスターが破壊される場合、代わりにそのモンスターのエクシーズ素材を1つ取り除く事ができる』効果を適用する事はできますか?",
-      "answer": "質問の状況の場合、「<<10128>>」の発動した、裏側守備表示にする効果処理が「<<10680>>」の効果によって無効になります。\n\nその場合でも、「<<10128>>」の破壊される代わりにエクシーズ素材を取り除く効果は無効になっていませんので、「<<10680>>」の効果処理によって破壊される際に、代わりにエクシーズ素材を1つ取り除く事ができます。\n(「<<10128>>」はフィールドに残ります。)",
+      "rawDetailedQuestion": "このターンに自分がエクシーズ召喚した「<<10128>>」の『1ターンに1度、このカードのエクシーズ素材を1つ取り除き、相手フィールド上に表側攻撃表示で存在するモンスター1体を選択して発動できる。選択したモンスターを裏側守備表示にする』効果の発動にチェーンして、相手が「<<10680>>」が発動しました。\n\nこの場合、「<<10128>>」の『このカードがフィールド上に表側表示で存在する限り、自分フィールド上の「魔人」と名のついたエクシーズモンスターが破壊される場合、代わりにそのモンスターのエクシーズ素材を1つ取り除く事ができる』効果を適用することはできますか?",
+      "answer": "質問の状況の場合、「<<10128>>」の発動した、裏側守備表示にする効果処理が「<<10680>>」の効果によって無効になります。\n\nその場合でも、「<<10128>>」の破壊される代わりにエクシーズ素材を取り除く効果は無効になっていませんので、「<<10680>>」の効果処理によって破壊される際に、代わりにエクシーズ素材を1つ取り除くことができます。\n(「<<10128>>」はフィールドに残ります。)",
       "cards": [
         "無効"
       ],
@@ -137897,7 +137861,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "「<<10680>>」の効果は、その効果を発動したモンスターの永続効果なども無効にしますか?\nこのターンに自分がエクシーズ召喚した「<<10128>>」の『1ターンに1度、このカードのエクシーズ素材を1つ取り除き、相手フィールド上に表側攻撃表示で存在するモンスター1体を選択して発動できる。選択したモンスターを裏側守備表示にする』効果の発動にチェーンして、相手が「<<10680>>」が発動しました。\n\nこの場合、「<<10128>>」の『このカードがフィールド上に表側表示で存在する限り、自分フィールド上の「魔人」と名のついたエクシーズモンスターが破壊される場合、代わりにそのモンスターのエクシーズ素材を1つ取り除く事ができる』効果を適用する事はできますか?\n「<<10680>>」の効果は、その効果を発動したモンスターの永続効果なども無効にしますか?\n質問の状況の場合、「<<10128>>」の発動した、裏側守備表示にする効果処理が「<<10680>>」の効果によって無効になります。\n\nその場合でも、「<<10128>>」の破壊される代わりにエクシーズ素材を取り除く効果は無効になっていませんので、「<<10680>>」の効果処理によって破壊される際に、代わりにエクシーズ素材を1つ取り除く事ができます。\n(「<<10128>>」はフィールドに残ります。)",
+      "text": "「<<10680>>」の効果は、その効果を発動したモンスターの永続効果なども無効にしますか?\nこのターンに自分がエクシーズ召喚した「<<10128>>」の『1ターンに1度、このカードのエクシーズ素材を1つ取り除き、相手フィールド上に表側攻撃表示で存在するモンスター1体を選択して発動できる。選択したモンスターを裏側守備表示にする』効果の発動にチェーンして、相手が「<<10680>>」が発動しました。\n\nこの場合、「<<10128>>」の『このカードがフィールド上に表側表示で存在する限り、自分フィールド上の「魔人」と名のついたエクシーズモンスターが破壊される場合、代わりにそのモンスターのエクシーズ素材を1つ取り除く事ができる』効果を適用することはできますか?\n「<<10680>>」の効果は、その効果を発動したモンスターの永続効果なども無効にしますか?\n質問の状況の場合、「<<10128>>」の発動した、裏側守備表示にする効果処理が「<<10680>>」の効果によって無効になります。\n\nその場合でも、「<<10128>>」の破壊される代わりにエクシーズ素材を取り除く効果は無効になっていませんので、「<<10680>>」の効果処理によって破壊される際に、代わりにエクシーズ素材を1つ取り除くことができます。\n(「<<10128>>」はフィールドに残ります。)",
       "sourceId": "7277",
       "sourceName": "YGOResources DB",
       "sourceUrl": "https://db.ygoresources.com/data/qa/7277",
@@ -137905,13 +137869,9 @@
       "detailedQuestionLocale": "ja",
       "answerLocale": "ja",
       "questionLocales": {
-        "en": {
-          "title": "I Xyz Summoned <<10128>> this turn, and activate its effect of changing an opponent's monster to face-down Defense Position by detaching 1 Xyz Material from it, but my opponent activates <<10680>> in a chain. In this case, can I still apply the effect of <<10128>> which allows me to detach an Xyz Material from it instead if a \"Djinn\" Xyz Monster on my side of the field would be destroyed?",
-          "question": "I Xyz Summoned <<10128>> this turn, and activate its effect of changing an opponent's monster to face-down Defense Position by detaching 1 Xyz Material from it, but my opponent activates <<10680>> in a chain. In this case, can I still apply the effect of <<10128>> which allows me to detach an Xyz Material from it instead if a \"Djinn\" Xyz Monster on my side of the field would be destroyed?"
-        },
         "ja": {
           "title": "「<<10680>>」の効果は、その効果を発動したモンスターの永続効果なども無効にしますか?",
-          "question": "このターンに自分がエクシーズ召喚した「<<10128>>」の『1ターンに1度、このカードのエクシーズ素材を1つ取り除き、相手フィールド上に表側攻撃表示で存在するモンスター1体を選択して発動できる。選択したモンスターを裏側守備表示にする』効果の発動にチェーンして、相手が「<<10680>>」が発動しました。\n\nこの場合、「<<10128>>」の『このカードがフィールド上に表側表示で存在する限り、自分フィールド上の「魔人」と名のついたエクシーズモンスターが破壊される場合、代わりにそのモンスターのエクシーズ素材を1つ取り除く事ができる』効果を適用する事はできますか?"
+          "question": "このターンに自分がエクシーズ召喚した「<<10128>>」の『1ターンに1度、このカードのエクシーズ素材を1つ取り除き、相手フィールド上に表側攻撃表示で存在するモンスター1体を選択して発動できる。選択したモンスターを裏側守備表示にする』効果の発動にチェーンして、相手が「<<10680>>」が発動しました。\n\nこの場合、「<<10128>>」の『このカードがフィールド上に表側表示で存在する限り、自分フィールド上の「魔人」と名のついたエクシーズモンスターが破壊される場合、代わりにそのモンスターのエクシーズ素材を1つ取り除く事ができる』効果を適用することはできますか?"
         }
       }
     },
@@ -140897,7 +140857,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/7630",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "What happens if my opponent's <<10650>> attacks while my <<10793>> is applying its effect?",
+          "question": "Both effects of my <<10793>> are applying, such that:\n● My opponent's monsters cannot attack my face-down Defense Position monsters, but can attack directly if all monsters I control are in face-down Defense Position.\n● Any battle or effect damage inflicted by non-\"Ghostrick\" monsters is halved.\n\nIn this situation, my opponent's <<10650>> declares an attack. What happens now?"
+        },
+        "ja": {
+          "title": "自分の「ゴーストリック・ハウス」の適用中、相手の「<<10650>>」が攻撃した場合、どうなりますか?",
+          "question": "自分の「<<10793>>」の『このカードがフィールド上に存在する限り、お互いのフィールド上のモンスターは、裏側守備表示のモンスターに攻撃できず、相手フィールド上のモンスターが裏側守備表示のモンスターのみの場合、相手プレイヤーに直接攻撃できる』効果、及び、『このカードがフィールド上に存在する限り、お互いのプレイヤーが受ける効果ダメージ及び、「ゴーストリック」と名のついたモンスター以外のモンスターがプレイヤーに与える戦闘ダメージは半分になる』効果の適用中に、相手の「<<10650>>」が攻撃を宣言しました。\n\nその場合、その戦闘はどのように処理しますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-7631",
@@ -159380,7 +159350,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/9235",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "The effect of <<10431>> is applied to a <<10407>> with an Xyz Material, negating its effects and making it unaffected by other card effects. Can the effect of <<10064>> be activated by detaching 1 Xyz Material from it?",
+          "question": "The effect of <<10431>> is applied to a <<10407>> with an Xyz Material, negating its effects and making it unaffected by other card effects. Can the effect of <<10064>> be activated by detaching 1 Xyz Material from it?"
+        },
+        "ja": {
+          "title": "「炎舞-「天権」」の効果が適用されている「<<10407>>」のエクシーズ素材を、「<<10064>>」の効果で取り除けますか?",
+          "question": "「<<10431>>」の『選択したモンスターの効果は無効になり、このカード以外のカードの効果を受けない』効果が適用されている「<<10407>>」のエクシーズ素材を、「<<10064>>」の『1ターンに1度、このカードのエクシーズ素材を1つ取り除いて発動できる。相手フィールド上のエクシーズ素材を全て取り除き、このターンこのカードの攻撃力は取り除いた数×500ポイントアップする。さらに、このターンこのカードは取り除いた数まで1度のバトルフェイズ中に攻撃できる』効果で取り除く事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-9236",
@@ -161322,7 +161302,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/9462",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If both players Special Summon monsters at the same time by the effect of <<4965>>, can the effect of <<10642>> be activated?",
+          "question": "If both players Special Summon monsters at the same time by the effect of <<4965>>, can the effect of <<10642>> be activated?"
+        },
+        "ja": {
+          "title": "「<<4965>>」によってお互いのプレイヤーが同時にモンスターを特殊召喚した場合、手札の「<<10642>>」の効果を発動できますか?",
+          "question": "「<<4965>>」の効果によって、自分と相手プレイヤーが同時にモンスターを特殊召喚した場合、「<<10642>>」の『相手がモンスターの召喚・特殊召喚に成功した時、このカードを手札から相手フィールド上に表側守備表示で特殊召喚できる』効果を発動する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-9463",
@@ -165435,7 +165425,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/9943",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If the effect of <<10473>> is activated by revealing a Level 4 monster, is it possible to Xyz Summon using 2 copies of <<10402>> as Xyz Material? Also, if the effect of <<10473>> is activated by revealing a Level 5 monster, is it possible to Xyz Summon using 2 copies of <<10402>> as Xyz Material?",
+          "question": "If the effect of <<10473>> is activated by revealing a Level 4 monster, is it possible to Xyz Summon using 2 copies of <<10402>> as Xyz Material? Also, if the effect of <<10473>> is activated by revealing a Level 5 monster, is it possible to Xyz Summon using 2 copies of <<10402>> as Xyz Material?"
+        },
+        "ja": {
+          "title": "「<<10473>>」の効果が適用されたターン、「<<10402>>」をエクシーズ素材にできますか?",
+          "question": "レベル4のモンスターを見せて発動した「<<10473>>」の『1ターンに1度、手札の風属性モンスター1体を相手に見せて発動できる。次の相手のエンドフェイズ時まで、お互いのプレイヤーは、見せたモンスターのレベル以外のレベルを持つモンスターを素材としてエクシーズ召喚する事はできない』効果が適用されているターン、「<<10402>>」2体をエクシーズ素材としてエクシーズ召喚を行う事はできますか?\n\nまた、レベル5のモンスターを見せて発動した「<<10473>>」の『1ターンに1度、手札の風属性モンスター1体を相手に見せて発動できる。次の相手のエンドフェイズ時まで、お互いのプレイヤーは、見せたモンスターのレベル以外のレベルを持つモンスターを素材としてエクシーズ召喚する事はできない』効果が適用されているターン、「<<10402>>」2体をエクシーズ素材としてエクシーズ召喚を行う事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-9945",
@@ -174692,7 +174692,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/10934",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If <<10401>> battles a Gemini monster, will it gain ATK?",
+          "question": "If <<10401>> battles a Gemini monster, will it gain ATK?"
+        },
+        "ja": {
+          "title": "「<<10401>>」がデュアルモンスターと戦闘を行う場合、攻撃力はどうなりますか?",
+          "question": "「<<10401>>」がデュアルモンスターと戦闘を行う場合、攻撃力はどうなりますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-10935",
@@ -175199,7 +175209,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/10970",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If I have already Special Summoned a monster from the Extra Deck this turn, can I activate <<10423>>?",
+          "question": "If I have already Special Summoned a monster from the Extra Deck this turn, can I activate <<10423>>?"
+        },
+        "ja": {
+          "title": "エクストラデッキからモンスターを特殊召喚したターンに「<<10423>>」を発動できますか?",
+          "question": "自分がエクストラデッキからモンスターを既に特殊召喚しているターンに、「<<10423>>」を発動する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-10971",
@@ -185296,7 +185316,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/12105",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "Can <<9008>> be chained to the activation of <<10455>>? Also, if the effect of <<10455>> which Special Summons a monster from the Graveyard is activated, can <<9008>> be chained?",
+          "question": "Can <<9008>> be chained to the activation of <<10455>>? Also, if the effect of <<10455>> which Special Summons a monster from the Graveyard is activated, can <<9008>> be chained?"
+        },
+        "ja": {
+          "title": "「<<10455>>」のカードの発動や効果の発動にチェーンして「<<9008>>」を発動できますか?",
+          "question": "「<<10455>>」のカードの発動にチェーンして「<<9008>>」を発動する事はできますか?\n\nまた、「<<10455>>」の『1ターンに1度、自分の墓地の「先史遺産」と名のついたモンスター1体をゲームから除外し、除外したモンスターと同じレベルを持つ「先史遺産」と名のついたモンスター1体を自分の墓地から選択して発動できる。選択したモンスターを特殊召喚する』効果の発動にチェーンして「<<9008>>」を発動する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-12106",
@@ -188184,7 +188214,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/12352",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "Is it possible to apply the effect of <<10662>> with the effect of <<15384>>?",
+          "question": "Can I send <<10662>> to the Graveyard when activating the effect of <<15384>>?"
+        },
+        "ja": {
+          "title": "「<<15384>>」の『1』の効果で、「<<10662>>」の効果を適用できますか?",
+          "question": "「<<15384>>」の『1』の効果を発動する際に、「<<10662>>」を墓地へ送る事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-12353",
@@ -190752,7 +190792,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/12492",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "「<<10330>>」の効果処理時に、選択したモンスターが墓地に存在しない場合、そのターン同名モンスターを召喚・特殊召喚できますか?",
+          "question": "「<<10330>>」の『自分の墓地の炎属性モンスター1体を選択して手札に加える』効果の発動にチェーンした「<<6980>>」等の効果によって、「<<10330>>」の効果処理時に、選択したモンスターが墓地に存在しない場合、『このターン、選択したモンスター及びその同名モンスターを召喚・特殊召喚できない』効果は適用されますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-12494",
@@ -191087,7 +191133,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/12524",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "「<<10332>>」の効果処理時に、このカードのコントロールが相手へ移った場合、特殊召喚できるのはどちらのプレイヤーですか?",
+          "question": "「<<10332>>」の効果の発動にチェーンして、相手が「<<5505>>」を発動し、効果を発動した「<<10332>>」のコントロールが相手へ移った場合、エクストラデッキからエクシーズモンスターを特殊召喚できるのはどちらのプレイヤーですか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-12525",
@@ -191407,7 +191459,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/12537",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If the effect of <<10340>> resolves while the targeted monster's ATK is 0, what happens?",
+          "question": "If the effect of <<10340>> resolves while the targeted monster's ATK is 0, will the monster's effects be negated?"
+        },
+        "ja": {
+          "title": "「<<10340>>」の効果処理時に、対象に選択したモンスターの攻撃力が0になった場合、効果処理はどのようになりますか?",
+          "question": "「<<10340>>」の効果処理時に、効果の対象として選択したモンスターの攻撃力が0になった場合、その選択したモンスターの効果を無効にする事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-12538",
@@ -193084,7 +193146,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/12630",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "「<<10440>>」の効果を発動し、選択した墓地のモンスターを手札に加える事ができなかった場合、どうなりますか?",
+          "question": "「<<10440>>」の『自分の墓地の「セイクリッド」と名のついたモンスター1体を選択して手札に加える』効果の発動にチェーンして、相手の「<<6980>>」の効果が発動し、対象の「セイクリッド」と名のついたモンスターを手札に加える事ができなかった場合、そのターン中に、『「セイクリッド」と名のついたモンスター1体を召喚する』効果を発動する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-12631",
@@ -193290,7 +193358,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/12652",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "When resolving <<10326>> or <<21612>>, can the effect of <<12338>> be applied?",
+          "question": "When resolving <<10326>> or <<21612>>, can the『the targeted monster's name can be treated as the revealed Fusion Monster's, if used as Fusion Material this turn』effect of <<12338>> be applied?"
+        },
+        "ja": {
+          "title": "「<<10326>>」や「<<21612>>」の処理を行う際に、「<<12338>>」の効果を適用できますか?",
+          "question": "「<<10326>>」や「<<21612>>」の効果処理を行う際に、「<<12338>>」の『このターン、対象のモンスターを融合素材とする場合、その見せたモンスターの同名カードとして融合素材にできる』効果を適用できますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-12653",
@@ -193599,7 +193677,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/12669",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "What happens to <<10462>>' effect if <<9352>> is applied to the monster?",
+          "question": "If I activate <<9352>> in response to the activation of <<10462>> by targeting a monster that was just Normal or Special Summoned, can that monster still attack or activate its effects after the Chain resolves?\n\nFurthermore, if the effect of <<10462>> has already been applied to a monster, and I then activate <<9352>> by targeting that monster, can that monster attack or activate its effects?"
+        },
+        "ja": {
+          "title": "「<<10462>>」の効果は、「<<9352>>」の効果が適用された場合、どうなりますか?",
+          "question": "「<<10462>>」の効果の発動にチェーンして、その召喚・特殊召喚されたモンスターを対象として「<<9352>>」を発動した場合、そのモンスターは攻撃を行ったり、効果を発動することはできますか?\n\nまた、「<<10462>>」の効果が既に適用されているモンスターを対象として、「<<9352>>」を発動した場合、そのモンスターは攻撃を行ったり、効果を発動することはできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-12671",
@@ -194236,7 +194324,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/12702",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "Can <<10551>> be activated in response to <<5323>> activating its effect by Tributing itself?",
+          "question": "If my attack position <<5323>> is Tributed to activate its effect, can <<10551>> be activated in response?\n\nFurthermore, what happens if the monster in question no longer exists on the field by the time <<10551>> resolves, for example because <<5544>> was activated in response?"
+        },
+        "ja": {
+          "title": "「<<5323>>」が自身をリリースして効果を発動した場合に、「<<10551>>」を発動できますか?",
+          "question": "攻撃表示で存在する「<<5323>>」が自身をリリースして効果を発動した場合に、「<<10551>>」を発動できますか?\n\nまた、「<<10551>>」の発動にチェーンして、「<<5544>>」等が発動し、効果を発動した相手フィールド上の効果モンスターが、「<<10551>>」の効果処理時にフィールド上に存在しない場合、処理はどうなりますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-12703",
@@ -194381,7 +194479,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/12711",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "「<<7397>>」がフィールド上に存在している時に、「<<10544>>」を発動する事はできますか?",
+          "question": "「<<7397>>」がフィールド上に存在している時に、「<<10544>>」を発動する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-12717",
@@ -195440,7 +195544,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/12777",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If <<10635>> is flipped face-up by <<4691>>, will it be destroyed?",
+          "question": "If a face-down Defense Position <<10635>> is flipped face-up by <<4691>>, will it be destroyed?"
+        },
+        "ja": {
+          "title": "裏側守備表示の「<<10635>>」を「<<4691>>」で表側表示にした場合、破壊されますか?",
+          "question": "フィールド上に裏側守備表示で存在する「<<10635>>」を「<<4691>>」の効果で表側表示にした場合、「<<10635>>」は破壊されますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-12778",
@@ -195466,7 +195580,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/12778",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "「<<5323>>」が効果を発動した時に「<<10684>>」の効果は発動しますか?",
+          "question": "「<<5323>>」が自身をリリースして効果を発動した時に、「<<10684>>」の効果は発動しますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-12781",
@@ -195712,7 +195832,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/12789",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "「No.66 覇鍵甲虫マスター・キー・ビートル」が効果を適用した後に、「<<8213>>」で効果を無効にされた場合、どうなりますか?",
+          "question": "「<<10657>>」の『このカードがフィールド上に表側表示で存在する限り、選択したカードはカードの効果では破壊されない』効果を適用した後に、「<<8213>>」の効果によって「<<10657>>」の効果が無効になった場合は選択したカードはどうなりますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-12790",
@@ -195907,7 +196033,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/12798",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "デュエル中に1度しか使用できない「<<10466>>」の効果を、そのコントロールが移った場合に相手プレイヤーは発動できますか?",
+          "question": "『このターン、自分フィールド上のモンスターは戦闘では破壊されず、戦闘によって発生する自分への戦闘ダメージは0になる』効果を既に適用した「<<10466>>」のコントロールがその後相手へと移りました。\nこの場合、その「<<10466>>」の『このターン、自分フィールド上のモンスターは戦闘では破壊されず、戦闘によって発生する自分への戦闘ダメージは0になる』効果を相手プレイヤーは発動する事ができますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-12799",
@@ -195975,7 +196107,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/12802",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If <<5740>> is applying, and <<10598>> is Special Summoned using its own effect, will its effects be negated?",
+          "question": "If I Special Summon <<10598>> using its own effect, while <<5740>> is applying, will the effect of <<10598>> be negated?"
+        },
+        "ja": {
+          "title": "「機動要犀 トリケライナー」を自身の効果によって「<<5740>>」適用中に特殊召喚した場合、効果は無効になりますか?",
+          "question": "「<<10598>>」を自身の効果によって「<<5740>>」適用中に特殊召喚した場合、「<<10598>>」の効果は無効になりますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-12803",
@@ -196341,7 +196483,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/12816",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "「<<10634>>」がリリースなしで召喚された後、裏側表示になった場合、エンドフェイズ時に破壊されますか?",
+          "question": "「<<10634>>」がテキストに記された方法によってリリースなしで召喚された後、裏側表示になった場合、『このカードの元々の攻撃力・守備力は半分になり、エンドフェイズ時に破壊される』効果の適用はどうなりますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-12817",
@@ -196420,7 +196568,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/12819",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If the ● bulleted effect of <<10469>> is activated, but the only Equip Spell it is equipped with is destroyed in response, what happens?",
+          "question": "I control a <<10469>> equipped with <<10317>>, and I activate its ● bulleted effect. In response, <<4909>> resolves, destroying that <<10317>>. As a result, <<10469>> will once again be treated as a Normal Monster.\n\nWhat happens to the resolution of <<10469>>'s activated ● effect?"
+        },
+        "ja": {
+          "title": "「<<10469>>」の『●』の効果の発動にチェーンして、装備魔法カードが破壊された場合、どうなりますか?",
+          "question": "「<<10469>>」の『デッキから「<<10469>>」以外の「聖騎士」と名のついたモンスター1体を表側守備表示で特殊召喚し、自分フィールド上の装備魔法カード1枚を選んで破壊する』効果の発動にチェーンした「<<4909>>」等によって、「<<10469>>」の装備している「<<10317>>」等が破壊され通常モンスター扱いに戻る場合、発動した「<<10469>>」の効果はどのように処理されますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-12822",
@@ -196507,7 +196665,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/12825",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "「<<10593>>」の効果が適用されたドラゴン族モンスターが裏側表示になり、再び表側表示になった場合、適用されていた効果はどうなりますか?",
+          "question": "「<<10593>>」の『自分フィールド上のドラゴン族モンスターは次のターンの終了時まで、カードの効果の対象にならず、カードの効果では破壊されない』効果が適用されているドラゴン族モンスターが相手の発動した「<<7752>>」等の効果によって一度裏側表示になり、再び表側表示になった場合、適用されていた「<<10593>>」の効果はどうなりますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-12826",
@@ -196577,7 +196741,13 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/12832",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "ja": {
+          "title": "「<<10589>>」を装備している通常モンスター扱いの「<<9911>>」が、その後に、効果モンスター扱いになった場合、装備されている「<<10589>>」はどうなりますか?",
+          "question": "「<<10589>>」が『手札または自分フィールド上のこのモンスターを、装備カード扱いとして自分フィールド上のドラゴン族の通常モンスター1体に装備できる』効果によって、通常モンスター扱いの「<<9911>>」に装備されました。\n\nその後に、その「<<9911>>」が再度召喚される等によって効果モンスター扱いになった場合、装備されている「<<10589>>」はどうなりますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-12837",
@@ -196605,7 +196775,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/12837",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "When <<10651>> attacks an opponent's <<5234>> treated as a monster by its own effect, will the effect of <<10651>> return <<5234>> to the Spell & Trap Zone? How will the battle proceed?",
+          "question": "When <<10651>> attacks an opponent's <<5234>> treated as a monster by its own effect, will the effect of <<10651>> return <<5234>> to the Spell & Trap Zone? How will the battle proceed?"
+        },
+        "ja": {
+          "title": "「<<10651>>」がモンスターカード扱いの「<<5234>>」に攻撃を行う場合、戦闘は行われますか?",
+          "question": "「<<10651>>」が、モンスターカード扱いとなっている「<<5234>>」と戦闘を行う際に『ターン終了時まで、その相手モンスターの効果は無効化され、このカードの攻撃力はその相手モンスターの攻撃力分アップする』効果を発動した場合、「<<5234>>」は魔法&罠ゾーンに戻りますか?\n(戦闘は行われますか?)"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-12838",
@@ -197195,7 +197375,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/12868",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If I have already Normal or Special Summoned monsters this turn, can I activate <<10672>>?",
+          "question": "If I have already Normal or Special Summoned monsters this turn, can I activate <<10672>>?"
+        },
+        "ja": {
+          "title": "既にモンスターを召喚・特殊召喚しているターンに、「<<10672>>」を発動できますか?",
+          "question": "既に自分がモンスターを召喚・特殊召喚しているターンに、「<<10672>>」を発動する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-12870",
@@ -197636,7 +197826,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/12892",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "Are both effects of <<10701>> able to activate when it battles a monster?",
+          "question": "Are both effects of <<10701>> able to activate when it battles a monster?"
+        },
+        "ja": {
+          "title": "「<<10701>>」の効果はどのように適用されるのですか?",
+          "question": "「<<10701>>」は『このカードの戦闘によって自分が戦闘ダメージを受けた時、受けた戦闘ダメージと同じ数値のダメージを相手ライフに与える』効果と、『このカードが相手モンスターと戦闘を行うダメージ計算時、このカードのエクシーズ素材を1つ取り除いて発動できる。その戦闘によって発生する自分への戦闘ダメージは代わりに相手が受ける』効果を持ちますが、それぞれの効果はどのように適用されますか?\n(一度の戦闘で両方の効果が発動する事はありますか?)"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-12893",
@@ -199826,7 +200026,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/13013",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If the effect of <<10534>> to destroy 1 card on the Field has been negated by the effect of <<10964>>, is the effect of <<10534>> that prevents it from being destroyed by battle or card effects also negated?",
+          "question": "If the effect of <<10534>> to destroy 1 card on the Field has been negated by the effect of <<10964>>, is the effect of <<10534>> that prevents it from being destroyed by battle or card effects also negated?"
+        },
+        "ja": {
+          "title": "「<<10964>>」の効果で「<<10534>>」の『フィールド上のカードを破壊する』効果を無効にした場合、どうなりますか?",
+          "question": "「<<10964>>」の効果によって、「<<10534>>」の『フィールド上のカードを破壊する』効果を無効にした場合、「<<10534>>」の『自分フィールド上にトークンが存在する限り、このカードは戦闘及びカードの効果では破壊されない』効果も無効になりますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-13014",
@@ -209533,7 +209743,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/13578",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If at the time of the resolution of the effect of <<10356>> that destroys a Set card the target has been flipped face-up, how does this effect resolve?",
+          "question": "If at the time of the resolution of the effect of <<10356>> that destroys a Set card the target has been flipped face-up, how does this effect resolve?"
+        },
+        "ja": {
+          "title": "「<<10356>>」の効果で破壊する対象として選択したセットされたカードが、効果処理時に表側表示になっている場合、処理はどうなりますか?",
+          "question": "「<<10356>>」の『1ターンに1度、装備モンスターの攻撃力を500ポイントダウンし、相手フィールド上にセットされたカード1枚を選択して破壊できる』効果の対象として選択したカードが、効果処理時に表側表示になっている場合、処理はどうなりますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-13580",
@@ -209996,7 +210216,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/13604",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If <<9549>> and <<10601>> are both affecting the same Warrior-Type monster, and <<4891>> is activated, will that monster be destroyed?",
+          "question": "If <<9549>> and <<10601>> are both affecting the same Warrior-Type monster, and <<4891>> is activated, will that monster be destroyed?"
+        },
+        "ja": {
+          "title": "同一のモンスターを対象としている「<<9549>>」と「<<10601>>」が「<<4891>>」で同時に破壊される場合、対象のモンスターは破壊されますか?",
+          "question": "同一のモンスターを対象としている「<<9549>>」と「<<10601>>」が、その後に発動した「<<4891>>」によって同時に破壊される場合、その戦士族モンスターは破壊されますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-13606",
@@ -210151,7 +210381,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/13610",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If <<6682>> is applying, can you activate the effect(s) of <<10350>>?",
+          "question": "If <<6682>> is applying, can you activate the『You can send 1 face-up LIGHT Normal Monster you control to the Graveyard; Special Summon this card from your hand or Graveyard』or『You can Tribute 1 \"Noble Knight\" monster; add 1 \"Noble Arms\" card from your Deck to your hand』effect(s) of <<10350>>?"
+        },
+        "ja": {
+          "title": "「<<6682>>」が適用されている場合、「<<10350>>」の効果を発動できますか?",
+          "question": "「<<6682>>」が適用されている場合、「<<10350>>」の『自分フィールド上に表側表示で存在する光属性の通常モンスター1体を墓地へ送って発動できる。このカードを手札または墓地から特殊召喚する』効果や、『自分フィールド上の「聖騎士」と名のついたモンスター1体をリリースして発動できる。デッキから「聖剣」と名のついたカード1枚を手札に加える』効果を発動する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-13611",
@@ -212805,7 +213045,7 @@
       "question": "「<<23543>>」の『このカードをドローした時』に発動できる効果は、チェーン2以降で発動できますか?",
       "rawQuestion": "「<<23543>>」の『このカードをドローした時』に発動できる効果は、チェーン2以降で発動できますか?",
       "rawDetailedQuestion": "自分の「<<9455>>」の効果適用中に、相手がモンスターを特殊召喚し、自分がドローしました。\nその後、相手がその特殊召喚したモンスターの特殊召喚成功時に発動できる効果を発動した時、チェーンして自分はドローした「<<23543>>」の『このカードをドローした時、このカードを相手に見せて発動できる』効果を発動できますか?",
-      "answer": "発動できます。(なお相手がチェーン2以降で発動した効果によってモンスターを特殊召喚した場合など、「<<9455>>」の効果で「<<23543>>」をドローした後に別の処理が続いた場合は発動できません。)\n\n「<<23543>>」のような、『このカードをドローした時』に発動できる効果は、上記のように条件を満たし、自身の効果を発動する前に別の効果が発動しても、そのチェーン上で発動できます。\n\nまた、『このカードをドローした時』に発動できる効果の例として、以下のカードが挙げられます。\n「<<12357>>」1\n「<<22716>>」1\n「<<23544>>」1\n「<<23545>>」1\n「<<23546>>」1\n「<<23547>>」1\n「<<8272>>」1\n「<<16190>>」1\n「<<18665>>」モンスター効果1\n「<<19168>>」1\n「<<23565>>」1",
+      "answer": "発動できます。(なお相手がチェーン2以降で発動した効果によってモンスターを特殊召喚した場合など、「<<9455>>」の効果で「<<23543>>」をドローした後に別の処理が続いた場合は発動できません。)\n\n「<<23543>>」のような、『このカードをドローした時』に発動できる効果は、上記のように条件を満たし、自身の効果を発動する前に別の効果が発動しても、そのチェーン上で発動できます。\n\nまた、『このカードをドローした時』に発動できる効果の例として、以下のカードが挙げられます。\n「<<12357>>」1\n「<<22716>>」1\n「<<23544>>」1\n「<<23545>>」1\n「<<23546>>」1\n「<<23547>>」1\n「<<8272>>」1\n「<<16190>>」2\n「<<18665>>」モンスター効果1\n「<<19168>>」1\n「<<23565>>」1",
       "cards": [
         "7"
       ],
@@ -212827,7 +213067,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "「<<23543>>」の『このカードをドローした時』に発動できる効果は、チェーン2以降で発動できますか?\n自分の「<<9455>>」の効果適用中に、相手がモンスターを特殊召喚し、自分がドローしました。\nその後、相手がその特殊召喚したモンスターの特殊召喚成功時に発動できる効果を発動した時、チェーンして自分はドローした「<<23543>>」の『このカードをドローした時、このカードを相手に見せて発動できる』効果を発動できますか?\n「<<23543>>」の『このカードをドローした時』に発動できる効果は、チェーン2以降で発動できますか?\n発動できます。(なお相手がチェーン2以降で発動した効果によってモンスターを特殊召喚した場合など、「<<9455>>」の効果で「<<23543>>」をドローした後に別の処理が続いた場合は発動できません。)\n\n「<<23543>>」のような、『このカードをドローした時』に発動できる効果は、上記のように条件を満たし、自身の効果を発動する前に別の効果が発動しても、そのチェーン上で発動できます。\n\nまた、『このカードをドローした時』に発動できる効果の例として、以下のカードが挙げられます。\n「<<12357>>」1\n「<<22716>>」1\n「<<23544>>」1\n「<<23545>>」1\n「<<23546>>」1\n「<<23547>>」1\n「<<8272>>」1\n「<<16190>>」1\n「<<18665>>」モンスター効果1\n「<<19168>>」1\n「<<23565>>」1",
+      "text": "「<<23543>>」の『このカードをドローした時』に発動できる効果は、チェーン2以降で発動できますか?\n自分の「<<9455>>」の効果適用中に、相手がモンスターを特殊召喚し、自分がドローしました。\nその後、相手がその特殊召喚したモンスターの特殊召喚成功時に発動できる効果を発動した時、チェーンして自分はドローした「<<23543>>」の『このカードをドローした時、このカードを相手に見せて発動できる』効果を発動できますか?\n「<<23543>>」の『このカードをドローした時』に発動できる効果は、チェーン2以降で発動できますか?\n発動できます。(なお相手がチェーン2以降で発動した効果によってモンスターを特殊召喚した場合など、「<<9455>>」の効果で「<<23543>>」をドローした後に別の処理が続いた場合は発動できません。)\n\n「<<23543>>」のような、『このカードをドローした時』に発動できる効果は、上記のように条件を満たし、自身の効果を発動する前に別の効果が発動しても、そのチェーン上で発動できます。\n\nまた、『このカードをドローした時』に発動できる効果の例として、以下のカードが挙げられます。\n「<<12357>>」1\n「<<22716>>」1\n「<<23544>>」1\n「<<23545>>」1\n「<<23546>>」1\n「<<23547>>」1\n「<<8272>>」1\n「<<16190>>」2\n「<<18665>>」モンスター効果1\n「<<19168>>」1\n「<<23565>>」1",
       "sourceId": "24381",
       "sourceName": "YGOResources DB",
       "sourceUrl": "https://db.ygoresources.com/data/qa/24381",
@@ -213408,7 +213648,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/13789",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "When the effect of <<10460>> resolves at the Start of the Battle Phase, are face-down monsters destroyed?",
+          "question": "When the『destroy all monsters you control at the beginning of this turn's Battle Phase, except for WATER monsters』effect of <<10460>> resolves at the Start of the Battle Phase, are face-down monsters I control destroyed?"
+        },
+        "ja": {
+          "title": "「<<10460>>」の効果処理がバトルフェイズ開始時に行われる際、裏側守備表示のモンスターは破壊されますか?",
+          "question": "「<<10460>>」の『この効果で特殊召喚したターンのバトルフェイズ開始時に水属性以外の自分フィールド上のモンスターを全て破壊する』処理が行われる際に、自分フィールドに裏側守備表示で存在するモンスターは破壊されますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-13790",
@@ -214737,7 +214987,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/13860",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "While <<5740>> is active, is <<10355>> affected by other monster effects?",
+          "question": "While <<5740>> is active, is <<10355>> affected by other monster effects?"
+        },
+        "ja": {
+          "title": "「<<5740>>」が適用されている場合、「<<10355>>」はモンスターの効果を受けるようになりますか?",
+          "question": "「<<5740>>」の効果が適用されている場合、「<<10355>>」はモンスターの効果を受けるようになりますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-13861",
@@ -217696,7 +217956,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/14033",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If <<10353>> is Normal Summoned while the effect of <<6682>> is being applied, can its effect be activated?",
+          "question": "If <<10353>> is Normal Summoned while the effect of <<6682>> is being applied, can its effect be activated?"
+        },
+        "ja": {
+          "title": "「<<6682>>」の適用中に「<<10353>>」を召喚した場合、効果を発動できますか?",
+          "question": "「<<6682>>」の適用中に「<<10353>>」を召喚した場合、『このカードが召喚に成功した時、デッキから「<<10353>>」1体を墓地へ送る事ができる』効果を発動する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-14035",
@@ -245336,7 +245606,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/15763",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "My opponent activates <<4909>> targeting my <<10603>>, which I then activate in a chain. After this chain resolves, can I activate the first effect of <<11859>>?",
+          "question": "My opponent activates <<4909>> targeting my <<10603>>, which I then activate in a chain. After this chain resolves, can I activate the first effect of <<11859>>?"
+        },
+        "ja": {
+          "title": "チェーン2以降に発動したカードの効果によって自分のライフポイントが回復した場合、その一連のチェーン処理後にセットされている「<<11859>>」の効果を発動できますか?",
+          "question": "相手の「<<4909>>」の発動にチェーンして、自分がその対象となった「<<10603>>」の『このカードの発動時に、自分は自分フィールド上の永続魔法・永続罠カードの数×500ライフポイント回復する』効果を発動しました。\n\nその一連のチェーン処理後、自分の魔法&罠ゾーンにセットされている「<<11859>>」のカードの発動と、『1:自分のLPが回復した場合、相手フィールドの表側表示モンスター1体を対象としてこの効果を発動する。そのモンスターを破壊する』効果を同一のチェーンブロックで発動する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-15764",
@@ -258160,7 +258440,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/16595",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "You control a <<11786>> equipped with a <<12008>> that was activated by paying 1500 LP.  If that <<12008>> is moved to <<10451>> by its own effect, how much ATK and DEF does it gain?",
+          "question": "You control a <<11786>> equipped with a <<12008>> that was activated by paying 1500 LP.\n\nIf that <<12008>> is moved to <<10451>> by its own effect, how much ATK and DEF does it gain?"
+        },
+        "ja": {
+          "title": "「<<12008>>」を「<<10451>>」の効果によって移し替えた場合、アップした攻撃力・守備力はどうなりますか?",
+          "question": "1500ライフポイントを払って発動し、「<<11786>>」に装備されている「<<12008>>」が自分のモンスターゾーンに表側表示で存在しています。\n\nその「<<12008>>」を「<<10451>>」の『1ターンに1度、フィールド上に表側表示で存在する装備カード1枚を選択し、正しい対象となるこのカードに移し替える事ができる。この効果は相手ターンでも発動できる』効果によって、「<<10451>>」に移し替えた場合、アップした攻撃力・守備力はどうなりますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-16597",
@@ -266963,7 +267253,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/17241",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "<<10526>> is Xyz Summoned using 2 copies of <<12097>> as Xyz Material. In this case, will the effect of drawing 1 card activate twice?",
+          "question": "<<10526>> is Xyz Summoned using 2 copies of <<12097>> as Xyz Material. In this case, will the effect of drawing 1 card activate twice?"
+        },
+        "ja": {
+          "title": "2体の「<<12097>>」をエクシーズ素材としてエクシーズ召喚した場合、それぞれの効果が発動しますか?",
+          "question": "2体の「<<12097>>」をエクシーズ素材として「<<10526>>」をエクシーズ召喚しました。\n\nその場合、『●このX召喚に成功した場合に発動する。自分はデッキから1枚ドローする』効果が2回発動する事になりますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-17245",
@@ -275609,7 +275909,17 @@
       "sourceUrl": "https://db.ygoresources.com/data/qa/17872",
       "questionLocale": "ja",
       "detailedQuestionLocale": "ja",
-      "answerLocale": "ja"
+      "answerLocale": "ja",
+      "questionLocales": {
+        "en": {
+          "title": "If the effect of <<12235>> is activated, can <<10325>> be Fusion Summoned?",
+          "question": "If the effect of <<12235>> is activated, can <<10325>> be Fusion Summoned?"
+        },
+        "ja": {
+          "title": "「<<12235>>」の効果を発動し、「<<10325>>」を融合召喚できますか?",
+          "question": "「<<12235>>」の『2:1ターンに1度、自分メインフェイズに発動できる。融合モンスターカードによって決められた、このカードを含む融合素材モンスターを自分フィールドから墓地へ送り、その融合モンスター1体をエクストラデッキから融合召喚する』効果を発動し、「<<10325>>」を融合召喚する事はできますか?"
+        }
+      }
     },
     {
       "id": "ygoresources-qa-17874",
@@ -306453,8 +306763,8 @@
       "title": "召喚・特殊召喚に成功した「<<12678>>」のモンスター効果を発動しているターンに、自分は「<<4965>>」を発動できますか?",
       "question": "召喚・特殊召喚に成功した「<<12678>>」のモンスター効果を発動しているターンに、自分は「<<4965>>」を発動できますか?",
       "rawQuestion": "召喚・特殊召喚に成功した「<<12678>>」のモンスター効果を発動しているターンに、自分は「<<4965>>」を発動できますか?",
-      "rawDetailedQuestion": "自分が「<<12678>>」の召喚・特殊召喚に成功した時に、『1:このカードが召喚・特殊召喚に成功した場合に発動できる。デッキから「<<12678>>」以外の「アンティーク・ギア」カード1枚を手札に加える。この効果の発動後、ターン終了時まで自分はカードをセットできない』モンスター効果を発動しているターンです。\n\nそのターンに、自分は「<<4965>>」を発動する事はできますか?",
-      "answer": "召喚・特殊召喚に成功した「<<12678>>」のモンスター効果を発動しているターンには、『自分はカードをセットできない』状態となります。\n\n「<<4965>>」の『お互いのプレイヤーはそれぞれの墓地のモンスター1体を選択し、それぞれのフィールド上に裏側守備表示でセットする』効果処理による特殊召喚も、カードのセットにあたりますので、質問の状況の場合、自分は「<<4965>>」を発動する事自体ができません。",
+      "rawDetailedQuestion": "自分が「<<12678>>」の召喚・特殊召喚に成功した時に、『1:このカードが召喚・特殊召喚に成功した場合に発動できる。デッキから「<<12678>>」以外の「アンティーク・ギア」カード1枚を手札に加える。この効果の発動後、ターン終了時まで自分はカードをセットできない』モンスター効果を発動しているターンです。\n\nそのターンに、自分は「<<4965>>」を発動することはできますか?",
+      "answer": "召喚・特殊召喚に成功した「<<12678>>」のモンスター効果を発動しているターンには、『自分はカードをセットできない』状態となります。\n\n「<<4965>>」の『お互いのプレイヤーはそれぞれの墓地のモンスター1体を選択し、それぞれのフィールド上に裏側守備表示でセットする』効果処理による特殊召喚も、カードのセットにあたりますので、質問の状況の場合、自分は「<<4965>>」を発動すること自体ができません。",
       "cards": [
         "7"
       ],
@@ -306465,7 +306775,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "召喚・特殊召喚に成功した「<<12678>>」のモンスター効果を発動しているターンに、自分は「<<4965>>」を発動できますか?\n自分が「<<12678>>」の召喚・特殊召喚に成功した時に、『1:このカードが召喚・特殊召喚に成功した場合に発動できる。デッキから「<<12678>>」以外の「アンティーク・ギア」カード1枚を手札に加える。この効果の発動後、ターン終了時まで自分はカードをセットできない』モンスター効果を発動しているターンです。\n\nそのターンに、自分は「<<4965>>」を発動する事はできますか?\n召喚・特殊召喚に成功した「<<12678>>」のモンスター効果を発動しているターンに、自分は「<<4965>>」を発動できますか?\n召喚・特殊召喚に成功した「<<12678>>」のモンスター効果を発動しているターンには、『自分はカードをセットできない』状態となります。\n\n「<<4965>>」の『お互いのプレイヤーはそれぞれの墓地のモンスター1体を選択し、それぞれのフィールド上に裏側守備表示でセットする』効果処理による特殊召喚も、カードのセットにあたりますので、質問の状況の場合、自分は「<<4965>>」を発動する事自体ができません。",
+      "text": "召喚・特殊召喚に成功した「<<12678>>」のモンスター効果を発動しているターンに、自分は「<<4965>>」を発動できますか?\n自分が「<<12678>>」の召喚・特殊召喚に成功した時に、『1:このカードが召喚・特殊召喚に成功した場合に発動できる。デッキから「<<12678>>」以外の「アンティーク・ギア」カード1枚を手札に加える。この効果の発動後、ターン終了時まで自分はカードをセットできない』モンスター効果を発動しているターンです。\n\nそのターンに、自分は「<<4965>>」を発動することはできますか?\n召喚・特殊召喚に成功した「<<12678>>」のモンスター効果を発動しているターンに、自分は「<<4965>>」を発動できますか?\n召喚・特殊召喚に成功した「<<12678>>」のモンスター効果を発動しているターンには、『自分はカードをセットできない』状態となります。\n\n「<<4965>>」の『お互いのプレイヤーはそれぞれの墓地のモンスター1体を選択し、それぞれのフィールド上に裏側守備表示でセットする』効果処理による特殊召喚も、カードのセットにあたりますので、質問の状況の場合、自分は「<<4965>>」を発動すること自体ができません。",
       "sourceId": "19974",
       "sourceName": "YGOResources DB",
       "sourceUrl": "https://db.ygoresources.com/data/qa/19974",
@@ -306473,13 +306783,9 @@
       "detailedQuestionLocale": "ja",
       "answerLocale": "ja",
       "questionLocales": {
-        "en": {
-          "title": "During the turn that I activated the effect of <<12678>>, can I activate <<4965>>?",
-          "question": "During the turn that I activated the effect of <<12678>>, can I activate <<4965>>?"
-        },
         "ja": {
           "title": "召喚・特殊召喚に成功した「<<12678>>」のモンスター効果を発動しているターンに、自分は「<<4965>>」を発動できますか?",
-          "question": "自分が「<<12678>>」の召喚・特殊召喚に成功した時に、『1:このカードが召喚・特殊召喚に成功した場合に発動できる。デッキから「<<12678>>」以外の「アンティーク・ギア」カード1枚を手札に加える。この効果の発動後、ターン終了時まで自分はカードをセットできない』モンスター効果を発動しているターンです。\n\nそのターンに、自分は「<<4965>>」を発動する事はできますか?"
+          "question": "自分が「<<12678>>」の召喚・特殊召喚に成功した時に、『1:このカードが召喚・特殊召喚に成功した場合に発動できる。デッキから「<<12678>>」以外の「アンティーク・ギア」カード1枚を手札に加える。この効果の発動後、ターン終了時まで自分はカードをセットできない』モンスター効果を発動しているターンです。\n\nそのターンに、自分は「<<4965>>」を発動することはできますか?"
         }
       }
     },
@@ -396639,11 +396945,11 @@
     {
       "id": "ygoresources-qa-24446",
       "recordType": "qa",
-      "title": "「<<4999>>」と「召雷弾」が存在する状況で、\"召喚した場合に発動する/できる誘発効果\"を発動したい場合、それぞれの効果はどの順番で発動できますか?",
-      "question": "「<<4999>>」と「召雷弾」が存在する状況で、\"召喚した場合に発動する/できる誘発効果\"を発動したい場合、それぞれの効果はどの順番で発動できますか?",
-      "rawQuestion": "「<<4999>>」と「召雷弾」が存在する状況で、\"召喚した場合に発動する/できる誘発効果\"を発動したい場合、それぞれの効果はどの順番で発動できますか?",
-      "rawDetailedQuestion": "自分のターン、相手のモンスターゾーンに「<<4999>>」が表側表示で存在し、相手の「召雷弾」の『3:自分の「<<4999>>」の効果の発動に対して相手はモンスターの効果を発動できない』効果が適用されている状況で、自分が以下のモンスターを召喚した場合、「<<4999>>」の『4:相手フィールドにモンスターが攻撃表示で召喚・特殊召喚される度に発動する。そのモンスターの攻撃力は2000ダウンする。0になった場合そのモンスターを破壊する』効果と自分の以下のモンスターの効果はどちらから発動できますか?\n\n(A)「<<6784>>」の『1:このカードが召喚・特殊召喚した時、以下の効果から1つを選択して発動できる。●自分フィールドの他の「HERO」モンスターの数まで、フィールドの魔法・罠カードを破壊する。●デッキから「HERO」モンスター1体を手札に加える』効果\n\n(B)「<<23557>>」の『2:このカードが召喚・特殊召喚した場合に発動する。自分のデッキの上からカード4枚を裏側で除外する』効果",
-      "answer": "(A)相手の「<<4999>>」の4の効果は必ず発動する効果ですので、チェーン1で発動します。\nその結果、相手の「召雷弾」の3の効果によって、任意で発動できる「<<6784>>」の効果は発動できなくなります。\n\nなお、この時に自分がチェーン2で「<<9066>>」のような速攻魔法カードや罠カードを発動した時でも、自分はチェーン3以降で「<<6784>>」の効果は発動できません。\n\n\n(B)相手の「<<4999>>」の4と「<<23557>>」の2の効果は、どちらも必ず発動する効果ですので、ターンプレイヤーから順に発動します。\nそのため、自分のターンであれば、自分が先に「<<23557>>」の2の効果を発動し、チェーン2で相手の「<<4999>>」の4の効果が発動します。\n\nなお、相手ターンに自分が「<<23557>>」を攻撃表示で特殊召喚した場合、相手が「<<4999>>」の4の効果を先にチェーン1で発動し、相手の「召雷弾」の3の効果が適用されているため、自分の「<<23557>>」の2の効果は発動しません。\n\n\n原則として、同じタイミングでカードの効果を複数発動したい場合、以下の優先度に従い、優先度1と2の効果について順にチェーンを組んだ後、優先度3の効果についてお互いに確認しながらチェーンを組んで発動することができます。\n\n優先度1:そのタイミングで必ず発動する効果\n優先度2:そのタイミングで任意に発動できる公開されている状態(フィールドの表側表示のカードや墓地のカードなど)のカードの効果、自身がフィールドから離れたことを条件として発動できる効果\n優先度3:そのタイミングで任意に発動できる非公開(フィールドのセットされたカードや手札のカードなど)のカードの効果や、効果が発動した時に直接チェーンして発動することを前提とした効果、任意のタイミングで発動できる効果\n\n「<<4999>>」の4と「<<23557>>」の2は優先度1に該当し、「<<6784>>」の1は優先度2に該当します。(「<<9066>>」は優先度3に該当します。)",
+      "title": "「<<4999>>」と「<<24191>>」が存在する状況で、\"召喚した場合に発動する/できる誘発効果\"を発動したい場合、それぞれの効果はどの順番で発動できますか?",
+      "question": "「<<4999>>」と「<<24191>>」が存在する状況で、\"召喚した場合に発動する/できる誘発効果\"を発動したい場合、それぞれの効果はどの順番で発動できますか?",
+      "rawQuestion": "「<<4999>>」と「<<24191>>」が存在する状況で、\"召喚した場合に発動する/できる誘発効果\"を発動したい場合、それぞれの効果はどの順番で発動できますか?",
+      "rawDetailedQuestion": "自分のターン、相手のモンスターゾーンに「<<4999>>」が表側表示で存在し、相手の「<<24191>>」の『3:自分の「<<4999>>」の効果の発動に対して相手はモンスターの効果を発動できない』効果が適用されている状況で、自分が以下のモンスターを召喚した場合、「<<4999>>」の『4:相手フィールドにモンスターが攻撃表示で召喚・特殊召喚される度に発動する。そのモンスターの攻撃力は2000ダウンする。0になった場合そのモンスターを破壊する』効果と自分の以下のモンスターの効果はどちらから発動できますか?\n\n(A)「<<6784>>」の『1:このカードが召喚・特殊召喚した時、以下の効果から1つを選択して発動できる。●自分フィールドの他の「HERO」モンスターの数まで、フィールドの魔法・罠カードを破壊する。●デッキから「HERO」モンスター1体を手札に加える』効果\n\n(B)「<<23557>>」の『2:このカードが召喚・特殊召喚した場合に発動する。自分のデッキの上からカード4枚を裏側で除外する』効果",
+      "answer": "(A)相手の「<<4999>>」の4の効果は必ず発動する効果ですので、チェーン1で発動します。\nその結果、相手の「<<24191>>」の3の効果によって、任意で発動できる「<<6784>>」の効果は発動できなくなります。\n\nなお、この時に自分がチェーン2で「<<9066>>」のような速攻魔法カードや罠カードを発動した時でも、自分はチェーン3以降で「<<6784>>」の効果は発動できません。\n\n\n(B)相手の「<<4999>>」の4と「<<23557>>」の2の効果は、どちらも必ず発動する効果ですので、ターンプレイヤーから順に発動します。\nそのため、自分のターンであれば、自分が先に「<<23557>>」の2の効果を発動し、チェーン2で相手の「<<4999>>」の4の効果が発動します。\n\nなお、相手ターンに自分が「<<23557>>」を攻撃表示で特殊召喚した場合、相手が「<<4999>>」の4の効果を先にチェーン1で発動し、相手の「<<24191>>」の3の効果が適用されているため、自分の「<<23557>>」の2の効果は発動しません。\n\n\n原則として、同じタイミングでカードの効果を複数発動したい場合、以下の優先度に従い、優先度1と2の効果について順にチェーンを組んだ後、優先度3の効果についてお互いに確認しながらチェーンを組んで発動することができます。\n\n優先度1:そのタイミングで必ず発動する効果\n優先度2:そのタイミングで任意に発動できる公開されている状態(フィールドの表側表示のカードや墓地のカードなど)のカードの効果、自身がフィールドから離れたことを条件として発動できる効果\n優先度3:そのタイミングで任意に発動できる非公開(フィールドのセットされたカードや手札のカードなど)のカードの効果や、効果が発動した時に直接チェーンして発動することを前提とした効果、任意のタイミングで発動できる効果\n\n「<<4999>>」の4と「<<23557>>」の2は優先度1に該当し、「<<6784>>」の1は優先度2に該当します。(「<<9066>>」は優先度3に該当します。)",
       "cards": [
         "7"
       ],
@@ -396652,13 +396958,14 @@
         "6784",
         "9066",
         "23557",
+        "24191",
         "6053"
       ],
       "questionCardIds": [],
       "keywords": [
         "魔法"
       ],
-      "text": "「<<4999>>」と「召雷弾」が存在する状況で、\"召喚した場合に発動する/できる誘発効果\"を発動したい場合、それぞれの効果はどの順番で発動できますか?\n自分のターン、相手のモンスターゾーンに「<<4999>>」が表側表示で存在し、相手の「召雷弾」の『3:自分の「<<4999>>」の効果の発動に対して相手はモンスターの効果を発動できない』効果が適用されている状況で、自分が以下のモンスターを召喚した場合、「<<4999>>」の『4:相手フィールドにモンスターが攻撃表示で召喚・特殊召喚される度に発動する。そのモンスターの攻撃力は2000ダウンする。0になった場合そのモンスターを破壊する』効果と自分の以下のモンスターの効果はどちらから発動できますか?\n\n(A)「<<6784>>」の『1:このカードが召喚・特殊召喚した時、以下の効果から1つを選択して発動できる。●自分フィールドの他の「HERO」モンスターの数まで、フィールドの魔法・罠カードを破壊する。●デッキから「HERO」モンスター1体を手札に加える』効果\n\n(B)「<<23557>>」の『2:このカードが召喚・特殊召喚した場合に発動する。自分のデッキの上からカード4枚を裏側で除外する』効果\n「<<4999>>」と「召雷弾」が存在する状況で、\"召喚した場合に発動する/できる誘発効果\"を発動したい場合、それぞれの効果はどの順番で発動できますか?\n(A)相手の「<<4999>>」の4の効果は必ず発動する効果ですので、チェーン1で発動します。\nその結果、相手の「召雷弾」の3の効果によって、任意で発動できる「<<6784>>」の効果は発動できなくなります。\n\nなお、この時に自分がチェーン2で「<<9066>>」のような速攻魔法カードや罠カードを発動した時でも、自分はチェーン3以降で「<<6784>>」の効果は発動できません。\n\n\n(B)相手の「<<4999>>」の4と「<<23557>>」の2の効果は、どちらも必ず発動する効果ですので、ターンプレイヤーから順に発動します。\nそのため、自分のターンであれば、自分が先に「<<23557>>」の2の効果を発動し、チェーン2で相手の「<<4999>>」の4の効果が発動します。\n\nなお、相手ターンに自分が「<<23557>>」を攻撃表示で特殊召喚した場合、相手が「<<4999>>」の4の効果を先にチェーン1で発動し、相手の「召雷弾」の3の効果が適用されているため、自分の「<<23557>>」の2の効果は発動しません。\n\n\n原則として、同じタイミングでカードの効果を複数発動したい場合、以下の優先度に従い、優先度1と2の効果について順にチェーンを組んだ後、優先度3の効果についてお互いに確認しながらチェーンを組んで発動することができます。\n\n優先度1:そのタイミングで必ず発動する効果\n優先度2:そのタイミングで任意に発動できる公開されている状態(フィールドの表側表示のカードや墓地のカードなど)のカードの効果、自身がフィールドから離れたことを条件として発動できる効果\n優先度3:そのタイミングで任意に発動できる非公開(フィールドのセットされたカードや手札のカードなど)のカードの効果や、効果が発動した時に直接チェーンして発動することを前提とした効果、任意のタイミングで発動できる効果\n\n「<<4999>>」の4と「<<23557>>」の2は優先度1に該当し、「<<6784>>」の1は優先度2に該当します。(「<<9066>>」は優先度3に該当します。)",
+      "text": "「<<4999>>」と「<<24191>>」が存在する状況で、\"召喚した場合に発動する/できる誘発効果\"を発動したい場合、それぞれの効果はどの順番で発動できますか?\n自分のターン、相手のモンスターゾーンに「<<4999>>」が表側表示で存在し、相手の「<<24191>>」の『3:自分の「<<4999>>」の効果の発動に対して相手はモンスターの効果を発動できない』効果が適用されている状況で、自分が以下のモンスターを召喚した場合、「<<4999>>」の『4:相手フィールドにモンスターが攻撃表示で召喚・特殊召喚される度に発動する。そのモンスターの攻撃力は2000ダウンする。0になった場合そのモンスターを破壊する』効果と自分の以下のモンスターの効果はどちらから発動できますか?\n\n(A)「<<6784>>」の『1:このカードが召喚・特殊召喚した時、以下の効果から1つを選択して発動できる。●自分フィールドの他の「HERO」モンスターの数まで、フィールドの魔法・罠カードを破壊する。●デッキから「HERO」モンスター1体を手札に加える』効果\n\n(B)「<<23557>>」の『2:このカードが召喚・特殊召喚した場合に発動する。自分のデッキの上からカード4枚を裏側で除外する』効果\n「<<4999>>」と「<<24191>>」が存在する状況で、\"召喚した場合に発動する/できる誘発効果\"を発動したい場合、それぞれの効果はどの順番で発動できますか?\n(A)相手の「<<4999>>」の4の効果は必ず発動する効果ですので、チェーン1で発動します。\nその結果、相手の「<<24191>>」の3の効果によって、任意で発動できる「<<6784>>」の効果は発動できなくなります。\n\nなお、この時に自分がチェーン2で「<<9066>>」のような速攻魔法カードや罠カードを発動した時でも、自分はチェーン3以降で「<<6784>>」の効果は発動できません。\n\n\n(B)相手の「<<4999>>」の4と「<<23557>>」の2の効果は、どちらも必ず発動する効果ですので、ターンプレイヤーから順に発動します。\nそのため、自分のターンであれば、自分が先に「<<23557>>」の2の効果を発動し、チェーン2で相手の「<<4999>>」の4の効果が発動します。\n\nなお、相手ターンに自分が「<<23557>>」を攻撃表示で特殊召喚した場合、相手が「<<4999>>」の4の効果を先にチェーン1で発動し、相手の「<<24191>>」の3の効果が適用されているため、自分の「<<23557>>」の2の効果は発動しません。\n\n\n原則として、同じタイミングでカードの効果を複数発動したい場合、以下の優先度に従い、優先度1と2の効果について順にチェーンを組んだ後、優先度3の効果についてお互いに確認しながらチェーンを組んで発動することができます。\n\n優先度1:そのタイミングで必ず発動する効果\n優先度2:そのタイミングで任意に発動できる公開されている状態(フィールドの表側表示のカードや墓地のカードなど)のカードの効果、自身がフィールドから離れたことを条件として発動できる効果\n優先度3:そのタイミングで任意に発動できる非公開(フィールドのセットされたカードや手札のカードなど)のカードの効果や、効果が発動した時に直接チェーンして発動することを前提とした効果、任意のタイミングで発動できる効果\n\n「<<4999>>」の4と「<<23557>>」の2は優先度1に該当し、「<<6784>>」の1は優先度2に該当します。(「<<9066>>」は優先度3に該当します。)",
       "sourceId": "24446",
       "sourceName": "YGOResources DB",
       "sourceUrl": "https://db.ygoresources.com/data/qa/24446",
@@ -396667,8 +396974,8 @@
       "answerLocale": "ja",
       "questionLocales": {
         "ja": {
-          "title": "「<<4999>>」と「召雷弾」が存在する状況で、\"召喚した場合に発動する/できる誘発効果\"を発動したい場合、それぞれの効果はどの順番で発動できますか?",
-          "question": "自分のターン、相手のモンスターゾーンに「<<4999>>」が表側表示で存在し、相手の「召雷弾」の『3:自分の「<<4999>>」の効果の発動に対して相手はモンスターの効果を発動できない』効果が適用されている状況で、自分が以下のモンスターを召喚した場合、「<<4999>>」の『4:相手フィールドにモンスターが攻撃表示で召喚・特殊召喚される度に発動する。そのモンスターの攻撃力は2000ダウンする。0になった場合そのモンスターを破壊する』効果と自分の以下のモンスターの効果はどちらから発動できますか?\n\n(A)「<<6784>>」の『1:このカードが召喚・特殊召喚した時、以下の効果から1つを選択して発動できる。●自分フィールドの他の「HERO」モンスターの数まで、フィールドの魔法・罠カードを破壊する。●デッキから「HERO」モンスター1体を手札に加える』効果\n\n(B)「<<23557>>」の『2:このカードが召喚・特殊召喚した場合に発動する。自分のデッキの上からカード4枚を裏側で除外する』効果"
+          "title": "「<<4999>>」と「<<24191>>」が存在する状況で、\"召喚した場合に発動する/できる誘発効果\"を発動したい場合、それぞれの効果はどの順番で発動できますか?",
+          "question": "自分のターン、相手のモンスターゾーンに「<<4999>>」が表側表示で存在し、相手の「<<24191>>」の『3:自分の「<<4999>>」の効果の発動に対して相手はモンスターの効果を発動できない』効果が適用されている状況で、自分が以下のモンスターを召喚した場合、「<<4999>>」の『4:相手フィールドにモンスターが攻撃表示で召喚・特殊召喚される度に発動する。そのモンスターの攻撃力は2000ダウンする。0になった場合そのモンスターを破壊する』効果と自分の以下のモンスターの効果はどちらから発動できますか?\n\n(A)「<<6784>>」の『1:このカードが召喚・特殊召喚した時、以下の効果から1つを選択して発動できる。●自分フィールドの他の「HERO」モンスターの数まで、フィールドの魔法・罠カードを破壊する。●デッキから「HERO」モンスター1体を手札に加える』効果\n\n(B)「<<23557>>」の『2:このカードが召喚・特殊召喚した場合に発動する。自分のデッキの上からカード4枚を裏側で除外する』効果"
         }
       }
     },
@@ -423793,7 +424100,7 @@
       "keywords": [
         "魔法"
       ],
-      "text": "無垢なる芸術－「黄昏の変幻」 FAQ 1\n【1の効果について】\n魔法&罠ゾーンで適用するチェーンブロックの作られない効果です。\n自分フィールドに存在する該当モンスターの起動効果を、誘発即時効果として発動を行うようになる効果です。\nモンスターに適用する効果ではありません。(魔法カードの効果を受けない状態のモンスターの起動効果も、誘発即時効果として発動を行うようになります。)"
+      "text": "無垢なる芸術－「黄昏の変幻」 FAQ 1\n【1の効果について】\n魔法&罠ゾーンで適用するチェーンブロックの作られない効果です。\n自分フィールドに存在する該当モンスターの起動効果を、誘発即時効果として発動を行うようになる効果です。\nモンスターに適用する効果ではありません。(魔法カードの効果を受けない状態のモンスターの起動効果も、誘発即時効果として発動を行うようになります。)\nこのカードを発動したチェーンブロックの処理が完了した後から適用されます。(このカードの発動にチェーンして該当モンスターの起動効果を誘発即時効果として発動することはできません。)"
     },
     {
       "id": "card-faq-23383-2",
@@ -486497,8 +486804,10 @@
         "11457"
       ],
       "questionCardIds": [],
-      "keywords": [],
-      "text": "DDD 怒涛王凯撒 FAQ 1\n【1の効果について】\nモンスターゾーンで発動できる誘発即時効果です。\nダメージステップ中には発動できません。\n処理時に、『このターンのバトルフェイズ終了時に、このターンに破壊されたモンスターを自分の墓地から可能な限り特殊召喚する』状態になります。また、処理時に、『次のターンのスタンバイフェイズに、自分はこの効果で特殊召喚したモンスターの数×1000ダメージを受ける』状態になります。\n特殊召喚する処理やダメージを受ける処理を行う際にチェーンブロックは作られません。\nこのカードが『このターンのバトルフェイズ終了時』や『次のターンのスタンバイフェイズ』までにモンスターゾーンに存在しなくなっている場合でも、特殊召喚やダメージを受ける処理を行います。\n特殊召喚する処理を行う時点で\"このターンに破壊され自分の墓地へ送られた\"状態のモンスターを可能な限り墓地から特殊召喚します。(この効果を発動する前に破壊され自分の墓地へ送られたモンスターを特殊召喚することもできます。)\nこのターンに破壊され自分の墓地へ送られているモンスターが存在しない場合でも発動できます。\n先攻1ターン目や、効果や条件でバトルフェイズを行えないターンには発動できません。またメインフェイズ2やエンドフェイズには発動できません。"
+      "keywords": [
+        "魔法"
+      ],
+      "text": "DDD 怒涛王凯撒 FAQ 1\n【1の効果について】\nモンスターゾーンで発動できる誘発即時効果です。\nダメージステップ中には発動できません。\n処理時に、『このターンのバトルフェイズ終了時に、このターンに破壊されたモンスターを自分の墓地から可能な限り特殊召喚する』状態になります。また、処理時に、『次のターンのスタンバイフェイズに、自分はこの効果で特殊召喚したモンスターの数×1000ダメージを受ける』状態になります。\n特殊召喚する処理やダメージを受ける処理を行う際にチェーンブロックは作られません。\nこのカードが『このターンのバトルフェイズ終了時』や『次のターンのスタンバイフェイズ』までにモンスターゾーンに存在しなくなっている場合でも、特殊召喚やダメージを受ける処理を行います。\n特殊召喚する処理を行う時点で\"このターンに破壊され自分の墓地へ送られた\"状態のモンスターを可能な限り墓地から特殊召喚します。(この効果を発動する前に破壊され自分の墓地へ送られたモンスターを特殊召喚することもできます。)\nこのターンに破壊され自分の墓地へ送られているモンスターが存在しない場合でも発動できます。\n先攻1ターン目や、効果や条件でバトルフェイズを行えないターンには発動できません。またメインフェイズ2やエンドフェイズには発動できません。\n『このターンに破壊されたモンスター』として、魔法&罠ゾーンで破壊されたモンスターカードも特殊召喚します。"
     },
     {
       "id": "card-faq-11457-2",
@@ -591233,7 +591542,7 @@
       ],
       "questionCardIds": [],
       "keywords": [],
-      "text": "神之百臂无形手 FAQ 2\n【2の効果について】\n墓地で発動できるチェーンブロックの作られる効果です。\n処理時に、相手は『1枚ドローする』処理を行います。その後、相手は『自身の手札を1枚選んで捨てる』処理を行います。\nドローする処理と捨てる処理は同時には行われません。"
+      "text": "神之百臂无形手 FAQ 2\n【2の効果について】\n墓地で発動できるチェーンブロックの作られる効果です。\n相手がドローできない状況の場合は発動できません。\n処理時に、相手は『1枚ドローする』処理を行います。その後、相手は『自身の手札を1枚選んで捨てる』処理を行います。\nドローする処理と捨てる処理は同時には行われません。"
     },
     {
       "id": "card-faq-21938-0.5",
@@ -688745,8 +689054,10 @@
         "13944"
       ],
       "questionCardIds": [],
-      "keywords": [],
-      "text": "自鸣天琴・巴别塔 FAQ 1\n【1の効果について】\nフィールドゾーンで表側表示のこのカードが適用するチェーンブロックの作られない効果です。"
+      "keywords": [
+        "魔法"
+      ],
+      "text": "自鸣天琴・巴别塔 FAQ 1\n【1の効果について】\nフィールドゾーンで表側表示のこのカードが適用するチェーンブロックの作られない効果です。\n該当モンスターの起動効果を、誘発即時効果として発動を行うようになる効果です。\nモンスターに適用する効果ではありません。(魔法カードの効果を受けない状態のモンスターの起動効果も、誘発即時効果として発動を行うようになります。)\nこのカードを発動したチェーンブロックの処理が完了した後から適用されます。(このカードの発動にチェーンして該当モンスターの起動効果を誘発即時効果として発動することはできません。)"
     },
     {
       "id": "card-faq-13944-2",
@@ -847070,6 +847381,95 @@
       "text": "黒犬獣バウ FAQ 2\n【2の効果について】\n誘発効果です。\nこのカードがリリースされ墓地へ送られた場合には墓地で、このカードが表側で除外された場合には除外されている状態で発動できます。\nダメージステップでも発動できます。"
     },
     {
+      "id": "card-faq-24191-0",
+      "recordType": "card-faq",
+      "title": "召雷弾 FAQ 0",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "召雷弾"
+      ],
+      "cardIds": [
+        "24191"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "召雷弾 FAQ 0\nこのカードはダメージステップには発動できません。"
+    },
+    {
+      "id": "card-faq-24191-1",
+      "recordType": "card-faq",
+      "title": "召雷弾 FAQ 1",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "召雷弾"
+      ],
+      "cardIds": [
+        "24191"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "召雷弾 FAQ 1\n【1の効果について】\nチェーンブロックの作られない効果です。"
+    },
+    {
+      "id": "card-faq-24191-2",
+      "recordType": "card-faq",
+      "title": "召雷弾 FAQ 2",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "召雷弾"
+      ],
+      "cardIds": [
+        "24191"
+      ],
+      "questionCardIds": [],
+      "keywords": [],
+      "text": "召雷弾 FAQ 2\n【2の効果について】\nこのカードの発動時の効果です。\nこのカードを発動したチェーンブロックの処理時に、この処理を適用するかどうかを決定します。"
+    },
+    {
+      "id": "card-faq-24191-3",
+      "recordType": "card-faq",
+      "title": "召雷弾 FAQ 3",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "召雷弾"
+      ],
+      "cardIds": [
+        "24191"
+      ],
+      "questionCardIds": [],
+      "keywords": [
+        "魔法"
+      ],
+      "text": "召雷弾 FAQ 3\n【3の効果について】\n魔法&罠ゾーンで適用するチェーンブロックの作られない効果です。"
+    },
+    {
+      "id": "card-faq-24191-4",
+      "recordType": "card-faq",
+      "title": "召雷弾 FAQ 4",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "召雷弾"
+      ],
+      "cardIds": [
+        "24191"
+      ],
+      "questionCardIds": [],
+      "keywords": [
+        "魔法"
+      ],
+      "text": "召雷弾 FAQ 4\n【4の効果について】\n魔法&罠ゾーンで発動できるチェーンブロックの作られる効果です。\nカードの発動と同じチェーンブロックでこの効果を発動することはできません。\n自分の「<<4999>>」の効果が発動した場合に、その一連のチェーンブロックの処理後に発動できます。\nダメージステップには発動できません。\n既に効果が無効化されているモンスターやモンスタートークン、効果を持たないモンスターを対象に選択することはできません。"
+    },
+    {
       "id": "card-faq-24065-1",
       "recordType": "card-faq",
       "title": "戦士の献身 FAQ 1",
@@ -847102,6 +847502,44 @@
       "questionCardIds": [],
       "keywords": [],
       "text": "戦士の献身 FAQ 2\n【2の効果について】\n墓地で適用できるチェーンブロックの作られない効果です。\nダメージステップでも適用できます。\n該当のカードが複数枚効果で破壊される場合でも、その複数枚が破壊される代わりにこのカード1枚を除外できます。"
+    },
+    {
+      "id": "card-faq-24190-1",
+      "recordType": "card-faq",
+      "title": "反撃の手札 FAQ 1",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "反撃の手札"
+      ],
+      "cardIds": [
+        "24190"
+      ],
+      "questionCardIds": [],
+      "keywords": [
+        "魔法"
+      ],
+      "text": "反撃の手札 FAQ 1\n【1の効果について】\nこのカードの発動時の効果です。\nダメージステップには発動できません。\n自分のモンスターゾーンまたは魔法&罠ゾーンに「<<4999>>」が表側表示で存在する場合に発動できます。"
+    },
+    {
+      "id": "card-faq-24190-2",
+      "recordType": "card-faq",
+      "title": "反撃の手札 FAQ 2",
+      "question": "",
+      "rawQuestion": "",
+      "rawDetailedQuestion": "",
+      "cards": [
+        "反撃の手札"
+      ],
+      "cardIds": [
+        "24190"
+      ],
+      "questionCardIds": [],
+      "keywords": [
+        "魔法"
+      ],
+      "text": "反撃の手札 FAQ 2\n【2の効果について】\n墓地で発動できるチェーンブロックの作られる効果です。\n『「<<4999>>」のカード名が記された魔法・罠カード』とは、カードテキストに特定のカード名として『「<<4999>>」』と記載されているカードを指します。"
     },
     {
       "id": "card-faq-24061-1",

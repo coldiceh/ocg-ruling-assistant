@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T01:06:30.058Z",
+  "generatedAt": "2026-12-28T01:43:01.033Z",
   "records": [
     {
       "id": "21385",
@@ -1010804,6 +1010804,42 @@
       ]
     },
     {
+      "id": "24191",
+      "type": "trap",
+      "cardType": "trap",
+      "property": "continuous",
+      "properties": [
+        "continuous"
+      ],
+      "name": "召雷弾",
+      "cnName": "召雷弹",
+      "jaName": "召雷弾",
+      "effectText": "①：「召雷弾」は自分フィールドに１枚しか表側表示で存在できない。\n②：このカードの発動時の効果処理として、自分の墓地から「オシリスの天空竜」１体を手札に加える事ができる。\n③：自分の「オシリスの天空竜」の効果の発動に対して相手はモンスターの効果を発動できない。\n④：このカードが魔法＆罠ゾーンに存在する状態で、自分の「オシリスの天空竜」の効果が発動した場合、相手フィールドの表側表示モンスター１体を対象として発動できる。そのモンスターの効果を無効にし破壊する。",
+      "released": true,
+      "aliases": [
+        "召雷弾",
+        "召雷弹"
+      ],
+      "sourceUrl": "https://db.ygoresources.com/data/card/24191",
+      "updatedAt": "2026-12-28T01:42:33.955Z",
+      "chineseNameSources": [
+        {
+          "name": "召雷弹",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24191"
+        },
+        {
+          "name": "召雷弹",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24191"
+        }
+      ]
+    },
+    {
       "id": "24065",
       "type": "trap",
       "cardType": "trap",
@@ -1010833,6 +1010869,42 @@
           "sourceField": "nwbbs_n",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "24065"
+        }
+      ]
+    },
+    {
+      "id": "24190",
+      "type": "spell",
+      "cardType": "spell",
+      "property": "quickplay",
+      "properties": [
+        "quickplay"
+      ],
+      "name": "反撃の手札",
+      "cnName": "反击的手札",
+      "jaName": "反撃の手札",
+      "effectText": "このカード名の①②の効果は１ターンに１度、いずれか１つしか使用できない。\n①：自分フィールドに「オシリスの天空竜」が存在する場合に発動できる。自分は２枚ドローする。\n②：自分メインフェイズに墓地のこのカードを除外して発動できる。デッキから「オシリスの天空竜」のカード名が記された魔法・罠カード１枚を手札に加える。",
+      "released": true,
+      "aliases": [
+        "反撃の手札",
+        "反击的手札"
+      ],
+      "sourceUrl": "https://db.ygoresources.com/data/card/24190",
+      "updatedAt": "2026-12-28T01:42:33.972Z",
+      "chineseNameSources": [
+        {
+          "name": "反击的手札",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24190"
+        },
+        {
+          "name": "反击的手札",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24190"
         }
       ]
     },

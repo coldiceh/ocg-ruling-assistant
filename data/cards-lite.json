@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T01:06:30.058Z",
+  "generatedAt": "2026-12-28T01:43:01.033Z",
   "records": [
     {
       "id": "21385",
@@ -963752,6 +963752,38 @@
       ]
     },
     {
+      "id": "24191",
+      "name": "召雷弾",
+      "cnName": "召雷弹",
+      "jaName": "召雷弾",
+      "aliases": [
+        "召雷弾",
+        "召雷弹"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "召雷弹",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24191"
+        },
+        {
+          "name": "召雷弹",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24191"
+        }
+      ],
+      "released": true,
+      "type": "trap",
+      "cardType": "trap",
+      "properties": [
+        "continuous"
+      ]
+    },
+    {
       "id": "24065",
       "name": "戦士の献身",
       "cnName": "战士的献身",
@@ -963780,6 +963812,38 @@
       "released": true,
       "type": "trap",
       "cardType": "trap"
+    },
+    {
+      "id": "24190",
+      "name": "反撃の手札",
+      "cnName": "反击的手札",
+      "jaName": "反撃の手札",
+      "aliases": [
+        "反撃の手札",
+        "反击的手札"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "反击的手札",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24190"
+        },
+        {
+          "name": "反击的手札",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24190"
+        }
+      ],
+      "released": true,
+      "type": "spell",
+      "cardType": "spell",
+      "properties": [
+        "quickplay"
+      ]
     },
     {
       "id": "24061",

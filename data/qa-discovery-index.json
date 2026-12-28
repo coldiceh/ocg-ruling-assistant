@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T01:06:30.058Z",
-  "sourceRevision": "33709",
+  "generatedAt": "2026-12-28T01:43:01.033Z",
+  "sourceRevision": "33721",
   "complete": true,
-  "cardCount": 14487,
-  "linkedCardCount": 8729,
+  "cardCount": 14489,
+  "linkedCardCount": 8730,
   "qaCount": 11346,
-  "relationCount": 36527,
+  "relationCount": 36531,
   "records": [
     {
       "cardId": "4007",
@@ -6319,6 +6319,7 @@
         "17799",
         "18177",
         "18195",
+        "19974",
         "23659",
         "24169"
       ]
@@ -41470,6 +41471,7 @@
     {
       "cardId": "10680",
       "qaIds": [
+        "7277",
         "10038",
         "23253"
       ]
@@ -102183,6 +102185,7 @@
       "cardId": "23543",
       "qaIds": [
         "20844",
+        "23898",
         "24006",
         "24377",
         "24378",
@@ -103123,6 +103126,16 @@
     {
       "cardId": "24189",
       "qaIds": []
+    },
+    {
+      "cardId": "24190",
+      "qaIds": []
+    },
+    {
+      "cardId": "24191",
+      "qaIds": [
+        "24446"
+      ]
     },
     {
       "cardId": "24298",

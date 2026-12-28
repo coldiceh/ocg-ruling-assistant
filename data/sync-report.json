@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-27T01:06:30.058Z",
-  "cardCount": 14570,
-  "rulingCount": 40914,
-  "cardAliasCount": 60466,
-  "qaIndexCount": 37769,
+  "generatedAt": "2026-12-28T01:43:01.033Z",
+  "cardCount": 14572,
+  "rulingCount": 40923,
+  "cardAliasCount": 60470,
+  "qaIndexCount": 37776,
   "qaSourceReview": {
-    "no_complete_ja": 290,
-    "zombie": 7
+    "zombie": 9,
+    "no_complete_ja": 290
   },
-  "qaIndexBytes": 74838587,
+  "qaIndexBytes": 74874008,
   "maxQaIndexBytes": 94371840,
   "syncAllReleasedCards": true,
   "syncOnlyReleasedCards": true,
@@ -18,30 +18,30 @@
     "selectedCount": 250,
     "discoveredCount": 11346,
     "truncatedCount": 11096,
-    "changedSelectedCount": 0,
+    "changedSelectedCount": 6,
     "recentSelectedCount": 120,
     "prioritySelectedCount": 2,
-    "hotSelectedCount": 64,
-    "coverageSelectedCount": 64,
-    "detailCursor": 5142,
-    "nextDetailCursor": 5206
+    "hotSelectedCount": 63,
+    "coverageSelectedCount": 63,
+    "detailCursor": 5206,
+    "nextDetailCursor": 5269
   },
   "pendingQaCount": 0,
-  "qaJapaneseIndexQaCount": 11376,
+  "qaJapaneseIndexQaCount": 11374,
   "qaUnfetchedBeforeSyncCount": 2,
-  "qaDiscoveryCardCount": 14487,
+  "qaDiscoveryCardCount": 14489,
   "qaDiscoveryQaCount": 11346,
-  "qaDiscoveryRelationCount": 36527,
+  "qaDiscoveryRelationCount": 36531,
   "qaDiscoveryComplete": true,
   "qaDetailSnapshotAuthoritative": true,
   "chineseNameBackfill": {
     "configured": true,
-    "sourceRecordCount": 14488,
-    "usableSourceRecordCount": 14450,
-    "eligibleCardCount": 14570,
-    "matchedCardCount": 14449,
-    "backfilledCardCount": 0,
-    "addedAliasCount": 0
+    "sourceRecordCount": 14490,
+    "usableSourceRecordCount": 14452,
+    "eligibleCardCount": 14572,
+    "matchedCardCount": 14451,
+    "backfilledCardCount": 2,
+    "addedAliasCount": 2
   },
   "warnings": [
     "Q&A 12400 was removed upstream (404)",
@@ -52,5 +52,27 @@
     "Q&A 13922 was removed upstream (404)"
   ],
   "dataQualityWarnings": [],
-  "changedPaths": []
+  "changedPaths": [
+    "/data/card/4965",
+    "/data/card/4999",
+    "/data/card/10680",
+    "/data/card/11457",
+    "/data/card/13944",
+    "/data/card/21938",
+    "/data/card/23383",
+    "/data/card/23543",
+    "/data/card/24190",
+    "/data/card/24191",
+    "/data/idx/card",
+    "/data/idx/printcode",
+    "/data/idx/qa",
+    "/data/meta/index",
+    "/data/meta/recent",
+    "/data/qa/7277",
+    "/data/qa/18930",
+    "/data/qa/19974",
+    "/data/qa/23898",
+    "/data/qa/24381",
+    "/data/qa/24446"
+  ]
 }

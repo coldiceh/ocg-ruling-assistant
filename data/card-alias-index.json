@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T01:06:30.058Z",
+  "generatedAt": "2026-12-28T01:43:01.033Z",
   "records": [
     {
       "alias": "“K9刑侦案件”",
@@ -422775,6 +422775,20 @@
       "language": "zh"
     },
     {
+      "alias": "召雷弾",
+      "normalizedAlias": "召雷弾",
+      "cardId": "24191",
+      "cardName": "召雷弾",
+      "language": "zh"
+    },
+    {
+      "alias": "召雷弹",
+      "normalizedAlias": "召雷弹",
+      "cardId": "24191",
+      "cardName": "召雷弾",
+      "language": "zh"
+    },
+    {
       "alias": "戦士の献身",
       "normalizedAlias": "戦士の献身",
       "cardId": "24065",
@@ -422793,6 +422807,20 @@
       "normalizedAlias": "战士献身",
       "cardId": "24065",
       "cardName": "戦士の献身",
+      "language": "zh"
+    },
+    {
+      "alias": "反撃の手札",
+      "normalizedAlias": "反撃の手札",
+      "cardId": "24190",
+      "cardName": "反撃の手札",
+      "language": "ja"
+    },
+    {
+      "alias": "反击的手札",
+      "normalizedAlias": "反击的手札",
+      "cardId": "24190",
+      "cardName": "反撃の手札",
       "language": "zh"
     },
     {

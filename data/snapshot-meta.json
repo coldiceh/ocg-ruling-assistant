@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "status": "synced-with-warnings",
-  "generatedAt": "2026-12-27T01:06:30.058Z",
+  "generatedAt": "2026-12-28T01:43:01.033Z",
   "freshnessDays": 7,
   "sourceFreshness": "fresh",
   "previousSourceRevision": "33709",
-  "sourceRevision": "33709",
+  "sourceRevision": "33721",
   "pendingQaIds": [],
-  "lastSuccessfulSyncAt": "2026-12-27T01:06:30.058Z",
+  "lastSuccessfulSyncAt": "2026-12-28T01:43:01.033Z",
   "lastFailedSyncAt": null,
   "syncFailureCount": 0,
   "aliasWarnings": [],
@@ -18,21 +18,21 @@
   "parseFailedCount": 0,
   "contentQualityWarningCount": 0,
   "dataQualityWarningCount": 0,
-  "newItems": 0,
-  "changedItems": 0,
+  "newItems": 9,
+  "changedItems": 10,
   "removedItems": 0,
-  "qaDetailCursor": 5206,
-  "qaDiscoveryCardCount": 14487,
+  "qaDetailCursor": 5269,
+  "qaDiscoveryCardCount": 14489,
   "qaDiscoveryQaCount": 11346,
   "qaDiscoveryComplete": true,
   "chineseNameBackfill": {
     "configured": true,
-    "sourceRecordCount": 14488,
-    "usableSourceRecordCount": 14450,
-    "eligibleCardCount": 14570,
-    "matchedCardCount": 14449,
-    "backfilledCardCount": 0,
-    "addedAliasCount": 0
+    "sourceRecordCount": 14490,
+    "usableSourceRecordCount": 14452,
+    "eligibleCardCount": 14572,
+    "matchedCardCount": 14451,
+    "backfilledCardCount": 2,
+    "addedAliasCount": 2
   },
   "sources": [
     {
@@ -58,5 +58,27 @@
     "Q&A 13922 was removed upstream (404)"
   ],
   "sourceRetirementWarningCount": 2,
-  "changedPaths": []
+  "changedPaths": [
+    "/data/card/4965",
+    "/data/card/4999",
+    "/data/card/10680",
+    "/data/card/11457",
+    "/data/card/13944",
+    "/data/card/21938",
+    "/data/card/23383",
+    "/data/card/23543",
+    "/data/card/24190",
+    "/data/card/24191",
+    "/data/idx/card",
+    "/data/idx/printcode",
+    "/data/idx/qa",
+    "/data/meta/index",
+    "/data/meta/recent",
+    "/data/qa/7277",
+    "/data/qa/18930",
+    "/data/qa/19974",
+    "/data/qa/23898",
+    "/data/qa/24381",
+    "/data/qa/24446"
+  ]
 }
