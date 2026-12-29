@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-28T01:43:01.033Z",
+  "generatedAt": "2026-12-29T04:14:20.940Z",
   "cardCount": 14572,
   "rulingCount": 40923,
   "cardAliasCount": 60470,
   "qaIndexCount": 37776,
   "qaSourceReview": {
-    "zombie": 9,
-    "no_complete_ja": 290
+    "no_complete_ja": 290,
+    "zombie": 8
   },
-  "qaIndexBytes": 74874008,
+  "qaIndexBytes": 74927724,
   "maxQaIndexBytes": 94371840,
   "syncAllReleasedCards": true,
   "syncOnlyReleasedCards": true,
@@ -18,20 +18,20 @@
     "selectedCount": 250,
     "discoveredCount": 11346,
     "truncatedCount": 11096,
-    "changedSelectedCount": 6,
+    "changedSelectedCount": 4,
     "recentSelectedCount": 120,
     "prioritySelectedCount": 2,
-    "hotSelectedCount": 63,
+    "hotSelectedCount": 64,
     "coverageSelectedCount": 63,
-    "detailCursor": 5206,
-    "nextDetailCursor": 5269
+    "detailCursor": 5269,
+    "nextDetailCursor": 5332
   },
   "pendingQaCount": 0,
-  "qaJapaneseIndexQaCount": 11374,
+  "qaJapaneseIndexQaCount": 11375,
   "qaUnfetchedBeforeSyncCount": 2,
   "qaDiscoveryCardCount": 14489,
-  "qaDiscoveryQaCount": 11346,
-  "qaDiscoveryRelationCount": 36531,
+  "qaDiscoveryQaCount": 11345,
+  "qaDiscoveryRelationCount": 36530,
   "qaDiscoveryComplete": true,
   "qaDetailSnapshotAuthoritative": true,
   "chineseNameBackfill": {
@@ -40,8 +40,8 @@
     "usableSourceRecordCount": 14452,
     "eligibleCardCount": 14572,
     "matchedCardCount": 14451,
-    "backfilledCardCount": 2,
-    "addedAliasCount": 2
+    "backfilledCardCount": 0,
+    "addedAliasCount": 0
   },
   "warnings": [
     "Q&A 12400 was removed upstream (404)",
@@ -53,26 +53,24 @@
   ],
   "dataQualityWarnings": [],
   "changedPaths": [
-    "/data/card/4965",
-    "/data/card/4999",
-    "/data/card/10680",
-    "/data/card/11457",
-    "/data/card/13944",
-    "/data/card/21938",
-    "/data/card/23383",
-    "/data/card/23543",
-    "/data/card/24190",
-    "/data/card/24191",
+    "/data/card/4910",
+    "/data/card/6901",
+    "/data/card/12629",
+    "/data/card/12845",
+    "/data/card/12850",
+    "/data/card/12852",
+    "/data/card/13077",
+    "/data/card/22569",
+    "/data/card/22920",
+    "/data/card/24058",
+    "/data/card/24075",
     "/data/idx/card",
-    "/data/idx/printcode",
     "/data/idx/qa",
     "/data/meta/index",
     "/data/meta/recent",
-    "/data/qa/7277",
+    "/data/qa/16743",
     "/data/qa/18930",
-    "/data/qa/19974",
-    "/data/qa/23898",
-    "/data/qa/24381",
-    "/data/qa/24446"
+    "/data/qa/20207",
+    "/data/qa/23898"
   ]
 }
