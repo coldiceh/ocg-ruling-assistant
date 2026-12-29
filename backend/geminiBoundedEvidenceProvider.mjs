@@ -716,6 +716,9 @@ export function createGeminiBoundedEvidenceProvider({ fetchImpl = globalThis.fet
     // The final prompt asks for the evidence-status line only while the
     // supplementary round is enabled; otherwise packing is unchanged.
     const evidenceStatusLine = evidenceSupplementEnabled(env);
+    // Only change the final reading instructions. Keep the selector's canonical
+    // allocation and all its inputs identical, including the numeric budget.
+    const evidenceReview = env.RAG_EVIDENCE_APPLICABILITY === 'true';
     if (supplementRound && useDecisions) {
       throw Object.assign(new Error('evidence_supplement_selector_unsupported'), { code: 'evidence_supplement_selector_unsupported' });
     }
@@ -1248,7 +1251,7 @@ export function createGeminiBoundedEvidenceProvider({ fetchImpl = globalThis.fet
         const resolve = (ruleUnitIds, qaHandles) => resolveGeminiSelection({ args: { ruleUnitIds, qaHandles },
           rules: atomRules, qaTools: { qaRevision: assets.qaRevision, readSelected: ids => ids.map(id => qaItemsByHandle.get(id)) } });
         const pack = selection => packGeminiSelection({ selection, userQuery, answerLocale, cardResolution,
-          retrievedEvidence, maxPromptChars, evidenceStatusLine });
+          retrievedEvidence, maxPromptChars, evidenceStatusLine, evidenceReview });
         const baseEntries = supplementRound.baseSelectionIds.map(id => {
           const kind = kindOf(id);
           return entryFor(id, kind, kind === 'rule' ? rules.sourceAtoms.get(id) : qaItemsByHandle.get(id));
@@ -1576,7 +1579,7 @@ export function createGeminiBoundedEvidenceProvider({ fetchImpl = globalThis.fet
       const baseSelectionIds = supplementRound ? new Set(supplementRound.baseSelectionIds) : null;
       const result = decisionsResult
         || packGeminiSelection({ selection: resolved, userQuery, answerLocale, cardResolution, retrievedEvidence, maxPromptChars,
-          evidenceStatusLine });
+          evidenceStatusLine, evidenceReview });
       if (result.packing.capacityExceeded) throw Object.assign(new Error('gemini_bounded_pack_capacity_exceeded'), { packing: result.packing });
       const displayOptions = { env, maxPromptChars, dataDir: env.GEMINI_RULE_QA_DATA_DIR || undefined };
       result.packing = await applySourceDisplay(result.packing, displayOptions);

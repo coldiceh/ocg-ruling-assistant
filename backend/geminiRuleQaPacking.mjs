@@ -138,14 +138,15 @@ function selectedBodiesForSelection(selection) {
   }))];
 }
 
-export function packGeminiSelection({ selection, userQuery, answerLocale = 'zh-CN', cardResolution, retrievedEvidence = {}, maxPromptChars = GEMINI_EVIDENCE_MAX_PROMPT_CHARS, compactDisplay = false, evidenceStatusLine = false }) {
+export function packGeminiSelection({ selection, userQuery, answerLocale = 'zh-CN', cardResolution, retrievedEvidence = {},
+  maxPromptChars = GEMINI_EVIDENCE_MAX_PROMPT_CHARS, compactDisplay = false, evidenceStatusLine = false, evidenceReview = false }) {
   if (selection.selectedQa.some(item => qaSourceIssue(item.record))) throw new Error('gemini_qa_source_not_current');
   const selectedBodies = selectedBodiesForSelection(selection);
   const baseEvidence = { userProvidedCardTexts: retrievedEvidence.userProvidedCardTexts || [],
     cardTexts: retrievedEvidence.cardTexts || [] };
   const base = buildRagRulingPromptBundle({ userQuery, answerLocale, cardResolution, evidence: baseEvidence,
     env: { RAG_MAX_PROMPT_CHARS: '100000000', RAG_MAX_CARDS: Math.max(1, cardResolution.resolvedCards.length) },
-    evidenceStatusLine: evidenceStatusLine === true });
+    evidenceReview, evidenceStatusLine: evidenceStatusLine === true });
   const marker = '本次用户问题、卡片原文与检索资料如下：\n';
   const at = base.prompt.indexOf(marker);
   if (at < 0) throw new Error('gemini_published_prompt_envelope_absent');

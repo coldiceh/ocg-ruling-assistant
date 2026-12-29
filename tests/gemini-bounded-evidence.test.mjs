@@ -210,6 +210,26 @@ function fixture({ assets = schema3Assets(), plan, select, countTokens = 500,
   return { provider, requests, calls };
 }
 
+test('the evidence review changes final instructions only, never the window, selection, budget or sources', async () => {
+  const select = ({ groups }) => ({
+    selectedIds: [groups.find(g => g.kind === 'rule').units[0][0]],
+  });
+  const base = fixture({ select }), candidate = fixture({ select });
+  const original = await base.provider.retrieve(input);
+  const result = await candidate.provider.retrieve({ ...input,
+    env: { ...input.env, RAG_EVIDENCE_APPLICABILITY: 'true' } });
+  assert.deepEqual(candidate.requests, base.requests);
+  assert.deepEqual(result.telemetry.bounded.readGroupIds, original.telemetry.bounded.readGroupIds);
+  assert.deepEqual(result.telemetry.bounded.selectedCanonicalIds, original.telemetry.bounded.selectedCanonicalIds);
+  assert.equal(result.packing.selectedEntryChars.length, 1);
+  assert.deepEqual(result.packing.promptPayload, original.packing.promptPayload);
+  assert.deepEqual(result.packing.modelEvidence, original.packing.modelEvidence);
+  assert.deepEqual(result.packing.allowedEvidenceIds, original.packing.allowedEvidenceIds);
+  assert.equal(result.packing.promptChars, result.packing.prompt.length);
+  assert.ok(result.packing.promptChars <= original.packing.promptChars);
+  assert.notEqual(result.packing.prompt, original.packing.prompt);
+});
+
 test('historical QA is omitted before card, lexical, dense and navigation lane limits', async () => {
   const archived = Array.from({ length: 34 }, (_, i) => ({ ...qa, id: 'ygoresources-qa-' + (i + 100),
     questionLocale: 'en', answerLocale: 'en', answer: 'obsolete body ' + i, cardIds: ['10'] }));

@@ -91,7 +91,8 @@ async function goldenPrompts({ evidenceStatusLine = false, env = {} } = {}) {
   for (const answerLocale of ["zh-CN", "en", "ja"]) {
     prompts[`bounded:${answerLocale}`] = packGeminiSelection({ selection: goldenInput.selection,
       userQuery: goldenInput.userQuery, answerLocale, cardResolution: goldenInput.cardResolution,
-      retrievedEvidence: { cardTexts: goldenInput.cardTexts }, evidenceStatusLine }).packing.prompt;
+      retrievedEvidence: { cardTexts: goldenInput.cardTexts }, evidenceStatusLine,
+      evidenceReview: env.RAG_EVIDENCE_APPLICABILITY === 'true' }).packing.prompt;
     prompts[`ordinary:${answerLocale}`] = buildRagRulingPromptBundle({ userQuery: goldenInput.userQuery, answerLocale,
       cardResolution: goldenInput.cardResolution,
       evidence: { cardTexts: goldenInput.cardTexts, rawRelatedEvidence: goldenInput.related }, env }).prompt;
@@ -107,6 +108,33 @@ test("with the supplement switch off, final prompts stay byte-identical to main 
       assert.equal(createHash("sha256").update(prompt).digest("hex"), GOLDEN_483B000_SHA256[key], key);
       assert.doesNotMatch(prompt, /证据状态/u, key);
     }
+  }
+});
+
+test("evidence review applies the same criterion to every locale without disturbing the source bytes or protocol", async () => {
+  const delimiter = "本次用户问题、卡片原文与检索资料如下：\n";
+  for (const enabled of [false, true]) {
+    const options = { evidenceStatusLine: enabled, env: { EVIDENCE_SUPPLEMENT_ENABLED: String(enabled) } };
+    const base = await goldenPrompts(options);
+    const restored = await goldenPrompts({ ...options, env: { ...options.env, RAG_EVIDENCE_APPLICABILITY: "false" } });
+    assert.deepEqual(restored, base);
+    const candidate = await goldenPrompts({ ...options, env: { ...options.env, RAG_EVIDENCE_APPLICABILITY: "true" } });
+    const changedLines = new Set();
+    for (const [key, value] of Object.entries(candidate)) {
+      const [before, originalText] = base[key].split(delimiter);
+      const [after, reviewedText] = value.split(delimiter);
+      assert.ok(originalText && reviewedText, key);
+      assert.equal(reviewedText, originalText, key);
+      assert.ok(value.length <= base[key].length, key);
+      const lines = before.split("\n");
+      assert.equal(after.split("\n").length, lines.length);
+      const changes = after.split("\n").filter((line, i) => line !== lines[i]);
+      assert.equal(changes.length, 1, key);
+      assert.match(changes[0], /实际证明哪项条件/u);
+      assert.match(changes[0], /officialQaDirectCandidates.*relatedOnly=true/u);
+      changedLines.add(changes[0]);
+    }
+    assert.equal(changedLines.size, 1);
   }
 });
 

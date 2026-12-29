@@ -71,10 +71,13 @@ const ALLOCATION_INSTRUCTIONS = Object.freeze([
   "存在不确定或资料不足时，在正文中直接说明具体缺口和条件分支，不要用格式化失败信息代替裁定。",
 ]);
 
-const GENERAL_INSTRUCTIONS = Object.freeze([
+// Only the interpretation of supplied evidence varies. Neither variant takes
+// query text, card identity, a rule category or a source identifier as input.
+const EVIDENCE_APPLICABILITY = "来源权威不等于适用。仅完整对应本题的 officialQaDirectCandidates 支持官方直接裁定。卡文、FAQ、相关 Q&A 及 relatedOnly=true 仅支持分析，依据足够即可作答。除下述 OCG Rule 外，社区资料仅辅助，与适用官方资料冲突时以后者为准。引用时说明原文实际证明哪项条件，排除一个障碍不代表已满足全部条件。比对相近或结论相反的案例，指出适用对象、范围、时点或处理步骤的差异如何影响本题。";
+const generalInstructions = review => Object.freeze([
   "你是游戏王 OCG 规则分析助手。仅依据本次用户问题、原始卡文和所给资料，逐一回答全部子问题；不编造事实、规则或来源，不套用卡名、题号、题型或历史答案。",
   "resolvedCards 是已确认卡片；effectText、pendulumEffectText、typeLine 分别是原始效果、独立灵摆效果及完整类型。resolutionSource=card_text_reference 仅表示卡文引用，不代表题面存在该卡。未确定项以 unresolvedMentions、ambiguousMentions 为准，场面状态以题面为准。",
-  "来源等级不等于本题适用性。只有完整对应本题的 officialQaDirectCandidates 支持官方直接裁定；卡文、FAQ、相关 Q&A 和其他资料支持规则分析，relatedOnly=true 始终为相关证据。除下述 OCG Rule 政策外，其他社区资料仅供辅助，与适用于本题的官方资料冲突时以官方为准。使用相关资料须比较卡片、条件、位置、时点、对象、玩家及处理过程，仅迁移适用部分。没有官方原题但依据足够时仍给出明确分析。",
+  review ? EVIDENCE_APPLICABILITY : "来源等级不等于本题适用性。只有完整对应本题的 officialQaDirectCandidates 支持官方直接裁定；卡文、FAQ、相关 Q&A 和其他资料支持规则分析，relatedOnly=true 始终为相关证据。除下述 OCG Rule 政策外，其他社区资料仅供辅助，与适用于本题的官方资料冲突时以官方为准。使用相关资料须比较卡片、条件、位置、时点、对象、玩家及处理过程，仅迁移适用部分。没有官方原题但依据足够时仍给出明确分析。",
   OCG_RULE_SOURCE_POLICY,
   "按事件顺序核对发动、处理和处理后状态：条件、cost、对象、区域、表示形式、卡片类型、属性/等级及当时适用效果。固定连锁编号与效果对应关系，分别说明发动顺序和逆序处理结果，不提前执行未轮到的效果或混用不同节点的资料。",
   "核对每一步的效果来源、效果类型、受影响实体及权限范围；允许、追加、禁止、免疫、替代约束的是谁和何种动作，不能按结果有利与否改变判断。分别检查发动及处理时所有合法选择方向。连续处理逐步记录执行者、完成情况、后状态和依赖，不凭相同终态认定原效果已完成，不由后状态补足发动条件，不无依据撤销已完成的独立步骤。",
@@ -82,6 +85,9 @@ const GENERAL_INSTRUCTIONS = Object.freeze([
   "必要事实缺失或资料冲突时，说明具体缺口和条件分支，不猜测补全。输出前核对各子问题、结论、理由及步骤一致。",
   "用中文先直接回答，再简述关键处理与依据；可用 Markdown，不输出 JSON、代码围栏或内部字段/状态。引用用【资料标题】，须对应 allowedEvidenceIds 中真实资料，不输出资料 ID。用自然语言说明是直接裁定还是根据卡文及相关资料的分析，不解释检索系统。",
 ]);
+
+const GENERAL_INSTRUCTIONS = generalInstructions(false);
+const REVIEW_INSTRUCTIONS = generalInstructions(true);
 
 export function buildRagRulingPrompt({
   userQuery,
@@ -102,6 +108,7 @@ export function buildRagRulingPromptBundle({
   lineageTraceSink,
   // Explicit override for callers that pass a synthetic env (the bounded packer).
   evidenceStatusLine,
+  evidenceReview = env.RAG_EVIDENCE_APPLICABILITY === 'true',
 } = {}) {
   const traceLineage = typeof lineageTraceSink === "function";
   const warnings = [];
@@ -260,6 +267,7 @@ export function buildRagRulingPromptBundle({
   const promptPayload = rendered.promptPayload;
   const prompt = compactRagPromptInstructions(rendered.prompt, promptPayload, answerLocale, {
     evidenceStatusLine: evidenceStatusLine ?? evidenceSupplementEnabled(env),
+    evidenceReview,
   });
   const allowedEvidenceIds = promptPayload.allowedEvidenceIds;
   appendSerializedEvidenceTruncationWarnings({
@@ -331,10 +339,11 @@ export function buildRagRulingPromptBundle({
 
 export function compactRagPromptInstructions(prompt, selectedPayload = parseSerializedPromptPayload(prompt), answerLocale = "zh-CN", {
   evidenceStatusLine = false,
+  evidenceReview = false,
 } = {}) {
   if (!selectedPayload || !Object.hasOwn(selectedPayload, "evidence")) return prompt;
   const leanPrompt = [
-    ...localizedAnswerInstructions(GENERAL_INSTRUCTIONS, answerLocale),
+    ...localizedAnswerInstructions(evidenceReview === true ? REVIEW_INSTRUCTIONS : GENERAL_INSTRUCTIONS, answerLocale),
     // Serialized status field read by the server (evidenceStatusProtocol.mjs)
     // and removed from the displayed answer; requested only while the
     // supplementary evidence round is enabled.
