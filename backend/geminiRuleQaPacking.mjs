@@ -1,4 +1,4 @@
-import { qaSourceIssue } from './qaSourceStatus.mjs';
+import { mirrorQaId, qaSourceIssue } from './qaSourceStatus.mjs';
 import { renderQaProjectedPrompt, renderSectionProjectedPrompt } from './decisionsEvidenceDisplay.mjs';
 import { renderReadableData, readableRuleUnit } from './readableEvidenceText.mjs';
 import { buildRagRulingPromptBundle } from './ragRulingPrompt.mjs';
@@ -7,6 +7,53 @@ import { buildRagRulingPromptBundle } from './ragRulingPrompt.mjs';
 // the question, cards, evidence, sources and envelope. This supersedes the
 // earlier empirical calibration of 9448 * 1.5; it does not prove sufficiency.
 export const GEMINI_EVIDENCE_MAX_PROMPT_CHARS = 14000;
+
+const PROMPT_MARKER = '本次用户问题、卡片原文与检索资料如下：\n';
+
+// Only the printed dual status and the question/card text may trigger this
+// comparison. A similar example in the retrieved sources is not a premise.
+const ALSO_TRAP = /罠カードとしても扱う|(?:也|仍|同时|同時|亦)(?:当作|當作|视为|視為|作为|作為)陷阱[卡牌]|\b(?:is (?:also )?still|also still|is also treated as) a trap\b/iu;
+const NEGATION = /无效|無效|無効|\bnegat(?:e[sd]?|ing|ion)\b/iu;
+const TRAP_MONSTER_CHECK = '涉及仍当作陷阱卡的怪兽时，逐分支比对无效措辞。区分仅无效陷阱效果、仅无效怪兽效果、无效整张卡的效果和直接无效某个连锁效果。先核对无效适用时是否覆盖已发动的效果，再核对移区或盖放是否解除该无效。处理时是否要求留场是另一条件。比较裁定的无效范围及处理顺序，不能仅凭回到同一区域就沿用例子的结论。\n';
+
+function dualTrapCards({ resolvedCards, userQuery } = {}) {
+  if (!Array.isArray(resolvedCards)) return [];
+  const texts = resolvedCards.map(card => String(card?.effectText || '').normalize('NFKC'));
+  if (![userQuery, ...texts].some(text => NEGATION.test(text))) return [];
+  return resolvedCards.filter((_, i) => ALSO_TRAP.test(texts[i]));
+}
+
+// Use only the question side of current, already offered Japanese Q&As.
+// A card mentioned only among similar rulings in the answer is not a match.
+export function trapMonsterComparison(packing, visibleEntries) {
+  const ids = dualTrapCards(packing.promptPayload).map(card => String(card.id)).filter(id => /^\d+$/u.test(id));
+  if (!ids.length) return;
+  let match;
+  for (const entry of visibleEntries.values()) {
+    if (entry.kind !== 'qa') continue;
+    const record = entry.body.record;
+    if (!mirrorQaId(record) || record.status !== 'confirmed' || qaSourceIssue(record)
+        || record.questionLocale !== 'ja' || record.answerLocale !== 'ja' || !Array.isArray(record.cardIds)) continue;
+    const question = [record.rawQuestion, record.rawDetailedQuestion].join('\n').normalize('NFKC');
+    if (!question.includes('モンスター効果') || !question.includes('無効') || !/魔法[&・]罠ゾーン/u.test(question)
+        || !ids.some(id => record.cardIds.includes(id) && question.includes('<<' + id + '>>'))) continue;
+    if (match) return; // Do not rank ambiguous comparisons.
+    match = entry;
+  }
+  return match;
+}
+
+// Apply after selection and packing. Keep both the selector's budget and
+// the original sources intact, including at the cap.
+export function withTrapMonsterNegationCheck(packing, maxPromptChars) {
+  const { prompt, promptPayload } = packing;
+  if (typeof prompt !== 'string' || !Number.isSafeInteger(maxPromptChars)
+      || prompt.length + TRAP_MONSTER_CHECK.length > maxPromptChars || !dualTrapCards(promptPayload).length) return packing;
+  const at = prompt.indexOf(PROMPT_MARKER);
+  if (at < 0 || prompt.slice(0, at).endsWith(TRAP_MONSTER_CHECK)) return packing;
+  const checked = prompt.slice(0, at) + TRAP_MONSTER_CHECK + prompt.slice(at);
+  return { ...packing, prompt: checked, promptChars: checked.length };
+}
 
 const RULE_SOURCE_FIELDS = [
   'recordType', 'title', 'sourceUrl', 'source', 'sourceAuthority', 'official',
@@ -146,7 +193,7 @@ export function packGeminiSelection({ selection, userQuery, answerLocale = 'zh-C
   const base = buildRagRulingPromptBundle({ userQuery, answerLocale, cardResolution, evidence: baseEvidence,
     env: { RAG_MAX_PROMPT_CHARS: '100000000', RAG_MAX_CARDS: Math.max(1, cardResolution.resolvedCards.length) },
     evidenceStatusLine: evidenceStatusLine === true });
-  const marker = '本次用户问题、卡片原文与检索资料如下：\n';
+  const marker = PROMPT_MARKER;
   const at = base.prompt.indexOf(marker);
   if (at < 0) throw new Error('gemini_published_prompt_envelope_absent');
   const payload = structuredClone(base.promptPayload);
