@@ -9,6 +9,7 @@ import { queryAuditAnswerPatch, queryAuditFailurePatch, saveQueryAuditUpdate } f
 import { attachEngineReproWhenReady, engineReproWaitDeadline } from './engineRepro/session.mjs';
 import { startOfficialQaJudge } from './engineRepro/officialQaJudge.mjs';
 import { selectedPromptEvidenceRefs } from './ragRulingPipeline.mjs';
+import { firstQaStagePatch } from './qaStageAudit.mjs';
 
 export async function preparePublicAnswer({
   payload, env, signal, progress, store,
@@ -165,9 +166,9 @@ export async function finalizePublicAnswer({
   const preparationDurationMs = Math.max(0, measuredPreparationMs);
   const latency = { profileId: profile.id,
     durationMs: preparationDurationMs + Math.max(0, completedAt - finalizeStartedAt), exactMatchMs: 0 };
-  await saveQueryAuditUpdate(preparation.auditId, queryAuditAnswerPatch(answer, {
+  await saveQueryAuditUpdate(preparation.auditId, { ...queryAuditAnswerPatch(answer, {
     latencyMs: latency.durationMs, profileId: profile.id,
-  }), env, updateAudit);
+  }), ...firstQaStagePatch(preparation.continuation, env) }, env, updateAudit);
   return { answer, latency };
   } catch (error) {
     await saveQueryAuditUpdate(preparation?.auditId, queryAuditFailurePatch(error), env, updateAudit);

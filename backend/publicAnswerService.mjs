@@ -290,11 +290,12 @@ export async function answerPublicRulingQuestion({
   const engineRepro = createEngineRepro({ env,
     requestStartedAt: publicRequestStartedAt, auditIdPromise: auditPromise.then((audit) => audit?.entry?.id || null),
     saveAudit: (auditId, patch) => saveQueryAuditUpdate(auditId, patch, env, updateAudit) });
+  let firstQaStages;
   const auditResult = async (answer, status, extra = {}) => {
     const audit = await auditPromise;
-    await saveQueryAuditUpdate(audit?.entry?.id, queryAuditAnswerPatch(answer, {
+    await saveQueryAuditUpdate(audit?.entry?.id, { ...queryAuditAnswerPatch(answer, {
       status, latencyMs: Date.now() - publicRequestStartedAt, ...extra,
-    }), env, updateAudit);
+    }), ...(firstQaStages ? { firstQaStages } : {}) }, env, updateAudit);
     return audit?.entry?.id;
   };
 
@@ -443,10 +444,11 @@ export async function answerPublicRulingQuestion({
         ? saveSelectionDiagnostic({ event, requestId: requestDiagnostics.requestId, env }) : undefined,
       nonCardElapsedBeforePipelineMs: Math.max(0, Date.now() - publicRequestStartedAt),
       ...(prepareForContinuation === true ? { prepareForContinuation: true } : {}),
-      ...(engineRepro.enabled ? {
-        onCardTextsReady: engineRepro.onCardTextsReady,
-        onEvidencePrepared: ({ officialQaJudgeInput }) => {
-          officialQaJudge = startJudge({ input: officialQaJudgeInput, env });
+      ...(engineRepro.enabled ? { onCardTextsReady: engineRepro.onCardTextsReady } : {}),
+      ...(engineRepro.enabled || env.QUERY_AUDIT_QA_STAGES === 'true' ? {
+        onEvidencePrepared: ({ officialQaJudgeInput, firstQaStages: stages }) => {
+          if (env.QUERY_AUDIT_QA_STAGES === 'true') firstQaStages = stages;
+          if (engineRepro.enabled) officialQaJudge = startJudge({ input: officialQaJudgeInput, env });
         },
       } : {}),
     });

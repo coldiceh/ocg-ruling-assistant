@@ -67,6 +67,7 @@ test('public service routes only identity events to private storage and never ex
     const saved = [];
     const options = { payload: { question: 'synthetic diagnostic question', rulingModelProfile: 'official-astra-low' },
       env: { MODEL_PROVIDER: 'mock', PUBLIC_OFFTOPIC_RISK_CONTROL_ENABLED: 'false', RAG_EVIDENCE_PIPELINE: 'rag_baseline' },
+      classifyScope: async () => ({ scope: 'in_scope', confidence: 'high', reasonCode: 'ruling_question' }),
       appendAudit: async input => { requestId = input.requestId; return null; },
       saveSelectionDiagnostic: async input => saved.push(input),
       answerRuling: async input => {

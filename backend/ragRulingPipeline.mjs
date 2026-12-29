@@ -32,6 +32,7 @@ import { hasNumberedCardIdentityConflict } from "./numberedCardIdentity.mjs";
 import { retrieveExactOfficialQaDirect } from "./officialQaExactDirect.mjs";
 import { resolveRagDataRevision } from "./ragDataRevisionManifest.mjs";
 import { safeQueryAuditRetrievalTimings } from './queryAuditStore.mjs';
+import { firstQaStagePatch } from './qaStageAudit.mjs';
 import { decideEvidenceSupplement, evidenceSupplementTelemetry,
   runEvidenceSupplementRound } from './evidenceSupplementRound.mjs';
 import {
@@ -1359,7 +1360,8 @@ async function answerRagRulingQuestionInternal({
   // official-Q&A judge here, alongside the final model call. It must not block or change the answer.
   if (typeof onEvidencePrepared === "function") {
     try {
-      onEvidencePrepared({ officialQaJudgeInput: continuation.officialQaJudgeInput || null });
+      onEvidencePrepared({ officialQaJudgeInput: continuation.officialQaJudgeInput || null,
+        ...firstQaStagePatch(continuation, env) });
     } catch { /* an observer failure never affects the answer */ }
   }
   return finalizePreparedRagRulingQuestion({

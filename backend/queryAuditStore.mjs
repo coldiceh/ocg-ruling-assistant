@@ -1,4 +1,5 @@
 import { createHash, randomUUID } from "node:crypto";
+import { safeFirstQaStages } from "./qaStageAudit.mjs";
 
 const DEFAULT_KEY = "rag-query-audit:v1";
 // How many questions the history keeps: past it, every new question deletes the oldest one.
@@ -359,6 +360,7 @@ function parseEntry(value) {
     Object.assign(entry, safeQueryAuditDiagnostics(parsed));
     Object.assign(entry, safeQueryAuditStreamMetrics(parsed.streamMetrics));
     Object.assign(entry, safeQueryAuditRetrievalTimings(parsed.retrievalTimingsMs));
+    Object.assign(entry, safeFirstQaStages(parsed.firstQaStages));
     if (Object.hasOwn(parsed, "engineRepro")) Object.assign(entry, safeQueryAuditEngineRepro(parsed.engineRepro));
     return entry;
   } catch {
@@ -386,6 +388,7 @@ function normalizeAuditPatch(patch) {
   }
   return { ...normalized, ...safeQueryAuditDiagnostics(source), ...safeQueryAuditStreamMetrics(source.streamMetrics),
     ...safeQueryAuditRetrievalTimings(source.retrievalTimingsMs),
+    ...safeFirstQaStages(source.firstQaStages),
     ...(Object.hasOwn(source, "engineRepro") ? safeQueryAuditEngineRepro(source.engineRepro) : {}) };
 }
 
