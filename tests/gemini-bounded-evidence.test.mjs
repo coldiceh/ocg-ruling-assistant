@@ -8,7 +8,7 @@ import { buildRuleStructureMapping, makeQaSourceUnits, stableJson } from "../bac
 import { createFocusedQaView } from "../backend/geminiFocusedQaView.mjs";
 import { createQaTools } from "../backend/geminiQaTools.mjs";
 import { buildRuleContext } from "../backend/geminiRuleContext.mjs";
-import { computeGeminiSelectionPackingBudget, withTrapMonsterNegationCheck } from "../backend/geminiRuleQaPacking.mjs";
+import { computeGeminiSelectionPackingBudget } from "../backend/geminiRuleQaPacking.mjs";
 import { publicAnswerHttpError } from '../backend/publicAnswerService.mjs';
 import { CLOUD_BUDGET_RESERVE } from '../backend/cloudRequestBudget.mjs';
 
@@ -209,74 +209,6 @@ function fixture({ assets = schema3Assets(), plan, select, countTokens = 500,
   });
   return { provider, requests, calls };
 }
-
-const dualStatus = 'このカードは効果モンスターとなる（罠カードとしても扱う）。';
-const comparisonQa = { ...qa, id: 'ygoresources-qa-123', cardIds: ['10'], status: 'confirmed',
-  questionLocale: 'ja', detailedQuestionLocale: 'ja', answerLocale: 'ja',
-  rawQuestion: '「<<10>>」が魔法＆罠ゾーンに戻る場合は？', rawDetailedQuestion: 'モンスター効果が無効化された場合です。',
-  conclusion: 'fixture comparison' };
-
-async function compareTraps({ records = [comparisonQa], selected = false, text = dualStatus, other = '効果を無効にする',
-  query = '連鎖の処理は？', limit = 15000 } = {}) {
-  const assets = schema3Assets([rule], records);
-  let event;
-  const { provider } = fixture({ assets, onEvent: async e => { if (e.type === 'packed') event = e; },
-    select: ({ groups }) => ({ selectedIds: groups.flatMap(g => [
-      ...(g.units || []).map(row => row[0]), ...(selected ? (g.items || []).map(item => item.handle) : []),
-    ]) }) });
-  const result = await provider.retrieve({ ...input, userQuery: query,
-    env: { ...input.env, GEMINI_EVIDENCE_MAX_PROMPT_CHARS: String(limit) },
-    cardResolution: { resolvedCards: [{ id: '10', name: 'dual', effectText: text },
-      { id: '11', name: 'other', effectText: other }] } });
-  assert.deepEqual(result.packing.modelEvidence.rawRelatedEvidence, result.evidence.rawRelatedEvidence);
-  assert.equal(result.packing.prompt.length, result.packing.promptChars);
-  assert.ok(result.packing.promptChars <= limit);
-  assert.deepEqual(event.selection.qaHandles, event.selection.selectedQa.map(item => item.handle));
-  return { ...result.packing, selected: event.selection, stats: result.telemetry.bounded };
-}
-
-test('a unique same-card comparison can fill a selection gap without replacing, duplicating or changing sources', async () => {
-  const filled = await compareTraps(), original = await compareTraps({ selected: true });
-  assert.equal(filled.selected.selectedQa.length, 1);
-  assert.ok(filled.selected.selectedRules.length);
-  assert.deepEqual(filled.modelEvidence, original.modelEvidence);
-  assert.equal(filled.prompt, original.prompt);
-  assert.ok(filled.stats.addedComparison);
-  assert.deepEqual(filled.stats.selectedIds, [...filled.stats.modelSelectedIds, filled.stats.addedComparison]);
-  assert.deepEqual(filled.stats.selectedCanonicalIds, filled.selectedEntryChars.map(item => item.id));
-  assert.equal(original.stats.addedComparison, undefined);
-  assert.match(filled.prompt.split('本次用户问题、卡片原文与检索资料如下：')[0], /逐分支比对无效措辞/u);
-  assert.doesNotMatch(JSON.stringify(filled.promptPayload), /逐分支比对无效措辞/u);
-  assert.equal(withTrapMonsterNegationCheck(filled, 15000), filled);
-  const tight = await compareTraps({ limit: filled.promptChars - 1 });
-  assert.equal(tight.selected.selectedQa.length, 0);
-  assert.deepEqual(tight.selected.selectedRules, filled.selected.selectedRules);
-  const full = await compareTraps({ selected: true, limit: filled.promptChars - 1 });
-  assert.deepEqual(full.modelEvidence, filled.modelEvidence);
-  assert.doesNotMatch(full.prompt, /逐分支比对无效措辞/u);
-});
-
-test('only printed dual status plus negation in the query or card text enables comparison', async () => {
-  for (const options of [{ text: '罠カードとしては扱わない。' }, { other: '除外する。' }]) {
-    const result = await compareTraps(options);
-    assert.doesNotMatch(result.prompt, /逐分支比对无效措辞/u);
-    assert.equal(result.stats.addedComparison, undefined);
-  }
-  const zh = await compareTraps({ text: '此卡也当作陷阱卡使用。', other: '', query: '受到无效影响吗？' });
-  assert.ok(zh.stats.addedComparison);
-});
-
-test('never borrow answers, cross cards, pick ambiguous comparisons or import quarantined sources', async () => {
-  const second = { ...comparisonQa, id: 'ygoresources-qa-124' };
-  for (const records of [[comparisonQa, second], [{ ...comparisonQa, cardIds: ['11'] }],
-    [{ ...comparisonQa, rawQuestion: '「<<11>>」が魔法＆罠ゾーンに戻る場合は？', conclusion: '「<<10>>」' }],
-    [{ ...comparisonQa, rawDetailedQuestion: '', conclusion: 'モンスター効果が無効化' }],
-    [{ ...comparisonQa, translationStatus: 'outdated' }, qa], [{ ...comparisonQa, status: 'needs_review' }]]) {
-    const result = await compareTraps({ records });
-    assert.equal(result.selected.selectedQa.length, 0);
-    assert.equal(result.stats.addedComparison, undefined);
-  }
-});
 
 test('historical QA is omitted before card, lexical, dense and navigation lane limits', async () => {
   const archived = Array.from({ length: 34 }, (_, i) => ({ ...qa, id: 'ygoresources-qa-' + (i + 100),

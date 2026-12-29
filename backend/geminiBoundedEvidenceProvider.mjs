@@ -6,8 +6,7 @@ import { loadGeminiRuleQaAssets } from './geminiRuleQaAssets.mjs';
 import { buildRuleContext } from './geminiRuleContext.mjs';
 import { createRuleCandidateSearch } from './geminiRuleCandidateSearch.mjs';
 import { loadQaDenseSearch } from './geminiQaDenseSearch.mjs';
-import { GEMINI_EVIDENCE_MAX_PROMPT_CHARS, resolveGeminiSelection, packGeminiSelection, computeGeminiSelectionPackingBudget,
-  trapMonsterComparison, withTrapMonsterNegationCheck } from './geminiRuleQaPacking.mjs';
+import { GEMINI_EVIDENCE_MAX_PROMPT_CHARS, resolveGeminiSelection, packGeminiSelection, computeGeminiSelectionPackingBudget } from './geminiRuleQaPacking.mjs';
 import { summarizeCards, OCG_RULE_SOURCE_POLICY } from './ragRulingPrompt.mjs';
 import { runCloudBaiRequest, runCloudGeminiRequest, runOfficialLunaGenerationRequest,
   currentCloudPreparationRemainingUsd } from './cloudRequestBudget.mjs';
@@ -1570,36 +1569,20 @@ export function createGeminiBoundedEvidenceProvider({ fetchImpl = globalThis.fet
       const selected = selection.selectedIds.map(id => visibleEntries.get(id));
       const canonicalRules = { ...rules, units: new Map([...rules.sourceAtoms.values()].map(atom => [atom.id, atom])) };
       const selectedQa = new Map(selected.filter(entry => entry.kind === 'qa').map(entry => [entry.id, entry.body]));
-      let resolved = resolveGeminiSelection({ args: { ruleUnitIds: selected.filter(entry => entry.kind === 'rule').map(entry => entry.id),
+      const resolved = resolveGeminiSelection({ args: { ruleUnitIds: selected.filter(entry => entry.kind === 'rule').map(entry => entry.id),
         qaHandles: [...selectedQa.keys()] }, rules: canonicalRules, qaTools: { qaRevision: assets.qaRevision,
         readSelected: ids => ids.map(id => selectedQa.get(id)) } });
       at = performance.now();
       const baseSelectionIds = supplementRound ? new Set(supplementRound.baseSelectionIds) : null;
-      const pack = selection => packGeminiSelection({ selection, userQuery, answerLocale, cardResolution,
-        retrievedEvidence, maxPromptChars, evidenceStatusLine });
-      let result = decisionsResult || pack(resolved);
+      const result = decisionsResult
+        || packGeminiSelection({ selection: resolved, userQuery, answerLocale, cardResolution, retrievedEvidence, maxPromptChars,
+          evidenceStatusLine });
       if (result.packing.capacityExceeded) throw Object.assign(new Error('gemini_bounded_pack_capacity_exceeded'), { packing: result.packing });
-      // Never evict selected sources or change the reading window. A comparison
-      // must fit in full alongside the scope check, before display compression.
-      const comparison = !decisionsResult && !supplementRound && trapMonsterComparison(result.packing, visibleEntries);
-      let addedComparison;
-      if (comparison && !selectedQa.has(comparison.id)) {
-        const expanded = { ...resolved, selectedQa: [...resolved.selectedQa, comparison.body],
-          qaHandles: [...resolved.qaHandles, comparison.id] };
-        const trial = pack(expanded);
-        if (!trial.packing.capacityExceeded && withTrapMonsterNegationCheck(trial.packing, maxPromptChars) !== trial.packing) {
-          result = trial;
-          resolved = expanded;
-          selected.push(comparison);
-          addedComparison = comparison.alias;
-        }
-      }
       const displayOptions = { env, maxPromptChars, dataDir: env.GEMINI_RULE_QA_DATA_DIR || undefined };
-      const finalView = packing => applySourceDisplay(withTrapMonsterNegationCheck(packing, maxPromptChars), displayOptions);
-      result.packing = await finalView(result.packing);
+      result.packing = await applySourceDisplay(result.packing, displayOptions);
       // This base copy is diagnostic only; selection and its budget used the
       // canonical package. Compare the same display as the first answer read.
-      if (supplementBase) supplementBase.packing = await finalView(supplementBase.packing);
+      if (supplementBase) supplementBase.packing = await applySourceDisplay(supplementBase.packing, displayOptions);
       timingsMs.packing = performance.now() - at; signal.throwIfAborted();
       timingsMs.total = performance.now() - started;
       const tokenUsage = { prompt_tokens: calls.reduce((sum, row) => sum + (row.billableUsage?.inputTokens || 0), 0),
@@ -1630,9 +1613,7 @@ export function createGeminiBoundedEvidenceProvider({ fetchImpl = globalThis.fet
           readingMeasure: readingMeasure?.stats || null, coverageScope: assets.coverageScope,
           ...(decisionsState ? { decisions: { acquisitionStop: decisionsState.acquisitionStop,
             modelReportedStatus: decisionsState.finalStatus, events: decisionsState.events } } : {}),
-          readGroupIds: offeredBundles.map(bundle => bundle.unitKey),
-          selectedIds: addedComparison ? [...selection.selectedIds, addedComparison] : selection.selectedIds,
-          ...(addedComparison ? { modelSelectedIds: selection.selectedIds, addedComparison } : {}),
+          readGroupIds: offeredBundles.map(bundle => bundle.unitKey), selectedIds: selection.selectedIds,
           selectedCanonicalIds: selected.map(entry => entry.id),
           ...(attributeClassification ? { attributeClassification } : {}),
           ...(selection.remappedSelectedIds ? { remappedSelectedIds: selection.remappedSelectedIds } : {}),
