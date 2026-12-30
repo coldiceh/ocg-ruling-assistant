@@ -468,7 +468,7 @@ export async function answerPublicRulingQuestion({
     }
     const audit = await auditPromise;
     if (answer.status !== "evidence_prepared") {
-      await auditResult(answer, "completed", { profileId: profile.id, latencyMs: mainCompletedAt - publicRequestStartedAt });
+      await auditResult(answer, "completed", { profileId: answer.generation?.profileId || profile.id, latencyMs: mainCompletedAt - publicRequestStartedAt });
     }
     return {
       answer,
@@ -478,7 +478,7 @@ export async function answerPublicRulingQuestion({
       ...(prepareForContinuation && engineRepro.enabled && engineRepro.state.started
         ? { engineRepro: { enabled: true, requestStartedAt: publicRequestStartedAt } } : {}),
       latency: {
-        profileId: profile.id,
+        profileId: answer.generation?.profileId || profile.id,
         // durationMs covers the public service from entry through the answer (not the wait for
         // an engine reproduction); exactMatchMs remains a compatibility field while the shortcut
         // is disabled.

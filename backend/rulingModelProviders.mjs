@@ -1432,6 +1432,9 @@ async function readRelayChatCompletionSse(response, {
     const chunkModel = optionalBoundedString(chunk.model, "relay stream model", 256);
     state.id = mergeStableStreamIdentity(state.id, chunkId, "id", protocolError);
     state.model = mergeStableStreamIdentity(state.model, chunkModel, "model", protocolError);
+    if (["default", "fast", "priority"].includes(chunk.service_tier)) {
+      state.serviceTier = chunk.service_tier;
+    }
     if (chunk.usage !== undefined && chunk.usage !== null) {
       state.usage = sanitizeRelayStreamUsage(chunk.usage, protocolError);
     }
@@ -1584,6 +1587,7 @@ async function readRelayChatCompletionSse(response, {
   return {
     ...(state.id ? { id: state.id } : {}),
     ...(state.model ? { model: state.model } : {}),
+    ...(state.serviceTier ? { service_tier: state.serviceTier } : {}),
     choices: [{
       index: 0,
       message: { role: "assistant", content: state.content },

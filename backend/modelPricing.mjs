@@ -127,6 +127,7 @@ export function normalizeReportedModelUsage(usage) {
 export function estimateOpenAIModelCost({
   model,
   usage,
+  serviceTier = "default",
   reasoningMode = "standard",
   usdToCnyRate = null,
   exchangeRateVersion = null,
@@ -141,8 +142,11 @@ export function estimateOpenAIModelCost({
   const rates = pricing.models[canonicalModel];
   const normalizedUsage = normalizeOpenAIResponsesUsage(usage);
   const isLongContext = normalizedUsage.inputTokens > rates.longContext.thresholdInputTokensExclusive;
-  const inputMultiplier = isLongContext ? rates.longContext.inputMultiplier : 1;
-  const outputMultiplier = isLongContext ? rates.longContext.outputMultiplier : 1;
+  const fast = serviceTier === "fast" || serviceTier === "priority";
+  if (fast && canonicalModel !== "gpt-6.3-astra") throw new RangeError("Missing Fast pricing for model");
+  const tierMultiplier = fast ? 2 : 1;
+  const inputMultiplier = tierMultiplier * (isLongContext ? rates.longContext.inputMultiplier : 1);
+  const outputMultiplier = tierMultiplier * (isLongContext ? rates.longContext.outputMultiplier : 1);
 
   const inputCostUsd = tokenCost(
     billingBasis === "all_uncached"

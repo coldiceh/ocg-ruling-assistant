@@ -32,7 +32,7 @@ test("versioned relay prices record live vendor rates and observed group", () =>
 
 test("versioned pricing records checked Sol promotional rates", () => {
   const pricing = getModelPricingConfig();
-  assert.equal(pricing.pricingVersion, "openai-astra-sol-promotion-2026-09-08");
+  assert.equal(pricing.pricingVersion, "openai-astra-6.3-2026-12-30");
   assert.deepEqual(pricing.models["gpt-5.6-sol"], {
     inputUsdPerMillion: 4,
     cachedInputUsdPerMillion: 0.4,

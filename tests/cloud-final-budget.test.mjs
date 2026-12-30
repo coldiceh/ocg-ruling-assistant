@@ -10,6 +10,7 @@ const budgetModule = await import(pathToFileURL(path.join(sourceRoot, 'backend/c
 const ragModule = await import(pathToFileURL(path.join(sourceRoot, 'backend/ragModelClient.mjs')));
 const {createCloudRequestBudget, getCloudEvidenceBudgetStatus} = budgetModule;
 const {getRagBudgetStatus, resetRagBudget, capPublicChatGptBudget} = ragModule;
+const {getOfficialFastBudgetStatus, getOfficialOpenAIBudgetStatus, runOfficialOpenAIRequest} = budgetModule;
 
 const python = process.env.CLOUD_BUDGET_LUA_PYTHON;
 const enabled = Boolean(python);
@@ -51,6 +52,86 @@ async function withRedis(fn) {
   const redis = luaRedis();
   try { return await fn(redis); } finally { redis.close(); }
 }
+
+const officialEnv = {...baseEnv, PUBLIC_OPENAI_BUDGET_RUN_ID:'test-official',
+  PUBLIC_OPENAI_DAILY_LIMIT_USD:'5', PUBLIC_OPENAI_FAST_MONTHLY_LIMIT_USD:'80',
+  PUBLIC_OPENAI_FAST_CYCLE_UTC:'24T23:56:49Z'};
+const fastBody = {...body, model:'gpt-6.3-astra',service_tier:'fast'};
+const fastUsage = {model:fastBody.model,service_tier:'fast',usage:{
+  prompt_tokens:100,completion_tokens:50,total_tokens:150,prompt_tokens_details:{cached_tokens:20}}};
+
+test('Fast uses both caps atomically and settles only once, in its original cycle', {skip:!enabled}, async () => withRedis(async redis => {
+  const before = {env:officialEnv, now:new Date('2027-01-24T23:56:48.999Z'), fetchImpl:redis.fetchImpl};
+  const after = {...before, now:new Date('2027-01-24T23:56:49Z')};
+  const priorDay = {...before, now:new Date('2027-01-22T17:00:00Z')};
+  const balance = opts => getOfficialFastBudgetStatus(opts);
+  let release;
+  const result = new Promise(resolve => {release=resolve;});
+  let started;
+  const dispatched = new Promise(resolve=>{started=resolve;});
+  const pending=runOfficialOpenAIRequest({...before, body:fastBody, invoke:()=>{started();return result;}});
+  await Promise.race([dispatched,pending]);
+  const hold = await balance(before);
+  assert.equal(hold.startUtc,'2026-12-24T23:56:49.000Z');
+  assert.ok(hold.accountedUsd>0.08);
+  assert.equal((await balance(priorDay)).accountedUsd,hold.accountedUsd);
+  assert.equal((await getOfficialOpenAIBudgetStatus(before)).reservedAmount,hold.accountedUsd);
+  assert.equal((await balance(after)).accountedUsd,0);
+  let extra=0;
+  await assert.rejects(runOfficialOpenAIRequest({...before, body:fastBody,
+    env:{...officialEnv,PUBLIC_OPENAI_FAST_MONTHLY_LIMIT_USD:'0.12'},invoke:()=>{extra++;}}),
+    {code:'official_fast_reservation_declined'});
+  assert.equal(extra,0);
+  assert.equal((await getOfficialOpenAIBudgetStatus(before)).reservedAmount,hold.accountedUsd);
+  release(fastUsage);
+  await pending;
+  const settlement=redis.commands.at(-1);
+  await redis.request(settlement);
+  const amount=(80*16+20*0.8+50*80)/1e6;
+  assert.equal((await balance(before)).accountedUsd,amount);
+  assert.equal((await getOfficialOpenAIBudgetStatus(before)).spentAmount,amount);
+  assert.equal((await balance(after)).accountedUsd,0);
+  await runOfficialOpenAIRequest({...after,body:fastBody,invoke:async()=>({...fastUsage,service_tier:'default'})});
+  assert.equal((await balance(after)).accountedUsd,amount/2);
+  assert.equal((await getOfficialOpenAIBudgetStatus(after)).spentAmount,amount*1.5);
+}));
+
+test('Fast never releases unknown usage or charges the cycle for a legacy request', {skip:!enabled}, async () => withRedis(async redis => {
+  const opts={env:officialEnv,now,fetchImpl:redis.fetchImpl};
+  await assert.rejects(runOfficialOpenAIRequest({...opts,body:fastBody,invoke:async()=>{throw Error('disconnect');}}),/disconnect/);
+  await runOfficialOpenAIRequest({...opts,body:fastBody,invoke:async()=>({model:fastBody.model})});
+  const held=(await getOfficialFastBudgetStatus(opts)).accountedUsd;
+  assert.ok(held>0.16);
+  assert.equal((await getOfficialOpenAIBudgetStatus(opts)).reservedAmount,held);
+  await runOfficialOpenAIRequest({...opts,body,invoke:async()=>({model:body.model,usage:fastUsage.usage})});
+  assert.equal((await getOfficialFastBudgetStatus(opts)).accountedUsd,held);
+  assert.ok((await getOfficialOpenAIBudgetStatus(opts)).spentAmount>0);
+}));
+
+test('Fast at the real $80 boundary dispatches only legacy and still enforces $5 per day', {skip:!enabled}, async () => withRedis(async redis => {
+  const env=ragModule.createPublicAnswerModelEnv({...officialEnv, OCG_FINAL_OPENAI_API_KEY:'test-only'}, 'official-astra-63-low-fast');
+  const cycleKey='ruling-cloud-budget:v1:test-official:fast-cycle:2026-08-24T23:56:49.000Z';
+  await redis.request(['HSET',cycleKey,'theoreticalNano','79990000000']);
+  const calls=[];
+  const fetchImpl=async(url,init)=>{
+    if(String(url)===baseEnv.UPSTASH_REDIS_REST_URL) return redis.fetchImpl(url,init);
+    calls.push(JSON.parse(init.body));
+    return new Response('data: '+JSON.stringify({model:body.model,choices:[{index:0,delta:{content:'OK'},finish_reason:'stop'}],
+      usage:fastUsage.usage})+'\n\ndata: [DONE]\n\n',{headers:{'content-type':'text/event-stream'}});
+  };
+  const request={env,now,fetchImpl,prompt:'same prompt',outputMode:'plain_text'};
+  const answer=await ragModule.callRagModel(request);
+  assert.equal(answer.generationConfig.requestModel,body.model);
+  assert.equal(calls.length,1);
+  assert.equal(calls[0].model,body.model);
+  assert.equal(calls[0].service_tier,'default');
+  assert.equal((await getOfficialFastBudgetStatus({env,now,fetchImpl})).accountedUsd,79.99);
+  const day='ruling-cloud-budget:v1:test-official:2026-09-11';
+  await redis.request(['HSET',day,'theoreticalNano','4999000000']);
+  await assert.rejects(ragModule.callRagModel(request),{code:'official_daily_budget_exceeded'});
+  assert.equal(calls.length,1);
+  assert.equal((await getOfficialFastBudgetStatus({env,now,fetchImpl})).accountedUsd,79.99);
+}));
 
 test('Lua-backed final reserve/settle uses independent relay and b.ai pools', {skip: !enabled}, async () => withRedis(async redis => {
   const controller = budget(redis);

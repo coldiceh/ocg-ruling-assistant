@@ -1,12 +1,14 @@
 {
   "schemaVersion": 1,
-  "pricingVersion": "openai-astra-sol-promotion-2026-09-08",
-  "effectiveDate": "2026-09-08",
-  "checkedAt": "2026-09-08",
+  "pricingVersion": "openai-astra-6.3-2026-12-30",
+  "effectiveDate": "2026-12-30",
+  "checkedAt": "2026-12-30",
   "currency": "USD",
   "unit": "per_1m_tokens",
   "processingTier": "standard",
   "sources": [
+    "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+    "https://developers.openai.com/api/docs/pricing",
     "https://developers.openai.com/api/docs/models/gpt-6-astra",
     "https://openai.com/index/gpt-5-6/",
     "https://developers.openai.com/api/docs/models/gpt-5.6-sol",
@@ -14,6 +16,7 @@
     "https://developers.openai.com/api/docs/models/gpt-5.6-luna"
   ],
   "notes": {
+    "astra63": "Standard rates checked 2026-12-30. Fast costs twice Standard. Cache writes use the 30-minute rate.",
     "reasoningTokens": "Reasoning tokens are included in output_tokens and are not billed a second time.",
     "cacheWrites": "GPT-5.6 and GPT-6 Astra cache writes are billed at 1.25x the uncached input rate.",
     "modelChecks": "GPT-6 Astra and GPT-5.6 Sol checked on 2026-09-08. Sol promotional rates apply through at least November 21, 2026; Terra and Luna retain the 2026-08-10 check. Official estimates do not establish relay charges.",
@@ -24,6 +27,17 @@
     "gpt-5.6": "gpt-5.6-sol"
   },
   "models": {
+    "gpt-6.3-astra": {
+      "inputUsdPerMillion": 8,
+      "cachedInputUsdPerMillion": 0.4,
+      "cacheWriteUsdPerMillion": 10,
+      "outputUsdPerMillion": 40,
+      "longContext": {
+        "thresholdInputTokensExclusive": 272000,
+        "inputMultiplier": 2,
+        "outputMultiplier": 1.5
+      }
+    },
     "gpt-6-astra": {
       "inputUsdPerMillion": 10,
       "cachedInputUsdPerMillion": 1,

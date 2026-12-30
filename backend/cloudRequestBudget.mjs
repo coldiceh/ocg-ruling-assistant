@@ -107,6 +107,15 @@ end
 if not unlimited and (cappedCny > tonumber(ARGV[4]) or cappedUsd > tonumber(ARGV[5])) then
   return {'blocked', tostring(cny), tostring(usd)}
 end
+-- Only public Fast final calls supply a third key. Check both caps before
+-- acquiring either reservation. The cycle total includes unresolved calls.
+if KEYS[3] then
+  local cycle = tonumber(redis.call('HGET', KEYS[3], 'theoreticalNano') or '0')
+  if not cycle or cycle < 0 then return {'cycle_invalid'} end
+  local nextCycle = cycle + tonumber(ARGV[3])
+  if nextCycle > tonumber(ARGV[12]) then return {'cycle_blocked'} end
+  redis.call('HSET', KEYS[3], 'theoreticalNano', tostring(nextCycle))
+end
 redis.call('HSET', KEYS[1], 'actualNano', tostring(nextCny), 'theoreticalNano', tostring(nextUsd), ARGV[1], ARGV[8])
 return {'reserved', tostring(nextCny), tostring(nextUsd)}
 `;
@@ -117,6 +126,14 @@ local ticket = cjson.decode(old)
 if ticket.status ~= 'reserved' then return {'settled', old} end
 local cny = tonumber(redis.call('HGET', KEYS[1], 'actualNano')) + tonumber(ARGV[2]) - ticket.actualNano
 local usd = tonumber(redis.call('HGET', KEYS[1], 'theoreticalNano')) + tonumber(ARGV[3]) - ticket.theoreticalNano
+if KEYS[2] then
+  if not ticket.reservationMetadata or ticket.reservationMetadata.cycleKey ~= KEYS[2] then return {'cycle_invalid'} end
+  local cycle = tonumber(redis.call('HGET', KEYS[2], 'theoreticalNano'))
+  if not cycle or cycle < ticket.theoreticalNano then return {'cycle_invalid'} end
+  redis.call('HSET', KEYS[2], 'theoreticalNano', tostring(cycle + tonumber(ARGV[3]) - ticket.theoreticalNano))
+elseif ticket.reservationMetadata and ticket.reservationMetadata.cycleKey then
+  return {'cycle_missing'}
+end
 redis.call('HSET', KEYS[1], 'actualNano', tostring(cny), 'theoreticalNano', tostring(usd), ARGV[1], ARGV[4])
 return {'settled', tostring(cny), tostring(usd)}
 `;
@@ -318,6 +335,29 @@ function officialDailyConfig(env,now) {
     dailyKey:`ruling-cloud-budget:v1:${namespace}:${dayKey}`};
 }
 
+// A site list-price budget, not the organization's remaining credit balance.
+// The configured UTC day must exist in every month. Date.UTC handles January.
+function officialFastCycle(env, now) {
+  const anchor = /^(0[1-9]|1[0-9]|2[0-8])T([01][0-9]|2[0-3]):([0-5][0-9]):([0-5][0-9])Z$/u
+    .exec(env.PUBLIC_OPENAI_FAST_CYCLE_UTC || '');
+  if (!anchor) throw new Error('official_fast_cycle_invalid');
+  const at = new Date(now);
+  const start = new Date(Date.UTC(at.getUTCFullYear(), at.getUTCMonth(), ...anchor.slice(1).map(Number)));
+  if (start > at) start.setUTCMonth(start.getUTCMonth() - 1);
+  const limit = amount(env.PUBLIC_OPENAI_FAST_MONTHLY_LIMIT_USD, 'fast_monthly_limit', true);
+  const key = `${officialDailyConfig(env, at).legacyKey}:fast-cycle:${start.toISOString()}`;
+  return {key, limit, startUtc:start.toISOString()};
+}
+
+export async function getOfficialFastBudgetStatus({env, now=new Date(), fetchImpl=globalThis.fetch}) {
+  const {key,limit,startUtc} = officialFastCycle(env, now);
+  const fields = parseHashResult(await sendRedisCommand({env,fetchImpl}, ['HGETALL',key]));
+  const nanoUsd = Number(fields.get('theoreticalNano') ?? 0);
+  if (!Number.isSafeInteger(nanoUsd) || nanoUsd < 0) throw new Error('official_fast_cycle_invalid');
+  return {startUtc, limitUsd:limit, accountedUsd:nanoUsd/UNIT,
+    remainingUsd:Math.max(0,nano(limit)-nanoUsd)/UNIT, costBasis:'official_theoretical'};
+}
+
 function ticketsForDay(fields,{dayKey,timezone}) {
   const tickets=[];
   for(const [id,value] of fields) {
@@ -496,7 +536,7 @@ export function createCloudRequestBudget({env, fetchImpl = globalThis.fetch, com
     return payload.result;
   });
   async function reserve({provider,model,operation,actualCny,theoreticalUsd,pricingBasis,
-    reservationMetadata,stage='evidence_preparation',signal}) {
+    reservationMetadata,stage='evidence_preparation',signal,fastCycle}) {
     amount(actualCny,'reservation_actual',true);
     amount(theoreticalUsd,'reservation_theoretical',true);
     const ticket={id:randomUUID(),provider,model,operation,stage,status:'reserved',startedAtUtc:new Date().toISOString(),
@@ -514,14 +554,24 @@ export function createCloudRequestBudget({env, fetchImpl = globalThis.fetch, com
       while (reserveArgs.length < 11) reserveArgs.push('');
       reserveArgs.push(pending.ticket.id, String(pending.settled.actualNano), String(pending.settled.theoreticalNano), JSON.stringify(pending.settled));
     }
+    const keys = [key];
+    if (officialDailyMigration) keys.push(officialDailyMigration.legacyKey);
+    if (fastCycle) {
+      if (!officialDailyMigration || pending || splitFinal) throw new Error('official_fast_invalid_scope');
+      keys.push(fastCycle.key);
+      reserveArgs.push(String(nano(fastCycle.limit)));
+    }
     const result=await send(splitFinal
       ? publicFinalBudgetCommand(key, 'reserve', [provider, JSON.stringify(ticket), String(nano(limits.theoreticalUsd))])
-      : ['EVAL',pending ? CLOUD_BUDGET_SETTLE_AND_RESERVE : CLOUD_BUDGET_RESERVE,officialDailyMigration?'2':'1',key,
-      ...(officialDailyMigration?[officialDailyMigration.legacyKey]:[]),...reserveArgs], {signal});
+      : ['EVAL',pending ? CLOUD_BUDGET_SETTLE_AND_RESERVE : CLOUD_BUDGET_RESERVE,String(keys.length),...keys,...reserveArgs], {signal});
     if (pending && ['reserved','blocked','existing'].includes(result[0])) {
       Object.assign(pending.ticket, pending.settled);
       delete pending.ticket.settlementPending;
       pendingDecisionsSettlement = null;
+    }
+    if (fastCycle && ['blocked','cycle_blocked'].includes(result[0])) {
+      // Only a definite refusal before invoke() authorizes switching models.
+      throw Object.assign(new Error('official_fast_reservation_declined'), {code:'official_fast_reservation_declined'});
     }
     if(result[0]!=='reserved') throw new Error(result[0]==='blocked'?'cloud_budget_total_exceeded':'cloud_budget_reservation_uncertain');
     records.push(ticket);
@@ -546,7 +596,9 @@ export function createCloudRequestBudget({env, fetchImpl = globalThis.fetch, com
   async function persistSettlement(ticket, settled) {
     const settlementKey = separatePublicFinal && ticket.stage === 'final_ruling' && ['relay','bai'].includes(ticket.provider)
       ? finalKeys[ticket.provider === 'relay' ? 1 : 2] : key;
-    const result=await send(['EVAL',CLOUD_BUDGET_SETTLE,'1',settlementKey,ticket.id,String(settled.actualNano),String(settled.theoreticalNano),JSON.stringify(settled)]);
+    const cycleKey = ticket.reservationMetadata?.cycleKey;
+    const keys = cycleKey ? [settlementKey, cycleKey] : [settlementKey];
+    const result=await send(['EVAL',CLOUD_BUDGET_SETTLE,String(keys.length),...keys,ticket.id,String(settled.actualNano),String(settled.theoreticalNano),JSON.stringify(settled)]);
     if(result[0]!=='settled') throw new Error('cloud_budget_settlement_uncertain');
     Object.assign(ticket,settled);
     delete ticket.settlementPending;
@@ -621,8 +673,11 @@ export function createCloudRequestBudget({env, fetchImpl = globalThis.fetch, com
     } else ticket.uncertainty='provider_usage_missing_reservation_retained';
     return result;
   }
-  async function openai({body,invoke,provider='openai'}) {
+  async function openai({body,invoke,provider='openai',signal}) {
     const model=body.model;
+    const fast = provider === 'openai' && model === 'gpt-6.3-astra';
+    if (fast && body.service_tier !== 'fast') throw new Error('official_fast_tier_required');
+    const fastCycle = fast ? officialFastCycle(env, now) : null;
     const output=body.max_completion_tokens;
     if(!Number.isSafeInteger(output)||output<=0) throw new Error('cloud_budget_explicit_output_limit_required');
     const input=Buffer.byteLength(JSON.stringify(body),'utf8');
@@ -632,12 +687,11 @@ export function createCloudRequestBudget({env, fetchImpl = globalThis.fetch, com
     // Reserve the most expensive possible input tier because cache-write usage
     // is known only after the provider response.
     const theoreticalUsd=estimateOpenAIModelCost({
-      model,usage:reserveUsage,inputBillingBasis:'all_uncached',
-    }).totalCostUsd + input*Math.max(
-      0,officialRates.cacheWriteUsdPerMillion-officialRates.inputUsdPerMillion,
-    )/1e6;
+      model,usage:{...reserveUsage,cache_write_tokens:input},serviceTier:fast?'fast':'default',
+    }).totalCostUsd;
     const ticket=await reserve({
-      provider,model,operation:'chat_completions',stage:'final_ruling',actualCny:0,theoreticalUsd,
+      provider,model,operation:'chat_completions',stage:'final_ruling',actualCny:0,theoreticalUsd,signal,fastCycle,
+      ...(fastCycle ? {reservationMetadata:{cycleKey:fastCycle.key,serviceTier:'fast'}} : {}),
       ...(provider==='bai'?{pricingBasis:'official_theoretical'}:{}),
     });
     let result;
@@ -646,10 +700,11 @@ export function createCloudRequestBudget({env, fetchImpl = globalThis.fetch, com
       ticket.uncertainty='request_or_settlement_failed_reservation_retained';
       throw error;
     }
+    if (fast) ticket.serviceTier = result.service_tier === 'default' ? 'default' : 'fast';
     if(usagePresent(result.usage)) {
       try { await settle(ticket,{
         usage:result.usage,returnedModel:result.model,actualCny:0,actualUpperCny:0,
-        theoreticalUsd:estimateOpenAIModelCost({model,usage:result.usage}).totalCostUsd,
+        theoreticalUsd:estimateOpenAIModelCost({model,usage:result.usage,serviceTier:ticket.serviceTier}).totalCostUsd,
       }); }
       catch { ticket.uncertainty='provider_response_received_settlement_uncertain_reservation_retained'; }
     } else ticket.uncertainty='provider_usage_missing_reservation_retained';

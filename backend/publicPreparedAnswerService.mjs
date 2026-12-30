@@ -164,10 +164,10 @@ export async function finalizePublicAnswer({
       ? preparation.requestDiagnostics.durationMs
       : Number(preparation.preparedAt) - Number(preparation.startedAt);
   const preparationDurationMs = Math.max(0, measuredPreparationMs);
-  const latency = { profileId: profile.id,
+  const latency = { profileId: answer.generation?.profileId || profile.id,
     durationMs: preparationDurationMs + Math.max(0, completedAt - finalizeStartedAt), exactMatchMs: 0 };
   await saveQueryAuditUpdate(preparation.auditId, { ...queryAuditAnswerPatch(answer, {
-    latencyMs: latency.durationMs, profileId: profile.id,
+    latencyMs: latency.durationMs, profileId: latency.profileId,
   }), ...firstQaStagePatch(preparation.continuation, env) }, env, updateAudit);
   return { answer, latency };
   } catch (error) {

@@ -1,4 +1,6 @@
 export const DEFAULT_PUBLIC_RULING_MODEL_PROFILE = "bai-astra-low";
+export const FAST_ASTRA_PROFILE = "official-astra-63-low-fast";
+export const LEGACY_ASTRA_PROFILE = "official-astra-low";
 export const DEFAULT_PUBLIC_BAI_BASE_URL = "https://api.b.ai/v1";
 export const DEFAULT_PUBLIC_BAI_MODEL = "gpt-6-astra";
 export const DEFAULT_PUBLIC_RELAY_BASE_URL = "";
@@ -18,7 +20,8 @@ function profile({ id, label, provider, model, thinkingMode, reasoningEffort, tr
 
 const profiles = [
   profile({ id: "bai-astra-low", label: "GPT-6 Astra · 思考 low", provider: "bai", model: DEFAULT_PUBLIC_BAI_MODEL, thinkingMode: "enabled", reasoningEffort: "low", transport: "chat_completions_sse", thirdParty: true, modelIdentityVerified: false }),
-  profile({ id: "official-astra-low", label: "官方 GPT-6 Astra · 思考 low", provider: "openai", model: "gpt-6-astra", thinkingMode: "enabled", reasoningEffort: "low", transport: "chat_completions_sse", thirdParty: false, modelIdentityVerified: true }),
+  profile({ id: LEGACY_ASTRA_PROFILE, label: "官方 GPT-6 Astra · 思考 low", provider: "openai", model: "gpt-6-astra", thinkingMode: "enabled", reasoningEffort: "low", transport: "chat_completions_sse", thirdParty: false, modelIdentityVerified: true }),
+  profile({ id: FAST_ASTRA_PROFILE, label: "官方 GPT-6.3 Astra · 思考 low · Fast", provider: "openai", model: "gpt-6.3-astra", thinkingMode: "enabled", reasoningEffort: "low", transport: "chat_completions_sse", thirdParty: false, modelIdentityVerified: true }),
   ...[["none", "disabled", null], ["low", "enabled", "low"], ["high", "enabled", "high"], ["max", "enabled", "max"]]
     .map(([suffix, thinkingMode, reasoningEffort]) => profile({ id: `deepseek-v4.1-flash-${suffix}`, label: `DeepSeek V4.1 Flash · 思考 ${suffix}`, provider: "deepseek", model: DEFAULT_PUBLIC_DEEPSEEK_MODEL, thinkingMode, reasoningEffort, transport: "chat_completions", thirdParty: false, modelIdentityVerified: true })),
   ...[["low", "enabled", "low"], ["high", "enabled", "high"], ["max", "enabled", "max"]]
@@ -61,6 +64,7 @@ export function publicRulingModelProfileAvailable(profileOrId, env = {}) {
       && validHttpsBaseUrl(env.BAI_BASE_URL || DEFAULT_PUBLIC_BAI_BASE_URL));
   }
   if (selected?.provider === "openai") {
+    if (selected.id === FAST_ASTRA_PROFILE && env.PUBLIC_RULING_MODEL_PROFILE !== FAST_ASTRA_PROFILE) return false;
     return Boolean(String(env.OCG_FINAL_OPENAI_API_KEY || "").trim()
       && String(env.PUBLIC_OPENAI_BUDGET_RUN_ID || "").trim()
       && String(env.PUBLIC_OPENAI_BUDGET_LIMIT_USD || "").trim()
@@ -75,13 +79,14 @@ export function publicRulingModelProfileAvailable(profileOrId, env = {}) {
 
 export function getPublicRulingModelCapabilities(env = {}) {
   const defaultProfile = resolvePublicRulingModelProfile(env.PUBLIC_RULING_MODEL_PROFILE);
-  // The official and the b.ai GPT-6 Astra profiles are the same model through
-  // different channels. The public list offers the channel the server defaults
-  // to: an official default replaces the b.ai entry, otherwise official stays hidden.
+  // Show one official choice. The prior profile remains valid for old clients
+  // and a server-side fallback when a Fast reservation doesn't fit.
   const hiddenProvider = defaultProfile.provider === "openai" ? "bai" : "openai";
   return {
     defaultRulingModelProfile: defaultProfile.id,
-    rulingModelProfiles: Object.values(PUBLIC_RULING_MODEL_PROFILES).filter((item) => item.provider !== hiddenProvider).map((item) => {
+    rulingModelProfiles: Object.values(PUBLIC_RULING_MODEL_PROFILES).filter((item) =>
+      item.provider !== hiddenProvider && (item.provider !== "openai" || item.id === defaultProfile.id)
+    ).map((item) => {
       const selected = configuredPublicRulingModelProfile(item, env);
       return { ...selected, available: publicRulingModelProfileAvailable(selected, env) };
     }),

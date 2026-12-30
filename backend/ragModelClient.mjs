@@ -4,6 +4,8 @@ import { RAG_ANSWER_LEVELS } from "./ragRulingPrompt.mjs";
 import { OFFICIAL_PROMPT_CACHE_OPTIONS } from "./officialPromptCache.mjs";
 import { evidenceLunaChannel, officialEvidenceApiKey } from "./evidenceGenerationTransport.mjs";
 import {
+  FAST_ASTRA_PROFILE,
+  LEGACY_ASTRA_PROFILE,
   DEFAULT_PUBLIC_BAI_BASE_URL,
   DEFAULT_PUBLIC_BAI_MODEL,
   DEFAULT_PUBLIC_DEEPSEEK_MODEL,
@@ -37,6 +39,7 @@ import {
   runOfficialOpenAIRequest,
   getCloudEvidenceBudgetStatus,
   getOfficialOpenAIBudgetStatus,
+  getOfficialFastBudgetStatus,
   cloudRequestBudgetActive,
 } from './cloudRequestBudget.mjs';
 
@@ -49,7 +52,8 @@ const DEFAULT_RELAY_RULE_MODEL = "gpt-5.6-sol";
 const DEFAULT_GLM_BASE_URL = "https://open.bigmodel.cn/api/paas/v4";
 const DEFAULT_GLM_MODEL = DEFAULT_PUBLIC_GLM_MODEL;
 const PUBLIC_OPENAI_CHAT_COMPLETIONS_URL = "https://api.openai.com/v1/chat/completions";
-const PUBLIC_OPENAI_MODEL = "gpt-6-astra";
+const PUBLIC_OPENAI_MODEL = resolvePublicRulingModelProfile(LEGACY_ASTRA_PROFILE).model;
+const FAST_OPENAI_MODEL = resolvePublicRulingModelProfile(FAST_ASTRA_PROFILE).model;
 const PUBLIC_OPENAI_REASONING_EFFORT = "low";
 const PUBLIC_OPENAI_MAX_COMPLETION_TOKENS = 4096;
 const PUBLIC_BAI_REASONING_EFFORT = "low";
@@ -394,6 +398,7 @@ export async function callRagModel({
             prompt,
             env,
             fetchImpl,
+            now,
             requireJson: !plainTextOutput,
             signal,
           })
@@ -496,7 +501,10 @@ export async function callRagModel({
     const tokenUsage = sumTokenUsage(responses.map((item) => normalizeUsage(provider, item.usage)));
     const usageComplete = responses.length > 0
       && responses.every((item) => assessUsageCompleteness(provider, item.usage).complete);
-    const measuredCost = estimateActualCostAmount(provider, tokenUsage, env);
+    const effectiveModel = provider === "openai" ? response.requestModel : modelName;
+    const measuredCost = provider === "openai"
+      ? estimateOpenAIModelCost({model: effectiveModel, usage: response.usage, serviceTier: response.serviceTier}).totalCostUsd
+      : estimateActualCostAmount(provider, tokenUsage, env);
     const reservedCost = roundCost(budget.reservedAmount || 0);
     const actualCost = retainFullReservation || !usageComplete ? reservedCost : measuredCost;
     const spendWarnings = usageComplete
@@ -526,7 +534,7 @@ export async function callRagModel({
     ];
     const parsed = plainTextOutput ? parsePlainTextModelResult(response.rawText, {
       provider,
-      modelName,
+      modelName: effectiveModel,
       dryRun: false,
       warnings: resultWarnings,
       budgetStatus,
@@ -534,7 +542,7 @@ export async function callRagModel({
       acceptMissingFinishReason: response.transport === "chat_completions_sse",
     }) : parseModelResult(response.rawText, {
       provider,
-      modelName,
+      modelName: effectiveModel,
       dryRun: false,
       warnings: resultWarnings,
       budgetStatus,
@@ -550,7 +558,9 @@ export async function callRagModel({
       ...(provider === "bai" ? { costBasis: "official_theoretical" } : {}),
       budgetStatus,
       generationAttempts: responses.map((item, index) => summarizeGenerationAttempt(item, index)),
-      generationConfig,
+      generationConfig: response.serviceTier
+        ? {...generationConfig, requestModel:effectiveModel, serviceTier:response.serviceTier}
+        : generationConfig,
     };
   } catch (error) {
     if (error?.code === "official_daily_budget_exceeded") throw error;
@@ -562,9 +572,10 @@ export async function callRagModel({
         failureKind: classifyPrivateEvaluationFailure(error),
       });
     }
+    const failedModel = provider === "openai" && error?.officialFallback === true ? PUBLIC_OPENAI_MODEL : modelName;
     const providerFailure = summarizeProviderFailure(error, {
       provider,
-      requestedModel: modelName,
+      requestedModel: failedModel,
     });
     const warning = provider === "relay"
       ? `model_call_failed:${providerFailure.code}`
@@ -580,8 +591,8 @@ export async function callRagModel({
       rawText: "",
       provider,
       providerUsed: provider,
-      modelName,
-      modelUsed: modelName || provider,
+      modelName: failedModel,
+      modelUsed: failedModel || provider,
       dryRun: false,
       warnings: [
         ...providerResolution.warnings,
@@ -606,7 +617,7 @@ export async function callRagModel({
         providerFailure,
         streamMetrics: error?.streamMetrics || null,
       }],
-      generationConfig,
+      generationConfig: {...generationConfig,requestModel:failedModel},
     };
   }
 }
@@ -2813,8 +2824,9 @@ export async function getRagBudgetStatus({
     };
   }
   const cloudDaily = env.RAG_EVIDENCE_PIPELINE === 'cloud_evidence_v1' && env.CLOUD_BUDGET_PERIOD === 'daily';
-  const [official, cloudEvidence, spent, manualChatGptClose, ...bucketSpent] = await Promise.all([
+  const [official, fastCycle, cloudEvidence, spent, manualChatGptClose, ...bucketSpent] = await Promise.all([
     env.PUBLIC_OPENAI_BUDGET_RUN_ID ? getOfficialOpenAIBudgetStatus({env, fetchImpl, now}).catch(() => null) : null,
+    env.PUBLIC_OPENAI_FAST_MONTHLY_LIMIT_USD ? getOfficialFastBudgetStatus({env, fetchImpl, now}).catch(() => null) : null,
     cloudDaily ? getCloudEvidenceBudgetStatus({env, fetchImpl, now}) : null,
     readBudgetSpent({ storage, dayKey, env, fetchImpl, ioDeadline }),
     readPublicChatGptClosed({ storage, timezone: config.timezone, now, env, fetchImpl, ioDeadline }),
@@ -2835,6 +2847,7 @@ export async function getRagBudgetStatus({
       spentToday:official?.spentAmount ?? null, spentTodayUsd:official?.spentAmount ?? null,
       remainingToday:official?.remainingAmount ?? null, remainingTodayUsd:official?.remainingAmount ?? null,
       reservedTodayUsd:official?.reservedAmount ?? null, limitEnforced:official?.blocked ?? false,
+      ...(env.PUBLIC_OPENAI_FAST_MONTHLY_LIMIT_USD ? {fastCycle} : {}),
     }] : []), ...PUBLIC_BUDGET_BUCKETS.map((bucket, index) => cloudEvidence && bucket.id === 'evidence_preparation:deepseek'
       ? {
         ...budgetBucketStatusPayload({
@@ -3390,11 +3403,14 @@ async function callOfficialOpenAI({
   prompt,
   env,
   fetchImpl,
+  now,
   requireJson = true,
   signal,
 }) {
+  const fast = env.PUBLIC_RULING_MODEL_PROFILE === FAST_ASTRA_PROFILE;
   const body = {
-    model: PUBLIC_OPENAI_MODEL,
+    model: fast ? FAST_OPENAI_MODEL : PUBLIC_OPENAI_MODEL,
+    ...(fast ? { service_tier: "fast" } : {}),
     messages: [{ role: "user", content: prompt }],
     ...(requireJson ? { response_format: { type: "json_object" } } : {}),
     reasoning_effort: PUBLIC_OPENAI_REASONING_EFFORT,
@@ -3407,23 +3423,40 @@ async function callOfficialOpenAI({
       ...init,
       redirect: "error",
     });
-    payload = await runOfficialOpenAIRequest({
+    let dispatched = false;
+    const dispatch = () => runOfficialOpenAIRequest({
       env,
       body,
+      signal,
+      now,
       fetchImpl: officialFetch,
-      invoke: () => requestRelayChatCompletionSse({
-        fetchImpl: officialFetch,
-        endpoint: PUBLIC_OPENAI_CHAT_COMPLETIONS_URL,
-        apiKey: env.OCG_FINAL_OPENAI_API_KEY,
-        body,
-        env,
-        signal,
-      }),
+      invoke: () => {
+        dispatched = true;
+        return requestRelayChatCompletionSse({
+          fetchImpl: officialFetch,
+          endpoint: PUBLIC_OPENAI_CHAT_COMPLETIONS_URL,
+          apiKey: env.OCG_FINAL_OPENAI_API_KEY,
+          body,
+          env,
+          signal,
+        });
+      },
     });
+    try {
+      payload = await dispatch();
+    } catch (error) {
+      if (!fast || dispatched || error.code !== "official_fast_reservation_declined") throw error;
+      signal?.throwIfAborted();
+      // Reuse the exact prompt. A new daily reservation still has to fit.
+      body.model = PUBLIC_OPENAI_MODEL;
+      body.service_tier = "default";
+      payload = await dispatch();
+    }
   } catch (error) {
     // The shared parser is transport-only. Rewrite its historical Relay
     // diagnostic label before it crosses the official-provider boundary.
     if (error && typeof error === "object") {
+      if (fast && body.model === PUBLIC_OPENAI_MODEL) error.officialFallback = true;
       if (error.provider === "relay") error.provider = "openai";
       if (typeof error.code === "string" && error.code.startsWith("relay_")) {
         error.code = `openai_${error.code.slice("relay_".length)}`;
@@ -3442,7 +3475,7 @@ async function callOfficialOpenAI({
   const warnings = [];
   if (!rawText) warnings.push(`openai_empty_content:${finishReason || "unknown"}`);
   if (finishReason === "length") warnings.push("openai_output_truncated_by_token_limit");
-  if (responseModel && responseModel !== PUBLIC_OPENAI_MODEL) {
+  if (responseModel && responseModel !== body.model) {
     warnings.push("openai_response_model_mismatch");
   }
   return {
@@ -3451,7 +3484,8 @@ async function callOfficialOpenAI({
     contentChars: rawText.length,
     reasoningContentPresent: false,
     reasoningContentChars: 0,
-    requestModel: PUBLIC_OPENAI_MODEL,
+    requestModel: body.model,
+    ...(fast ? { serviceTier: payload?.service_tier === "default" ? "default" : body.service_tier } : {}),
     responseModel,
     systemFingerprint: String(payload?.system_fingerprint || ""),
     thinkingMode: "enabled",
@@ -6628,7 +6662,7 @@ function resolveRagMaxOutputTokens(env = {}, { provider = "", thinkingMode = "" 
 }
 
 function modelNameForProvider(provider, env) {
-  if (provider === "openai") return PUBLIC_OPENAI_MODEL;
+  if (provider === "openai") return env.PUBLIC_RULING_MODEL_PROFILE === FAST_ASTRA_PROFILE ? FAST_OPENAI_MODEL : PUBLIC_OPENAI_MODEL;
   if (provider === "bai") return DEFAULT_PUBLIC_BAI_MODEL;
   if (provider === "glm") {
     return String(env.RAG_MODEL || env.GLM_MODEL || DEFAULT_GLM_MODEL);

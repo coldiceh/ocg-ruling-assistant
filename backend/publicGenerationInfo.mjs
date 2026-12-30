@@ -1,6 +1,6 @@
 import { getRagBudgetStatus } from './ragModelClient.mjs';
 import { getOfficialOpenAIBudgetStatus } from './cloudRequestBudget.mjs';
-import { configuredPublicRulingModelProfile, publicRulingModelProfileAvailable, resolvePublicRulingModelProfile } from './publicRulingModelConfig.mjs';
+import { FAST_ASTRA_PROFILE, LEGACY_ASTRA_PROFILE, configuredPublicRulingModelProfile, publicRulingModelProfileAvailable, resolvePublicRulingModelProfile } from './publicRulingModelConfig.mjs';
 
 export const PUBLIC_EXHAUSTED_FALLBACK_PROFILE = 'deepseek-v4.1-flash-none';
 
@@ -19,9 +19,17 @@ export async function selectAvailablePublicProfile(profileId, env, {readOfficial
 export async function withPublicGenerationInfo(answer, profile, env, {fallbackFrom, readBudget = getRagBudgetStatus} = {}) {
   if (!answer || answer.status === 'evidence_prepared') return answer;
   const debug = answer.debug || {};
+  // The final reservation is the first point at which the exact prompt is known.
+  // Use our dispatched model, never a provider-reported alias, to identify fallback.
+  if (profile.id === FAST_ASTRA_PROFILE && debug.requestedModel === resolvePublicRulingModelProfile(LEGACY_ASTRA_PROFILE).model) {
+    fallbackFrom = profile.id;
+    profile = resolvePublicRulingModelProfile(LEGACY_ASTRA_PROFILE);
+  }
   const generated = debug.dryRun === false && !debug.providerFailure;
   const provider = generated ? debug.providerUsed : null;
   const model = generated ? (debug.returnedModel || debug.modelUsed || debug.requestedModel || profile.model || null) : null;
+  const label = profile.id === FAST_ASTRA_PROFILE && debug.generationConfig?.serviceTier === 'default'
+    ? profile.label.replace(' · Fast', ' · Standard') : profile.label;
   const reasoningEffort = generated
     ? (debug.generationConfig?.reasoningEffort ?? profile.reasoningEffort ?? null)
     : null;
@@ -36,8 +44,9 @@ export async function withPublicGenerationInfo(answer, profile, env, {fallbackFr
     ? (pool.dailyBudget > 0 && pool.remainingToday === null ? null : Math.min(pool.remainingToday ?? Infinity,status.remainingTodayCny))
     : pool?.remainingToday ?? null;
   const generation = {
-    generated, provider, model,
-    label: generated ? (model && model !== profile.model ? `${profile.label}（返回 ${model}）` : profile.label) : '未生成模型答案',
+    generated, provider, model, profileId:profile.id,
+    ...(debug.generationConfig?.serviceTier ? {serviceTier:debug.generationConfig.serviceTier} : {}),
+    label: generated ? (model && model !== profile.model ? `${label}（返回 ${model}）` : label) : '未生成模型答案',
     reasoningEffort,
     thinkingMode,
     budget:{currency:pool?.currency || (['openai','relay','bai'].includes(profile.provider) ? 'USD' : 'CNY'),
