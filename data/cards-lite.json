@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T02:12:50.024Z",
+  "generatedAt": "2026-12-31T01:59:55.113Z",
   "records": [
     {
       "id": "21385",
@@ -963510,6 +963510,40 @@
         "Fusion",
         "Tuner",
         "Effect"
+      ]
+    },
+    {
+      "id": "24316",
+      "name": "有為転変のヌン",
+      "jaName": "有為転変のヌン",
+      "aliases": [
+        "有為転変のヌン"
+      ],
+      "released": true,
+      "type": "monster",
+      "cardType": "monster",
+      "race": "Illusion",
+      "attribute": "dark",
+      "attack": 0,
+      "defense": 0,
+      "atk": 0,
+      "def": 0,
+      "level": 2,
+      "propertyIds": [
+        "41",
+        "6"
+      ],
+      "properties": [
+        "Illusion",
+        "Normal"
+      ],
+      "monsterPropertyIds": [
+        "41",
+        "6"
+      ],
+      "monsterProperties": [
+        "Illusion",
+        "Normal"
       ]
     },
     {

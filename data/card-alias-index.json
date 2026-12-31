@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T02:12:50.024Z",
+  "generatedAt": "2026-12-31T01:59:55.113Z",
   "records": [
     {
       "alias": "“K9刑侦案件”",
@@ -422689,6 +422689,13 @@
       "cardId": "24312",
       "cardName": "古の竜の巫女",
       "language": "zh"
+    },
+    {
+      "alias": "有為転変のヌン",
+      "normalizedAlias": "有為転変のヌン",
+      "cardId": "24316",
+      "cardName": "有為転変のヌン",
+      "language": "ja"
     },
     {
       "alias": "神を呼ぶ三銃士",

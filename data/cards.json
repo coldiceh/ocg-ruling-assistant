@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-30T02:12:50.024Z",
+  "generatedAt": "2026-12-31T01:59:55.113Z",
   "records": [
     {
       "id": "21385",
@@ -130546,9 +130546,10 @@
       "type": "spell",
       "cardType": "spell",
       "name": "魂のカード",
+      "cnName": "魂之卡",
       "jaName": "魂のカード",
       "enName": "Card of the Soul",
-      "effectText": "「魂のカード」は１ターンに１枚しか発動できない。①：自分のデッキを確認する。その中から攻撃力・守備力の合計が自分のLPと同じ数値となるモンスター１体を手札に加える事ができる。",
+      "effectText": "このカード名のカードは１ターンに１枚しか発動できない。\n①：自分のデッキを確認する。その中から攻撃力・守備力の合計が自分のLPと同じ数値となるモンスター１体を手札に加える事ができる。",
       "released": true,
       "aliases": [
         "魂のカード",
@@ -130556,8 +130557,7 @@
         "魂之卡"
       ],
       "sourceUrl": "https://db.ygoresources.com/data/card/12467",
-      "updatedAt": "2026-09-12T21:06:10.828Z",
-      "cnName": "魂之卡",
+      "updatedAt": "2026-12-31T01:59:03.183Z",
       "chineseNameSources": [
         {
           "name": "魂之卡",
@@ -464638,9 +464638,10 @@
       "level": 2,
       "attribute": "dark",
       "name": "インフェルニティ・セイジ",
+      "cnName": "永火贤者",
       "jaName": "インフェルニティ・セイジ",
       "enName": "Infernity Sage",
-      "effectText": "このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。①：自分メインフェイズに発動できる。自分の手札を全て捨てる。②：このカードが墓地へ送られた場合に発動できる。デッキから「インフェルニティ」モンスター１体を墓地へ送る。この効果は自分の手札が０枚の場合に発動と処理ができる。",
+      "effectText": "このカード名の①②の効果はそれぞれ１ターンに１度しか使用できない。\n①：自分メインフェイズに発動できる。自分の手札を全て捨てる。\n②：このカードが墓地へ送られた場合に発動できる（この効果は自分の手札が０枚の場合に発動と処理ができる）。デッキから「インフェルニティ」モンスター１体を墓地へ送る。",
       "released": true,
       "aliases": [
         "インフェルニティ・セイジ",
@@ -464649,8 +464650,7 @@
         "无限狱贤者"
       ],
       "sourceUrl": "https://db.ygoresources.com/data/card/15884",
-      "updatedAt": "2026-09-12T21:06:45.142Z",
-      "cnName": "永火贤者",
+      "updatedAt": "2026-12-31T01:59:17.150Z",
       "chineseNameSources": [
         {
           "name": "永火贤者",
@@ -744783,7 +744783,7 @@
       "cnName": "上膛",
       "jaName": "リロード",
       "enName": "Reload",
-      "effectText": "自分の手札を全てデッキに加えてシャッフルする。その後、デッキに加えた枚数分のカードをドローする。",
+      "effectText": "①：自分の手札を全てデッキに戻す。その後、自分は戻した数だけドローする。",
       "released": true,
       "aliases": [
         "リロード",
@@ -744793,7 +744793,7 @@
         "再填充"
       ],
       "sourceUrl": "https://db.ygoresources.com/data/card/5849",
-      "updatedAt": "2026-10-26T01:50:11.007Z",
+      "updatedAt": "2026-12-31T01:59:28.898Z",
       "chineseNameSources": [
         {
           "name": "上膛",
@@ -1010548,6 +1010548,43 @@
           "sourceRecordId": "24312"
         }
       ]
+    },
+    {
+      "id": "24316",
+      "type": "monster",
+      "cardType": "monster",
+      "race": "Illusion",
+      "monsterPropertyIds": [
+        "41",
+        "6"
+      ],
+      "monsterProperties": [
+        "Illusion",
+        "Normal"
+      ],
+      "propertyIds": [
+        "41",
+        "6"
+      ],
+      "properties": [
+        "Illusion",
+        "Normal"
+      ],
+      "attack": 0,
+      "atk": 0,
+      "defense": 0,
+      "def": 0,
+      "level": 2,
+      "attribute": "dark",
+      "name": "有為転変のヌン",
+      "jaName": "有為転変のヌン",
+      "effectText": "鎖のごとく連なる言葉で神託を告げるシャーマン。不思議な唄に出てくる名たちは、多次元宇宙の命運を握るピースだと云われている。新たな次元を開くため、終わりを告げる唄とならん。\n\n――“幸運の獣”“炎の竜馬”“宇宙の来訪者”“異形の詩”“雷纏いし剣”“鳥魔人”“呪いの末路”“静寂の天使”“未解明の犬”“虚ろの観測者”“目覚めし竜”…つなげてとなえて有為転変♪",
+      "released": true,
+      "aliases": [
+        "有為転変のヌン"
+      ],
+      "sourceUrl": "https://db.ygoresources.com/data/card/24316",
+      "updatedAt": "2026-12-31T01:59:40.161Z"
     },
     {
       "id": "24189",

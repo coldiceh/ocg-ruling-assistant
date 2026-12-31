@@ -8,37 +8,37 @@
     "algorithm": "brotli",
     "quality": 5
   },
-  "dataRevision": "0c92ae3f37dea07b0e77f365f30744340dbf062b79457ce85c943f0ba48b9463",
-  "sourceSetDigest": "754a5d59ba95a3c8ce0a4b7635f9fb9a698dda9e4627de069634c395deafe18f",
+  "dataRevision": "d3813677b32a146842f2ec3f70b0344fb7fd56f35fe756eece5b969851510322",
+  "sourceSetDigest": "9c22184312d9d06bd47eb1a707161acd8d3a3753e7804fe764f92662e29df8f8",
   "sources": [
     {
       "path": "cards.json",
-      "bytes": 33585338,
-      "sha256": "83a4b004750f22c79a92608489fe8b4d99fb5a99ebeced9290e21c686fe84e2c",
-      "count": 14572
+      "bytes": 33586645,
+      "sha256": "d6ec01460eb72690ee6c4ae35ddf5ada8e32e1d8063ce1e75947322ea9a7cf13",
+      "count": 14573
     },
     {
       "path": "rulings.json",
-      "bytes": 48243160,
-      "sha256": "f8af316568b8e94ef63e71730be23e6183e9fe08b52c3c03a149a0b404660a91",
-      "count": 40924
+      "bytes": 48245303,
+      "sha256": "0bca2ac85f1aabc1f393bcdfe765286742eacb2d4575a6556cc20c81c30099af",
+      "count": 40926
     },
     {
       "path": "qa-index.json",
-      "bytes": 74971537,
-      "sha256": "0eaf1f28b4a9cb2892037e577570c9c59c95663380a301bc1fd2cf384441746e",
-      "count": 37777
+      "bytes": 75019555,
+      "sha256": "1df92bc06dc071507e19670cb0257f1c904c925efeb6873628fb95b9359b09df",
+      "count": 37778
     },
     {
       "path": "evidence-index.json",
-      "bytes": 192921779,
-      "sha256": "f5c3136c734c6ccaf3f62bc74ff7ff19204543f2b7889892e2787d2c9d2990a9",
-      "count": 79785
+      "bytes": 192974302,
+      "sha256": "e458ed6e166f4a4afdf67e65b401cf74ed8e012cd45d9cca0e8792344379f721",
+      "count": 79791
     },
     {
       "path": "ocg-rule-corpus.json",
       "bytes": 9963117,
-      "sha256": "fd96a4888f1e77bbfe2f00ad467ecb95cc854076e821e0d89aa30bc441a98549",
+      "sha256": "c25fe8a6529c996ad48ec7f7fa97f8526131ac90e3a3603f941acd24fc8e054f",
       "count": 41
     },
     {
@@ -49,40 +49,40 @@
     }
   ],
   "counts": {
-    "cards": 14572,
-    "records": 120571,
-    "qaRecords": 37777
+    "cards": 14573,
+    "records": 120579,
+    "qaRecords": 37778
   },
   "corpora": {
     "cards": {
       "key": "cards",
       "file": "cards.json.br",
       "encoding": "br",
-      "bytes": 2527122,
-      "sha256": "401c86901c2e044ce0b1592dbf30a3f3dd4a0d78a26ba8a653e4178d1db4484e",
-      "canonicalBytes": 25718693,
-      "canonicalSha256": "86c1885c06a39b1b6cd3cd60bc6cbd258f18f8c4eaf24d29a2abb0116c076229",
-      "count": 14572
+      "bytes": 2528121,
+      "sha256": "3133041aac25da624cc8fd97235f4a8ee20a88ac758457a36c7034c82f117990",
+      "canonicalBytes": 25719771,
+      "canonicalSha256": "db445370172566f256dbcf7c751c68d03eb481cb7e559b53b11c122d25359acc",
+      "count": 14573
     },
     "records": {
       "key": "records",
       "file": "records.json.br",
       "encoding": "br",
-      "bytes": 17699072,
-      "sha256": "e5feccdcc9453c5feef62860c87070c18a747267540cbda8c2363f4edce9268a",
-      "canonicalBytes": 295042421,
-      "canonicalSha256": "574ef03c3ac6fac05b48bafdfd86d57ba86e5be440dcbf50b543c9dd5f64d2b6",
-      "count": 120571
+      "bytes": 17700933,
+      "sha256": "ec82201ccb24d09841c126c513b92b4a760f3a52a7e7b439c46b0eba102e7c3d",
+      "canonicalBytes": 295102161,
+      "canonicalSha256": "c2f180a4c24a16f4cae564575cd950639164ba3b210384832c2e90e3e7b752b1",
+      "count": 120579
     },
     "qaRecords": {
       "key": "qaRecords",
       "file": "qa-records.json.br",
       "encoding": "br",
-      "bytes": 5330260,
-      "sha256": "dd167fbb4c4e298020bef520aaa3b826d37dd83044589db0e2a12cafcd192d30",
-      "canonicalBytes": 72753332,
-      "canonicalSha256": "71e1b153b9f823263383804a13ae934622fd18e17211ef1e15fd4ffcdc5cc399",
-      "count": 37777
+      "bytes": 5332365,
+      "sha256": "5fed1bdcfbd047a7fd906be639246c379fb19477ba81e6ff12dc90ed551ba75b",
+      "canonicalBytes": 72797077,
+      "canonicalSha256": "5caa0e96111fe1ef7ff1ad8c0c41cbb7368d4dfb1dcfeb56e2c6c153178610a5",
+      "count": 37778
     }
   },
   "artifacts": {
@@ -92,12 +92,12 @@
       "encoding": "br",
       "schemaVersion": 1,
       "compilerAbi": "rag-card-alias-runtime-index/v1",
-      "bytes": 2914342,
-      "sha256": "89e59c2f48aa54e51e63c5cc88fd1bd994d6e6175def66048979f52e5ad6629d",
-      "canonicalBytes": 30441306,
-      "canonicalSha256": "fea29d14b1ad7f241b4ed4346fd0a087d6ffb05b7e2eec12feaaa93489be51f4",
-      "count": 14572
+      "bytes": 2914630,
+      "sha256": "754aac236cac5117456dff18e52b427287081abf9b237aebb2f3922ed8b49511",
+      "canonicalBytes": 30442257,
+      "canonicalSha256": "d081fb1d8cb227b465cc0aeb0ef9a8b00a2a3a25d257413e9b13e35da06d6518",
+      "count": 14573
     }
   },
-  "bundleRevision": "82842bb972953f8c6684e9c26bdd77d2cb895ceba21454f32906f148e7e80791"
+  "bundleRevision": "87245e4c3779e12d5a60ed44ed0bc8074934cd4b4d76ebb0f3eefc226ba15f2a"
 }
