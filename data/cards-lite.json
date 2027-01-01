@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T01:59:55.113Z",
+  "generatedAt": "2027-01-01T02:12:03.326Z",
   "records": [
     {
       "id": "21385",
@@ -123783,6 +123783,13 @@
           "sourceField": "cnocg_n",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "7492"
+        },
+        {
+          "name": "卡片除外士",
+          "source": "baige",
+          "sourceField": "sc_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "7492"
         }
       ],
       "released": true,
@@ -227530,6 +227537,13 @@
           "sourceField": "cnocg_n",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "8028"
+        },
+        {
+          "name": "次元要塞兵器",
+          "source": "baige",
+          "sourceField": "sc_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "8028"
         }
       ],
       "released": true,
@@ -326388,7 +326402,8 @@
         "フリップ・フローズン",
         "Flip Frozen",
         "触发器冻结妖",
-        "触发冰晶"
+        "触发冰晶",
+        "翻转冻结"
       ],
       "chineseNameSources": [
         {
@@ -326416,6 +326431,13 @@
           "name": "触发冰晶",
           "source": "baige",
           "sourceField": "cnocg_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "14431"
+        },
+        {
+          "name": "翻转冻结",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "14431"
         }
@@ -414807,6 +414829,13 @@
           "sourceField": "cnocg_n",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "6145"
+        },
+        {
+          "name": "大暴跌",
+          "source": "baige",
+          "sourceField": "sc_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "6145"
         }
       ],
       "released": true,
@@ -499323,7 +499352,8 @@
         "Light-Imprisoning Mirror",
         "吸入闪光的魔镜",
         "闪光吸收魔镜",
-        "吸收闪光的魔法镜"
+        "吸收闪光的魔法镜",
+        "吸收闪光之魔镜"
       ],
       "chineseNameSources": [
         {
@@ -499351,6 +499381,13 @@
           "name": "吸收闪光的魔法镜",
           "source": "baige",
           "sourceField": "cnocg_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "7318"
+        },
+        {
+          "name": "吸收闪光之魔镜",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "7318"
         }
@@ -530649,6 +530686,13 @@
           "name": "魔雾雨",
           "source": "baige",
           "sourceField": "cnocg_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "5237"
+        },
+        {
+          "name": "魔雾雨",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "5237"
         }
@@ -841110,7 +841154,8 @@
         "That Six",
         "胡出乱目",
         "荒谬",
-        "乱掷一骰"
+        "乱掷一骰",
+        "胡骰乱掷"
       ],
       "chineseNameSources": [
         {
@@ -841138,6 +841183,13 @@
           "name": "乱掷一骰",
           "source": "baige",
           "sourceField": "cnocg_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "11289"
+        },
+        {
+          "name": "胡骰乱掷",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "11289"
         }
@@ -860734,7 +860786,8 @@
         "Thunder Ball",
         "铁球魔神 戈逻工",
         "铁球魔神 戈罗贡",
-        "铁球魔神 骨碌滚"
+        "铁球魔神 骨碌滚",
+        "铁球魔神 咕隆贡"
       ],
       "chineseNameSources": [
         {
@@ -860762,6 +860815,13 @@
           "name": "铁球魔神 骨碌滚",
           "source": "baige",
           "sourceField": "cnocg_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "17622"
+        },
+        {
+          "name": "铁球魔神 咕隆贡",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "17622"
         }
@@ -883314,6 +883374,13 @@
           "name": "伟大三贤者",
           "source": "baige",
           "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24075"
+        },
+        {
+          "name": "伟大三贤者",
+          "source": "baige",
+          "sourceField": "cn_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "24075"
         }
@@ -963475,6 +963542,13 @@
           "sourceField": "nwbbs_n",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "24312"
+        },
+        {
+          "name": "古之龙的巫女",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24312"
         }
       ],
       "released": true,
@@ -963515,9 +963589,20 @@
     {
       "id": "24316",
       "name": "有為転変のヌン",
+      "cnName": "有为转变之努恩",
       "jaName": "有為転変のヌン",
       "aliases": [
-        "有為転変のヌン"
+        "有為転変のヌン",
+        "有为转变之努恩"
+      ],
+      "chineseNameSources": [
+        {
+          "name": "有为转变之努恩",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24316"
+        }
       ],
       "released": true,
       "type": "monster",
@@ -963620,6 +963705,13 @@
           "name": "黑金之暴龙 甘多拉·交错",
           "source": "baige",
           "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24059"
+        },
+        {
+          "name": "黑金之暴龙 甘多拉·交错",
+          "source": "baige",
+          "sourceField": "cn_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "24059"
         }
@@ -963841,6 +963933,13 @@
           "sourceField": "nwbbs_n",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "24065"
+        },
+        {
+          "name": "战士献身",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24065"
         }
       ],
       "released": true,
@@ -963991,6 +964090,13 @@
           "name": "四次元龙 几里得",
           "source": "baige",
           "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24323"
+        },
+        {
+          "name": "四次元龙 几里得",
+          "source": "baige",
+          "sourceField": "cn_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "24323"
         }
@@ -964185,6 +964291,13 @@
           "name": "永火持矛者",
           "source": "baige",
           "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24302"
+        },
+        {
+          "name": "永火持矛者",
+          "source": "baige",
+          "sourceField": "cn_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "24302"
         }
@@ -964550,6 +964663,13 @@
           "sourceField": "nwbbs_n",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "24308"
+        },
+        {
+          "name": "蜘蛛食蜘蛛",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24308"
         }
       ],
       "released": true,
@@ -964713,6 +964833,13 @@
           "name": "龙之珠",
           "source": "baige",
           "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24064"
+        },
+        {
+          "name": "龙之珠",
+          "source": "baige",
+          "sourceField": "cn_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "24064"
         }
@@ -965022,6 +965149,13 @@
           "name": "镰口审判官",
           "source": "baige",
           "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24321"
+        },
+        {
+          "name": "镰口审判官",
+          "source": "baige",
+          "sourceField": "cn_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "24321"
         }

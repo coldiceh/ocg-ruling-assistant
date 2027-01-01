@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T01:59:55.113Z",
+  "generatedAt": "2027-01-01T02:12:03.326Z",
   "records": [
     {
       "id": "21385",
@@ -129805,6 +129805,7 @@
       "level": 3,
       "attribute": "earth",
       "name": "カードエクスクルーダー",
+      "cnName": "卡片除外士",
       "jaName": "カードエクスクルーダー",
       "enName": "Card Ejector",
       "effectText": "相手の墓地に存在するカード１枚を選択しゲームから除外する。この効果は１ターンに１度しか使用できない。",
@@ -129816,8 +129817,7 @@
         "卡牌排除师"
       ],
       "sourceUrl": "https://db.ygoresources.com/data/card/7492",
-      "updatedAt": "2026-09-12T21:06:10.735Z",
-      "cnName": "卡片除外士",
+      "updatedAt": "2027-01-01T02:09:50.192Z",
       "chineseNameSources": [
         {
           "name": "卡片除外士",
@@ -129844,6 +129844,13 @@
           "name": "卡片除外士",
           "source": "baige",
           "sourceField": "cnocg_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "7492"
+        },
+        {
+          "name": "卡片除外士",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "7492"
         }
@@ -238629,6 +238636,7 @@
       "level": 4,
       "attribute": "dark",
       "name": "次元要塞兵器",
+      "cnName": "次元要塞兵器",
       "jaName": "次元要塞兵器",
       "enName": "Dimension Fortress Weapon",
       "effectText": "このカードがフィールド上に表側表示で存在する限り、お互いにデッキからカードを墓地へ送る事はできない。",
@@ -238638,8 +238646,7 @@
         "Dimension Fortress Weapon"
       ],
       "sourceUrl": "https://db.ygoresources.com/data/card/8028",
-      "updatedAt": "2026-09-12T21:06:21.972Z",
-      "cnName": "次元要塞兵器",
+      "updatedAt": "2027-01-01T02:10:03.247Z",
       "chineseNameSources": [
         {
           "name": "次元要塞兵器",
@@ -238666,6 +238673,13 @@
           "name": "次元要塞兵器",
           "source": "baige",
           "sourceField": "cnocg_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "8028"
+        },
+        {
+          "name": "次元要塞兵器",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "8028"
         }
@@ -342340,6 +342354,7 @@
       "level": 1,
       "attribute": "water",
       "name": "フリップ・フローズン",
+      "cnName": "触发器冻结妖",
       "jaName": "フリップ・フローズン",
       "enName": "Flip Frozen",
       "effectText": "①：このカードが墓地へ送られた場合に発動できる。相手フィールドの攻撃表示モンスターを全て守備表示にする。",
@@ -342348,11 +342363,11 @@
         "フリップ・フローズン",
         "Flip Frozen",
         "触发器冻结妖",
-        "触发冰晶"
+        "触发冰晶",
+        "翻转冻结"
       ],
       "sourceUrl": "https://db.ygoresources.com/data/card/14431",
-      "updatedAt": "2026-09-12T21:06:32.665Z",
-      "cnName": "触发器冻结妖",
+      "updatedAt": "2027-01-01T02:10:15.617Z",
       "chineseNameSources": [
         {
           "name": "触发器冻结妖",
@@ -342379,6 +342394,13 @@
           "name": "触发冰晶",
           "source": "baige",
           "sourceField": "cnocg_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "14431"
+        },
+        {
+          "name": "翻转冻结",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "14431"
         }
@@ -434857,6 +434879,7 @@
       "type": "trap",
       "cardType": "trap",
       "name": "大暴落",
+      "cnName": "大暴落",
       "jaName": "大暴落",
       "enName": "Heavy Slump",
       "effectText": "相手の手札が８枚以上ある時に発動する事ができる。相手は手札を全てデッキに加えてシャッフルした後、カードを２枚ドローする。",
@@ -434868,8 +434891,7 @@
         "大暴跌"
       ],
       "sourceUrl": "https://db.ygoresources.com/data/card/6145",
-      "updatedAt": "2026-09-12T21:06:42.083Z",
-      "cnName": "大暴落",
+      "updatedAt": "2027-01-01T02:10:26.506Z",
       "chineseNameSources": [
         {
           "name": "大暴落",
@@ -434896,6 +434918,13 @@
           "name": "大暴跌",
           "source": "baige",
           "sourceField": "cnocg_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "6145"
+        },
+        {
+          "name": "大暴跌",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "6145"
         }
@@ -523438,6 +523467,7 @@
         "continuous"
       ],
       "name": "閃光を吸い込むマジック・ミラー",
+      "cnName": "吸入闪光的魔镜",
       "jaName": "閃光を吸い込むマジック・ミラー",
       "enName": "Light-Imprisoning Mirror",
       "effectText": "このカードがフィールド上に存在する限り、フィールド上・墓地で発動する光属性モンスターの効果は無効化される。",
@@ -523447,11 +523477,11 @@
         "Light-Imprisoning Mirror",
         "吸入闪光的魔镜",
         "闪光吸收魔镜",
-        "吸收闪光的魔法镜"
+        "吸收闪光的魔法镜",
+        "吸收闪光之魔镜"
       ],
       "sourceUrl": "https://db.ygoresources.com/data/card/7318",
-      "updatedAt": "2026-09-12T21:06:51.126Z",
-      "cnName": "吸入闪光的魔镜",
+      "updatedAt": "2027-01-01T02:10:37.104Z",
       "chineseNameSources": [
         {
           "name": "吸入闪光的魔镜",
@@ -523478,6 +523508,13 @@
           "name": "吸收闪光的魔法镜",
           "source": "baige",
           "sourceField": "cnocg_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "7318"
+        },
+        {
+          "name": "吸收闪光之魔镜",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "7318"
         }
@@ -556273,6 +556310,7 @@
       "type": "spell",
       "cardType": "spell",
       "name": "魔霧雨",
+      "cnName": "魔雾雨",
       "jaName": "魔霧雨",
       "enName": "Makiu, the Magical Mist",
       "effectText": "このカードを発動するターン、自分はバトルフェイズを行えない。①：自分のモンスターゾーンの、「デーモンの召喚」または雷族モンスター１体を対象として発動できる。そのモンスターの攻撃力以下の守備力を持つ、相手フィールドのモンスターを全て破壊する。",
@@ -556283,8 +556321,7 @@
         "魔雾雨"
       ],
       "sourceUrl": "https://db.ygoresources.com/data/card/5237",
-      "updatedAt": "2026-09-12T21:06:54.587Z",
-      "cnName": "魔雾雨",
+      "updatedAt": "2027-01-01T02:10:41.046Z",
       "chineseNameSources": [
         {
           "name": "魔雾雨",
@@ -556311,6 +556348,13 @@
           "name": "魔雾雨",
           "source": "baige",
           "sourceField": "cnocg_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "5237"
+        },
+        {
+          "name": "魔雾雨",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "5237"
         }
@@ -882142,6 +882186,7 @@
         "continuous"
       ],
       "name": "出たら目",
+      "cnName": "胡出乱目",
       "jaName": "出たら目",
       "enName": "That Six",
       "effectText": "①：このカードが魔法＆罠ゾーンに存在する限り、自分または相手がサイコロを振った場合、その内１つの目を以下の目として適用できる。\n●１・３・５が出た場合：６として扱う。\n●２・４・６が出た場合：１として扱う。",
@@ -882151,11 +882196,11 @@
         "That Six",
         "胡出乱目",
         "荒谬",
-        "乱掷一骰"
+        "乱掷一骰",
+        "胡骰乱掷"
       ],
       "sourceUrl": "https://db.ygoresources.com/data/card/11289",
-      "updatedAt": "2026-09-12T21:07:28.376Z",
-      "cnName": "胡出乱目",
+      "updatedAt": "2027-01-01T02:11:20.366Z",
       "chineseNameSources": [
         {
           "name": "胡出乱目",
@@ -882182,6 +882227,13 @@
           "name": "乱掷一骰",
           "source": "baige",
           "sourceField": "cnocg_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "11289"
+        },
+        {
+          "name": "胡骰乱掷",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "11289"
         }
@@ -902786,6 +902838,7 @@
       "level": 3,
       "attribute": "dark",
       "name": "鉄球魔神ゴロゴーン",
+      "cnName": "铁球魔神 戈逻工",
       "jaName": "鉄球魔神ゴロゴーン",
       "enName": "Thunder Ball",
       "effectText": "このカード名の①②③の効果はそれぞれ１ターンに１度しか使用できない。①：モンスターが戦闘を行ったダメージステップ終了時に発動できる。このカードを手札から特殊召喚する。②：手札及び自分フィールドにセットされたカードの中から、罠カード１枚を墓地へ送って発動できる。このカードと同じ縦列の他のモンスターを全て破壊する。③：モンスターゾーンのこのカードが戦闘・効果で破壊され墓地へ送られた場合、自分の墓地のカード１枚を対象として発動できる。サイコロを１回振る。６が出た場合、対象のカードを手札に加える。",
@@ -902795,11 +902848,11 @@
         "Thunder Ball",
         "铁球魔神 戈逻工",
         "铁球魔神 戈罗贡",
-        "铁球魔神 骨碌滚"
+        "铁球魔神 骨碌滚",
+        "铁球魔神 咕隆贡"
       ],
       "sourceUrl": "https://db.ygoresources.com/data/card/17622",
-      "updatedAt": "2026-09-12T21:07:30.564Z",
-      "cnName": "铁球魔神 戈逻工",
+      "updatedAt": "2027-01-01T02:11:22.953Z",
       "chineseNameSources": [
         {
           "name": "铁球魔神 戈逻工",
@@ -902826,6 +902879,13 @@
           "name": "铁球魔神 骨碌滚",
           "source": "baige",
           "sourceField": "cnocg_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "17622"
+        },
+        {
+          "name": "铁球魔神 咕隆贡",
+          "source": "baige",
+          "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "17622"
         }
@@ -926464,7 +926524,7 @@
         "伟大三贤者"
       ],
       "sourceUrl": "https://db.ygoresources.com/data/card/24075",
-      "updatedAt": "2026-12-05T03:04:24.354Z",
+      "updatedAt": "2027-01-01T02:11:25.821Z",
       "chineseNameSources": [
         {
           "name": "伟大的三贤者",
@@ -926477,6 +926537,13 @@
           "name": "伟大三贤者",
           "source": "baige",
           "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24075"
+        },
+        {
+          "name": "伟大三贤者",
+          "source": "baige",
+          "sourceField": "cn_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "24075"
         }
@@ -1010531,7 +1010598,7 @@
         "古之龙的巫女"
       ],
       "sourceUrl": "https://db.ygoresources.com/data/card/24312",
-      "updatedAt": "2026-12-26T19:33:18.151Z",
+      "updatedAt": "2027-01-01T02:11:35.912Z",
       "chineseNameSources": [
         {
           "name": "古代龙的巫女",
@@ -1010544,6 +1010611,13 @@
           "name": "古之龙的巫女",
           "source": "baige",
           "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24312"
+        },
+        {
+          "name": "古之龙的巫女",
+          "source": "baige",
+          "sourceField": "cn_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "24312"
         }
@@ -1010577,14 +1010651,25 @@
       "level": 2,
       "attribute": "dark",
       "name": "有為転変のヌン",
+      "cnName": "有为转变之努恩",
       "jaName": "有為転変のヌン",
       "effectText": "鎖のごとく連なる言葉で神託を告げるシャーマン。不思議な唄に出てくる名たちは、多次元宇宙の命運を握るピースだと云われている。新たな次元を開くため、終わりを告げる唄とならん。\n\n――“幸運の獣”“炎の竜馬”“宇宙の来訪者”“異形の詩”“雷纏いし剣”“鳥魔人”“呪いの末路”“静寂の天使”“未解明の犬”“虚ろの観測者”“目覚めし竜”…つなげてとなえて有為転変♪",
       "released": true,
       "aliases": [
-        "有為転変のヌン"
+        "有為転変のヌン",
+        "有为转变之努恩"
       ],
       "sourceUrl": "https://db.ygoresources.com/data/card/24316",
-      "updatedAt": "2026-12-31T01:59:40.161Z"
+      "updatedAt": "2027-01-01T02:11:35.911Z",
+      "chineseNameSources": [
+        {
+          "name": "有为转变之努恩",
+          "source": "baige",
+          "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24316"
+        }
+      ]
     },
     {
       "id": "24189",
@@ -1010679,7 +1010764,7 @@
         "黑金之暴龙 甘多拉·交错"
       ],
       "sourceUrl": "https://db.ygoresources.com/data/card/24059",
-      "updatedAt": "2026-12-19T00:55:05.980Z",
+      "updatedAt": "2027-01-01T02:11:35.940Z",
       "chineseNameSources": [
         {
           "name": "黑金的暴龙 甘多拉·交错",
@@ -1010692,6 +1010777,13 @@
           "name": "黑金之暴龙 甘多拉·交错",
           "source": "baige",
           "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24059"
+        },
+        {
+          "name": "黑金之暴龙 甘多拉·交错",
+          "source": "baige",
+          "sourceField": "cn_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "24059"
         }
@@ -1010891,7 +1010983,7 @@
         "战士献身"
       ],
       "sourceUrl": "https://db.ygoresources.com/data/card/24065",
-      "updatedAt": "2026-12-19T00:55:06.011Z",
+      "updatedAt": "2027-01-01T02:11:35.978Z",
       "chineseNameSources": [
         {
           "name": "战士的献身",
@@ -1010904,6 +1010996,13 @@
           "name": "战士献身",
           "source": "baige",
           "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24065"
+        },
+        {
+          "name": "战士献身",
+          "source": "baige",
+          "sourceField": "cn_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "24065"
         }
@@ -1011087,7 +1011186,7 @@
         "四次元龙 几里得"
       ],
       "sourceUrl": "https://db.ygoresources.com/data/card/24323",
-      "updatedAt": "2026-12-19T00:55:06.020Z",
+      "updatedAt": "2027-01-01T02:11:36.013Z",
       "chineseNameSources": [
         {
           "name": "四次元龙 几里得龙",
@@ -1011100,6 +1011199,13 @@
           "name": "四次元龙 几里得",
           "source": "baige",
           "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24323"
+        },
+        {
+          "name": "四次元龙 几里得",
+          "source": "baige",
+          "sourceField": "cn_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "24323"
         }
@@ -1011289,7 +1011395,7 @@
         "永火持矛者"
       ],
       "sourceUrl": "https://db.ygoresources.com/data/card/24302",
-      "updatedAt": "2026-12-26T19:33:18.163Z",
+      "updatedAt": "2027-01-01T02:11:36.044Z",
       "chineseNameSources": [
         {
           "name": "永火持枪者",
@@ -1011302,6 +1011408,13 @@
           "name": "永火持矛者",
           "source": "baige",
           "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24302"
+        },
+        {
+          "name": "永火持矛者",
+          "source": "baige",
+          "sourceField": "cn_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "24302"
         }
@@ -1011650,7 +1011763,7 @@
         "蜘蛛食蜘蛛"
       ],
       "sourceUrl": "https://db.ygoresources.com/data/card/24308",
-      "updatedAt": "2026-12-26T19:33:18.171Z",
+      "updatedAt": "2027-01-01T02:11:36.110Z",
       "chineseNameSources": [
         {
           "name": "食蛛之蛛",
@@ -1011663,6 +1011776,13 @@
           "name": "蜘蛛食蜘蛛",
           "source": "baige",
           "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24308"
+        },
+        {
+          "name": "蜘蛛食蜘蛛",
+          "source": "baige",
+          "sourceField": "cn_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "24308"
         }
@@ -1011829,7 +1011949,7 @@
         "龙之珠"
       ],
       "sourceUrl": "https://db.ygoresources.com/data/card/24064",
-      "updatedAt": "2026-12-19T00:55:06.099Z",
+      "updatedAt": "2027-01-01T02:11:36.145Z",
       "chineseNameSources": [
         {
           "name": "龙之宝球",
@@ -1011842,6 +1011962,13 @@
           "name": "龙之珠",
           "source": "baige",
           "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24064"
+        },
+        {
+          "name": "龙之珠",
+          "source": "baige",
+          "sourceField": "cn_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "24064"
         }
@@ -1012186,7 +1012313,7 @@
         "镰口审判官"
       ],
       "sourceUrl": "https://db.ygoresources.com/data/card/24321",
-      "updatedAt": "2026-12-19T00:55:06.139Z",
+      "updatedAt": "2027-01-01T02:11:36.211Z",
       "chineseNameSources": [
         {
           "name": "镰口之审判官",
@@ -1012199,6 +1012326,13 @@
           "name": "镰口审判官",
           "source": "baige",
           "sourceField": "nwbbs_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24321"
+        },
+        {
+          "name": "镰口审判官",
+          "source": "baige",
+          "sourceField": "cn_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "24321"
         }

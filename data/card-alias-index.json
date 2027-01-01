@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T01:59:55.113Z",
+  "generatedAt": "2027-01-01T02:12:03.326Z",
   "records": [
     {
       "alias": "“K9刑侦案件”",
@@ -143958,6 +143958,13 @@
       "language": "zh"
     },
     {
+      "alias": "翻转冻结",
+      "normalizedAlias": "翻转冻结",
+      "cardId": "14431",
+      "cardName": "フリップ・フローズン",
+      "language": "zh"
+    },
+    {
       "alias": "リバースポッド",
       "normalizedAlias": "リバ-スポッド",
       "cardId": "17142",
@@ -219357,6 +219364,13 @@
     {
       "alias": "吸收闪光的魔法镜",
       "normalizedAlias": "吸收闪光的魔法镜",
+      "cardId": "7318",
+      "cardName": "閃光を吸い込むマジック・ミラー",
+      "language": "zh"
+    },
+    {
+      "alias": "吸收闪光之魔镜",
+      "normalizedAlias": "吸收闪光之魔镜",
       "cardId": "7318",
       "cardName": "閃光を吸い込むマジック・ミラー",
       "language": "zh"
@@ -368070,6 +368084,13 @@
       "language": "zh"
     },
     {
+      "alias": "胡骰乱掷",
+      "normalizedAlias": "胡骰乱掷",
+      "cardId": "11289",
+      "cardName": "出たら目",
+      "language": "zh"
+    },
+    {
       "alias": "魔力誘爆",
       "normalizedAlias": "魔力誘爆",
       "cardId": "10299",
@@ -376647,6 +376668,13 @@
     {
       "alias": "铁球魔神 骨碌滚",
       "normalizedAlias": "铁球魔神 骨碌滚",
+      "cardId": "17622",
+      "cardName": "鉄球魔神ゴロゴーン",
+      "language": "zh"
+    },
+    {
+      "alias": "铁球魔神 咕隆贡",
+      "normalizedAlias": "铁球魔神 咕隆贡",
       "cardId": "17622",
       "cardName": "鉄球魔神ゴロゴーン",
       "language": "zh"
@@ -422696,6 +422724,13 @@
       "cardId": "24316",
       "cardName": "有為転変のヌン",
       "language": "ja"
+    },
+    {
+      "alias": "有为转变之努恩",
+      "normalizedAlias": "有为转变之努恩",
+      "cardId": "24316",
+      "cardName": "有為転変のヌン",
+      "language": "zh"
     },
     {
       "alias": "神を呼ぶ三銃士",
