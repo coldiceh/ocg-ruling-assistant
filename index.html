@@ -17,7 +17,7 @@
       content="结合卡片文本、公开规则资料与官方 Q&amp;A，分析游戏王 OCG 裁定问题。"
     />
     <link rel="preload" href="assets/fonts/noto-serif-sc-ui.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="src/styles.css?v=20261223-softer-background" />
+    <link rel="stylesheet" href="src/styles.css?v=20270102-engine-summary" />
   </head>
   <body class="theme-night">
     <div class="page-background" aria-hidden="true"></div>
@@ -130,7 +130,6 @@
               </div>
               <div class="row-body">
                 <div class="row-text" id="engineConclusion"></div>
-                <p class="row-note" id="engineNote" hidden></p>
                 <p class="row-meta" id="engineMeta"></p>
               </div>
             </div>
@@ -159,13 +158,13 @@
                   <p class="answer-locale-status" id="answerLocaleStatus" hidden></p>
                 </div>
               </details>
-              <details class="more-item" id="engineDetails">
+              <details class="more-item" id="engineDetails" hidden>
                 <summary>
                   <span class="summary-closed"><span class="summary-text" id="engineSummaryText">引擎实际情况</span><svg class="chevron" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6" /></svg></span>
                   <span class="summary-open"><span class="summary-title" id="engineOpenTitle">引擎里的实际情况</span><span class="summary-collapse"><span class="collapse-text">收起</span><svg class="chevron is-up" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6" /></svg></span></span>
                 </summary>
                 <div class="more-body">
-                  <div class="row-text engine-rest" id="engineRest"></div>
+                  <div id="engineRest"></div>
                   <section class="simulation-panel" id="simulationPanel" aria-labelledby="simulationTitle" hidden>
                     <h3 id="simulationTitle">模拟器验证</h3>
                     <p class="simulation-status" id="simulationStatus"></p>
@@ -313,7 +312,7 @@
       </main>
     </div>
 
-    <script src="src/app.js?v=20261221-source-changes"></script>
-    <script src="src/layout.js?v=20261216-answer-links"></script>
+    <script src="src/app.js?v=20270102-engine-summary"></script>
+    <script src="src/layout.js?v=20270102-engine-summary"></script>
   </body>
 </html>

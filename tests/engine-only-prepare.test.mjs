@@ -47,6 +47,7 @@ function handler({ engineReproWait = { auditId: "audit-1", requestStartedAt: 100
 
 const doneSection = { status: "done", questionStatus: "已复现", rendered: "【引擎复现】完整回放",
   digest: { status: "已复现", reasonCodes: [], assumptions: [], subQuestions: [],
+    conclusion: { perQuestion: [{ index: 0, verdict: "observed", sentence: "可以发动测试卡。", used: [{ id: "o1" }] }] },
     observations: [{ id: "o1", kind: "probe", question: 0, branch: 0, text: "我方在主要阶段1可以选择「发动测试卡」",
       body: "我方在主要阶段1可以选择「发动测试卡」" }] } };
 
@@ -71,7 +72,11 @@ test("仅引擎复现: the prepare request waits for the reproduction and return
   assert.equal(prepared.engineRepro.status, "done");
   assert.equal(prepared.engineRepro.questionStatus, "已复现");
   assert.match(prepared.engineRepro.concise, /^【ygopro 引擎复现（实验性）】已复现/u);
-  assert.equal(prepared.engineRepro.rendered, "【引擎复现】完整回放");
+  assert.match(prepared.engineRepro.concise, /可以发动测试卡。/u);
+  assert.doesNotMatch(prepared.engineRepro.concise, /完整回放|可以选择|主要阶段1/u);
+  assert.equal(prepared.engineRepro.rendered, doneSection.rendered);
+  assert.ok(prepared.engineRepro.details.includes("可以选择"));
+  assert.ok(!Object.hasOwn(prepared.engineRepro, "digest"));
   assert.equal(Object.hasOwn(prepared, "engineReproWait"), false, "the wait key stays on the server");
   assert.equal(calls.finalize, 0);
   assert.equal(calls.waits.length, 1);
@@ -121,7 +126,9 @@ test("the page: a 仅引擎复现 button that prepares with engineOnly and shows
   assert.match(app, /\.\.\.\(engineOnly \? \{ engineOnly: true \} : \{\}\),/u);
   const view = app.slice(app.indexOf("function renderEngineOnly"), app.indexOf("async function continuePreparedAnswer"));
   assert.match(view, /renderMarkdown\(ui\.verdictBody, engine\.concise, \[\]\)/u);
-  assert.match(view, /renderEngineReproReplay\(ui\.verdictBody, engine\)/u);
+  assert.doesNotMatch(app, /renderEngineReproReplay|展开 ygopro 完整回放/u);
+  assert.match(html, /<details[^>]+id="engineDetails" hidden>/u);
+  assert.match(html, /id="engineRest"/u);
   assert.match(view, /appendPreparedContinueButton\(prepared, \{ question, requestedRulingVersion \}\)/u);
   assert.match(app, /if \(engineOnly\) renderEngineOnly\(answer, \{ question: text, requestedRulingVersion \}\);/u);
   assert.match(app, /pendingPipelinePhase === "engine_repro"/u);

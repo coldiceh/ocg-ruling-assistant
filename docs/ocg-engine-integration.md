@@ -1,5 +1,11 @@
 # OCG 引擎连接
 
+## 玩家看到的复现结果（2027-01-02）
+
+网页、仅引擎复现、回答分享链接和机器人的 `shortAnswer` 共用 `playerEngineSection`。玩家默认看到结论、影响理解的假设和必要的限制提示。写结论的同一次调用用 `assumptionIds` 选择已有假设，程序按编号取原文。旧记录没有选择信息时保留已有假设。引擎直接给出明确读数时沿用读数和适用范围。没有结论时说明未得出结果，正文不会自动列出观察记录。
+
+网页和分享链接可在「引擎实际情况」中展开观察记录和完整回放。换题后自动收起，没有记录时不显示入口。网页响应在 `engineRepro.details` 和 `engineRepro.rendered` 中单独提供这两段文字。外部机器人接口的 `engineRepro` 只保留状态和 `concise`。后台查询历史仍可查看回放。
+
 **现状（2026-12）**：主回答后面的「ygopro 引擎复现」段调用的引擎服务，源码在 [ocg-ruling-engine](https://github.com/coldiceh/ocg-ruling-engine)：萌卡正式服卡池加先行卡，带对照官方问答做的修复，每天跟萌卡上游同步，`main` 更新后自动部署。下文较早的记录把它写作 ocg-sim-core（引擎服务最初在那个仓库里，接口相同）。引擎卡号对照表每天从 ocg-ruling-engine 仓库读线上那一版的卡库（见 `scripts/update-cid-passcode-map.mjs`）。
 
 本仓库保留独立 OCG sidecar 的 HTTP 客户端和本地启动脚本。引擎核心、卡片脚本和资源快照由 [ocg-sim-core](https://github.com/coldiceh/ocg-sim-core) 维护。

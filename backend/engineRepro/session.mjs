@@ -19,7 +19,7 @@ import { DEFAULT_PLANNER, DEFAULT_TIME_LIMIT_MS, cardCatalog, identityFromCardRe
 import { stepperFromEnv } from "./stepLoop.mjs";
 import { normalizeCardKey } from "../ragCardExtractor.mjs";
 import { STATUS, renderQuestion } from "./aggregate.mjs";
-import { CONCISE_HEADER, engineReproConciseText, engineReproDigest, engineReproShownStatus, officialQaLineApplies } from "./concise.mjs";
+import { engineReproDigest, playerEngineSection, playerEngineStatus } from "./concise.mjs";
 import { conclusionConfigFromEnv, conclusionSummary } from "./conclusion.mjs";
 import { officialQaJudgeSummary } from "./officialQaJudge.mjs";
 
@@ -62,16 +62,10 @@ function storedRecord(record) {
   return value;
 }
 
-// The short, user-facing section (concise.mjs). The full step-by-step replay is not part of the
-// answer text: it stays in section.rendered (response field engineRepro.rendered and the history
-// record), and the website shows it in a collapsed block under the short section.
+// Only the summary is appended, even before the answer reaches the HTTP presentation layer.
 export function engineReproSectionText(section, { officialQaMatches = [] } = {}) {
   if (!section) return "";
-  if (section.status === "timeout") {
-    return `${CONCISE_HEADER}未完成\n\nygopro 引擎复现在等待上限内未完成（复现已耗时 ${(section.elapsedMs / 1000).toFixed(1)} 秒，`
-      + `主回答完成后已等待 ${(section.waitedMs / 1000).toFixed(1)} 秒）。结果仍会写入历史记录。`;
-  }
-  return section.digest ? engineReproConciseText(section.digest, { officialQaMatches }) : "";
+  return playerEngineSection({ ...section, officialQaJudge: { status: "done", exact: officialQaMatches } }).concise || "";
 }
 
 /**
@@ -80,9 +74,9 @@ export function engineReproSectionText(section, { officialQaMatches = [] } = {})
  */
 export function appendEngineReproSection(answer, section, { officialQaJudge = null } = {}) {
   if (!section || !answer || typeof answer !== "object") return answer;
-  const officialQaMatches = officialQaJudge?.status === "done" && Array.isArray(officialQaJudge.exact) ? officialQaJudge.exact : [];
-  const text = engineReproSectionText(section, { officialQaMatches });
-  const engineRepro = { ...section, concise: text, officialQaJudge: officialQaJudgeSummary(officialQaJudge) };
+  const summary = playerEngineSection({ ...section, officialQaJudge });
+  const text = summary.concise;
+  const engineRepro = { ...section, ...summary, officialQaJudge: officialQaJudgeSummary(officialQaJudge) };
   if (!text) return { ...answer, engineRepro };
   const shortAnswer = typeof answer.shortAnswer === "string" ? answer.shortAnswer : "";
   const footer = answer.generation?.embeddedInAnswerText === true ? String(answer.generation.answerTextFooter || "") : "";
@@ -96,7 +90,7 @@ export function appendEngineReproSection(answer, section, { officialQaJudge = nu
 // first line says (2026-11-29: 未得出结果 when the replay ran but no sub-question got a result).
 function sectionFromRecord(record) {
   const digest = engineReproDigest(record);
-  return { status: "done", questionStatus: record.summary?.status, shownStatus: engineReproShownStatus(digest),
+  return { status: "done", questionStatus: record.summary?.status, shownStatus: playerEngineStatus(digest),
     reasonCodes: record.summary?.reasonCodes || [],
     flags: record.summary?.flags || [], rendered: record.rendered, digest, timings: record.timings,
     plannerContext: record.plannerContext || [], modelUsage: record.modelUsage || [],
@@ -154,7 +148,7 @@ export function createEngineReproSession({
       await command(env, fetchImpl, ["SET", `${prefix}:result:${auditId}`, storedRecord(record), "EX", RESULT_TTL_SECONDS]);
     }
     await saveAudit?.(auditId, { engineRepro: { status: record.summary?.status,
-      shownStatus: engineReproShownStatus(engineReproDigest(record)), reasonCodes: record.summary?.reasonCodes,
+      shownStatus: playerEngineStatus(engineReproDigest(record)), reasonCodes: record.summary?.reasonCodes,
       flags: record.summary?.flags, timings: record.timings, answerDelay: record.answerDelay || null,
       plannerCalls: (record.planRaw || []).length, stepCalls: (record.steps || []).length,
       stepErrors: [...new Set((record.steps || []).map((step) => step.errorMessage || step.error).filter(Boolean))],
@@ -281,7 +275,7 @@ async function judgeForSection(pending, section, { waitDeadlineAt, now = Date.no
   let value = null;
   const tracked = Promise.resolve(pending).then((result) => { settled = true; value = result; },
     () => { settled = true; value = null; });
-  if (!(section.status === "done" && officialQaLineApplies(section.digest))) {
+  if (!(section.status === "done" && [STATUS.OK, STATUS.PARTIAL].includes(section.shownStatus))) {
     // The line cannot be shown: take a result that is already there (after pending callbacks run).
     await new Promise((resolve) => setImmediate(resolve));
     return settled ? value : null;

@@ -1,5 +1,6 @@
-// User-facing short engine-reproduction section; the full step-by-step replay stays in `rendered`
-// (collapsed on the website). Layout since 2026-10-30, top to bottom:
+// Engine-reproduction digest and reports. playerEngineSection is the public view for web and bots.
+// webEngineSection also supplies the optional evidence and replay. The more detailed
+// engineReproConciseText report stays available for diagnostics and offline review:
 //   header → 结论 (a model answered each sub-question from the observations below, conclusion.mjs; a question
 //   with one sub-question reads "结论：<answer>", several read one "- 子问题 n「…」：<answer>" line each,
 //   2026-11-08) → 引擎里的实际情况 (the observations those answers used; "依据的引擎观察值" until 2026-12-04) →
@@ -392,14 +393,81 @@ function coverage(digest) {
     branches: ran.map((branch) => ({ ...branch, covered: results.has(branch.key), shown: shown.has(branch.key) })) };
 }
 
+// A completed run without a conclusion used to show a list of observations. That list is
+// not a player answer. A direct measurement already has its own result and limitations.
+export function playerEngineStatus(digest) {
+  const status = engineReproShownStatus(digest);
+  if (!digest?.directMeasure && !conclusionBlock(digest?.conclusion, digest?.subQuestions)
+      && [STATUS.OK, STATUS.PARTIAL, SNAPSHOT_STATUS].includes(status)) return NO_ANSWER_STATUS;
+  return status;
+}
+
+/** Project a stored or freshly computed section onto the fields needed by all player views. */
+export function playerEngineSection(section) {
+  const { status, questionStatus, digest } = section;
+  if (status === "not_started") return { status };
+  if (status === "timeout") return { status, concise: `${CONCISE_HEADER}未完成\n\n引擎复现超时，暂时没有结果。` };
+  const shownStatus = digest ? playerEngineStatus(digest) : section.shownStatus;
+  const result = { status, ...(questionStatus ? { questionStatus } : {}), ...(shownStatus ? { shownStatus } : {}) };
+  if (!digest) return { ...result, concise: section.concise || "" };
+  if (shownStatus === STATUS.FAIL || shownStatus === STATUS.NA) {
+    const refusal = ADMISSION_LIMIT_LINES[digest.admissionLimit];
+    const reason = digest.notReproduced?.[0]?.text || reasonText(digest.reasonCodes);
+    return { ...result, concise: refusal || `${CONCISE_HEADER}${shownStatus}\n\n原因：${sentence(reason)}` };
+  }
+  const { conclusion, directMeasure } = digest;
+  const lines = [`${CONCISE_HEADER}${shownStatus}`];
+  const cover = coverage(digest);
+  if (directMeasure) {
+    lines.push(CONCISE_CONCLUSION_LEAD + sentence(directMeasure.body));
+  } else if (cover.mode === "sentences") {
+    const answers = [...conclusion.perQuestion].sort((a, b) => a.index - b.index).map((item) =>
+      cover.unsupported.includes(item.index) ? "这一问没有得到可以确认的结果。" : sentence(item.sentence));
+    lines.push(answers.length === 1 ? CONCISE_CONCLUSION_LEAD + answers[0] : answers.map((answer) => `- ${answer}`).join("\n"));
+  } else if (cover.mode === "single" && !cover.unsupported.length) {
+    lines.push(CONCISE_CONCLUSION_LEAD + sentence(conclusion.text));
+  } else {
+    lines.push(CONCISE_NO_CONCLUSION);
+  }
+  if (shownStatus !== NO_ANSWER_STATUS) {
+    // Older records and direct measurements have no selection. Preserve their actual premises.
+    const assumptions = conclusion?.assumptions ?? digestAssumptions(digest);
+    if (assumptions.length) lines.push(`假设：${assumptions.join("，")}。`);
+    if (digest.unusedNamedCards?.length) lines.push(`复现未包含题目中的${listText(digest.unusedNamedCards.map((n) => `「${n}」`))}。`);
+    if (digest.unreviewed?.length) lines.push("本次复现未完全复核。");
+    if (shownStatus === STATUS.PARTIAL && digest.notReproduced?.length && !conclusion?.perQuestion?.some((q) => q.verdict === "not_observable")) {
+      lines.push(sentence(digest.notReproduced[0].text));
+    }
+    if (section.officialQaJudge?.status === "done" && officialQaLineApplies(digest)) {
+      const official = officialQaExactLine(section.officialQaJudge.exact);
+      if (official) lines.push(official);
+    }
+  }
+  lines.push(CONCISE_DISCLAIMER);
+  return { ...result, concise: lines.join("\n\n") };
+}
+
+// Web-only text for the collapsed panel. A saved link may already contain these strings.
+// Only the display strings cross this boundary, not the raw digest or model metadata.
+export function webEngineSection(section) {
+  const summary = playerEngineSection(section);
+  if (summary.status !== "done") return summary;
+  const details = section.digest ? engineReproConciseText(section.digest, { detailsOnly: true }) : section.details;
+  const replay = section.rendered;
+  if (typeof details === "string" && details.trim()) summary.details = details;
+  if (typeof replay === "string" && replay.trim()) summary.rendered = replay;
+  return summary;
+}
+
 /**
- * The short section text. `officialQaMatches` are the official Q&A the judge called EXACT
+ * The diagnostic section text. `officialQaMatches` are the official Q&A the judge called EXACT
  * ([{ title }]); they add the official-Q&A line to a completed reproduction (已复现 / 部分复现).
  * Paragraphs are separated by blank lines; a list block is a lead line followed by "- " items.
  */
-export function engineReproConciseText(digest, { officialQaMatches = [] } = {}) {
+export function engineReproConciseText(digest, { officialQaMatches = [], detailsOnly = false } = {}) {
   if (!digest || typeof digest !== "object") return "";
   const status = SHOWN_STATUS[digest.status] || STATUS.FAIL;
+  if (detailsOnly && status !== STATUS.OK && status !== STATUS.PARTIAL) return "";
   if (status === STATUS.FAIL && ADMISSION_LIMIT_LINES[digest.admissionLimit]) return ADMISSION_LIMIT_LINES[digest.admissionLimit];
   const head = `${CONCISE_HEADER}${status}`;
   if (status === STATUS.NA) return [head, `原因：${reasonText(digest.reasonCodes)}。`].join("\n\n");
@@ -410,21 +478,26 @@ export function engineReproConciseText(digest, { officialQaMatches = [] } = {}) 
   }
 
   const shownStatus = engineReproShownStatus(digest);
-  const lines = [`${CONCISE_HEADER}${shownStatus}`];
+  const lines = detailsOnly ? [] : [`${CONCISE_HEADER}${shownStatus}`];
   const conclusionText = conclusionBlock(digest.conclusion, digest.subQuestions);
   const conclusion = conclusionText ? digest.conclusion : null;
   const observations = Array.isArray(digest.observations) ? digest.observations : [];
   const cover = coverage(digest);
   let listed = false;       // whether any engine observation is shown (the board and assumptions go with them)
   if (digest.directMeasure) {
-    lines.push(`${CONCISE_CONCLUSION_LEAD}${sentence(digest.directMeasure.body)}`);
+    if (!detailsOnly) lines.push(`${CONCISE_CONCLUSION_LEAD}${sentence(digest.directMeasure.body)}`);
     listed = true;
   } else if (conclusion) {
-    lines.push(conclusionText);
-    const evidence = cleanTexts(conclusion.evidence);
+    if (!detailsOnly) lines.push(conclusionText);
+    const evidence = cleanTexts(detailsOnly ? cover.cited.map((item) => item.text) : conclusion.evidence);
     // printed in the reader's form (the stored answer cites the observation by the text the model was given)
     const shownAs = new Map(observations.filter((item) => item.show).map((item) => [item.text, item.show]));
-    if (evidence.length) lines.push([CONCISE_EVIDENCE_LEAD, ...evidence.map((text) => `- ${shownAs.get(text) || text}`)].join("\n"));
+    if (evidence.length) {
+      const items = evidence.map((text) => `- ${shownAs.get(text) || text}`);
+      // The web disclosure already supplies the evidence heading.
+      if (!detailsOnly) items.unshift(CONCISE_EVIDENCE_LEAD);
+      lines.push(items.join("\n"));
+    }
     // A sentence that says "the engine's result is …" on observations that decided nothing (a record from
     // before the response check refused such a sentence): the part counts as having no result, and says so.
     if (cover.unsupported.length) {
@@ -439,7 +512,8 @@ export function engineReproConciseText(digest, { officialQaMatches = [] } = {}) 
     const shown = fallbackItems(observations);
     // "运行结果" only when something listed is a result; check points that decided nothing are what was recorded
     const lead = cover.answered.size && shownStatus !== SNAPSHOT_STATUS ? CONCISE_RESULTS_LEAD : CONCISE_RECORDED_LEAD;
-    lines.push(shown.length ? [lead, ...shown].join("\n") : CONCISE_NO_CONCLUSION);
+    if (shown.length) lines.push([lead, ...shown].join("\n"));
+    else if (!detailsOnly) lines.push(CONCISE_NO_CONCLUSION);
     listed = shown.length > 0;
   }
   // The parts the replay ran for with nothing in the section at all: a sub-question, or one assumption of it.
@@ -480,6 +554,7 @@ export function engineReproConciseText(digest, { officialQaMatches = [] } = {}) 
   if (unreproduced.length) lines.push(reasonsBlock("没能复现的部分：", unreproduced));
   const limited = timeLimitLine(digest);
   if (limited) lines.push(limited);
+  if (detailsOnly) return lines.join("\n\n");
   const officialQaLine = officialQaLineApplies(digest) ? officialQaExactLine(officialQaMatches) : "";
   if (officialQaLine) lines.push(officialQaLine);
   // (2026-12-15, the owner: no sentence about a card running on MyCard's pre-release script. The full replay
@@ -618,7 +693,8 @@ function conclusionDigest(conclusion) {
         sentence: typeof item?.sentence === "string" ? item.sentence.replace(/\s+/gu, " ").trim() : "",
         used: citations(item?.used) }))      // null when the record kept no citations for this sentence
       .filter((item) => item.index !== null && item.sentence);
-    return perQuestion.length ? { perQuestion, evidence, used } : null;
+    return perQuestion.length ? { perQuestion, evidence, used,
+      ...(Array.isArray(conclusion.assumptions) ? { assumptions: cleanTexts(conclusion.assumptions) } : {}) } : null;
   }
   if (typeof conclusion.text !== "string" || !conclusion.text.trim()) return null;
   return { text: conclusion.text.trim(), evidence, used };

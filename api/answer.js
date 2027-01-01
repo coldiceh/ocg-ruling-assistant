@@ -24,7 +24,8 @@ import { translatePublicSource } from "../backend/publicSourceTranslation.mjs";
 import { enforcePublicRequestRateLimit } from "../backend/publicRequestRateLimit.mjs";
 import { readQueryAuditRequestContext } from "../backend/publicQueryAudit.mjs";
 import { preparePublicAnswer, finalizePublicAnswer, preparedAnswerProgress } from "../backend/publicPreparedAnswerService.mjs";
-import { awaitEngineReproAtMainCompletion, engineReproSectionText, engineReproWaitDeadline } from "../backend/engineRepro/session.mjs";
+import { awaitEngineReproAtMainCompletion, engineReproWaitDeadline } from "../backend/engineRepro/session.mjs";
+import { webEngineSection } from "../backend/engineRepro/concise.mjs";
 import {
   buildPublicOfftopicRiskControlAnswer,
   readPublicOfftopicRiskControl,
@@ -139,9 +140,7 @@ async function engineOnlySection(wait, { env, waitEngineRepro }) {
   const section = await waitEngineRepro({ env, auditId: wait.auditId, requestStartedAt: wait.requestStartedAt,
     waitDeadlineAt: engineReproWaitDeadline(wait.requestStartedAt, env) }).catch(() => null);
   if (!section) return { status: "not_started" };
-  return { status: section.status, questionStatus: section.questionStatus || null,
-    ...(section.shownStatus ? { shownStatus: section.shownStatus } : {}),
-    concise: engineReproSectionText(section), rendered: typeof section.rendered === "string" ? section.rendered : null };
+  return webEngineSection(section);
 }
 
 async function answerInSeparateRequest({ request, response, requestAbort, requestChannel,

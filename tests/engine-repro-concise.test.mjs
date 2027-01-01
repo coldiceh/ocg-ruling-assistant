@@ -638,6 +638,8 @@ test("the reproduction's own daily budget or per-minute limit: one line that nam
 
 test("append: the answer text gets the short section only; the full replay stays in engineRepro.rendered", () => {
   const record = reproducedRecord();
+  record.conclusion = { status: "done", perQuestion: [
+    { index: 0, verdict: "observed", sentence: "可以发动测试融合魔法。", used: [{ id: "o1" }] }] };
   const section = { status: "done", questionStatus: record.summary.status, rendered: record.rendered, digest: engineReproDigest(record) };
   const footer = "\n\n实际最终模型：m；请求推理强度：low";
   const answer = { shortAnswer: `主回答${footer}`, generation: { embeddedInAnswerText: true, answerTextFooter: footer },
@@ -666,7 +668,7 @@ test("append: the answer text gets the short section only; the full replay stays
   assertConcise(out.shortAnswer);
 
   const timeout = engineReproSectionText({ status: "timeout", elapsedMs: 3000, waitedMs: 1500 });
-  assert.equal(timeout, "【ygopro 引擎复现（实验性）】未完成\n\nygopro 引擎复现在等待上限内未完成（复现已耗时 3.0 秒，主回答完成后已等待 1.5 秒）。结果仍会写入历史记录。");
+  assert.equal(timeout, "【ygopro 引擎复现（实验性）】未完成\n\n引擎复现超时，暂时没有结果。");
   assert.equal(appendEngineReproSection({ shortAnswer: "a" }, { status: "done" }).shortAnswer, "a");
 });
 

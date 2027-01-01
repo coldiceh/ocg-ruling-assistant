@@ -259,7 +259,7 @@ test("the conclusion input: question, plan focus, numbered observations with 未
     "## 引擎观察值（只能引用这些；“未取得”表示引擎没有返回这一项）",
     "[o1] 子问题 1「属性」：到我方战斗阶段时，对方场上的「测试怪兽B」：表侧攻击表示；种类、属性未取得", "",
     "## 没能复现的部分（背景，不是观察值）", "- 子问题 2「能发动吗」：搭不出题目说的局面——题目没说是谁发动", "",
-    "## 计划补充的假设（背景，不是观察值）", "- 双方无其他适用效果", "",
+    "## 计划补充的假设（背景，不是观察值）", "[a1] 双方无其他适用效果", "",
     "## 局面（计划搭的初始局面，背景，不是观察值）", "- 子问题 1「属性」：对方场上 测试怪兽B（表侧攻击）", "",
     "按要求输出 JSON。",
   ].join("\n"));
@@ -387,14 +387,16 @@ for (const switchValue of [undefined, "off"]) {
     if (switchValue === "off") {
       assert.deepEqual(transport.calls.map((call) => call.stage), ["plan"]);
       assert.deepEqual([engineRepro.conclusion.status, engineRepro.conclusion.reason], ["skipped", "disabled"]);
-      assert.ok(engineRepro.concise.includes(CONCISE_RESULTS_LEAD));
+      assert.equal(engineRepro.shownStatus, "未得出结果");
+      assert.ok(!engineRepro.concise.includes(CONCISE_RESULTS_LEAD));
       assert.equal(engineRepro.timings.conclusionMs, 0);
       return;
     }
     assert.deepEqual(transport.calls.map((call) => call.stage), ["plan", "conclusion"]);
     assert.equal(answer.shortAnswer, `主回答\n\n${engineRepro.concise}`);
     assert.ok(engineRepro.concise.includes("结论：在 ygopro 里，到我方战斗阶段时，对方场上的「测试怪兽B」是暗属性。"));
-    assert.ok(engineRepro.concise.includes(`引擎里的实际情况：\n- ${ATTRIBUTE_SHOWN}`));
+    assert.ok(!engineRepro.concise.includes(ATTRIBUTE_SHOWN));
+    assert.ok(!engineRepro.concise.includes("引擎里的实际情况"));
     assert.deepEqual({ ...engineRepro.conclusion, ms: null }, { status: "done", promptVersion: engineRepro.conclusion.promptVersion,
       model: "gpt-6-luna", effort: "low", used: ["o1"], ms: null,
       costUsd: usageCostUsd("gpt-6-luna", { input_tokens: 1400, output_tokens: 350 }), inputTokens: 1400, outputTokens: 350 });

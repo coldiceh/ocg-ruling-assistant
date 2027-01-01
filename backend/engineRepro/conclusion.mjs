@@ -14,9 +14,8 @@
 // The answer rests only on the engine observations the short section lists (concise.mjs digest: probe results,
 // the cards a marked selection offered, the full state of the cards at the moment the engine stopped, life
 // points, cards that left the field). The question decides what is reported; no code here picks fields. Each
-// answer comes with the observations it used; the section lists exactly those under the answers so readers
-// can check them (in the reader's form of a card state, concise.mjs cardStatePlain; the model is given the
-// full form).
+// answer comes with the observations it used for internal review. The player sees the answers and only
+// those assumptions the same call identifies by id as relevant to interpreting them.
 //
 // Since 2026-12-06 the call is also given what the engine did from start to finish (engineAccount: the engine's own
 // account of the run). The observations are mostly where things ended up; whether the effect the question is about
@@ -31,8 +30,8 @@
 // check point that decided nothing (never reached, or an activation the engine could only tie to the card when
 // one effect was asked about; concise.mjs marks these `empty` / `undecided`). A sentence that reports a result
 // from such observations alone has nothing under it (2026-11-29). Anything else (or the switch
-// ENGINE_REPRO_CONCLUSION=off, a budget refusal, a timeout, an HTTP error) leaves the section on the mechanical
-// list of all observations.
+// ENGINE_REPRO_CONCLUSION=off, a budget refusal, a timeout, an HTTP error) leaves the observations for
+// diagnostics. The public summary states that there is no conclusion.
 //
 // It runs inside the reproduction (reproduce.mjs: started beside the model's look at the result, used when the
 // observations did not change after it, written again otherwise, all within the reproduction's time limit)
@@ -81,9 +80,11 @@ export const CONCLUSION_INSTRUCTIONS = [
   "4. 只根据引擎观察值和引擎里的经过写出来的内容回答，卡名和数值不能改；不补充、不换算、不推测里面没有的内容；不用游戏规则推断引擎“本该”怎样；不说官方裁定是什么，也不评价任何回答的对错。",
   "5. 时点用玩家的说法（“我方主要阶段1”“对方回合的伤害计算前”“效果处理时”）。不要写“日志、回放、决策、窗口、探测、分支、setup”和步骤编号，也不要在句子里写观察值或小问的编号。",
   "6. used 列出句子用到的观察值编号，只能是输入里出现的编号。observed 至少引用一条在本小问实际取得的结果。not_observable 没有可引的就写空数组。",
+  "7. 玩家只会看到答案和必要假设。每段都要说清是哪张卡做了什么。多个小问共用同一段经过时只讲一次，后面接着说处理结果。不同条件得出不同结果时，分别说清相应条件。不要复述题目或列出整条连锁。",
+  "8. assumptionIds 只选“计划补充的假设”里会影响理解结论、题目和答案又没有交代的条件，填写对应编号（如 a1）。搭局面用的无关卡片和步骤不用选。没有要补充的条件就填 []。假设不能代替观察值。",
   "",
   "## 输出",
-  "只输出一个单行 JSON 对象：{\"perQuestion\":[{\"id\":\"q1\",\"verdict\":\"observed\",\"sentence\":\"先答案、再说经过的一段中文\",\"used\":[\"o1\"]}]}。每个小问恰好一项，按小问编号的顺序。不要 markdown，不要解释。",
+  "只输出一个单行 JSON 对象：{\"perQuestion\":[{\"id\":\"q1\",\"verdict\":\"observed\",\"sentence\":\"先答案、再说经过的一段中文\",\"used\":[\"o1\"]}],\"assumptionIds\":[]}。每个小问恰好一项，按小问编号的顺序。不要 markdown，不要解释。",
 ].join("\n");
 
 export const CONCLUSION_PROMPT_VERSION = createHash("sha256").update(CONCLUSION_INSTRUCTIONS).digest("hex").slice(0, 12);
@@ -163,7 +164,7 @@ export function buildConclusionInput({ question, digest, accounts = [] }) {
   const background = (title, lines) => { if (lines.length) parts.push("", title, ...lines); };
   background("## 没能复现的部分（背景，不是观察值）", (Array.isArray(digest?.notReproduced) ? digest.notReproduced : [])
     .filter((item) => !item.observedBranch).map((item) => `- ${item.label ? `${item.label}：` : ""}${item.text}`));
-  background("## 计划补充的假设（背景，不是观察值）", digestAssumptions(digest).map((text) => `- ${text}`));
+  background("## 计划补充的假设（背景，不是观察值）", digestAssumptions(digest).map((text, i) => `[a${i + 1}] ${text}`));
   background("## 局面（计划搭的初始局面，背景，不是观察值）", digestBoards(digest)
     .map((board) => `- ${board.label ? `${board.label}：` : ""}${board.text}`));
   background("## 卡名对照（题目的叫法→ygopro 卡库的名字，背景，不是观察值）", digestAskedNames(digest).map((text) => `- ${text}`));
@@ -227,6 +228,7 @@ export function parseConclusionOutput(outputText, observations = [], questions =
   const perQuestion = questions.map((item) => answered.get(item.id));
   const cited = new Set(perQuestion.flatMap((item) => item.used.map((used) => used.id)));
   return { ok: true, perQuestion, text: perQuestion.map((item) => item.sentence).join(" "),
+    ...(Array.isArray(parsed.assumptionIds) ? { assumptionIds: parsed.assumptionIds } : {}),
     // listed in the order the section numbers them, each once, with the text the model was given
     used: observations.filter((item) => cited.has(item.id)).map(({ id, text }) => ({ id, text })) };
 }
@@ -271,7 +273,13 @@ export async function writeConclusion({ question, digest, accounts = [], modelCa
     return { ...base, ...measured, ...spent, status: "failed", error: parsed.error,
       outputText: String(response.outputText || "").slice(0, RAW_OUTPUT_KEPT_CHARS) };
   }
-  return { ...base, ...measured, ...spent, status: "done", perQuestion: parsed.perQuestion, text: parsed.text, used: parsed.used };
+  // Resolve only identifiers from the plan. No free text from this field can enter the answer.
+  // An old or malformed selection keeps the known assumptions rather than losing a condition.
+  const assumptions = digestAssumptions(digest);
+  const ids = new Set(parsed.assumptionIds);
+  const selected = assumptions.filter((_, i) => ids.has(`a${i + 1}`));
+  return { ...base, ...measured, ...spent, status: "done", perQuestion: parsed.perQuestion, text: parsed.text, used: parsed.used,
+    assumptions: parsed.assumptionIds && ids.size === selected.length ? selected : assumptions };
 }
 
 /** Compact, response-safe view of a conclusion result (no prompt text). */

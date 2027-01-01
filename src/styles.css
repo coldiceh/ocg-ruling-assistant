@@ -1077,53 +1077,18 @@ html:lang(ja) #engineOpenTitle {
   color: var(--ink2);
 }
 
-/* the engine's full step-by-step replay (app.js renderEngineReproReplay) */
-.engine-repro-replay {
-  margin-top: 12px;
-}
-
-.engine-repro-replay summary {
-  display: inline-flex;
-  align-items: center;
-  column-gap: 8px;
-  min-height: 44px;
+#engineRest pre {
+  margin: 0;
+  font: inherit;
   font-size: 15px;
-  list-style: none;
-  cursor: pointer;
-}
-
-.engine-repro-replay summary::-webkit-details-marker {
-  display: none;
-}
-
-.engine-repro-replay summary::after {
-  content: "";
-  width: 7px;
-  height: 7px;
-  margin-top: -4px;
-  border-right: 1.7px solid var(--ink2);
-  border-bottom: 1.7px solid var(--ink2);
-  transform: rotate(45deg);
-}
-
-.engine-repro-replay[open] summary::after {
-  margin-top: 3px;
-  transform: rotate(225deg);
-}
-
-.engine-repro-replay summary:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 5px;
-}
-
-.engine-repro-replay pre {
-  margin: 2px 0 4px;
-  font-family: var(--font-body);
-  font-size: 15px;
-  line-height: 1.8;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+#engineRest pre + pre {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--hair-faint);
 }
 
 .simulation-panel {

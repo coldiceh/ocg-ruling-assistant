@@ -731,9 +731,9 @@ test("backend answers bypass persistent browser cache and bust static assets", a
     readFile(new URL("../config.json", import.meta.url), "utf8"),
   ]);
   const config = JSON.parse(configText.replace(/^\uFEFF/u, ""));
-  assert.match(html, /src\/app\.js\?v=20261221-source-changes/u);
-  assert.match(html, /src\/styles\.css\?v=20261223-softer-background/u);
-  assert.match(html, /src\/layout\.js\?v=20261216-answer-links/u);
+  assert.match(html, /src\/app\.js\?v=20270102-engine-summary/u);
+  assert.match(html, /src\/styles\.css\?v=20270102-engine-summary/u);
+  assert.match(html, /src\/layout\.js\?v=20270102-engine-summary/u);
   assert.equal(config.answerApiUrl, "https://ocg-ruling-assistant.vercel.app/api/answer");
   assert.match(app, /cache: "no-store"/u);
   assert.doesNotMatch(app, /backendAnswerCacheTtlMs|buildBackendCacheKey|readCachedBackendAnswer|writeCachedBackendAnswer|ocg-ruling-answer:v/u);
@@ -2066,7 +2066,7 @@ test("renderBackendAnswer formats markdown safely and presents titled source lin
   assert.match(testNodeText(ui.verdictBody), /预计还需 31 分钟/u);
 });
 
-test("engine reproduction: short section in the answer text, full replay collapsed and preformatted below it", async () => {
+test("engine reproduction: answers and assumptions stay visible, the replay stays out of the verdict body", async () => {
   const app = await readFile(new URL("../src/app.js", import.meta.url), "utf8");
   const source = [
     sourceBetween(app, "function renderBackendAnswer", "function renderAnswerVersion"),
@@ -2101,29 +2101,18 @@ test("engine reproduction: short section in the answer text, full replay collaps
   const children = ui.verdictBody.childNodes;
   // every short-section line is its own paragraph (blank-line separated Markdown)
   const inlineText = (node) => String(node.textContent || "") + (node.childNodes || []).map(inlineText).join("");
-  assert.deepEqual(children.slice(0, -1).map((node) => node.tagName), ["p", "p", "p", "p"]);
-  assert.deepEqual(children.slice(0, -1).map(inlineText), shortAnswer.split("\n\n"));
-  const details = children.at(-1);
-  assert.equal(details.tagName, "details");
-  assert.equal(details.className, "engine-repro-replay");
-  assert.notEqual(details.open, true, "collapsed by default");
-  assert.equal(details.childNodes[0].tagName, "summary");
-  assert.equal(details.childNodes[0].textContent, "展开 ygopro 完整回放");
-  assert.equal(details.childNodes[1].tagName, "pre");
-  assert.equal(details.childNodes[1].textContent, replay, "line breaks of the full replay are kept");
-
-  // 2026-10-30 layout: the conclusion sentence, then the observations it used as a list under their lead line
-  const withConclusion = ["主回答。", "【ygopro 引擎复现（实验性）】已复现", "结论：在 ygopro 里，对方场上的「测试怪兽B」是暗属性。",
-    "引擎里的实际情况：\n- 到我方战斗阶段时，对方场上的「测试怪兽B」：表侧攻击表示，属性 暗\n- 我方在主要阶段1可以选择「发动测试魔法」",
-    "局面：我方手卡 测试魔法。", "ygopro 只显示它运行的结果，卡片脚本可能有 bug，不代表官方裁定。"].join("\n\n");
-  render({ answerLevel: "rule_analysis", mode: "rag_baseline", shortAnswer: withConclusion, usedEvidence: [], debug: {},
+  assert.deepEqual(children.map((node) => node.tagName), ["p", "p", "p", "p"]);
+  assert.deepEqual(children.map(inlineText), shortAnswer.split("\n\n"));
+  assert.ok(!inlineText(ui.verdictBody).includes(replay));
+  const summary = ["主回答。", "【ygopro 引擎复现（实验性）】已复现", "- 可以发动。\n- 怪兽回到卡组。",
+    "假设：手卡只有一张怪兽。", "ygopro 只显示它运行的结果，卡片脚本可能有 bug，不代表官方裁定。"].join("\n\n");
+  render({ answerLevel: "rule_analysis", mode: "rag_baseline", shortAnswer: summary, usedEvidence: [], debug: {},
     engineRepro: { status: "done", rendered: replay, concise: "" } });
-  const blocks = ui.verdictBody.childNodes.slice(0, -1);
-  assert.deepEqual(blocks.map((node) => node.tagName), ["p", "p", "p", "p", "ul", "p", "p"]);
-  assert.equal(inlineText(blocks[3]), "引擎里的实际情况：");
-  assert.deepEqual(blocks[4].childNodes.map((node) => [node.tagName, inlineText(node)]), [
-    ["li", "到我方战斗阶段时，对方场上的「测试怪兽B」：表侧攻击表示，属性 暗"], ["li", "我方在主要阶段1可以选择「发动测试魔法」"]]);
-  assert.equal(ui.verdictBody.childNodes.at(-1).tagName, "details");
+  const blocks = ui.verdictBody.childNodes;
+  assert.deepEqual(blocks.map((node) => node.tagName), ["p", "p", "ul", "p", "p"]);
+  assert.deepEqual(blocks[2].childNodes.map(inlineText), ["可以发动。", "怪兽回到卡组。"]);
+  assert.equal(inlineText(blocks[3]), "假设：手卡只有一张怪兽。");
+  assert.ok(!inlineText(ui.verdictBody).includes(replay));
 
   render({ answerLevel: "rule_analysis", mode: "rag_baseline", shortAnswer: "主回答。", usedEvidence: [], debug: {} });
   assert.equal(ui.verdictBody.childNodes.some((node) => node.tagName === "details"), false);

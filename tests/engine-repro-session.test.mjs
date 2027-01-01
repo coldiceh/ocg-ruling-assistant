@@ -112,7 +112,7 @@ test("not finished when the answer completes: the response waits for it; the del
   assert.equal(answer.engineRepro.status, "done");
   // the answer text carries only the short section; the full replay stays in engineRepro.rendered
   assert.equal(answer.shortAnswer, ["主回答", "【ygopro 引擎复现（实验性）】已复现", `结论：${CONCLUSION_SENTENCE}。`,
-    "引擎里的实际情况：\n- 我方在主要阶段1可以选择「发动灰流丽」", "局面：我方手卡 灰流丽。", CONCISE_DISCLAIMER].join("\n\n"));
+    CONCISE_DISCLAIMER].join("\n\n"));
   assert.equal(answer.engineRepro.conclusion.status, "done");
   assert.doesNotMatch(answer.shortAnswer, /状态：|未经评测|【引擎复现】/u);
   assert.match(answer.engineRepro.rendered, /^【ygopro 引擎复现（实验性，未经评测）】\n状态：已复现/u);
@@ -188,7 +188,8 @@ test("past the wait deadline: the answer goes out with a notice; the late result
       command: redis.command, sleep: pollSleep(clockRef) });
   assert.equal(answer.engineRepro.status, "timeout");
   assert.equal(answer.engineRepro.waitedMs, 3000);
-  assert.match(answer.shortAnswer, /^主回答\n\n【ygopro 引擎复现（实验性）】未完成\n\nygopro 引擎复现在等待上限内未完成（复现已耗时 3\.0 秒，主回答完成后已等待 3\.0 秒）/u);
+  assert.equal(answer.shortAnswer, "主回答\n\n【ygopro 引擎复现（实验性）】未完成\n\n引擎复现超时，暂时没有结果。");
+  assert.equal(answer.engineRepro.elapsedMs, 3000);
   release();
   await Promise.all(pending);
   const audit = JSON.parse(redis.data.get("audit:audit-t"));

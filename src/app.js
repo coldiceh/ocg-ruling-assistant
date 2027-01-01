@@ -143,7 +143,7 @@ Object.assign(uiTranslations.en, {
   "已复现": "Reproduced", "部分复现": "Partly reproduced", "未得出结果": "No result", "未复现": "Not reproduced",
   "不适用": "Not applicable", "仅确认卡片状态": "Card state only", "未完成": "Not finished",
   "ygopro（MyCard 版核心），实验性功能。": "ygopro (MyCard core), experimental.",
-  "ygopro 只显示它运行的结果，卡片脚本可能有 bug，不代表官方裁定。": "ygopro only shows what it ran; card scripts may have bugs, and this is not an official ruling.",
+  "YGOPro 模拟结果，脚本可能有误，不代表官方裁定。": "YGOPro simulation. Card scripts may contain errors. This is not an official ruling.",
 });
 Object.assign(uiTranslations.ja, {
   "游戏王 OCG": "遊戯王 OCG", "AI 裁定": "AI 裁定", "卡片文本 / Q&A / FAQ": "カードテキスト / Q&A / FAQ",
@@ -155,7 +155,7 @@ Object.assign(uiTranslations.ja, {
   "已复现": "再現済み", "部分复现": "一部再現", "未得出结果": "結果なし", "未复现": "未再現",
   "不适用": "対象外", "仅确认卡片状态": "カード状態のみ", "未完成": "未完了",
   "ygopro（MyCard 版核心），实验性功能。": "ygopro（MyCard 版コア）、実験的機能。",
-  "ygopro 只显示它运行的结果，卡片脚本可能有 bug，不代表官方裁定。": "ygopro は実行結果を示すだけで、カードスクリプトに不具合がある可能性があり、公式裁定ではありません。",
+  "YGOPro 模拟结果，脚本可能有误，不代表官方裁定。": "YGOPro での再現結果です。スクリプトに誤りがある場合があり、公式裁定ではありません。",
 });
 let selectedUiLocale = "zh-CN";
 let lastModelStatusText = "准备就绪";
@@ -1616,13 +1616,14 @@ function publicPreparationFromSseEvent(event) {
 }
 
 // The engine section a 仅引擎复现 request returns with its preparation (api/answer.js engineOnlySection):
-// the short section text and the engine's full replay. null when the request did not ask for it.
+// summary and optional detail strings. null when the request did not ask for it.
 function normalizeEngineOnlyResult(value) {
   if (!value || typeof value !== "object" || Array.isArray(value)) return null;
   const status = typeof value.status === "string" ? value.status : "";
   return {
     status,
     concise: typeof value.concise === "string" ? value.concise : "",
+    details: typeof value.details === "string" ? value.details : "",
     rendered: typeof value.rendered === "string" ? value.rendered : "",
   };
 }
@@ -1819,8 +1820,7 @@ function appendPreparedContinueButton(prepared, { question = "", requestedRuling
   button.addEventListener("click", () => { void continuePreparedAnswer(); });
 }
 
-// 仅引擎复现: the engine section the prepare request waited for (the short section and the collapsed full
-// replay), on top of the prepared evidence; 生成答案 still finalizes the same preparation.
+// 仅引擎复现: the player summary on top of the prepared evidence. 生成答案 uses the same preparation.
 function renderEngineOnly(prepared, { question = "", requestedRulingVersion = selectedRulingVersion } = {}) {
   renderPreparedOnly(prepared, { question, requestedRulingVersion });
   updateModelStatus(lt("引擎复现完成", "Engine replay done", "エンジン再現完了"));
@@ -1838,7 +1838,6 @@ function renderEngineOnly(prepared, { question = "", requestedRulingVersion = se
     ));
   } else {
     renderMarkdown(ui.verdictBody, engine.concise, []);
-    renderEngineReproReplay(ui.verdictBody, engine);
   }
   appendPreparedContinueButton(prepared, { question, requestedRulingVersion });
   renderList(ui.stepsList, [lt("本次只准备材料并运行 ygopro 引擎复现，未调用最终裁定模型。",
@@ -2291,7 +2290,6 @@ function renderRagAnswer(answer) {
   ui.verdictTitle.textContent = tr(state.title);
   ui.rulingBasisText.textContent = tr(state.basis);
   renderMarkdown(ui.verdictBody, answer.shortAnswer || "当前无法给出可靠分析。", buildSourceLinkMap(answer?.usedEvidence));
-  renderEngineReproReplay(ui.verdictBody, answer?.engineRepro);
   renderSubAnswers([]);
   ui.stepsTitle.textContent = tr("理由");
   ui.stepsList.hidden = false;
@@ -2306,23 +2304,6 @@ function renderRagAnswer(answer) {
   renderSources(ragEvidenceSources(answer.usedEvidence, answer.sourceChanges));
   renderParserDebug(answer.debug || null);
   renderFeedbackPanel(answer);
-}
-
-// The answer text ends with the short engine-reproduction section; the engine service's full
-// step-by-step replay goes under it, collapsed by default and preformatted (its line breaks are
-// part of the content and are not Markdown).
-function renderEngineReproReplay(container, engineRepro) {
-  const rendered = typeof engineRepro?.rendered === "string" ? engineRepro.rendered.replace(/\r\n?/gu, "\n").trim() : "";
-  if (!rendered) return;
-  const details = document.createElement("details");
-  details.className = "engine-repro-replay";
-  const summary = document.createElement("summary");
-  summary.textContent = lt("展开 ygopro 完整回放", "Show the full ygopro replay", "ygopro の完全なリプレイを表示");
-  const pre = document.createElement("pre");
-  pre.textContent = rendered;
-  details.appendChild(summary);
-  details.appendChild(pre);
-  container.appendChild(details);
 }
 
 function sourceChangeWarnings(changes = []) {

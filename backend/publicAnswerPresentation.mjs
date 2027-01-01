@@ -1,3 +1,5 @@
+import { playerEngineSection, webEngineSection } from "./engineRepro/concise.mjs";
+
 export const PUBLIC_REQUEST_CHANNELS = Object.freeze({
   WEB: "web",
   EXTERNAL_API: "external_api",
@@ -121,10 +123,24 @@ export function evidenceSupplementNote(answer) {
   return EVIDENCE_SUPPLEMENT_NOTES[kind][locale];
 }
 
+// Only replace the section the server appended. Preserve the main answer, footer and
+// any supplementary-search note, including in shares written before the shorter view.
+export function playerAnswer(answer, { includeDetails = false } = {}) {
+  const section = answer?.engineRepro;
+  if (!isPlainObject(section)) return answer;
+  const engineRepro = includeDetails ? webEngineSection(section) : playerEngineSection(section);
+  const body = answer.shortAnswer;
+  const at = typeof body === "string" && section.concise ? body.lastIndexOf(section.concise) : -1;
+  if (at < 0 || section.concise === engineRepro.concise) return { ...answer, engineRepro };
+  return { ...answer, engineRepro,
+    shortAnswer: body.slice(0, at) + engineRepro.concise + body.slice(at + section.concise.length) };
+}
+
 export function presentPublicAnswer(answer, {
   channel = PUBLIC_REQUEST_CHANNELS.UNKNOWN,
   env = globalThis.process?.env || {},
 } = {}) {
+  answer = playerAnswer(answer, { includeDetails: channel === PUBLIC_REQUEST_CHANNELS.WEB });
   if (channel === PUBLIC_REQUEST_CHANNELS.WEB && isPlainObject(answer)) {
     const footer = answer.generation?.embeddedInAnswerText === true
       ? String(answer.generation.answerTextFooter || "") : "";

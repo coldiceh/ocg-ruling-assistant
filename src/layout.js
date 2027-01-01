@@ -7,11 +7,10 @@
 //                 answer object with app.js's renderMarkdown, so links and formatting are the same); progress,
 //                 errors and prepared evidence show #verdictBody itself
 //      引擎复现   the engine section the backend appends to the answer text (answer.engineRepro.concise), or
-//                 the 仅引擎复现 section; its status is the section's own first line, the rest of the section
-//                 goes under 引擎实际情况
+//                 the 仅引擎复现 section. Its status, answer and premises are shown together.
 //      风险提示   #questionsList, always open
 //      详情       理由与引用 (the rest of the main answer, the reasoning list, timings, the feedback link),
-//                 引擎实际情况, 相关卡片, 资料来源: closed until the reader opens one
+//                 引擎实际情况 (observations and replay), 相关卡片, 资料来源: closed until opened
 //    It runs whenever app.js changes the result area (a MutationObserver), so app.js does not call into it.
 // 2. The question box grows with its text where CSS field-sizing is not supported.
 "use strict";
@@ -29,16 +28,15 @@
     engineRow: byId("engineRow"),
     engineStatus: byId("engineStatus"),
     engineConclusion: byId("engineConclusion"),
-    engineNote: byId("engineNote"),
     engineMeta: byId("engineMeta"),
     moreRow: byId("moreRow"),
     reasonDetails: byId("reasonDetails"),
     reasonBody: byId("reasonDetails")?.querySelector(".more-body"),
     engineDetails: byId("engineDetails"),
+    engineRest: byId("engineRest"),
     cardDetails: byId("cardDetails"),
     sourceDetails: byId("sourceDetails"),
     ragRest: byId("ragRest"),
-    engineRest: byId("engineRest"),
     timingBlock: byId("timingBlock"),
     cardCount: byId("cardCount"),
     sourceCount: byId("sourceCount"),
@@ -56,7 +54,7 @@
   // backend/engineRepro/concise.mjs: CONCISE_HEADER + status as the first line, CONCISE_DISCLAIMER as the last.
   const ENGINE_HEADER = /^【ygopro 引擎复现[^】]*】\s*/u;
   const ENGINE_DISCLAIMER = "ygopro 只显示它运行的结果，卡片脚本可能有 bug，不代表官方裁定。";
-  const ENGINE_EVIDENCE_LEAD = "引擎里的实际情况：";
+  const ENGINE_WARNING = "YGOPro 模拟结果，脚本可能有误，不代表官方裁定。";
   const ENGINE_META = "ygopro（MyCard 版核心），实验性功能。";
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -85,14 +83,16 @@
     const answer = view === "answer" ? lastRenderedBackendAnswer : null;
     const engineOnly = view === "engine" ? preparedOnlyResult.engineRepro : null;
     const key = answer || engineOnly;
+    if (rendered.key !== key) el.engineDetails.open = false;
     if (key && (rendered.key !== key || rendered.locale !== selectedUiLocale)) {
       if (answer) {
         renderAnswer(answer);
       } else {
         el.ragConclusion.replaceChildren();
         el.ragRest.replaceChildren();
-        renderEngine(engineOnly.concise, engineOnly);
+        renderEngine(engineOnly.concise);
       }
+      renderEngineDetails(answer?.engineRepro || engineOnly);
       rendered = { key, locale: selectedUiLocale };
     } else if (!key && rendered.key) {
       for (const node of [el.ragConclusion, el.ragRest, el.engineConclusion, el.engineRest, el.engineStatus, el.engineMeta]) {
@@ -109,13 +109,10 @@
     const routineTitle = Boolean(routine) && ui.verdictTitle.textContent === tr(routine);
     // a prepared result's paragraph starts with the same words as its title
     setHidden(ui.verdictTitle, !ui.verdictTitle.textContent.trim() || routineTitle || view === "prepared");
-    // The steps line of a state that is not an answer ("请稍后重试…", "本次只准备材料并运行 ygopro 引擎复现…")
-    // explains that state, so it is shown with it instead of under 理由与引用.
-    const steps = view === "message" || view === "engine" ? stepsText() : "";
-    setText(el.resultNote, view === "message" ? steps : "");
-    setHidden(el.resultNote, !(view === "message" && steps));
-    setText(el.engineNote, view === "engine" ? steps : "");
-    setHidden(el.engineNote, !(view === "engine" && steps));
+    // Keep a message's instructions with it, for example when the user needs to retry later.
+    const steps = view === "message" ? stepsText() : "";
+    setText(el.resultNote, steps);
+    setHidden(el.resultNote, !steps);
     // 依据 goes in front of an answer's basis only; an error or a prepared result shows its line as it is
     setHidden(el.basisLabel, !isAnswer);
     setHidden(el.ragMeta, !ui.rulingBasisText.textContent.trim());
@@ -141,7 +138,8 @@
     if (feedback) el.reasonBody.appendChild(feedback);
 
     const showReason = isAnswer;
-    const showEngine = (engineShown && el.engineRest.childNodes.length > 0) || !ui.simulationPanel.hidden;
+    // The legacy simulator diagnostics are separate from the public reproduction.
+    const showEngine = (engineShown && el.engineRest.childElementCount > 0) || (debugUiEnabled && !ui.simulationPanel.hidden);
     const showCards = !ui.cardPanel.hidden;
     const showSources = !ui.evidencePackagePanel.hidden || !ui.sourceTrace.hidden;
     setHidden(el.reasonDetails, !showReason);
@@ -171,7 +169,7 @@
     const nodes = blocks(main || (answer.shortAnswer ? "" : "当前无法给出可靠分析。"), buildSourceLinkMap(answer.usedEvidence));
     el.ragConclusion.replaceChildren(...takeLead(nodes));
     el.ragRest.replaceChildren(...nodes);
-    renderEngine(engine, answer.engineRepro);
+    renderEngine(engine);
   }
 
   // The backend appends the engine section to the answer text (engineRepro/session.mjs) and returns the same
@@ -191,7 +189,7 @@
     return { main: text.trim(), engine: "" };
   }
 
-  function renderEngine(text, engineRepro) {
+  function renderEngine(text) {
     const nodes = text ? blocks(text) : [];
     let status = "";
     if (nodes[0]?.nodeName === "P" && ENGINE_HEADER.test(nodes[0].textContent)) {
@@ -202,17 +200,22 @@
     }
     const disclaimerAt = nodes.findIndex((node) => node.textContent.trim() === ENGINE_DISCLAIMER);
     if (disclaimerAt >= 0) nodes.splice(disclaimerAt, 1);
-    const lead = takeLead(nodes);
-    // the row says it is the engine's result, so a leading "结论：" is not repeated
-    if (lead[0]) dropLeadingText(lead[0], /^\s*结论[：:]\s*/u);
-    // and 引擎里的实际情况 is the name of the toggle the rest goes under
-    if (nodes[0]?.nodeName === "P" && nodes[0].textContent.trim() === ENGINE_EVIDENCE_LEAD) nodes.shift();
-    el.engineConclusion.replaceChildren(...lead);
-    el.engineRest.replaceChildren(...nodes);
-    if (engineRepro) renderEngineReproReplay(el.engineRest, engineRepro);
+    if (nodes[0]) dropLeadingText(nodes[0], /^\s*结论[：:]\s*/u);
+    el.engineConclusion.replaceChildren(...nodes);
     el.engineStatus.textContent = status ? tr(status) : "";
-    el.engineMeta.textContent = [tr(ENGINE_META), disclaimerAt >= 0 ? tr(ENGINE_DISCLAIMER) : ""]
-      .filter(Boolean).join(selectedUiLocale === "en" ? " " : "");
+    el.engineMeta.textContent = tr(disclaimerAt >= 0 ? ENGINE_WARNING : ENGINE_META);
+  }
+
+  // One disclosure for both kinds of record. Engine output is literal text, including
+  // card names, line breaks and any markup a player happened to type.
+  function renderEngineDetails(section) {
+    el.engineRest.replaceChildren();
+    for (const value of [section?.details, section?.rendered]) {
+      if (typeof value !== "string" || !value.trim()) continue;
+      const pre = document.createElement("pre");
+      pre.textContent = value.trim();
+      el.engineRest.appendChild(pre);
+    }
   }
 
   function blocks(text, links = []) {
@@ -266,7 +269,7 @@
 
   // Changes this file makes itself (its own containers, the hidden attributes it sets) do not run it again.
   const owned = [el.ragConclusion, el.ragRest, el.engineConclusion, el.engineRest, el.engineStatus, el.engineMeta,
-    el.engineNote, el.resultNote, el.cardCount, el.sourceCount];
+    el.resultNote, el.cardCount, el.sourceCount];
   const toggled = new Set([...owned, el.ragRow, el.engineRow, el.moreRow, el.reasonDetails, el.engineDetails,
     el.cardDetails, el.sourceDetails, el.timingBlock, el.ragMeta, el.basisLabel, ui.verdictBody, ui.verdictTitle,
     ui.sourcesTitle, ui.cardStatus]);

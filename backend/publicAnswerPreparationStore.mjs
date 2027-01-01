@@ -1,4 +1,5 @@
 import { createHash, randomBytes } from "node:crypto";
+import { playerAnswer } from "./publicAnswerPresentation.mjs";
 
 // Only server-owned continuations live here. The browser receives a random
 // capability, never the prompt/evidence or provider credentials.
@@ -74,7 +75,7 @@ export function publicAnswerShareTtlSeconds(env = {}) {
 // What a link keeps: the question, the answer as the page renders it (without the downloadable
 // evidence package and without internal debug fields) and the stage timings.
 export function publicAnswerShareRecord({ question, answer, progress = null, createdAt }) {
-  const { evidencePackage: _package, debug, shareId: _shareId, ...shown } = answer || {};
+  const { evidencePackage: _package, debug, shareId: _shareId, ...shown } = playerAnswer(answer, { includeDetails: true }) || {};
   const keptDebug = debug && typeof debug === "object"
     ? Object.fromEntries(SHARE_DEBUG_KEYS.filter((key) => Object.hasOwn(debug, key)).map((key) => [key, debug[key]]))
     : {};
