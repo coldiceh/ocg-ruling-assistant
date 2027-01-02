@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T02:12:03.326Z",
+  "generatedAt": "2027-01-02T02:17:43.369Z",
   "records": [
     {
       "id": "21385",
@@ -426878,7 +426878,7 @@
         "逆转的女神"
       ],
       "sourceUrl": "https://db.ygoresources.com/data/card/4096",
-      "updatedAt": "2026-10-26T01:50:06.718Z",
+      "updatedAt": "2027-01-02T02:16:50.300Z",
       "chineseNameSources": [
         {
           "name": "逆转之女神",
@@ -426912,6 +426912,13 @@
           "name": "逆转的女神",
           "source": "baige",
           "sourceField": "cnocg_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "4096"
+        },
+        {
+          "name": "逆转女神",
+          "source": "baige",
+          "sourceField": "md_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "4096"
         }
@@ -459297,7 +459304,7 @@
         "幻象师 无面"
       ],
       "sourceUrl": "https://db.ygoresources.com/data/card/4048",
-      "updatedAt": "2026-12-26T19:33:10.503Z",
+      "updatedAt": "2027-01-02T02:16:52.212Z",
       "chineseNameSources": [
         {
           "name": "无脸幻想师",
@@ -459331,6 +459338,13 @@
           "name": "幻象师 无面",
           "source": "baige",
           "sourceField": "sc_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "4048"
+        },
+        {
+          "name": "幻象师 无面",
+          "source": "baige",
+          "sourceField": "md_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "4048"
         }
@@ -751231,7 +751245,7 @@
         "重生史莱姆"
       ],
       "sourceUrl": "https://db.ygoresources.com/data/card/5063",
-      "updatedAt": "2026-12-26T19:33:14.539Z",
+      "updatedAt": "2027-01-02T02:17:09.155Z",
       "chineseNameSources": [
         {
           "name": "再生史莱姆",
@@ -751265,6 +751279,13 @@
           "name": "再生史莱姆",
           "source": "baige",
           "sourceField": "sc_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "5063"
+        },
+        {
+          "name": "再生史莱姆",
+          "source": "baige",
+          "sourceField": "md_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "5063"
         }
@@ -770079,7 +770100,7 @@
         "暗小丑扎奇"
       ],
       "sourceUrl": "https://db.ygoresources.com/data/card/4040",
-      "updatedAt": "2026-12-26T19:33:14.810Z",
+      "updatedAt": "2027-01-02T02:17:10.255Z",
       "chineseNameSources": [
         {
           "name": "暗道化师 扎奇",
@@ -770113,6 +770134,13 @@
           "name": "暗小丑扎奇",
           "source": "baige",
           "sourceField": "sc_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "4040"
+        },
+        {
+          "name": "暗小丑扎奇",
+          "source": "baige",
+          "sourceField": "md_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "4040"
         }
@@ -1007285,7 +1007313,7 @@
         "魔鬼佐亚"
       ],
       "sourceUrl": "https://db.ygoresources.com/data/card/4397",
-      "updatedAt": "2026-10-26T01:50:14.586Z",
+      "updatedAt": "2027-01-02T02:17:24.199Z",
       "chineseNameSources": [
         {
           "name": "恶魔兽灵",
@@ -1007319,6 +1007347,13 @@
           "name": "魔鬼佐亚",
           "source": "baige",
           "sourceField": "cnocg_n",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "4397"
+        },
+        {
+          "name": "戴比鲁佐亚",
+          "source": "baige",
+          "sourceField": "md_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "4397"
         }
@@ -1010660,12 +1010695,19 @@
         "有为转变之努恩"
       ],
       "sourceUrl": "https://db.ygoresources.com/data/card/24316",
-      "updatedAt": "2027-01-01T02:11:35.911Z",
+      "updatedAt": "2027-01-02T02:17:24.373Z",
       "chineseNameSources": [
         {
           "name": "有为转变之努恩",
           "source": "baige",
           "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24316"
+        },
+        {
+          "name": "有为转变之努恩",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "24316"
         }

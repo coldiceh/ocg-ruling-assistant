@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T02:12:03.326Z",
+  "generatedAt": "2027-01-02T02:17:43.369Z",
   "records": [
     {
       "id": "21385",
@@ -407175,6 +407175,13 @@
           "sourceField": "cnocg_n",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "4096"
+        },
+        {
+          "name": "逆转女神",
+          "source": "baige",
+          "sourceField": "md_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "4096"
         }
       ],
       "released": true,
@@ -438095,6 +438102,13 @@
           "name": "幻象师 无面",
           "source": "baige",
           "sourceField": "sc_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "4048"
+        },
+        {
+          "name": "幻象师 无面",
+          "source": "baige",
+          "sourceField": "md_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "4048"
         }
@@ -716428,6 +716442,13 @@
           "sourceField": "sc_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "5063"
+        },
+        {
+          "name": "再生史莱姆",
+          "source": "baige",
+          "sourceField": "md_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "5063"
         }
       ],
       "released": true,
@@ -734371,6 +734392,13 @@
           "name": "暗小丑扎奇",
           "source": "baige",
           "sourceField": "sc_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "4040"
+        },
+        {
+          "name": "暗小丑扎奇",
+          "source": "baige",
+          "sourceField": "md_name",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "4040"
         }
@@ -960396,6 +960424,13 @@
           "sourceField": "cnocg_n",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "4397"
+        },
+        {
+          "name": "戴比鲁佐亚",
+          "source": "baige",
+          "sourceField": "md_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "4397"
         }
       ],
       "released": true,
@@ -963600,6 +963635,13 @@
           "name": "有为转变之努恩",
           "source": "baige",
           "sourceField": "cn_name",
+          "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
+          "sourceRecordId": "24316"
+        },
+        {
+          "name": "有为转变之努恩",
+          "source": "baige",
+          "sourceField": "nwbbs_n",
           "sourceUrl": "https://ygocdb.com/api/v0/cards.zip",
           "sourceRecordId": "24316"
         }
